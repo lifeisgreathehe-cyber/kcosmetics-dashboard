@@ -1,5 +1,7 @@
 name: fetch-ir
 on:
+  schedule:
+    - cron: "10 18 * * 6"  # 매주 일요일 03:10 KST: 모든 업종 새 IR 자료 확인(최대 7일 안에 반영)
   workflow_dispatch:
     inputs:
       industry: {description: "업종 (비우면 화장품)", required: false, default: ""}
@@ -9,16 +11,26 @@ permissions: {contents: write}
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q pypdf
       - run: sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-kor >/dev/null
-      - run: python scripts/ir/irgo_fetch.py --industry "${{ inputs.industry }}" --codes "${{ inputs.codes }}" ${{ inputs.args }}
+      - if: github.event_name == 'workflow_dispatch'
+        run: python scripts/ir/irgo_fetch.py --industry "${{ inputs.industry }}" --codes "${{ inputs.codes }}" ${{ inputs.args }}
+      - if: github.event_name == 'schedule'
+        run: |
+          timeout 1200 python scripts/ir/irgo_fetch.py --pdf 2 || true
+          for d in config/*/; do
+            ind=$(basename "$d")
+            [ -f "config/$ind/companies.json" ] && [ -d "docs/$ind" ] && (timeout 1200 python scripts/ir/irgo_fetch.py --industry "$ind" --pdf 2 || true)
+          done
+          true
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add raw docs || true
           git diff --cached --quiet && exit 0
-          git commit -m "data: IR 자료 수집 ${{ inputs.industry }}"
+          git commit -m "data: IR 자료 수집 ${{ inputs.industry || '전 업종(주간)' }}"
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
