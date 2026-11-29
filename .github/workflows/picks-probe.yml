@@ -3,16 +3,27 @@ name: 종목 추천 데이터 소스 점검
 on:
   push:
     branches: [claude/project-thread-eo7hbq]
-    paths: [scripts/picks/probe.py, .github/workflows/picks-probe.yml]
+    paths: [scripts/picks/fetch.py, .github/workflows/picks-probe.yml]
   workflow_dispatch: {}
+
+permissions:
+  contents: write
 
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/picks/probe.py
+      - run: |
+          mkdir -p raw/picks
+          python scripts/picks/fetch.py --out raw/picks/sample.json --limit 40
+          python scripts/picks/fetch.py --out raw/picks/sample_long.json --limit 12 --days 1300 --flow-days 760 --no-fin
+          ls -la raw/picks
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw/picks && git commit -qm "data: 종목 추천 개발용 표본" && git push
