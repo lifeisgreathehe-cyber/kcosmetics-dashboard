@@ -5,6 +5,8 @@
   const s=document.currentScript, src=s?s.getAttribute('src'):'';
   const root=src.replace(/shared\/nav\.js.*$/,'');
   const here=location.pathname.replace(/index\.html$/,'');
+  // 방문자 집계(모든 대시보드 공통)
+  if(!window.__gcLoaded){const st=document.createElement('script');st.src=root+'shared/stats.js';st.async=true;document.head.appendChild(st);}
   const el=document.getElementById('dash-nav'); if(!el) return;
   el.innerHTML=L.map(([p,n])=>{const cur=here.endsWith('/'+p)&&(p||!/\/(semi|chem|battery|food|apparel|logistics|auto|steel|bio|construction|ship|energy|backtest|report|ir|picks)\/$/.test(here));
     return cur?`<b>${n}</b>`:`<a href="${root}${p}" data-p="${p}" style="color:var(--accent)">${n}</a>`}).join(' · ');
