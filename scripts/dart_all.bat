@@ -24,14 +24,25 @@ for %%I in (bio construction ship energy) do (
     python -u scripts\update.py --industry %%I --only dart --latest
   )
 )
+echo ---- IR schedule (DART + KIND) ----
+python -u scripts\ir\schedule.py --only dart,kind --days 30
 echo [3/4] Saving to git...
 git add docs raw
 git commit -m "DART update %date%"
+echo [4/4] Uploading to GitHub...
+rem Actions bots push to main often; if push is rejected, pull again and retry (up to 5 times).
+set TRY=0
+:push
+set /a TRY+=1
 git pull --rebase -X theirs
 if errorlevel 1 goto fail
-echo [4/4] Uploading to GitHub...
 git push
-if errorlevel 1 goto fail
+if not errorlevel 1 goto pushed
+if %TRY% geq 5 goto fail
+echo Push rejected (someone else pushed first). Retrying %TRY%/5 in 10 seconds...
+timeout /t 10 /nobreak >nul
+goto push
+:pushed
 echo.
 echo === DONE: GitHub upload complete. Dashboards refresh in 1-2 minutes. ===
 goto :eof
