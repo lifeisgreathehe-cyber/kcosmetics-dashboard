@@ -24,6 +24,8 @@ for %%I in (bio construction ship energy) do (
     python -u scripts\update.py --industry %%I --only dart --latest
   )
 )
+echo ---- IR schedule (DART IR filings) ----
+python -u scripts\ir\schedule.py --only dart --days 30
 echo [3/4] Saving to git...
 git add docs raw
 git commit -m "DART update %date%"
