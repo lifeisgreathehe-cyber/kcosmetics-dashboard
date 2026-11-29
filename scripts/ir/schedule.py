@@ -28,6 +28,10 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # 윈도 cmd(cp949)에서도 깨지지 않게
+except Exception:  # noqa: BLE001
+    pass
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "raw" / "ir_schedule"
 OUT = ROOT / "docs" / "ir" / "data" / "ir_events.json"
