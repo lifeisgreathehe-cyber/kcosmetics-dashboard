@@ -1,0 +1,416 @@
+(function($){
+	$(function(){
+        //페이지별 분기처리
+        if($('body#index').length>0){
+			$(this).initIndex();
+		}
+        if($('body#bestIR').length>0){
+			$(this).initBestIR();
+		}
+        if($('body#listIrData').length>0){
+			$(this).initListIrData();
+            $(this).showFootNavigation();
+		}
+        if($('body#listIrSchedule').length>0){
+			$(this).initListIrSchedule();
+            $(this).showFootNavigation();
+		}
+        if($('body#listIrMeeting').length>0){
+			$(this).initListIrMeeting();
+            $(this).showFootNavigation();
+		}
+        if($('body#listIPOAll').length>0){
+            $(this).initListIPOAll();
+            $(this).showFootNavigation();
+        }
+        if($('body#listReport').length>0){
+			$(this).initListReport();
+            $(this).showFootNavigation();
+		}
+        if($('body#listNews').length>0){
+			$(this).initListNews();
+            $(this).showFootNavigation();
+		}
+        if($('body#listNewsFinancial').length>0){
+			$(this).initListNewsFinancial();
+            $(this).showFootNavigation();
+		}
+		if($('body#NewIrRoomList').length>0){
+			$(this).initGetIrRoom();
+			$(this).showFootNavigation();
+		}
+		if($('body#IRV2Detail').length>0){
+			$(this).initComPlain();
+			$(this).initGetMoreReply();
+		}
+        /*
+        if($('body#listNewsOfficial').length>0){
+			$(this).initListNewsOfficial();
+		}
+        */
+		if($('body#ir-data').length>0){
+			$(this).setCNT('IRZ');
+		}
+		if($('body#meir-data').length>0){
+			$(this).setCNT('MEET');
+		}
+		if($('body#recommendview').length>0){
+			$(this).setCNT('RECOVI');
+		}
+		if($('body#faqview').length>0){
+			$(this).setCNT('FAQ');
+		}
+		if($('body#withData').length>0){
+			$(this).setCNT('WITH');
+		}
+		if($('body#reir-schedule').length>0){
+			$(this).setCNT('SCHEDULE');
+		}
+        if($('body#listFavorites').length>0){
+			$(this).initListFavorites();
+		}
+        if($('body#valueChain').length>0){
+			$(this).initValueChanin();
+		}
+        if($('body#valueChainVIC').length>0){
+            $(window).scroll(function(){
+                var scrollTop = $(window).scrollTop();
+                var startPosition = 75+70-10;
+                if((scrollTop)>startPosition){
+                    $('html').addClass('useMoreNav');
+                }
+                else{
+                    $('html').removeClass('useMoreNav');
+                }
+            });
+		}
+        if($('body#valueChainSelect').length>0){
+			$(this).initValueChaninSelect();
+		}
+        if($('body#irRoom').length>0){
+			$(this).initIrRoom();
+		}
+        if($('body#irRoomRequest').length>0){
+			$(this).initIrRoomRequest();
+		}
+	});
+	$(document).ready(function(){
+	});
+})(jQuery);
+/*===========================================================================
+	Jquery Function - Page Function
+===========================================================================*/
+$.fn.initIndex = function(){
+    $(this).initTouchSlider();
+}
+$.fn.initBestIR = function(){
+}
+$.fn.initTouchSlider = function(){
+    $('#touchSlider').touchSlider({
+        flexible : true
+        ,range: 0.15
+        ,speed:0
+        ,initComplete : function (e) {
+            var _this = this;
+            var thisObj = $(this);
+            var len = Math.ceil(this._len / this._view);
+            var pagingObj = thisObj.next('.slider-paging');
+            pagingObj.html("");
+            for(var i=0;i<len;i++) {
+                pagingObj.append('<li class="btn-page cursor" data-index="'+i+'">page'+(i+1)+'</li>');
+            }
+            pagingObj.find(".btn-page").on('click resetClick',function(e){
+                var index = $(this).attr('data-index');
+                _this.go_page(index);
+            });
+
+            var loadIndex = thisObj.data('loadIndex');
+            pagingObj.find(".btn-page").eq(loadIndex-1).trigger('click');
+
+        }
+        ,counter : function(e){
+            $('#touchSlider').css({'height':$("#touchSlider .graph").eq(e.current-1).height()+'px'});
+            $(this).next(".slider-paging").find(".btn-page").removeClass("on").eq(e.current-1).addClass("on");
+        }
+    });
+}
+$.fn.initListIrData = function(){
+    $(this).GetMoreList('/json/listing.html'); //리스트 더보기 함수 콜
+}
+$.fn.initListIrSchedule = function(){
+    $(this).GetMoreList('/json/listing.html','getIrSchedule','#irScheduleList'); //리스트 더보기 함수 콜
+}
+$.fn.initListIrMeeting = function(){
+    $(this).GetMoreList('/json/listing.html'); //리스트 더보기 함수 콜
+}
+$.fn.initListIPOAll = function(){
+    $(this).GetMoreList('/json/listing.html'); //리스트 더보기 함수 콜
+}
+$.fn.initListReport = function(){
+    $(this).GetMoreList('/json/listing.html','getReport','#reportList'); //리스트 더보기 함수 콜
+}
+$.fn.initListNews = function(){
+    $(this).GetMoreList('/json/listing.html','getNews','#newsList'); //리스트 더보기 함수 콜
+}
+$.fn.initListNewsFinancial = function(){
+    $(this).GetMoreList('/json/listing.html','getNewsFinancial','#newsFinancialList'); //리스트 더보기 함수 콜
+}
+$.fn.initGetIrRoom = function(){
+    $(this).GetMoreList('/json/listing.html','getNewIrRoom'); //리스트 더보기 함수 콜
+}
+$.fn.initGetMoreReply = function(){
+    $(this).GetMoreList('/json/listing.html','getMoreReply'); //리스트 더보기 함수 콜
+}
+/*
+$.fn.initListNewsOfficial = function(){
+    $(this).GetMoreList('/json/listing.html','getNewsOfficial','#newsOfficialList'); //리스트 더보기 함수 콜
+}
+*/
+$.fn.initListFavorites = function(){
+    $(this).GetMoreList('/json/listing.html'); //리스트 더보기 함수 콜
+}
+$.fn.initValueChanin = function(){
+    $(this).GetMoreList('/json/listing.html'); //리스트 더보기 함수 콜
+}
+$.fn.initValueChaninSelect = function(){
+    $(document).on('click resetClick','.use-line-remove', function(e){ //검색 초기화
+        var thisObj = $(this);
+        thisObj.closest('tr').remove();
+        $('.use-change-peer').trigger('click');
+
+    });
+    $(document).on('click resetClick','.use-line-add', function(e){
+        var thisObj = $(this);
+        if(thisObj.hasClass('item')){
+            var wrapObj = thisObj;
+            var hyperLink = thisObj.find('.use-line-add').data('href');
+        }
+        else{
+            var wrapObj = thisObj.closest('tr');
+            var hyperLink = thisObj.data('href');
+        }
+        $('#peer-list').find('tbody').append(wrapObj.addClass('hide'));
+        $('.use-change-peer').attr('data-href',hyperLink).trigger('click');
+    });
+    $(document).on('keyup','#search-text', function(e){
+        var thisObj = $(this);
+        var searchText = thisObj.GetRemoveGuideValue();
+        var hashLink = ResetBlankData(thisObj.data('hashLink'));
+        var groupCode = ResetBlankData(thisObj.data('groupCode'))
+        var exceptionCode = new Array();
+        $('#peer-list').find('.item').each(function(index){
+           exceptionCode.push($(this).data('compSeq'));
+        });
+        if(!IsBlank(searchText)){
+            $.ajax({
+                url: '/json/search.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'companySearch'
+                    ,'groupCode':groupCode
+                    ,'searchText':searchText
+                    ,'exceptionCode':exceptionCode
+                    ,'hashLink':hashLink
+                }
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    if(!IsBlank(response.htmlData)){
+                        var htmlData = decodeHtmlspecialchars(response.htmlData);
+                        $('#search-list').find('tbody').html(htmlData);
+                    }
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+        else{
+            $('#search-list').find('tbody').html('');
+        }
+    });
+    $(document).on('click resetClick','.use-change-peer', function(e){
+        var thisObj = $(this);
+        var targetCode= ResetBlankData(thisObj.data('targetCode'));
+        var type = ResetBlankData(thisObj.data('type'));
+        var peerGroupCode = ResetBlankData(thisObj.data('peerGroupCode'));
+        var myValueChainCode = ResetBlankData(thisObj.data('myValueChainCode'));
+        var peerCode = new Array();
+        $('#peer-list').find('.item').each(function(index){
+           peerCode.push($(this).data('compSeq'));
+        });
+        var compCode = new Array();
+        $('#peer-list').find('.item').each(function(index){
+           compCode.push($(this).data('compCode'));
+        });
+        if(!IsBlank(targetCode) && !IsBlank(type)){
+            $.ajax({
+                url: '/json/change.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'changePeer'
+                    ,'targetCode':targetCode
+                    ,'type':type
+                    ,'myValueChainCode':myValueChainCode
+                    ,'peerGroupCode':peerGroupCode
+                    ,'peerCode':peerCode
+                    ,'compCode':compCode
+                }
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    if(response.result == true){
+                        var hyperLink = thisObj.data('href');
+                        if(!IsBlank(hyperLink))
+                            location.href=hyperLink;
+                        else
+                            $(this).toastMessage('밸류체인이 수정되었습니다.');
+                    }
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+	});
+}
+$.fn.initIrRoom = function(){
+    $(this).GetMoreList('/json/listing.html'); //리스트 더보기 함수 콜
+    $(document).on('click resetClick','.use-toggle-content', function(e){ //검색 초기화
+        var thisObj = $(this);
+        if(thisObj.hasClass('off')){
+            $(this).toastMessage('먼저 IR ROOM 연결 후 자료를 보실 수 있습니다.');
+            return;
+        }
+        var prefix = ResetBlankData(thisObj.data('prefix'));
+        var bodyObj = $('.'+prefix+'-body');
+        if(!IsBlank(prefix) && !IsBlank(bodyObj)){
+            var nextObj = thisObj.next('.'+prefix+'-body');
+            var flagOpen = true;
+            if(nextObj.hasClass('hide')){
+                bodyObj.addClass('hide');
+                nextObj.removeClass('hide');
+            }
+            else{
+                bodyObj.addClass('hide');
+            }
+        }
+        //포지션 재설정
+        var thisObjPosition = thisObj.offset();
+        var addHeight = 50; //추가할높이
+        var thisObjHeight = thisObj.outerHeight()+addHeight;
+        var footHeight = $('.foot > .use-fixed-position').outerHeight();
+        var windowHeight = $(window).outerHeight();
+        var windowScrollTop = $(window).scrollTop();
+        if(windowHeight-footHeight < thisObjPosition.top-windowScrollTop+thisObjHeight){
+            $(window).scrollTop((thisObjPosition.top+thisObjHeight)-(windowHeight-footHeight));
+        }
+    });
+    $(document).on('click resetClick','.use-toggle-table', function(e){ //검색 초기화
+        var thisObj = $(this);
+        var tblObj = thisObj.closest('.card-title').next('.tbl-section');
+        if(thisObj.hasClass('open')){
+            thisObj.removeClass('open').addClass('close').text('접기 ▲');
+            tblObj.removeClass('hide');
+        }
+        else{
+            thisObj.removeClass('close').addClass('open').text('열기 ▼');
+            tblObj.addClass('hide');
+        }
+    });
+}
+$.fn.initIrRoomRequest = function(){
+    $(document).on('keyup','#search-text', function(e){
+        var thisObj = $(this);
+        var searchText = thisObj.GetRemoveGuideValue();
+        var exceptionCode = new Array();
+        $('#ir-room-request-list').find('.item').each(function(index){
+           exceptionCode.push($(this).data('compSeq'));
+        });
+        if(!IsBlank(searchText)){
+            $.ajax({
+                url: '/json/search.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'irRoomRequestSearch'
+                    ,'searchText':searchText
+                    ,'exceptionCode':exceptionCode
+                }
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    if(!IsBlank(response.htmlData)){
+                        var htmlData = decodeHtmlspecialchars(response.htmlData);
+                        $('#search-list').find('tbody').html(htmlData);
+                    }
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+        else{
+            $('#search-list').find('tbody').html('');
+        }
+    });
+    $(document).on('click resetClick','.use-line-add', function(e){
+        var thisObj = $(this);
+        thisObj.removeClass('use-line-add');
+        if(thisObj.hasClass('item')){
+            var wrapObj = thisObj;
+        }
+        else{
+            var wrapObj = thisObj.closest('tr');
+            thisObj.addClass('btn');
+        }
+        $('#ir-room-request-list').find('tbody').append(wrapObj.removeClass('hide'));
+        //필드초기화
+        $('#search-text').val('').trigger('blur');
+        $('#search-list').find('tbody').find('tr').remove();
+    });
+    $(document).on('click resetClick','.use-ir-room-request', function(e){
+        var thisObj = $(this);
+        var compSeq= ResetBlankData(thisObj.data('compSeq'));
+        var currentStatus = ResetBlankData(thisObj.data('currentStatus'));
+        if(!IsBlank(compSeq)){
+            $.ajax({
+                url: '/json/change.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'requestIrRoom'
+                    ,'compSeq':compSeq
+                    ,'currentStatus':currentStatus
+                }
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    var wrapObj = thisObj.closest('.item');
+                    var sumCountObj = wrapObj.find('.txt-sum-count').find('em');
+                    var sumCount = parseInt(sumCountObj.text());
+                    if(currentStatus=='1'){
+                        if(sumCount=='1')
+                            wrapObj.remove();
+                        else{
+                            thisObj.data('currentStatus',0).text('요청하기');
+                            sumCountObj.text(sumCount-1);
+                        }
+                    }
+                    else{
+                        thisObj.data('currentStatus',1).text('요청됨');
+                        sumCountObj.text(sumCount+1);
+                    }
+                    //필드초기화
+                    $('#search-text').val('').trigger('blur');
+                    $('#search-list').find('tbody').html('');
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+        else{
+            $('#search-list').find('tbody').html('');
+        }
+    });
+
+}

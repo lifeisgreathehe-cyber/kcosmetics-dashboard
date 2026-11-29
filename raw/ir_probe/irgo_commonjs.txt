@@ -1,0 +1,3761 @@
+(function($){
+	$(function(){
+        $(this).initAccount(); //로그인 관련함수
+        $(this).initForm(); //폼관련함수
+        $(this).initUtility(); //기타 함수
+        $(this).initModal(); //모달 팝업 함수
+        $(window).on("pageshow", function(e){ //리로드시
+            if(e.originalEvent.persisted){
+                $(this).pageMoveBugCoverPopstate();
+            }
+        });
+        $(window).on("beforeunload", function(){//페이지삭제시
+            $(this).pageMoveBugCover();
+        });
+        $(window).on("popstate", function(){ //히스토리 컨트롤
+            $(this).pageMoveBugCoverPopstate();
+        });
+	});
+	$(document).ready(function(){
+        $(window).resize(function(){
+            $(this).initWindowResize();
+        });
+        $(this).inputGuideTrigger(); //가이드 텍스트 트리거
+        $(this).initWindowResize();
+        $(window).scroll(function(){
+            var scrollHeight = $(window).scrollTop() + $(window).height();
+            var documentHeight = $(document).height();
+            if(scrollHeight+200 >= documentHeight && $('.gModal').length==0){
+                $('.use-scroll-trigger').trigger('click');
+				if (document.getElementById('tab1'))
+				{
+					if (document.getElementById('tab1').style.display == 'block')
+					{
+						$('.use-scroll-triggers').trigger('click');
+					}
+				} else if ($("body#IRV2Detail")){
+					$('.use-scroll-triggers').trigger('click');
+				}
+            }
+        });
+    });
+})($);
+/*===========================================================================
+	Jquery Function - 기본 함수 재정의
+===========================================================================*/
+//모바일에서의 터치등을 처리하기 위해서 on 함수를 재정의 함
+$.fn._on = $.fn.on;
+$.fn.on = function(event, selector, data, callback, one){
+    if((!IsBlank(data) && IsBlank(one) && IsBlank(callback))  && (typeof event == 'string' && event.indexOf('click')>-1 && event.indexOf('resetClick')>-1)){
+        var flagOption = 0;
+        this._on('touchstart touchmove touchend click mousedown focusin select',selector,function(e){
+            var flagPrevent = (event.indexOf('usePrevent')>-1)?true:false;
+            var flagPropagation = (event.indexOf('stopPropagation')>-1)?false:true;
+            var flagImmediatePropagation = (event.indexOf('stopImmediatePropagation')>-1)?false:true;
+            switch(e.type){
+                case 'touchstart':
+                    flagOption=0;
+                break;
+                case 'touchmove':
+                    flagOption=-1;
+                break;
+                case 'focusin':
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    $(selector).trigger('blur');
+                break;
+                case 'mousedown':
+                    e.preventDefault();
+                break;
+                case 'select':
+                    $(selector).trigger('blur');
+                break;
+                case 'touchend':
+                    if($('html').hasClass('PLATFORM-IPHONE') || $('html').hasClass('PLATFORM-IPAD')){
+                        if(flagOption!=-1){
+                            if(flagPrevent==false){
+                                e.preventDefault();
+                            }
+                            if(flagPropagation==false){
+                                e.stopPropagation();
+                            }
+                            if(flagImmediatePropagation==false){
+                                e.stopImmediatePropagation();
+                            }
+                            $(this).trigger('click');
+                            flagOption = 1;
+                        }
+                    }
+                break;
+                case 'click':
+                    if(flagPrevent==false){
+                        e.preventDefault();
+                    }
+                    if(flagPropagation==false){
+                        e.stopPropagation();
+                    }
+                    if(flagImmediatePropagation==false){
+                        e.stopImmediatePropagation();
+                    }
+                    if(flagOption!=-1){
+                        if(flagOption==2){
+                            flagOption = 0;
+                        }
+                        else{
+                            if(flagOption==1){
+                                flagOption=2;
+                            }
+                            else{
+                                data.call(this, e);
+                                flagOption=0;
+                            }
+                        }
+                    }
+                break;
+                default:
+                    e.preventDefault();
+                break;
+            }
+        });
+    }
+    else{
+        return $.fn._on.call(this, event, selector, data, callback, one);
+    }
+};
+$.fn._append = $.fn.append;
+$.fn.append = function(){
+    if(arguments.length==2 && typeof arguments[1] =='function'){
+        $.fn._append.call(this,arguments[0]);
+        return arguments[1]();
+    }
+    else
+        return $.fn._append.call(this,arguments[0],arguments[1]);
+};
+$.fn._prepend = $.fn.prepend;
+$.fn.prepend = function(){
+    if(arguments.length==2 && typeof arguments[1] =='function'){
+        $.fn._prepend.call(this,arguments[0]);
+        return arguments[1]();
+    }
+    else
+        return $.fn._prepend.call(this,arguments[0],arguments[1]);
+};
+$.fn._after = $.fn.after;
+$.fn.after = function(){
+    if(arguments.length==2 && typeof arguments[1] =='function') {
+        $.fn._after.call(this,arguments[0]);
+        return arguments[1]();
+    }
+    else
+        return $.fn._after.call(this,arguments[0],arguments[1]);
+};
+$.fn.setCNT = function(category){
+	if (category == 'IRZ')
+	{
+		var main = $(".main").data("target-code");
+		$.ajax({
+			url : '/json/viewcnt.html',
+			type : 'POST',
+			dataType : 'json',
+			async : true,
+			data : {'md':'IRZ',
+					'targetCode':main
+				   }
+		});
+	} else if (category == 'RECOVI')
+	{
+		var main = $(".target").data("target-code");
+		$.ajax({
+			url : '/json/viewcnt.html',
+			type : 'POST',
+			dataType : 'json',
+			async : true,
+			data : {'md':'RECOVI',
+					'targetCode':main
+				   }
+		});
+	} else if (category == 'SCHEDULE')
+	{
+		var code = $(".link.use-share-link.font_small").data('target-table');
+		$.ajax({
+			url : '/json/viewcnt.html',
+			type : 'POST',
+			dataType : 'json',
+			async : true,
+			data : {'md':'SCHE',
+					'targetCode':code
+				   }
+		});
+	}else if (category == 'MEET')
+	{
+		var code = $(".link.use-share-link.font_small").data('target-table');
+		$.ajax({
+			url : '/json/viewcnt.html',
+			type : 'POST',
+			dataType : 'json',
+			async : true,
+			data : {'md':'MEET',
+					'targetCode':code
+				   }
+		});
+	}else if (category == 'WITH')
+	{
+		var code = $(".target").data('target-uid');
+		$.ajax({
+			url : '/json/viewcnt.html',
+			type : 'POST',
+			dataType : 'json',
+			async : true,
+			data : {'md':'WITH',
+					'targetCode':code
+				   }
+		});
+	} else if (category == 'IPOIR')
+	{
+		var target_code = $('#header > div.colgroup.fixed > div.title-area > span.link.use-share-link.font_small').data('target-table');
+		$.ajax({
+			url: '/json/viewcnt.html',
+			type: 'POST',
+			dataType: 'json',
+			data: {
+				'md': 'IPOIR',
+				'targetCode': target_code
+			}
+		});
+	} else if (category == 'FAQ')
+	{
+		var main = $(".target").data("target-code");
+		$.ajax({
+			url : '/json/viewcnt.html',
+			type : 'POST',
+			dataType : 'json',
+			async : true,
+			data : {'md':'FAQ',
+					'targetCode':main
+				   }
+		});
+	}
+}
+function login_click_sub(){
+	$("#modal-join").hide();
+	$("#progress_icon").show();
+}
+/*===========================================================================
+	Jquery Function - User function
+===========================================================================*/
+function modalJoinValidate(){ //로그인 관련 validation
+    $('#modal-login-form').validate({
+        submitHandler: function(formElement){
+            var formObj = $(formElement);
+            if($('.ajax-loading').length<1)
+                $('.wrap').append('<div class="ajax-loading"><div class="loading-spinner"></div></div>');
+            formObj.find('.input-guide').each(function(){
+                $(this).val($(this).GetRemoveGuideValue());
+            });
+            var gModalObj = formObj.closest('.gModal');
+            if(gModalObj.find('.submit').hasClass('use-ajax-form')){
+                formObj.ajaxSubmit({
+                    url: '/json/account.html'
+                    ,type: 'POST'
+                    ,dataType: 'json'
+                    ,async:false
+                    ,beforeSubmit: function(arr, $form, options) {
+                        if($('.ajax-loading').length<1)
+                            $('.wrap').append('<div class="ajax-loading"><div class="loading-spinner"></div></div>');
+                    }
+                    ,success:function(response){
+                        if(response.result==true){
+							login_click_sub();
+                             window.location.reload(true);
+                        }
+                        else{
+                            formObj.find('[name|="password"]').addClass('validate-error');
+                            formObj.find('.validate-error[for="password"]').text('비밀번호가 일치하지 않습니다.').show();
+                        }
+                    }
+                    ,error:function(xhr,ajaxOptions,thrownError){ }
+                    ,complete:function(response){
+                        $('.ajax-loading').remove();
+                    }
+                });
+            }
+            else{
+                formElement.submit();
+            }
+            return false;
+        }
+        ,focusInvalid:true
+    });
+    $.validator.addMethod('equal-to', function(value, element){
+		var boolResult = false;
+		if(IsBlank(value)){
+			$(element).attr('title','비밀번호 확인을 입력하세요.');
+		}
+		else{
+			if($.trim($('#password').val())==$.trim(value)){
+				boolResult = true;
+			}
+			else{
+				$(element).attr('title','비밀번호가 일치하지 않습니다.');
+			}
+		}
+		return boolResult;
+	});
+    $.validator.addMethod('check-email', function(value, element){
+        var boolResult = false;
+        value=$.trim(value);
+        $(element).val(value);
+        if(IsBlank(value)){
+            $(element).attr('title','이메일 주소를 입력하세요.');
+        }
+        else{
+            var regexRule = /^((([a-z]|\d|[!#\$%&'\*\+\-\/=\?\^_`{\|}~]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+(\.([a-z]|\d|[!#\$%&'\*\+\-\/=\?\^_`{\|}~]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+)*)|((\x22)((((\x20|\x09)*(\x0d\x0a))?(\x20|\x09)+)?(([\x01-\x08\x0b\x0c\x0e-\x1f\x7f]|\x21|[\x23-\x5b]|[\x5d-\x7e]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(\\([\x01-\x09\x0b\x0c\x0d-\x7f]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]))))*(((\x20|\x09)*(\x0d\x0a))?(\x20|\x09)+)?(\x22)))@((([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])*([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])))\.)+(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])*([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])))$/i;
+            if(regexRule.test(value)){
+                boolResult = true;
+                $.ajax({
+                    url: '/json/account.html'
+                    ,type: 'POST'
+                    ,dataType: 'json'
+                    ,data:{
+                        'md':'checkUniqueEmail',
+                        'email':value
+                    }
+                    ,async:false
+                    ,beforeSend:function(){ }
+                    ,success:function(response){
+                        var gModalObj = $(element).closest('.gModal');
+                        if(response.result==true){
+                            gModalObj.find('.tr-join').removeClass('hide');
+                            gModalObj.find('.submit').text('가입하기');
+                            gModalObj.find('.use-modal-close').attr('data-toast-message','회원가입이 취소되었습니다.');
+                        }
+                        else{
+                            gModalObj.find('.tr-join').addClass('hide');
+                            gModalObj.find('.submit').addClass('use-ajax-form').text('로그인');
+                            gModalObj.find('.use-modal-close').attr('data-toast-message','');
+                            if(response.flagUseSNS==true){
+                                //$(element).attr('title', 'SNS('+response.channel+')으로 로그인하세요.'); 
+                                $(element).attr('title', response.channel+' 로그인 아이디 입니다. <br/> "'+response.sns+'" 하세요. '); // SNS('+response.channel+')으로 로그인하세요.
+
+                                boolResult = false;
+                            }
+                        }
+                    }
+                    ,error:function(xhr,ajaxOptions,thrownError){ }
+                    ,complete:function(response){ }
+                });
+            }
+            else{
+                $(element).attr('title','정상적인 이메일을 입력하세요.');
+            }
+        }
+        return boolResult;
+    });
+}
+$.fn.initAccount = function(){ //회원정보 관련된 함수
+    $(document).on('click resetClick stopPropagation stopImmediatePropagation','.use-modal-login', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        var moveURL = ResetBlankData($(this).attr('data-href'),ResetBlankData($(this).attr('href'),$(this).children('a').attr('href')));
+        $.ajax({
+            url: '/modal/modal_login.html'
+            ,type: 'POST'
+            ,dataType: 'html'
+            ,async:true
+            ,beforeSend:function(){ }
+            ,data: {'moveURL':moveURL}
+            ,success:function(response){
+                $('.gModal').modalClose();
+                $(this).modal(response);
+            }
+            ,error:function(xhr,ajaxOptions,thrownError){ }
+            ,complete:function(response){
+                $('.ajax-loading').remove();
+             }
+        });
+	});
+    $(document).on('click resetClick stopPropagation stopImmediatePropagation','.use-modal-forget-password', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        var moveURL = ResetBlankData($(this).attr('data-href'),ResetBlankData($(this).attr('href'),$(this).children('a').attr('href')));
+        $.ajax({
+            url: '/modal/modal_forget_password.html'
+            ,type: 'POST'
+            ,dataType: 'html'
+            ,async:true
+            ,beforeSend:function(){ }
+            ,data: {'moveURL':moveURL}
+            ,success:function(response){
+                $('.gModal').modalClose();
+                $(this).modal(response);
+            }
+            ,error:function(xhr,ajaxOptions,thrownError){ }
+            ,complete:function(response){
+                $('.ajax-loading').remove();
+            }
+        });
+    });
+    $(document).on('click resetClick','.use-logout', function(e){ //로그아웃 함수
+        e.preventDefault();
+		$.ajax({
+			url: '/json/account.html'
+			,type: 'POST'
+			,dataType: 'json'
+            ,async:true
+			,data:{
+				'md':'setLogout'
+			}
+            ,beforeSend:function(){
+                if($('.ajax-loading').length<1)
+                    $('.wrap').append('<div class="ajax-loading"><div class="loading-spinner"></div></div>');
+            }
+            ,success:function(){
+            }
+            ,error:function(xhr,ajaxOptions,thrownError){ }
+            ,complete:function(response){
+                $('.ajax-loading').remove();
+                window.location.href=$('html').data('_root');
+            }
+		});
+	});
+}
+
+/* --- ComPlain Start ----------------------------------------------------------------------*/
+$.fn.initComPlain = function(){
+	$("#setComplain").click(function(){
+		var _rid = $("#complain_rid").val();
+		var _targetId = $("#complain_userid").val();
+		var _myId = $("#complain_myid").val();
+		var reason = $("input[name=complain]:checked").val();
+		var _reason;
+		var _compSEQ = $("#complain_seq").val();
+		var _RID_DATE = $("#complain_r_date").val();
+		if (reason == "Abuse")
+		{
+			_reason = "반말, 욕설, 비방 등";
+		} else if (reason == "Advertising")
+		{
+			_reason = "부적절한 게시글";
+		} else if (reason == "Defamation")
+		{
+			_reason = "인신공격 또는 명예훼손";
+		} else if (reason == "Many_write")
+		{
+			_reason = "도배성 글";
+		} else {
+			_reason = $("#Because_complain").val();
+		}
+		var date = new Date(_RID_DATE);
+		$.ajax({
+			url : "/json/v3_ir_room.html",
+			data : {
+				"md" : "setComplain"
+				,"_rid" : _rid
+				,"_targetId" : _targetId
+				,"date" : new Date()
+				,"_reason" : _reason
+				,"_compSEQ" : _compSEQ
+				,"_RID_DATE" : _RID_DATE
+			},
+			dataType : "json",
+			type: "POST",
+			success: function (res) {
+				if (res['result'])
+				{
+					/*
+					$(".close_icon_comment").click();
+					$("#Because_complain").val("");
+					$("input:radio[name=complain]:first").click();
+					*/
+					alert("신고가 성공적으로 접수되었습니다.");
+					$("#"+_rid).children("img").attr("src","/img/complain_icon_on.png");
+					$("#"+_rid).children("span").css("color","#c92e33");
+					closeComplain();
+					// location.reload(true);
+				}
+			}
+			, error: function (request,status,error) { console.log("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error); }
+		});
+	});
+}
+/* --- ComPlain End ----------------------------------------------------------------------*/
+/* --- initUtility ----------------------------------------------------------------------*/
+$.fn.initUtility = function(){
+    $(this).initAppInstallGuide();
+    $(this).initSwitch();
+    $(this).initObjHyperlink();
+    $(this).initToastMessage();
+    $(this).initShare();
+    $(this).initSearch();
+    $(this).initContact();
+    $(this).initAlarm();
+    $(this).initLike();
+    $(this).initFavorites();
+    $(this).initConnect();
+    $(this).initBestIRAction();
+};
+$.fn.showFootNavigation = function(){
+    $(window).scroll(function(){
+        var scrollTop = $(window).scrollTop();
+        if((scrollTop)>0){
+            $('html').addClass('useMoreNav');
+        }
+        else{
+            $('html').removeClass('useMoreNav');
+        }
+    });
+}
+$.fn.pageMoveBugCover = function(){
+    /*
+    if($('.ajax-loading').length<1)
+        $('.wrap').append('<div class="ajax-loading"><div class="loading-spinner"></div></div>');
+    if(($('html').hasClass('PLATFORM-IPHONE') || $('html').hasClass('PLATFORM-IPAD') || $('html').hasClass('BROWSER-SAFARI')) || $('html').hasClass('BROWSER-HYBRIDAPP')){
+        window.history.replaceState({}, "", ""); //해당코드가 android 8에서 문제발생
+    }
+    */
+};
+$.fn.pageMoveBugCoverPopstate = function(){
+    $(this).inputGuideTrigger();
+    $('.ajax-loading').remove();
+    $('.toastMessage').remove();
+}
+$.fn.browserFrameResize = function(){
+    $('#iframe-area').css({'height':($(window).height()-($('.app-install-guide').outerHeight()+$('#header').outerHeight()))+'px'});
+}
+$.fn.initAppInstallGuide = function(){ //앱가이드
+	$(document).on('click resetClick useTouchEnd','.use-app-install-guide-close',function(e){
+        e.preventDefault();
+        var expireTime = new Date();
+        expireTime.setTime(expireTime.getTime()+(7*24*60*60*1000));
+        document.cookie = 'appInstallGuide=-1;path=/;expires='+expireTime.toUTCString()+';';
+        $('.app-install-guide').remove();
+        if($('html').hasClass('PAGETYPE-B'))
+            $(this).browserFrameResize();
+        $(this).initWindowResize();
+    });
+}
+$.fn.initBestIRAction = function(){ //앱가이드
+    $(document).on('click resetClick useTouchEnd','.use-move-best-ir', function(e){ //검색 초기화
+        e.preventDefault();
+        var thisObj = $(this);
+        var comp_seq = ResetBlankData(thisObj.data('compSeq'));
+        if(!IsBlank(comp_seq))
+            $(this).modalOpenFromURL('/modal/modal_best_ir.html?comp_seq='+comp_seq);
+        else{
+            var href = ResetBlankData(thisObj.data('href'),$('html').data('_root')+'성장형');
+            location.href=href;
+        }
+    });
+};
+$.fn.initContact = function(){
+    $(document).on('click resetClick','.use-modal-contact',function(e){
+        e.preventDefault();
+        var thisObj = $(this);
+        var mode = ResetBlankData(thisObj.data('mode'));
+        var type= ResetBlankData(thisObj.data('type'));
+        var targetCode = ResetBlankData(thisObj.data('targetCode'));
+        var compCode = ResetBlankData(thisObj.data('compCode'));
+        if(!IsBlank(mode) && !IsBlank(type) && !IsBlank(targetCode)){
+            $.ajax({
+                url: '/modal/modal_contact.html'
+                ,type: 'POST'
+                ,data:{
+                    'mode':mode
+                    ,'type':type
+                    ,'targetCode':targetCode
+                    ,'compCode':compCode
+                }
+                ,dataType: 'html'
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    $(this).modal(response);
+                    $('.gModal').modalRePosition();
+                    $('#modal-contact-form').validate({
+                        submitHandler: function(formElement){
+                            var formObj = $(formElement);
+                            if($('.ajax-loading').length<1)
+                            $('.wrap').append('<div class="ajax-loading"><div class="loading-spinner"></div></div>');
+                            formObj.find('.input-guide').each(function(){
+                                $(this).val($(this).GetRemoveGuideValue());
+                            });
+                            formObj.ajaxSubmit({
+                                url: '/json/change.html'
+                                ,type: 'POST'
+                                ,dataType: 'json'
+                                ,async:false
+                                ,beforeSubmit: function(arr, $form, options){
+                                    if($('.ajax-loading').length<1)
+                                        $('.wrap').append('<div class="ajax-loading"><div class="loading-spinner"></div></div>');
+                                }
+                                ,success:function(response){
+                                    var sucessMessage = '접수되었습니다. 해당 기업 IR담당자에게 전달되었습니다.';
+                                    var failMessage = '의견등록에 실패하였습니다. 다시 시도해주세요.';
+                                    if(type=='M'){
+                                        var sucessMessage = '접수되었습니다. 요청하신 내용은 해당 기업 IR담당자가 검토 후 답변드립니다.';
+                                        var failMessage = '미팅 요청에 실패하였습니다. 다시 시도해주세요.';
+                                    }
+                                    if(response.result==true){
+                                         $(this).toastMessage(sucessMessage);
+                                    }
+                                    else{
+                                        $(this).toastMessage(failMessage);
+                                    }
+                                    formObj.closest('.gModal-content').find('.use-modal-close').trigger('click');
+                                }
+                                ,error:function(xhr,ajaxOptions,thrownError){ }
+                                ,complete:function(response){
+                                    $('.ajax-loading').remove();
+                                }
+                            });
+                        }
+                    });
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+    });
+};
+$.fn.initLike = function(){
+    $(document).on('click resetClick','.use-like',function(e){
+        e.preventDefault();
+        $(this).setLike();
+    });
+};
+$.fn.setLike = function(){
+    var thisObj = $(this);
+    var wrapObj = thisObj.closest('#investmentOpinion');
+    var memberUserId = ResetBlankData(wrapObj.data('memberUserId'));
+    var type = ResetBlankData(wrapObj.data('type'));
+    var targetCode = ResetBlankData(wrapObj.data('targetCode'));
+    var compCode = ResetBlankData(wrapObj.data('compCode'));
+    var thisItemObj = thisObj.closest('.opinionItem');
+    var opinion = ResetBlankData(thisItemObj.data('opinion'));
+    if(!thisObj.hasClass('disabled') && !IsBlank(memberUserId) && !IsBlank(targetCode) && !IsBlank(type) && !IsBlank(opinion)){
+        var flagStatus = thisItemObj.hasClass('on')?-1:(IsBlank(wrapObj.find('.opinionItem[class*="on"]').data('opinion'))?1:2); // -1 => remove, 1=> add, 2=> modify
+        $.ajax({
+            url: '/json/change.html'
+            ,type: 'POST'
+            ,dataType: 'json'
+            ,async:true
+            ,data:{
+                'md':'setLike'
+                ,'serialCode':getTimestamp()
+                ,'memberUserId':memberUserId
+                ,'type':type
+                ,'targetCode':targetCode
+                ,'compCode':compCode
+                ,'opinion':opinion
+                ,'flagStatus':flagStatus
+            }
+            ,success:function(response){
+                if(response.result == true){
+                    var currentCounter = parseInt(thisItemObj.find('.txt-counter').text());
+                    switch(flagStatus){
+                        case 1: case 2:
+                            if(flagStatus==2){
+                                //이전파일 삭제
+                                var oldItemObj = wrapObj.find('.on');
+                                var oldCounter = parseInt(oldItemObj.find('.txt-counter').text());
+                                oldCounter--;
+                                oldItemObj.find('.txt-counter').text(( oldCounter<0?0:oldCounter))
+                                oldItemObj.removeClass('on');
+                            }
+                            thisItemObj.addClass('on');
+                            currentCounter++;
+                            thisItemObj.find('.txt-counter').text((currentCounter<0?0:currentCounter));
+
+                            switch(opinion){
+                                case 'B':
+                                    $(this).toastMessage('매수 의견이 선택되었습니다.');
+                                break;
+                                case 'N':
+                                    $(this).toastMessage('중립 의견이 선택되었습니다.');
+                                break;
+                                case 'S':
+                                    $(this).toastMessage('매도 의견이 선택되었습니다.');
+                                break;
+                            }
+                        break;
+                        case -1:
+                            thisItemObj.removeClass('on');
+                            currentCounter--;
+                            thisItemObj.find('.txt-counter').text((currentCounter<0?0:currentCounter));
+                            $(this).toastMessage('의견이 취소되었습니다.');
+                        break;
+                    }
+                }
+            }
+        });
+    }
+};
+$.fn.initFavorites = function(){ //알림설정
+    $(document).on('click resetClick useTouchEnd','.use-set-favorites', function(e){ //검색 초기화
+        var thisObj = $(this);
+        var targetCode = ResetBlankData(thisObj.data('targetCode'));
+        var type = ResetBlankData(thisObj.data('type'));
+        var flagStatus = ResetBlankData(thisObj.data('flagStatus'));
+        if(type=='AI'){
+            $(this).toastMessage('내 관심 밸류체인으로 등록할 수 없습니다. AI 검색결과는 실시간 업데이트 되므로 검색만 지원합니다.');
+        }
+        else if(type=='EMP'){
+            $(this).toastMessage('내 관심 밸류체인으로 등록할 수 없습니다. 직접 비교하기 용 밸류체인은 검색만 지원합니다.');
+        }
+        else{
+            if(!IsBlank(targetCode) && !IsBlank(type) && !IsBlank(flagStatus)){
+                $.ajax({
+                    url: '/json/change.html'
+                    ,type: 'POST'
+                    ,dataType: 'json'
+                    ,data:{
+                        'md':'setFavorites'
+                        ,'targetCode':targetCode
+                        ,'type':type
+                        ,'flagStatus':flagStatus
+                    }
+                    ,async:true
+                    ,beforeSend:function(){ }
+                    ,success:function(response){
+                        if(response.result == true){
+                            if(thisObj.hasClass('use-reload')){
+                                window.location.reload(true);
+                            }
+                            else{
+                                if(flagStatus>0){
+                                    $('.favorites'+targetCode).each(function(index){
+                                        var innerObj = $(this);
+                                        innerObj.removeClass('activate').data('flagStatus',0);
+                                    });
+                                    $(this).toastMessage('내 관심 밸류체인(관심기업)에서 해제되었습니다.');
+                                }
+                                else{
+                                    $('.favorites'+targetCode).each(function(index){
+                                        var innerObj = $(this);
+                                        innerObj.addClass('activate').data('flagStatus',1);
+                                    });
+                                    $(this).toastMessage('내 관심 밸류체인(관심기업)으로 등록되었습니다. 마이페이지에서 확인하세요.');
+                                }
+                            }
+                        }
+                    }
+                    ,error:function(xhr,ajaxOptions,thrownError){ }
+                    ,complete:function(response){ }
+                });
+            }
+        }
+	});
+}
+$.fn.closeConnectDescriptionBG = function(){
+    $('#connectDescriptionBG').remove();
+    $('#connectDescription').remove();
+    $('html').removeClass('use-gModal');
+    var scrollSize = $('.wrap').css('top').replace(/[^0-9]/gi,'');
+    $('#wrap,html,#header,#footer,use-fixed').removeAttr('style');
+    $('#wrap').removeData('documentHeight');
+    $(window).scrollTop(scrollSize);
+    $(this).toastMessageRePosition();
+}
+$.fn.initConnect = function(){ //연결하기
+    $(document).on('click resetClick useTouchEnd','#connectDescriptionBG', function(e){
+        $(this).closeConnectDescriptionBG();
+        $('.use-connect-opend').removeClass('use-connect-opend').addClass('use-connect');
+    });
+    $(document).on('click resetClick useTouchEnd stopPropagation','.use-connect', function(e){
+        var thisObj = $(this);
+        var compSeq = ResetBlankData(thisObj.data('compSeq'));
+        var compName = ResetBlankData(thisObj.data('compName'));
+        var uiType = ResetBlankData(thisObj.data('uiType')); //1. index | 2.valueChain | 21.irData,irSchedule | 3.irRoom | 4. myPage
+        if(!IsBlank(compSeq) && !IsBlank(compName)){
+            thisObj.removeClass('use-connect').addClass('use-connect-opend');
+            if(uiType!='2' && uiType!='21' && uiType!='3'){
+                thisObj.addClass('animation');
+                //기존항목 처리
+                $('#connectDescription').prev('.section').find('.off').html('<em class="img-bul connect"></em>연결하기').addClass('use-connect').removeClass('off');
+                $('#connectDescription').remove();
+            }
+            //description 표시
+            $.ajax({
+                url: '/json/change.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'getConnectDescription'
+                    ,'serialCode':getTimestamp()
+                    ,'compSeq':compSeq
+                    ,'compName':compName
+                    ,'uiType':uiType
+                }
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    //현재항목 처리
+                    if(uiType!='2' && uiType!='21' && uiType!='3')
+                        thisObj.text('IR ROOM').addClass('off').removeClass('use-connect');
+                    if(!IsBlank(response.htmlData)){
+                        var htmlData = decodeHtmlspecialchars(response.htmlData);
+                    }
+                    if(uiType=='2' || uiType=='21' || uiType=='3'){
+                        thisObj.closest('.btn-area').append(htmlData);
+                        var windowScrollTop = $(window).scrollTop();
+                        var windowScrollLeft = $(window).scrollLeft();
+                        var documentWidth = $(document).width();
+                        $('html').addClass('use-gModal');
+                        var scrollSize = $(document).width()-documentWidth;
+                        $('#wrap').css({'top':-windowScrollTop});
+                        $('#header,#footer,.use-fixed').css({'margin-left':-($(document).width()-documentWidth)/2});
+                        $('html').css({'margin-left':-($(document).width()-documentWidth)/2});
+                        $('#header,#footer,use-fixed').css({'margin-left':0});
+                        $('#wrap').append('<span id="connectDescriptionBG">');
+                        $('html').attr({'data-scrollSize':scrollSize});
+                    }
+                    else{
+                        thisObj.closest('.section').after(htmlData);
+                        var connectDescriptionPosition = $('#connectDescription').offset();
+                        var connectDescriptionHeight = $('#connectDescription').outerHeight();
+                        var footHeight = $('.foot > .use-fixed-position').outerHeight();
+                        var windowHeight = $(window).outerHeight();
+                        var windowScrollTop = $(window).scrollTop();
+                        if(windowHeight-footHeight < connectDescriptionPosition.top-windowScrollTop+connectDescriptionHeight){
+                            $(window).scrollTop((connectDescriptionPosition.top+connectDescriptionHeight)-(windowHeight-footHeight));
+                        }
+                    }
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){
+                    thisObj.removeClass('animation');
+                }
+            });
+        }
+	});
+/*    $(document).on('click resetClick useTouchEnd','.use-ul-checkbox li', function(e){
+        var thisObj = $(this);
+        if(thisObj.hasClass('checked'))
+            return;
+        var boxObj = thisObj.closest('#connectDescription');
+        var compName = ResetBlankData(boxObj.data('compName'));
+        var compSeq = ResetBlankData(boxObj.data('compSeq'));
+        var uiType = ResetBlankData(boxObj.data('uiType')); //1. index | 2.valueChain | 21.irData,irSchedule | 3.irRoom | 4. myPage
+        var flagReload = ResetBlankData(thisObj.data('flagReload'));
+        if(!IsBlank(compSeq)){
+            thisObj.closest('.use-ul-checkbox').find('li.checked').removeClass('checked');
+            thisObj.addClass('checked');
+            var answer = new Array(0,0,0);
+            boxObj.find('.checked').each(function(){
+                var index = ResetBlankData($(this).closest('.use-ul-checkbox').data('index'));
+                var value = ResetBlankData($(this).data('value'));
+                answer[index] = value;
+            });
+            $.ajax({
+                url: '/json/change.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'setConnectSurvey'
+                    ,'compSeq':compSeq
+                    ,'answer1':answer[0]
+                    ,'answer2':answer[1]
+                    ,'answer3':answer[2]
+                }
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    if(response.connect == true){
+                        var textToastMessage = compName+' 기업과 연결되었습니다.';
+                        $(this).toastMessage(textToastMessage);
+                        setTimeout(function(){
+                            if(flagReload=='1'){
+                                window.location.reload(true);
+                            }
+                            else{
+                                if(uiType=='2' || uiType=='21' || uiType=='3'){
+                                    var btnObj = $('.connect'+compSeq);
+                                    btnObj.removeClass('use-connect').addClass('use-disconnect').addClass('activate');
+                                    if(uiType=='21'){
+                                        btnObj.find('span').text('연결됨');
+                                        $('.connectLink'+compSeq).addClass('activate');
+                                    }
+                                    else
+                                        btnObj.find('span').text(compName+' 연결됨');
+                                    $(this).closeConnectDescriptionBG();
+                                    if(uiType=='2' || uiType=='21'){
+                                        $('#link-ir-room').removeClass('disabled');
+                                    }
+                                    if(uiType=='3'){
+                                        $('.use-toggle-content').removeClass('off');
+                                        $('.use-list-more').data('flagStatus',1);
+                                        var utilBtnArea = $('.util-btn-area')
+                                        var flagVip = utilBtnArea.data('flagVip');
+                                        var utilBtnAreaLi = utilBtnArea.find('.use-toggle-btn');
+                                        utilBtnAreaLi.each(function(){
+                                            var useClass = $(this).data('class');
+                                            var useStep = $(this).data('step');
+                                            var flagUsed = $(this).data('flagUsed');
+                                            if(useStep == '1')
+                                                $(this).removeClass('use-stop-toast-message').removeClass('off').data('toastMessage','').addClass(useClass);
+                                            else{
+                                                if(flagVip=='1' && flagUsed=='1')
+                                                    $(this).removeClass('use-stop-toast-message').removeClass('off').data('toastMessage','').addClass(useClass);
+                                                else
+                                                    utilBtnAreaLi.data('toastMessage','현재 활성화 되지 않은 기능입니다.');
+                                            }
+                                        });
+                                    }
+                                }
+                                else{
+                                    var contectDescription = boxObj.prev('.section');
+                                    $('#connectDescription').remove();
+                                    if(uiType=='4')
+                                        contectDescription.find('.off').addClass('use-disconnect').addClass('activate').removeClass('off');
+                                    else
+                                        contectDescription.find('.off').addClass('activate').removeClass('off');
+                                }
+                            }
+                        },1000
+                        );
+                    }
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+	});
+    $(document).on('click resetClick useTouchEnd stopPropagation','.use-disconnect', function(e){
+        var thisObj = $(this);
+        var compSeq = ResetBlankData(thisObj.data('compSeq'));
+        var compName = ResetBlankData(thisObj.data('compName'));
+        var uiType = ResetBlankData(thisObj.data('uiType')); //1. index | 2.valueChain | 21.irData,irSchedule | 3.irRoom | 4. myPage
+        var flagReload = ResetBlankData(thisObj.data('flagReload'));
+        if(!IsBlank(compSeq) && !IsBlank(compName)){
+            $.ajax({
+                url: '/modal/modal_disconnect.html'
+                ,type: 'POST'
+                ,async:true
+                ,data: {
+                    'compName':compName
+                    ,'compSeq':compSeq
+                }
+                ,dataType: 'html'
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    $(this).modal(response,'gModal-alert');
+                    $('.gModal').on('click resetClick','.use-modal-submit',function(e){
+                        e.preventDefault();
+                        $.ajax({
+                            url: '/json/change.html'
+                            ,type: 'POST'
+                            ,dataType: 'json'
+                            ,data:{
+                                'md':'disConnect'
+                                ,'compSeq':compSeq
+                            }
+                            ,async:true
+                            ,beforeSend:function(){
+                                $('.gModal').modalClose();
+                            }
+                            ,success:function(response){
+                                var textToastMessage = compName+' 기업과 연결이 해제되었습니다.';
+                                $(this).toastMessage(textToastMessage);
+                                if(flagReload=='1'){
+                                    setTimeout(function(){
+                                        window.location.reload(true);
+                                    },1000);
+                                }
+                                else{
+                                    if(uiType=='2' || uiType=='21' || uiType=='3'){
+                                        var btnObj = $('.connect'+compSeq);
+                                        btnObj.removeClass('use-disconnect').addClass('use-connect').removeClass('activate');
+                                        if(uiType=='21'){
+                                            btnObj.find('span').text('연결하기');
+                                            $('.connectLink'+compSeq).removeClass('activate');
+                                        }
+                                        else
+                                            btnObj.find('span').text(compName+' 연결하기');
+                                        if(uiType=='2' || uiType=='21'){
+                                            $('#link-ir-room').addClass('disabled');
+                                        }
+                                        if(uiType=='3'){
+                                            $('.use-toggle-content').addClass('off'); //컨텐츠 보기
+                                            $('.use-list-more').data('flagStatus',0);
+                                            var utilBtnArea = $('.util-btn-area');
+                                            var utilBtnAreaLi = utilBtnArea.find('.use-toggle-btn');
+                                            utilBtnAreaLi.each(function(){
+                                                var useClass = $(this).data('class');
+                                                $(this).removeClass(useClass).data('toastMessage','연결 후 사용할 수 있는 기능입니다.').addClass('off').addClass('use-stop-toast-message');
+                                            });
+                                            utilBtnArea.addClass('off');
+                                        }
+                                    }
+                                    else{
+                                        thisObj.removeClass('activate');
+                                        if(uiType=='4')
+                                            thisObj.removeClass('use-disconnect').addClass('use-connect');
+                                    }
+                                }
+                            }
+                            ,error:function(xhr,ajaxOptions,thrownError){ }
+                            ,complete:function(response){ }
+                        });
+                    });
+                    $('.gModal').on('click resetClick','.use-modal-close',function(e){
+                        e.preventDefault();
+                        $('.gModal').modalClose();
+                    });
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+	});  */
+}
+$.fn.initAlarm = function(){ //알림설정
+    $(document).on('click resetClick','.use-set-alarm', function(e){
+        var thisObj = $(this);
+        var flagStatus = ResetBlankData(thisObj.data('flagStatus'));
+        var alarmType = ResetBlankData(thisObj.data('alarmType'),'1');
+        var targetCode = ResetBlankData(thisObj.data('targetCode'));
+        var uiType = ResetBlankData(thisObj.data('uiType')); //1. index | 2.valueChain | 21.irData,irSchedule | 3.irRoom | 4. myPage
+        var compName = ResetBlankData(thisObj.data('compName'));
+        if(!IsBlank(targetCode) && !IsBlank(flagStatus)){
+            $.ajax({
+                url: '/json/change.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'setAlarm'
+                    ,'flagStatus':flagStatus
+                    ,'alarmType':alarmType
+                    ,'targetCode':targetCode
+                }
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    if(response.result == true){
+                        if(thisObj.hasClass('use-reload')){
+                            window.location.reload(true);
+                        }
+                        else{
+                            if(flagStatus>0){
+                                $('.alarm'+targetCode).each(function(index){
+                                    var innerObj = $(this);
+                                    if(innerObj.hasClass('big-btn')){
+                                        if(uiType=='2' || uiType=='21' || uiType=='3'){
+                                            innerObj.removeClass('activate').data('flagStatus',0);
+                                            if(uiType=='21')
+                                                innerObj.find('span').text('관심설정');
+                                            else
+                                                innerObj.find('span').text(compName+' 관심설정');
+                                            innerObj.removeClass('activate').data('flagStatus',0).find('em').removeClass('activate');
+                                        }
+                                        else
+                                            innerObj.removeClass('off').data('flagStatus',0).text('관심설정');
+                                    }
+                                    else if(innerObj.hasClass('link'))
+                                        innerObj.data('flagStatus',0).text('관심설정');
+                                    else
+                                        innerObj.removeClass('activate').data('flagStatus',0);
+                                });
+                                var textToastMessage = alarmType=='2'?'알림설정이 해제되었습니다.':'관심설정이 해제되었습니다.';
+                                $(this).toastMessage(textToastMessage);
+                            }
+                            else{
+                                $('.alarm'+targetCode).each(function(index){
+                                    var innerObj = $(this);
+                                    if(innerObj.hasClass('big-btn')){
+                                        if(uiType=='2' || uiType=='21' || uiType=='3'){
+                                            innerObj.addClass('activate').data('flagStatus',1);
+                                            if(uiType=='21')
+                                                innerObj.find('span').text('관심설정됨');
+                                            else
+                                                innerObj.find('span').text(compName+' 관심설정됨');
+                                            innerObj.addClass('activate').data('flagStatus',1).find('em').addClass('activate');
+                                        }
+                                        else
+                                            innerObj.addClass('off').data('flagStatus',1).text('관심설정');
+                                        }
+                                    else if(innerObj.hasClass('link'))
+                                        innerObj.data('flagStatus',1).text('관심설정됨');
+                                    else
+                                        innerObj.addClass('activate').data('flagStatus',1);
+                                });
+                                var textToastMessage = alarmType=='2'?'알림이 신청되었습니다.':'관심설정되었습니다.';
+                                if(alarmType=='1')
+                                    textToastMessage += 'IR 일정과 자료등록 소식을 모바일앱 알림메시지로 알려드립니다.';
+                                $(this).toastMessage(textToastMessage);
+                            }
+                        }
+                    }
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+	});
+}
+$.fn.initShare = function(){ //공유하기
+    var targetObj;
+    $(document).on('click resetClick','.use-share-link', function(e){
+        e.preventDefault();
+        var thisObj = $(this);
+        targetObj = thisObj;
+        var url = ResetBlankData($('#meta-url').attr('content'));
+        var author = ResetBlankData($('#meta-author').attr('content'));
+        var title = ResetBlankData($('#meta-title').attr('content'));
+        var description = ResetBlankData($('#meta-description').attr('content'));
+        var thumbnail = ResetBlankData($('#meta-thumbnail').attr('content'));
+		$.ajax({
+			url: '/modal/modal_share.html'
+			,type: 'POST'
+			,dataType: 'html'
+            ,async:true
+            ,beforeSend:function(){ }
+			,success:function(response){
+				console.log(response);
+				$(this).modal(response);
+				$('.gModal').modalRePosition();
+                if($('html').hasClass('RANDERTYPE-M')){
+                    createKakaoShareAPI(url,author,title,description,thumbnail);
+                }
+            }
+            ,error:function(xhr,ajaxOptions,thrownError){ }
+            ,complete:function(response){ }
+		});
+	});
+    var clipboard = new Clipboard('.use-copy-link',{
+        text: function(trigger){
+            return trigger.getAttribute('data-clip');
+        }
+    });
+    clipboard.on('success', function(e) {
+        $('.gModal').find('.use-modal-close').trigger('click');
+        $(this).toastMessage('주소가 복사되었습니다.');
+    });
+    $(document).on('click resetClick','#use-kakao-contact',function(e){
+        e.preventDefault();
+        var thisObj = $(this);
+        var link = ResetBlankData(thisObj.attr('href'),thisObj.data('link'));
+        if(!IsBlank(link)){
+             window.open(link);
+        }
+	});
+    $(document).on('click resetClick','#kakao-story-share',function(e){
+        e.preventDefault();
+        var thisObj = $(this);
+        var title = ResetBlankData($('#meta-title').attr('content'));
+        var description = ResetBlankData($('#meta-description').attr('content'));
+        var url = ResetBlankData(thisObj.attr('href'),thisObj.data('url'));
+        if($('html').hasClass('RANDERTYPE-M')){
+            Kakao.Story.open({ install : true, url: url ,text:title+'\n'+description });
+        }
+        else{
+            Kakao.Story.share({ url: url ,text:title+'\n'+description });
+        }
+        $('.gModal').find('.use-modal-close').trigger('click');
+	});
+}
+function createKakaoShareAPI(url,author,title,description,thumbnail){
+	console.log(url);
+	console.log(author);
+	console.log(title);
+	console.log(description);
+	console.log(thumbnail);
+    Kakao.Link.createDefaultButton({
+        container: '#kakao-share'
+        ,objectType: 'feed'
+        ,content: {
+            title:title
+            ,description:description
+            ,imageUrl:thumbnail
+            ,link: {
+              mobileWebUrl: url
+              ,webUrl: url
+            }
+        }
+		,installTalk: true
+        ,buttons: [
+          {
+            title: '보러가기',
+            link: {
+              mobileWebUrl: url
+              ,webUrl: url
+            }
+          }
+        ]
+    });
+}
+$.fn.initToastMessage = function(callback_function){ //토스트 메시지 콜
+    $(document).on('click resetClick stopPropagation','.use-stop-toast-message', function(e){
+        e.preventDefault();
+        var thisObj = $(this);
+        var toastMessage = ResetBlankData(thisObj.data('toastMessage'));
+        if(!IsBlank(toastMessage))
+            thisObj.toastMessage(toastMessage);
+	});
+    $(document).on('click resetClick','.use-toast-message', function(e){
+        e.preventDefault();
+        var thisObj = $(this);
+        var toastMessage = ResetBlankData(thisObj.data('toastMessage'));
+        if(!IsBlank(toastMessage))
+            thisObj.toastMessage(toastMessage);
+	});
+}
+$.fn.initSearch = function(callback_function){ //검색관련 정의
+	$('input#g-search-text').attr('placeholder','기업명 또는 관심 키워드를 입력하세요.');
+	// $('input#g-search-text::-webkit-input-placeholder').css('color','#ccc').css('font-weight','bold');
+    $(document).on('focus','#g-search-text[class!="hasSearch"]',function(e){ //엔터키 처리
+		$('input#g-search-text').removeAttr('placeholder','');
+        var thisObj = $(this);
+        var thisValue = ResetBlankData(thisObj.GetRemoveGuideValue());
+        if(!IsBlank(thisValue)){
+            var thisCompanyName = thisObj.data('companyName');
+            $(this).val(thisCompanyName).trigger('keyup');
+        }
+        thisObj.addClass('hasSearch');
+    });
+
+
+	 $(document).on('focus','#g-search-text',function(e){ //초기화
+		 $('input#g-search-text').attr('placeholder','기업명 또는 관심 키워드를 입력하세요.');
+			$('#g-search-result').removeClass('hide');
+            $('#g-search-result').html('<ul style="max-height:400px;overflow:auto;"></ul>')
+
+			if(!$('#g-search-text').val()){
+				$('#g-search-result').addClass('hide');
+			} else {
+				$('#g-search-result').removeClass('hide');
+			}
+
+	 });
+
+    $(document).on('focus','#g-search-result',function(e){ //초기화
+        $('input#g-search-text').attr('placeholder','기업명 또는 관심 키워드를 입력하세요.');
+            $('#g-search-result').removeClass('hide');
+            $('#g-search-result').html('<ul style="max-height:400px;overflow:auto;"></ul>')
+
+		if(!$('#g-search-text').val()){
+			$('#g-search-result').html('<ul style="max-height:400px;overflow:auto;"></ul>');
+		}
+
+    });
+
+    $(document).on('blur','#g-search-text',function(e){ //초기화
+		 $('input#g-search-text').attr('placeholder','기업명 또는 관심 키워드를 입력하세요.');
+		 if($(this).val()!=''){
+			$(this).val('');
+			$('#g-search-result').addClass('hide');
+		 }
+	 });
+
+
+    $(document).on('keyup','#g-search-text',function(e){ //엔터키 처리
+        search_co('key',e);
+	});
+
+	var time_ctrl=setTimeout(function(){},0);
+
+	function search_co(opt,e){ // 검색 로직
+		var thisObj = $('#g-search-text');
+        var searchResultObj = $('#g-search-result');
+        var searchText = thisObj.GetRemoveGuideValue();
+        if(searchResultObj.hasClass('hide')){
+            searchResultObj.html('').removeClass('hide');
+            $('#g-search-result').html('<ul style="max-height:400px;overflow:auto;"></ul>')
+            // $('.g-search-background').remove();
+        }
+
+		if(!$('#g-search-text').val()){
+			$('#g-search-result').addClass('hide');
+		} else {
+			$('#g-search-result').removeClass('hide');
+		}
+
+        if(!IsBlank(searchText)) {
+
+
+			// ajax 순차 적용이 안되서 검색값이 정확하게 나오지 않는 현상에 대한 보정
+			//clearTimeout(time_ctrl);
+			//time_ctrl=setTimeout(function(){
+			//	search_co();
+			//	clearTimeout(time_ctrl);
+			//	time_ctrl=setTimeout(function(){
+			//		search_co();
+			//	},500);
+			//},500);
+
+			// $('#g-search-result').html('<ul style="max-height:400px;overflow:auto;"></ul>')
+
+			$('.not_found').remove();
+
+			// 검색 논리
+
+
+			var enter_chk = false;
+			var tmp_enter_data = ['',false];
+
+
+			if(opt=='key'){
+
+				if(e.keyCode=='13'){
+					enter_chk = true;
+					if(tmp_enter_data[1]){
+						window.open(tmp_enter_data[0],'_self');
+					}
+				}
+			}
+
+
+			var txt_info = [
+				['ㄱ','가','나'],
+				['ㄲ','까','나'],
+				['ㄴ','나','다'],
+				['ㄷ','다','라'],
+				['ㄸ','따','라'],
+				['ㄹ','라','마'],
+				['ㅁ','마','바'],
+				['ㅂ','바','사'],
+				['ㅃ','빠','라'],
+				['ㅅ','사','아'],
+				['ㅆ','싸','아'],
+				['ㅇ','아','자'],
+				['ㅈ','자','차'],
+				['ㅉ','짜','아'],
+				['ㅊ','차','카'],
+				['ㅋ','카','타'],
+				['ㅌ','타','파'],
+				['ㅍ','파','하'],
+				['ㅎ','하','힣'],
+			];
+
+			var txt_info2 = ["가","개","갸","걔","거","게","겨","계","고","과","괘","괴","교","구","궈","궤","귀","규","그","긔","기","까","깨","꺄","꺠","꺼","께","껴","꼐","꼬","꽈","꽤","꾀","꾜","꾸","꿔","꿰","뀌","뀨","끄","끠","끼","나","내","냐","냬","너","네","녀","녜","노","놔","놰","뇌","뇨","누","눠","눼","뉘","뉴","느","늬","니","다","대","댜","댸","더","데","뎌","뎨","도","돠","돼","되","됴","두","둬","뒈","뒤","듀","드","듸","디","따","때","땨","떄","떠","떼","뗘","뗴","또","똬","뙈","뙤","뚀","뚜","뚸","뛔","뛰","뜌","뜨","띄","띠","라","래","랴","럐","러","레","려","례","로","롸","뢔","뢰","료","루","뤄","뤠","뤼","류","르","릐","리","마","매","먀","먜","머","메","며","몌","모","뫄","뫠","뫼","묘","무","뭐","뭬","뮈","뮤","므","믜","미","바","배","뱌","뱨","버","베","벼","볘","보","봐","봬","뵈","뵤","부","붜","붸","뷔","뷰","브","븨","비","빠","빼","뺘","뺴","뻐","뻬","뼈","뼤","뽀","뽜","뽸","뾔","뾰","뿌","뿨","쀄","쀠","쀼","쁘","쁴","삐","사","새","샤","섀","서","세","셔","셰","소","솨","쇄","쇠","쇼","수","숴","쉐","쉬","슈","스","싀","시","싸","쌔","쌰","썌","써","쎄","쎠","쎼","쏘","쏴","쐐","쐬","쑈","쑤","쒀","쒜","쒸","쓔","쓰","씌","씨","아","애","야","얘","어","에","여","예","오","와","왜","외","요","우","워","웨","위","유","으","의","이","자","재","쟈","쟤","저","제","져","졔","조","좌","좨","죄","죠","주","줘","줴","쥐","쥬","즈","즤","지","짜","째","쨔","쨰","쩌","쩨","쪄","쪠","쪼","쫘","쫴","쬐","쬬","쭈","쭤","쮀","쮜","쮸","쯔","쯰","찌","차","채","챠","챼","처","체","쳐","쳬","초","촤","쵀","최","쵸","추","춰","췌","취","츄","츠","츼","치","카","캐","캬","컈","커","케","켜","켸","코","콰","쾌","쾨","쿄","쿠","쿼","퀘","퀴","큐","크","킈","키","타","태","탸","턔","터","테","텨","톄","토","톼","퇘","퇴","툐","투","퉈","퉤","튀","튜","트","틔","티","파","패","퍄","퍠","퍼","페","펴","폐","포","퐈","퐤","푀","표","푸","풔","풰","퓌","퓨","프","픠","피","하","해","햐","햬","허","헤","혀","혜","호","화","홰","회","효","후","훠","훼","휘","휴","흐","희","히",""];
+
+			var before_word = '';
+			var last_word = searchText.substr(searchText.length-1,1);
+			var search_word = ['',''];
+
+			if(searchText.length>1){
+				before_word = searchText.substr(0,searchText.length-1);
+			}
+
+			var word_chk = false; // 끝글자 초성 여부 확인
+			var i=0;
+			while(i<txt_info.length){
+				if(last_word==txt_info[i][0]){
+					search_word[0] = txt_info[i][1];
+					search_word[1] = txt_info[i][2];
+				}
+				i++;
+			}
+			if(!word_chk){
+				var i=0;
+				while(i<txt_info.length){
+					if(last_word>=txt_info[i][1] && last_word<txt_info[i][2]){
+						search_word[0] = last_word;
+						var txt_info2_chk = false;
+						var j=0;
+						while(j<txt_info2.length-1){
+							if(last_word==txt_info2[j]){
+								search_word[1] = txt_info2[j+1];
+								txt_info2_chk = true;
+							}
+							j++;
+						}
+						if(!txt_info2_chk){
+							search_word[1] = last_word;
+						}
+					}
+					i++;
+				}
+			}
+			if(!/[가-힣ㄱㄴㄷㄹㅂㅅㅇㅈㅊㅋㅌㅍㅎ]/.test(searchText)){
+				before_word = searchText.substr(0,searchText.length-1);
+				search_word[0] = searchText.substr(searchText.length-1,1);
+				search_word[1] = searchText.substr(searchText.length-1,1);
+			}
+			if(!/[가-힣ㄱㄴㄷㄹㅂㅅㅇㅈㅊㅋㅌㅍㅎ]/.test(searchText.substr(searchText.length-1,1))){
+				search_word[0] = searchText.substr(searchText.length-1,1);
+				search_word[1] = searchText.substr(searchText.length-1,1);
+			}
+
+			$.ajax({
+				url:"/json/compare.html",
+				type:"post",
+				data:{
+					opt:'co_search',
+					before_word:before_word,
+					last_word_start:search_word[0],
+					last_word_end:search_word[1],
+					last_word_chk:txt_info2_chk,
+					word_length:searchText.length
+				},
+				success:function(result) {
+					result = JSON.parse(result);
+					$('#g-search-result').html('<ul style="max-height:400px;overflow:auto;"></ul>');
+					// $('#g-search-result ul').html('');
+					if(result && searchText) {
+
+						var i=0;
+						result = result.slice(0, 10);
+                        result.reverse();
+
+                        while(i<result.length) {
+							// 종목 번호 검색어에 맞게 색상 변경 논리 시작
+							var tmp_txt_c=result[i].c;
+							if(before_word){
+								var tmp_chk = true;
+								// 마지막 글자 초성일 경우
+								var j=0;
+								while(j<txt_info.length){
+									if(txt_info[j][0]==last_word){
+										var k=result[i].c.length-1-before_word.length;
+										while(k>=0){
+											if(result[i].c.substr(k,before_word.length+1).toLowerCase()>=(before_word+search_word[0]).toLowerCase() && result[i].c.substr(k,before_word.length+1).toLowerCase()<(before_word+search_word[1]).toLowerCase()){
+												tmp_txt_c = result[i].c.replace(result[i].c.substr(k,before_word.length+1),'<em>'+result[i].c.substr(k,before_word.length+1)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 민글자인 경우
+								var j=0;
+								while(j<txt_info2.length){
+									if(txt_info2[j]==last_word){
+										var k=result[i].c.length-1-before_word.length;
+										while(k>=0){
+											if(result[i].c.substr(k,before_word.length+1).toLowerCase()>=(before_word+search_word[0]).toLowerCase() && result[i].c.substr(k,before_word.length+1)<(before_word+search_word[1]).toLowerCase()){
+												tmp_txt_c = result[i].c.replace(result[i].c.substr(k,before_word.length+1),'<em>'+result[i].c.substr(k,before_word.length+1)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 받친글자인 경우
+								if(tmp_chk){
+									var k=result[i].c.length-1-before_word.length;
+									while(k>=0){
+										if(result[i].c.substr(k,before_word.length+1)==(before_word+last_word).toLowerCase()){
+											tmp_txt_c = result[i].c.replace(result[i].c.substr(k,before_word.length+1),'<em>'+result[i].c.substr(k,before_word.length+1)+'</em>');
+										}
+										k--;
+									}
+								}
+							} else {
+								var tmp_chk = true;
+								// 마지막 글자 초성일 경우
+								var j=0;
+								while(j<txt_info.length){
+									if(txt_info[j][0]==last_word){
+										var k=result[i].c.length-1;
+										while(k>=0){
+											if(result[i].c.charAt(k).toLowerCase()>=txt_info[j][1].toLowerCase() && result[i].c.charAt(k).toLowerCase()<txt_info[j][2].toLowerCase()){
+												tmp_txt_c = result[i].c.replace(result[i].c.charAt(k),'<em>'+result[i].c.charAt(k)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 민글자인 경우
+								var j=0;
+								while(j<txt_info2.length-1){
+									if(txt_info2[j]==last_word){
+										var k=result[i].c.length-1;
+										while(k>=0){
+											if(result[i].c.charAt(k).toLowerCase()>=txt_info2[j].toLowerCase() && result[i].c.charAt(k).toLowerCase()<txt_info2[j+1].toLowerCase()){
+												tmp_txt_c = result[i].c.replace(result[i].c.charAt(k),'<em>'+result[i].c.charAt(k)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 받친글자인 경우
+								if(tmp_chk){
+									var k=result[i].c.length-1;
+									while(k>=0){
+										if(result[i].c.charAt(k).toLowerCase()==last_word.toLowerCase()){
+											tmp_txt_c = result[i].c.replace(result[i].c.charAt(k),'<em>'+result[i].c.charAt(k)+'</em>');
+										}
+										k--;
+									}
+								}
+							}
+							// 종목 번호 검색어에 맞게 색상 변경 논리 끝
+							// 종목 이름 검색어에 맞게 색상 변경 논리 시작
+							var tmp_txt_n=result[i].n;
+							if(before_word){
+								var tmp_chk = true;
+								// 마지막 글자 초성일 경우
+								var j=0;
+								while(j<txt_info.length) {
+									if(txt_info[j][0]==last_word){
+										var k=result[i].n.length-1-before_word.length;
+										while(k>=0){
+											if(result[i].n.substr(k,before_word.length+1).toLowerCase()>=(before_word+search_word[0]).toLowerCase() && result[i].n.substr(k,before_word.length+1).toLowerCase()<(before_word+search_word[1]).toLowerCase()){
+												tmp_txt_n = result[i].n.replace(result[i].n.substr(k,before_word.length+1),'<em>'+result[i].n.substr(k,before_word.length+1)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 민글자인 경우
+								var j=0;
+								while(j<txt_info2.length) {
+									if(txt_info2[j]==last_word){
+										var k=result[i].n.length-1-before_word.length;
+										while(k>=0){
+											if(result[i].n.substr(k,before_word.length+1).toLowerCase()>=(before_word+search_word[0]).toLowerCase() && result[i].n.substr(k,before_word.length+1).toLowerCase()<(before_word+search_word[1]).toLowerCase()){
+												tmp_txt_n = result[i].n.replace(result[i].n.substr(k,before_word.length+1),'<em>'+result[i].n.substr(k,before_word.length+1)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 받친글자인 경우
+								if(tmp_chk) {
+									var k=result[i].n.length-1-before_word.length;
+									while(k>=0){
+										if(result[i].n.substr(k,before_word.length+1).toLowerCase()==(before_word+last_word).toLowerCase()){
+											tmp_txt_n = result[i].n.replace(result[i].n.substr(k,before_word.length+1),'<em>'+result[i].n.substr(k,before_word.length+1)+'</em>');
+										}
+										k--;
+									}
+								}
+							} else {
+								var tmp_chk = true;
+								// 마지막 글자 초성일 경우
+								var j=0;
+								while(j<txt_info.length){
+									if(txt_info[j][0]==last_word){
+										var k=result[i].n.length-1;
+										while(k>=0){
+											if(result[i].n.charAt(k).toLowerCase()>=txt_info[j][1].toLowerCase() && result[i].n.charAt(k).toLowerCase()<txt_info[j][2].toLowerCase()){
+												tmp_txt_n = result[i].n.replace(result[i].n.charAt(k),'<em>'+result[i].n.charAt(k)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 민글자인 경우
+								var j=0;
+								while(j<txt_info2.length-1){
+									if(txt_info2[j]==last_word){
+										var k=result[i].n.length-1;
+										while(k>=0){
+											if(result[i].n.charAt(k).toLowerCase()>=txt_info2[j].toLowerCase() && result[i].n.charAt(k).toLowerCase()<txt_info2[j+1].toLowerCase()){
+												tmp_txt_n = result[i].n.replace(result[i].n.charAt(k),'<em>'+result[i].n.charAt(k)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 받친글자인 경우
+								if(tmp_chk){
+									var k=result[i].n.length-1;
+									while(k>=0){
+										if(result[i].n.charAt(k).toLowerCase()==last_word.toLowerCase()){
+											tmp_txt_n = result[i].n.replace(result[i].n.charAt(k),'<em>'+result[i].n.charAt(k)+'</em>');
+										}
+										k--;
+									}
+								}
+							}
+							// 종목 이름 검색어에 맞게 색상 변경 논리 끝
+							// 종목 분류 검색어에 맞게 색상 변경 논리 시작
+							var tmp_txt_sk=result[i].sk;
+							if(before_word){
+								var tmp_chk = true;
+								// 마지막 글자 초성일 경우
+								var j=0;
+								while(j<txt_info.length){
+									if(txt_info[j][0]==last_word){
+										var k=result[i].sk.length-1-before_word.length;
+										while(k>=0){
+											if(result[i].sk.substr(k,before_word.length+1).toLowerCase()>=(before_word+search_word[0]).toLowerCase() && result[i].sk.substr(k,before_word.length+1).toLowerCase()<(before_word+search_word[1]).toLowerCase()){
+												tmp_txt_sk = result[i].sk.replace(result[i].sk.substr(k,before_word.length+1),'<em>'+result[i].sk.substr(k,before_word.length+1)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 민글자인 경우
+								var j=0;
+								while(j<txt_info2.length){
+									if(txt_info2[j]==last_word){
+										var k=result[i].sk.length-1-before_word.length;
+										while(k>=0){
+											if(result[i].sk.substr(k,before_word.length+1).toLowerCase()>=(before_word+search_word[0]).toLowerCase() && result[i].sk.substr(k,before_word.length+1).toLowerCase()<(before_word+search_word[1]).toLowerCase()){
+												tmp_txt_sk = result[i].sk.replace(result[i].sk.substr(k,before_word.length+1),'<em>'+result[i].sk.substr(k,before_word.length+1)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 받친글자인 경우
+								if(tmp_chk){
+									var k=result[i].sk.length-1-before_word.length;
+									while(k>=0){
+										if(result[i].sk.substr(k,before_word.length+1).toLowerCase()==(before_word+last_word).toLowerCase()){
+											tmp_txt_sk = result[i].sk.replace(result[i].sk.substr(k,before_word.length+1),'<em>'+result[i].sk.substr(k,before_word.length+1)+'</em>');
+										}
+										k--;
+									}
+								}
+							} else {
+								var tmp_chk = true;
+								// 마지막 글자 초성일 경우
+								var j=0;
+								while(j<txt_info.length){
+									if(txt_info[j][0]==last_word){
+										var k=result[i].sk.length-1;
+										while(k>=0){
+											if(result[i].sk.charAt(k).toLowerCase()>=txt_info[j][1].toLowerCase() && result[i].sk.charAt(k).toLowerCase()<txt_info[j][2].toLowerCase()){
+												tmp_txt_sk = result[i].sk.replace(result[i].sk.charAt(k),'<em>'+result[i].sk.charAt(k)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 민글자인 경우
+								var j=0;
+								while(j<txt_info2.length-1){
+									if(txt_info2[j]==last_word){
+										var k=result[i].sk.length-1;
+										while(k>=0){
+											if(result[i].sk.charAt(k).toLowerCase()>=txt_info2[j].toLowerCase() && result[i].sk.charAt(k).toLowerCase()<txt_info2[j+1].toLowerCase()){
+												tmp_txt_sk = result[i].sk.replace(result[i].sk.charAt(k),'<em>'+result[i].sk.charAt(k)+'</em>');
+												tmp_chk = false;
+											}
+											k--;
+										}
+									}
+									j++;
+								}
+								// 마지막 글자 받친글자인 경우
+								if(tmp_chk){
+									var k=result[i].sk.length-1;
+									while(k>=0){
+										if(result[i].sk.charAt(k).toLowerCase()==last_word.toLowerCase()){
+											tmp_txt_sk = result[i].sk.replace(result[i].sk.charAt(k),'<em>'+result[i].sk.charAt(k)+'</em>');
+										}
+										k--;
+									}
+								}
+							}
+							// 종목 분류 검색어에 맞게 색상 변경 논리 끝
+
+							// searchResultObj.removeClass('hide');
+							$('#g-search-result ul li#res_' + result[i].s).remove();
+							$('#g-search-result ul').prepend('<li class="txt-ellipsis use-hyperlink" data-href="'+ result[i].l  +'" id="res_'+ result[i].s +'"><span class="txt-number">'+tmp_txt_c+'</span><span class="txt-company">'+tmp_txt_n+'</span><span class="txt-description">'+tmp_txt_sk+'</span></li>');
+
+							$('#g-search-result ul li:gt(' + result.length + ')').remove();
+							i++;
+						}
+						if(!enter_chk && result.length>0 && result.length<=1){
+							tmp_enter_data[0] = result[0].l;
+							tmp_enter_data[1] = true;
+						} else {
+							tmp_enter_data[0] = '';
+							tmp_enter_data[1] = false;
+						}
+						if(enter_chk && result.length>0 && result.length<=1){
+							window.open(result[0].l,'_self');
+						}
+						enter_chk = false;
+
+
+						if(!IsBlank(result)) {
+							var htmlData = decodeHtmlspecialchars(response.htmlData);
+							if($('.g-search-background').length==0){
+								var searchBG = $('<div>').addClass('g-search-background').attr('id','g-search-background');
+								$('#content').append(searchBG);
+								var searchBG = $('<div>').addClass('g-search-background').addClass('type2');
+								$('#tab').append(searchBG);
+							}
+						}
+					} else {
+                        $('#g-search-result ul').html("");
+                        $('#g-search-result ul').append('<li class="not_found">검색결과를 찾을 수 없습니다.</li>');
+						//clearTimeout(time_ctrl);
+                    }
+				}
+			});
+		} else {
+            $('#g-search-result ul').html("");
+        }
+	}
+
+
+
+    $(document).on('click resetClick useTouchEnd','.g-search-background', function(e){ //검색 초기화
+        $('#g-search-reset').trigger('click');
+    });
+    $(document).on('click resetClick useTouchEnd','#g-search-reset', function(e){ //검색 초기화
+        var thisObj = $(this);
+        var searchObj = $('#g-search-text');
+        if(searchObj.hasClass('hasSearch')){
+            searchObj.removeClass('hasSearch');
+            searchObj.val(searchObj.data('orgValue')).trigger('blur');
+        }
+        else
+            searchObj.val('').trigger('blur');
+        var searchResultObj = $('#g-search-result');
+        searchResultObj.html('').addClass('hide');
+        $('.g-search-background').remove();
+	});
+    $(document).on('click resetClick','.use-request-value-chain', function(e){ //검색 초기화
+        var thisObj = $(this);
+        var searchText = $('#g-search-text').GetRemoveGuideValue();
+        if(!IsBlank(searchText)){
+            $.ajax({
+                url: '/json/search.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'requestValueChain'
+                    ,'searchText':searchText
+                }
+                ,async:true
+                ,beforeSend:function(){ }
+                ,success:function(response){
+                    if(response.result == true){
+                        $('#g-search-reset').trigger('click');
+                        $(this).toastMessage('밸류체인에 대한 검토요청이 접수되었습니다.');
+                    }
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+	});
+    $(document).on('click resetClick useTouchEnd','.use-ai-search', function(e){ //검색 초기화
+        $(this).toastMessage('AI 엔진이 자동으로 밸류체인을 구성 중입니다.')
+        var thisObj = $(this);
+        var type  = thisObj.data('type');
+        var searchText = thisObj.data('searchText');
+        if(!IsBlank(type) && !IsBlank(searchText)){
+            $.ajax({
+                url: '/json/search.html'
+                ,type: 'POST'
+                ,dataType: 'json'
+                ,data:{
+                    'md':'snekSearch'
+                    ,'type':type
+                    ,'searchText':searchText
+                }
+                ,async:true
+                ,beforeSend:function(){
+                }
+                ,success:function(response){
+                    if(!IsBlank(response.htmlData)){
+                        var htmlData = decodeHtmlspecialchars(response.htmlData);
+                        thisObj.addClass('hide');
+                        var searchResultObj = $('.ai-search-area');
+                        searchResultObj.after(htmlData);
+                        thisObj.remove();
+                    }
+                    else{
+                        $('.search-empty-notice').removeClass('hide');
+                        thisObj.remove();
+                        $(this).toastMessage('IR GO AI 추가검색 결과가 없습니다.')
+                    }
+                }
+                ,error:function(xhr,ajaxOptions,thrownError){ }
+                ,complete:function(response){ }
+            });
+        }
+	});
+	$(document).on('keypress','.search-text',function(e){ //엔터키 처리
+        var thisObj = $(this);
+        if(e.which == 13){
+            if(typeof callback_function == 'function'){
+                callback_function(thisObj);
+            }
+        }
+        return;
+    });
+    $(document).on('keypress','#search-filter > form > .search-text',function(e){ //엔터키 처리
+        var thisObj = $(this);
+        if(e.which == 13){
+            var searchResultObj = $('#search-filter');
+            var searchText = thisObj.GetRemoveGuideValue();
+            var type = thisObj.data('type');
+            if(!IsBlank(searchText)){
+                $.ajax({
+                    url: '/json/search.html'
+                    ,type: 'POST'
+                    ,dataType: 'json'
+                    ,data:{
+                        'md':'setSearch'
+                        ,'type':type
+                        ,'searchText':searchText
+                    }
+                    ,async:true
+                    ,beforeSend:function(){ }
+                    ,success:function(response){
+                        location.reload(1);
+                    }
+                    ,error:function(xhr,ajaxOptions,thrownError){ }
+                    ,complete:function(response){ }
+                });
+            }
+        }
+	});
+    $(document).on('click resetClick','.use-search-reset', function(e){ //검색 초기화
+        var thisObj = $(this);
+        var thisHref = ResetBlankData(thisObj.attr('href'),ResetBlankData(thisObj.find('a').attr('href'),''));
+        if(thisHref)
+            e.preventDefault();
+        var type = ResetBlankData(thisObj.data('type'));
+        $.ajax({
+			url: '/json/search.html'
+			,type: 'POST'
+			,dataType: 'json'
+			,data:{
+				'md':'resetSearch'
+                ,'type':type
+			}
+            ,async:true
+            ,beforeSend:function(){ }
+            ,success:function(response){
+                if(response.result==true && !thisObj.hasClass('use-modal-login')){
+                    if(!IsBlank(thisHref))
+                        window.location.href=thisHref;
+                    else
+                        window.location.reload(true)
+                }
+            }
+            ,error:function(xhr,ajaxOptions,thrownError){ }
+            ,complete:function(response){ }
+		});
+	});
+}
+$.fn.GetMoreList = function(url,md,selector,callback) { //리스트 더보기 처리함수
+    $(document).on('click resetClick','.use-list-more', function(e) {
+        e.preventDefault();
+        var thisObj = $(this);
+        md = ResetBlankData(thisObj.data('md'),md);
+        url = ResetBlankData(thisObj.data('url'),url);
+        selector = ResetBlankData(thisObj.data('selector'),selector);
+        console.log(url);
+        console.log(md);
+        if(IsBlank(md) || IsBlank(url))
+            return;
+        var attachPosition = ResetBlankData(thisObj.data('attachPosition'),'next');
+        if(IsBlank(selector)) //selector가 없을때는 more 버튼 이후 로딩만 가능
+            attachPosition = 'next';
+        var flagScrollTrigger = thisObj.hasClass('use-scroll-trigger')?1:0;
+        var postData = thisObj.data();
+        var moreBtnArea = thisObj.closest('.more-btn-area');
+        $.extend(postData, {'md':md ,'flagScrollTrigger':flagScrollTrigger});
+        $.ajax({
+            url: url
+            ,type:'POST'
+            ,dataType: 'json'
+            ,async:false
+            ,data:postData
+            ,beforeSend:function() {
+                if($('.ajax-loading').length<1)
+                    $('.wrap').append('<div class="ajax-loading"><div class="loading-spinner"></div></div>');
+                moreBtnArea.addClass('hide');
+                thisObj.remove();
+                $(document).off('click touchend','.use-hyperlink');
+            }
+            ,success:function(response){
+                var htmlData;
+                if(response.result==true){
+                    htmlData = decodeHtmlspecialchars(response.htmlData);
+                }
+                else{
+                    e.isPropagationStopped();
+                }
+                if(attachPosition == 'prev'){
+                    if(!IsBlank(selector)){
+                        var headObj = $(selector).find('.inner-section').eq(0).clone();
+                        $(selector).find('.inner-section').eq(0).remove();
+                        $(selector).prepend(htmlData,function(){
+                            $(document).on('click','.use-hyperlink',$.fn.hyperlink);
+                            if(typeof callback == 'function'){
+                                callback();
+                            }
+                        });
+                        $(selector).prepend(headObj);
+                    }
+                }
+                else{
+                    if(IsBlank(selector)){
+                        moreBtnArea.after(htmlData,function(){
+                            moreBtnArea.remove();
+                            $(document).on('click resetClick stopPropagation','.use-hyperlink',$.fn.hyperlink);
+                            if(typeof callback == 'function'){
+                                callback();
+                            }
+                        });
+                    }
+                    else{
+                        $(selector).append(htmlData,function(){
+                            moreBtnArea.remove();
+                            $(document).on('click resetClick stopPropagation','.use-hyperlink',$.fn.hyperlink);
+                            if(typeof callback == 'function'){
+                                callback();
+                            }
+                        });
+                    }
+                }
+                $(this).initWindowResize();
+            }
+            ,error:function(xhr,ajaxOptions,thrownError){ }
+            ,complete:function(response){
+                $('.ajax-loading').remove();
+            }
+        });
+    });
+};
+$.fn.GetIrRoom = function(url,md,selector,callback) { //리스트 더보기 처리함수
+	$(document).on('click resetClick','.use-irlist-more', function(e) {
+		e.preventDefault();
+		var Objd = $(this).data;
+		$.ajax({
+			url : '/json/newir.html',
+			data: Objd,
+			dataType : 'JSON',
+			async: false,
+			type: 'POST',
+			success : function(res){
+				console.log(res);
+			}
+		});
+	});
+};
+$.fn.initSwitch = function(){ //토글 스위치
+	$(document).on('click resetClick','.switch-hide',function(e){
+        var thisObj = $(this);
+        var groupClass = thisObj.data('groupClass');
+        if(!IsBlank(groupClass)){
+            groupObj = $('.'+groupClass);
+            groupObj.addClass('hide');
+        }
+        var targetClass = thisObj.data('targetClass');
+        if(!IsBlank(targetClass)){
+            targetObj = $('.'+targetClass);
+            targetObj.removeClass('hide');
+        }
+        if(thisObj.hasClass('remove-current'))
+            thisObj.remove();
+	});
+    $(document).on('change','.use-toggle-input',function(e){
+        e.preventDefault();
+        var thisObj = $(this);
+        if(thisObj.val()==-1){
+            thisObj.closest('.section').find('#'+thisObj.attr('id')+'-input').removeClass('hide').prop('disabled',false);
+            thisObj.addClass('hide');
+        }
+    });
+	$(document).on('click resetClick stopPropagation','.switch-context-menu',function(e){
+        e.preventDefault();
+        e.stopPropagation();
+		if(!$(this).hasClass('use-static')){
+            $('html').addClass('use-context-menu');
+			$(this).addClass('use-static').toggleClass('on');
+		}
+	});
+    $(document).on('click resetClick usePrevent','html.use-context-menu',function(e){
+        if(!$(this).hasClass('use-gModal')){
+            $('.switch-context-menu').removeClass('use-static').removeClass('on');
+            $('html').removeClass('use-context-menu');
+        }
+    });
+	$(document).on({
+		mouseenter:function(){
+			$(this).addClass('mouseenter');
+		},
+		mouseleave:function(){
+			$(this).removeClass('mouseenter');
+		}
+	},'.switch-on > ');
+	$(document).on('click resetClick','.switch-on',function(e){
+        //e.preventDefault();
+		if(!$(this).hasClass('use-static')){
+			if($(this).hasClass('use-children')){
+				$(this).find('> .mouseenter').toggleClass('on');
+			}
+			else{
+				$(this).toggleClass('on');
+			}
+		}
+	});
+	$(document).on('click resetClick stopPropagation','.switch-check',function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).toggleClass('on');
+        $(this).find('.checkbox-field').prop('checked',function(i,val){ return !val;}).trigger('change');
+	});
+	$(document).on('click resetClick','.switch-activity',function(e){
+        e.preventDefault();
+		if($(this).hasClass('use-children')){
+            var targetObj = $(this).children();
+		}
+        else if($(this).hasClass('use-parent')){
+            var targetObj = $(this).parents();
+        }
+		else{
+            var targetObj = $(this);
+		}
+        targetObj.toggleClass('activity');
+	});
+};
+$.fn.initObjHyperlink = function(){ //하이퍼링크 함수
+    $(document).on('click resetClick stopPropagation','.use-hyperlink',function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).hyperlink();
+    });
+    $(document).on('click resetClick','.use-page-reload', function(e){
+        e.preventDefault();
+		window.location.reload(true);
+    });
+    $(document).on('click resetClick','.use-page-top',function(e){
+        e.preventDefault();
+		window.scrollTo(0,0);
+	});
+    $(document).on('mousedown','.use-reset-select-value',function(e){
+        $(this).addClass('reset-auto-value').attr('data-org-value',$(this).val());
+        $(this).val('');
+    });
+    $(document).on('mouseout','.use-reset-select-value',function(e){
+        if($(this).hasClass('reset-auto-value')){
+            $(this).val($(this).data('orgValue')).removeClass('reset-auto-value').removeAttr('data-org-value');
+        }
+    });
+    $(document).on('change','.use-change-hyperlink',function(e){
+        e.preventDefault();
+        e.isPropagationStopped();
+        var thisObj = $(this);
+        var currentValue = thisObj.data('currentValue');
+        var selectObj = thisObj.find('option:selected');
+        if(currentValue != selectObj.val()){
+            var hyperLink = ResetBlankData(selectObj.data('href'));
+        }
+        if(!IsBlank(hyperLink)){
+            if(($('html').hasClass('PLATFORM-IPHONE') || $('html').hasClass('BROWSER-SAFARI')) && thisObj.next('.select-text').length>0){
+                thisObj.next('.select-text').text(selectObj.text());
+                setTimeout(function(){location.href=hyperLink;}, 10);
+            }
+            else
+                location.href=hyperLink;
+        }
+    });
+    $(document).on('click resetClick ','.select-text',function(e){
+        e.preventDefault();
+        if($('html').hasClass('PLATFORM-IPHONE') || $('html').hasClass('BROWSER-SAFARI')){
+            var elem = $(this).prev('.select-field');
+            if(elem.hasClass('use-modal-login'))
+                elem.trigger('click');
+            if(document.createEvent){
+                var events = document.createEvent("MouseEvents");
+                events.initMouseEvent("mousedown", true, true, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
+                elem[0].dispatchEvent(events);
+            }
+        }
+	});
+};
+
+// 2019.04.08 카카오 링크 연동 (안재현)
+// 카카오링크 API KEY NUMBER
+
+// PC용
+$(document).on('click kakao ','#kakao-share_PC',function(e){
+
+	var title = $("#meta-title").attr("content");
+	var description = $("#meta-description").attr("content");
+	var img = $("#meta-thumbnail").attr("content");
+	var url = $("#meta-url").attr("content");
+	// 카카오링크 버튼을 생성합니다. 처음 한번만 호출하면 됩니다.
+	Kakao.Link.sendDefault({
+		objectType: 'feed',
+		content: {
+			title: title,//'[개발중] 오리온홀딩스 - IRGO',
+			description: description,//'IR담당자와 직접 소통하세요. IRGO. 아이알고.',
+			imageUrl: img,//'http://k.kakaocdn.net/dn/Q2iNx/btqgeRgV54P/VLdBs9cvyn8BJXB3o7N8UK/kakaolink40_original.png',
+			link: {
+				mobileWebUrl: url,//'https://test.irgo.co.kr/IR-ROOM/001800/%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4-IR-ROOM',
+				webUrl: url//'https://test.irgo.co.kr/IR-ROOM/001800/%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4-IR-ROOM'
+			}
+		}
+	});
+
+});
+
+// Mobile용
+$(document).on('click kakao ','#kakao-share_m',function(e){
+
+	var title = $("#meta-title").attr("content");
+	var description = $("#meta-description").attr("content");
+	var img = $("#meta-thumbnail").attr("content");
+	var url = $("#meta-url").attr("content");
+
+	// 카카오링크 버튼을 생성합니다. 처음 한번만 호출하면 됩니다.
+	Kakao.Link.sendDefault({
+		objectType: 'feed',
+		content: {
+			title: title,//'[개발중] 오리온홀딩스 - IRGO',
+			description: description,//'IR담당자와 직접 소통하세요. IRGO. 아이알고.',
+			imageUrl: img,//'http://k.kakaocdn.net/dn/Q2iNx/btqgeRgV54P/VLdBs9cvyn8BJXB3o7N8UK/kakaolink40_original.png',
+			link: {
+				mobileWebUrl: url,//'https://test.irgo.co.kr/IR-ROOM/001800/%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4-IR-ROOM',
+				webUrl: url//'https://test.irgo.co.kr/IR-ROOM/001800/%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4-IR-ROOM'
+			}
+		},
+		installTalk:true
+	});
+
+});
+
+$.fn.hyperlink = function(){
+    var thisObj = $(this);
+    var link = ResetBlankData(thisObj.attr('href'),thisObj.data('href'));
+    if(!IsBlank(link)){
+        $(this).pageMoveBugCover();
+        $('.ajax-loading').remove();
+        if(thisObj.hasClass('use-save-cookie')){
+            var searchText = thisObj.data('searchText');
+            var codePack = thisObj.data('codePack');
+            var expireTime = new Date();
+            expireTime.setTime(expireTime.getTime()+(30*24*60*60*1000));
+            document.cookie = 'aiValueChain_'+encodeURIComponent(searchText)+'='+codePack+';path=/;expires='+expireTime.toUTCString()+';';
+        }
+        var flagBlank = thisObj.data('flagBlank');
+        if(flagBlank == '1'){
+            window.open(link);
+           // var newWindow = window.open("about:blank"); newWindow.location.href = link;
+        }
+        else
+            location.href = link;
+    }
+}
+/* --- User Interface  ----------------------------------------------------------------------*/
+$.fn.initWindowResize = function(){ //윈도우 리사이즈 할때 발생하는 함수
+    if($('.gModal').length>0){
+        //var documentHeight = ResetBlankData($('#wrap').data('documentHeight'),$(document).height());
+        //$('.wrap').css({'height':documentHeight});
+        $('.gModal-background').css({'height':$(window).height()});
+    }
+    $(".img-block > img.lazy").lazyload({placeholder:"/img/bul_spacer.gif"});
+    if($('html').hasClass('PLATFORM-IPHONE')){
+        //Ios 기본 컴포넌트 오류 해결
+    }
+    if($('.empty-notice').length>0){ //데이터가 없는 경우 높이 지정
+        var addHeight = parseInt(ResetBlankData($('.empty-notice').data('addHeight'),0));
+        $('.empty-notice').css({'height':($(window).height()-addHeight-$('.app-install-guide').outerHeight()-$('#header').outerHeight()-$('#footer').outerHeight())});
+        $(window).resize(function(){
+            $('.empty-notice').css({'height':($(window).height()-addHeight-$('.app-install-guide').outerHeight()-$('#header').outerHeight()-$('.content > .head').outerHeight()-$('#footer').outerHeight())});
+        });
+    }
+};
+$.fn.initForm = function(){ //폼관련 처리함수
+    $(this).initInputGuide();
+    $(this).initComboBox();
+    $.validator.addMethod( "alpha", function( value, element ) {
+        return /^[a-zA-Z\-\.\,\_ ]+$/i.test(value);
+    });
+    $.validator.addMethod( "phone", function( value, element) {
+        return /^[-\+0-9]+$/i.test(value);
+    });
+    $(document).on('click resetClick','#form-submit', function(e){
+        e.preventDefault();
+        var targetForm = ResetBlankData($(this).data('target'),'#general-form');
+        $(targetForm).submit();
+    });
+    $(document).on('click resetClick','#form-reset', function(e){
+        e.preventDefault();
+        var targetForm = ResetBlankData($(this).data('target'),'#general-form');
+        $(targetForm).resetForm();
+    });
+    $(document).on('click resetClick','.use-form-submit', function(e){
+        e.preventDefault();
+        var targetForm = ResetBlankData($(this).data('target'),'#general-form');
+        $(targetForm).submit();
+    });
+}
+/* --- combo box ----------------------------------------------------------------------*/
+$.fn.initComboBox = function(){ //콤보박스(셀렉트 박스) 처리함수
+    $.widget('ui.combobox',{
+        _create:function(){
+          this.preload = false;
+          this.wrapper = $('<span>').addClass('combobox-field-area').insertAfter(this.element);
+          this._createAutocomplete();
+          this._createShowAllButton();
+        }
+        ,_createAutocomplete:function(){ //생성시
+            var selected = this.element.children(':selected');
+            var value = selected.val()?selected.text():'';
+            var thisElementWidth = this.element.width();
+            var thisElementName = this.element.attr('name');
+            var thisElementDataGuide = !IsBlank(this.element.attr('data-guide'))?this.element.attr('data-guide'):this.element.attr('title');
+            if(!thisElementDataGuide){
+                thisElementDataGuide = this.element.children('option').eq(0).text();
+            }
+            var thisElementTitle = this.element.attr('title');
+            var thisElementClass = this.element.hasClass('required')?' required':'';
+            var thisDisabled = !IsBlank(this.options.setDisabled)?this.options.setDisabled:this.element.prop('disabled');
+            this.element.prop('disabled',thisDisabled).hide();
+            this.input = $('<input>').appendTo(this.wrapper).val(value).attr({'data-guide':thisElementDataGuide,'title':thisElementTitle,'name':'combobox-'+thisElementName}).css({'width':thisElementWidth}).addClass('combobox-field text-field input-guide'+thisElementClass).prop('disabled',thisDisabled).autocomplete({delay:0,minLength:0,source:$.proxy(this,'_source'),appendTo:this.wrapper});
+            if(thisDisabled==true){
+                $(this).removeClass('validate-error');
+                $('.validate-error[for="'+$(this).attr('name')+'"]').text('').hide();
+            }
+            this.input.trigger('blur'); //포커스 이탈발생
+            this._on(this.input,{
+                autocompleteselect:function(event,ui){
+                    ui.item.option.selected = true;
+                    this._trigger('select',event,{item: ui.item.option});
+                    if(this.element.hasClass('use-tigger-change'))
+                        $(this.element).trigger('change');
+                }
+                ,autocompletechange:'_removeIfInvalid'
+            });
+            this.preload = true;
+
+        }
+        ,_init: function(){
+            if(this.preload==true){
+                this.preload=false;
+            }
+            else{
+                this._destroy();
+                this._create();
+            }
+        }
+        ,_createShowAllButton: function() {
+            var thisDisabled = !IsBlank(this.options.setDisabled)?this.options.setDisabled:this.element.prop('disabled');
+            this.btn = $('<a>').attr('tabIndex',-1).appendTo(this.wrapper).addClass('img-btn').toggleClass('disabled',thisDisabled);
+            if(thisDisabled==false){
+                var input = this.input;
+                this.btn.attr('title','전체보기').click(function(){input.focus();input.autocomplete('search','');});
+            }
+        },
+        _source:function(request,response){
+            var matcher = new RegExp($.ui.autocomplete.escapeRegex(request.term),'i');
+            response(
+                this.element.children('option').map(function(){
+                var text = $(this).text();
+                if(!request.term || matcher.test(text))
+                    return {label:text, value:text,option:this};
+                })
+            );
+        },
+        _removeIfInvalid:function(event,ui){ //선택완료시
+            if (ui.item){
+                return;
+            }
+            var value = this.input.val();
+            var valueLowerCase = value.toLowerCase();
+            var valid = false;
+            this.element.children('option').each(function(){
+                if($(this).text().toLowerCase() === valueLowerCase){
+                    this.selected = valid = true;
+                    return false;
+                }
+            });
+            if(valid){
+                return;
+            }
+            this.input.val('');
+            this.element.val('');
+            var txGuide = !IsBlank(this.element.attr('data-guide'))?this.element.attr('data-guide'):this.element.attr('title');
+            this.input.val(txGuide).addClass('txt-input-guide');
+            this.input.autocomplete('instance').term = '';
+        },
+        _destroy:function(){
+            this.wrapper.remove();
+        }
+    });
+    $('.use-combobox').combobox();
+}
+/* --- InputGuide ----------------------------------------------------------------------*/
+$.fn.initInputGuide = function(){ //폼필드들의 가이드 텍스트를 넣어주고, 지워주는 함수
+	return this.each(function(){
+		$(document).on({
+			blur:function(){
+				var thisObj = $(this);
+				var txGuide = !IsBlank(thisObj.attr('data-guide'))?thisObj.attr('data-guide'):thisObj.attr('title');
+				var flagChangeType = false;
+				if(IsBlank(thisObj.val()) || txGuide==thisObj.val()){
+                    if(thisObj.attr('type')!='text'){
+                        thisObj.attr('data-org-type',thisObj.attr('type'));
+                        thisObj.attr('type','text');
+                        //thisObj.changeAttrType('text');
+                    }
+                    thisObj.val(txGuide).addClass('txt-input-guide');
+				}
+				else{
+					thisObj.removeClass('txt-input-guide');
+				}
+                $(this).initWindowResize();
+			}
+			,focus:function(){
+				var thisObj = $(this);
+				var txGuide = !IsBlank(thisObj.attr('data-guide'))?thisObj.attr('data-guide'):thisObj.attr('title');
+				var flagChangeType = false;
+				if(IsBlank(thisObj.val()) || txGuide==thisObj.val()){
+                    var orgType = ResetBlankData(thisObj.data('orgType'));
+					if(!IsBlank(orgType)){
+						thisObj.removeAttr('data-org-type');
+						flagChangeType = true;
+					}
+					thisObj.val('').removeClass('txt-input-guide');
+				}
+				if(flagChangeType == true){
+                    //thisObj.attr('type',orgType);
+					thisObj.changeAttrType(orgType,true);
+				}
+                $(this).initWindowResize();
+                //포커스 처리
+			}
+            ,keyup:function(){
+                var thisObj = $(this);
+                if(thisObj.hasClass('use-price-comma')){
+                    var price = thisObj.val().replace(/[^0-9]/gi,'');
+                    l=price.length-3;
+                    while(l>0) {
+                        if (price.substr(0,l) == '-'){
+                            l-=3; continue;
+                        }
+                        price=price.substr(0,l)+','+price.substr(l);
+                        l-=3;
+                    }
+                    thisObj.val(price);
+                }
+            }
+		},'input.input-guide,textarea.input-guide');
+		$(document).on({
+			submit:function(){
+				$(this).find('.input-guide').each(function(index){
+					var value=$(this).val();
+					if(value==$(this).attr('title') || value==$(this).attr('data-guide'))
+						$(this).val('');
+				});
+			}
+		},'form');
+		$(document).on({
+            change:function(){
+                if(!$(this).val()){
+                    $(this).addClass('txt-input-guide');
+                }else{
+                    $(this).removeClass('txt-input-guide');
+                }
+            }
+        },'select.input-guide');
+	});
+};
+$.fn.inputGuideTrigger = function(){ //초기 실행 트리거
+	$('input.input-guide').trigger('blur');
+	$('select.input-guide').trigger('change');
+	$('textarea.input-guide').trigger('blur');
+};
+$.fn.GetRemoveGuideValue = function(){ //폼전송등에서 가이드 텍스트 데이터를 지우고, 데이터를 전송해줌
+	var returnValue =  $.trim($(this).val());
+	returnValue = (returnValue!=$.trim($(this).attr('title')) && returnValue!=$.trim($(this).attr('data-guide')))?returnValue:'';
+	return returnValue;
+};
+/* --- Drag Sort Table ----------------------------------------------------------------------*/
+$.fn.initSort = function(targetObj,targetChild,targetTable,handleObj){ //드래그& 드롭으로 데이터를 정렬하는 함수
+	return this.each(function(){
+		var orgData=new Array();
+		var newData=new Array();
+		$(targetObj).sortable({
+			cursor:'move'
+			,handle:!IsBlank(handleObj)?handleObj:false
+			,cancel:!IsBlank(handleObj)?'':'input,textarea,button,select,option'
+			,opacity:'0.5'
+			,placeholder:false
+			,items:targetChild+':not(.disable-sort)'
+			,over:function(event, ui){
+				if(targetChild=='tr' || targetChild=='tbody'){
+					var tableObj = $(this).closest('table');
+					var tableColSize = tableObj.find('tbody tr.tr-default').eq(0).find('th,td').size();
+					if(tableObj.find('thead') && IsBlank(tableObj.find('.set-hidden-position'))){
+						var setPositionTr = $('<tr class="set-hidden-position" />');
+						for(var i=0;i<tableColSize;i++){
+							setPositionTr.append('<th />');
+						}
+						tableObj.find('thead').prepend(setPositionTr);
+					}
+					for(var i=0;i<tableColSize;i++){
+						var tableTheadColObj =  tableObj.find('thead').find('.set-hidden-position').find('th').eq(i);
+						var tableTbodyColObj =  tableObj.find('tbody').find('tr.tr-default').eq(0).find('th,td').eq(i);
+						var width = tableTheadColObj.innerWidth();
+						var paddingLeft = parseInt(tableTbodyColObj.css('padding-left'));
+						var paddingRight = parseInt(tableTbodyColObj.css('padding-right'));
+						if(width>0){
+							if(targetChild=='tbody'){
+								$('.ui-sortable-helper').find('tr.tr-default').eq(0).find('th,td').eq(i).addClass('use-width').css({'border-width':'1px 0','background':'#fff','width':(width-paddingLeft-paddingRight)})
+
+							}else{
+								$('.ui-sortable-helper').find('th,td').eq(i).addClass('use-width').css({'border-width':'1px 0','background':'#fff','width':(width-paddingLeft-paddingRight)});
+							}
+						}
+					}
+				}
+			}
+			,start:function(table, row){
+				var serialize = $(this).sortable('serialize');
+				if(!IsBlank(serialize)){
+					var startString = serialize.replace(/\[.*$/gi,'')+'_';
+					var orgID = serialize.replace(/[a-z]*\[\]=/gi,'').split('&');
+					for(var i=0; i<orgID.length; i++) {
+						orgData[i] = orgID[i]+'_'+$(this).find(targetChild+'[id^="'+startString+'"]').eq(i).attr('data-sortNum');
+					}
+				}
+			}
+			,stop:function(event, ui){
+				if(targetChild=='tr' || targetChild=='tbody'){
+					$('.use-width').removeAttr('style')
+					$('.use-width').removeClass('use-width');
+					$('.set-hidden-position').remove();
+				}
+			}
+			,update:function(){
+				var serialize = $(this).sortable('serialize');
+				if(!IsBlank(serialize)){
+					var startString = serialize.replace(/\[.*$/gi,'')+'_';
+					var newID = serialize.replace(/[a-z]*\[\]=/gi,'').split('&');
+					for (var i=0; i<newID.length; i++) {
+						newData[i] = newID[i]+'_'+$(this).find(targetChild+'[id^="'+startString+'"]').eq(i).attr('data-sortNum');
+					}
+					var returnSortData = new Array();
+					for(var i=0; i<newData.length; i++) {
+						var orgDataArray = orgData[i].split('_');
+						var newDataArray = newData[i].split('_');
+						if(orgDataArray[1]!=newDataArray[1]){
+							returnSortData[returnSortData.length] = newDataArray[0]+'_'+orgDataArray[1];
+							$(targetObj).find(targetChild+'[id^="'+startString+'"]').eq(i).attr('data-sortNum',orgDataArray[1]);
+						}
+					}
+                    if($('.ajax-loading').length<1)
+                        $('.wrap').append('<div class="ajax-loading"><div class="loading-spinner"></div></div>');
+                    setTimeout(function(){
+                        $.ajax({
+                            url:'/json/change.html'
+                            ,type:'POST'
+                            ,async:false
+                            ,data:{
+                                'md':'sortData'
+                                ,'targetTable':targetTable
+                                ,'arrSortData':returnSortData
+                            }
+                            ,dataType:'json'
+                            ,success:function(response){}
+                            ,error:function(jqXHR, textStatus, errorThrown){}
+                            ,complete:function(response){
+                                $('.ajax-loading').remove();
+                            }
+                        });
+                    },0);
+				}
+			}
+		}).disableSelection();
+	});
+};
+/* --- img-block  ----------------------------------------------------------------------*/
+$.fn.initImgBlockPositionReset = function(){ //이미지 위치 재정렬 함수
+	return this.each(function(){
+		$(this).find('.img-block img').each(function(index){
+			var imgObj = $(this);
+			var imgBlockObj = imgObj.closest('.img-block');
+			if(!imgBlockObj.hasClass('no-img-position-reset')){
+				var img = $('<img />');
+				img.load(function(){
+					if (! this.complete){
+						return false;
+						//$(this).load();
+					}
+					else if (typeof this.naturalWidth != 'undefined' && this.naturalWidth == 0){
+						return false;
+						//$(this).load();
+					}
+					else{
+						var imgBlockHeight = imgBlockObj.height();
+						var imgHeight = imgObj.height();
+						var adjustmentHeight=0;
+						if(imgBlockHeight>imgHeight){
+							adjustmentHeight = parseInt((imgBlockHeight-imgHeight)/2);
+						}
+						imgBlockObj.css({'height':imgBlockHeight});
+						var imgBlockWidth = imgBlockObj.width();
+						var imgWidth = imgObj.width();
+						var adjustmentWidth=0;
+						if(imgBlockWidth>imgWidth){
+							adjustmentWidth = parseInt((imgBlockWidth-imgWidth)/2)
+						}
+						imgBlockObj.css({'width':imgBlockWidth});
+						imgObj.css({'position':'absolute','top':adjustmentHeight+'px','left':adjustmentWidth+'px'});
+					}
+				}).attr('src',$(this).attr('src'));
+			}
+		});
+	});
+};
+/* --- Modal ----------------------------------------------------------------------*/
+$.fn.initModal = function(){ // 모달 팝업관련 함수
+	$(window).resize(function(){
+        $(this).initWindowResize();
+		if($('.gModal').length>0 && IsBlank($('.gModal').attr('data-fixPosition'))){
+			$('.gModal').modalRePosition();
+		}
+        if($('.toastMessage').length>0 && IsBlank($('.toastMessage').attr('data-fixPosition'))){
+            $('.toastMessage').toastMessageRePosition();
+        }
+	});
+    $(document).on('click resetClick','.use-delete-sns-preset',function(e){
+		$.ajax({
+			url: '/json/change.html'
+			,type: 'POST'
+            ,dataType: 'json'
+            ,data:{
+                'md':'deleteSNSpreset'
+            }
+            ,async:true
+            ,beforeSend:function(){ }
+			,success:function(response){ }
+            ,error:function(xhr,ajaxOptions,thrownError){ }
+            ,complete:function(response){ }
+		});
+	});
+	$(document).on('click resetClick stopPropagation','.use-modal-close',function(e){
+        e.preventDefault();
+        e.stopPropagation();
+		$(this).modalClose();
+	});
+	$(document).on({
+		mouseenter:function(){
+			$(this).addClass('gModal-mouseenter');
+		},
+		mouseleave:function(){
+			$(this).removeClass('gModal-mouseenter');
+		}
+	},'.gModal .gModal-content');
+	$(document).on('click resetClick','.use-modal-open-url',function(e){
+        $(this).modalClose();
+        e.preventDefault();
+        var thisObj = $(this);
+        if(thisObj.hasClass('use-switch-modal'))
+            thisObj.modalClose(1);
+		var href = ResetBlankData(thisObj.attr('href'),thisObj.data('href'));
+		var callbackFunctionName = ResetBlankData(thisObj.data('callbackFunctionName'));
+        $(this).modalOpenFromURL(href,callbackFunctionName);
+	});
+    $(document).on('click resetClick','.use-modal-message',function(e){
+        e.preventDefault();
+        var thisObj = $(this);
+        var message = thisObj.data('toastMessage');
+        if(!IsBlank(message)){
+            $(this).toastMessage(message);
+        }
+        if(!thisObj.hasClass('disabled')){
+            var link = ResetBlankData(thisObj.attr('href'),thisObj.data('href'));
+            if(!IsBlank(link)){
+                setTimeout(function(){ location.href = link;}, 100);
+            }
+        }
+
+	});
+};
+$.fn.modalOpenFromURL = function(url,callback){
+    if(IsBlank(url))
+        return false;
+    $.ajax({
+        url:url
+        ,type: 'POST'
+        ,dataType: 'html'
+        ,success:function(response){
+            if(!IsBlank(response)){
+                $(this).modal(response);
+                if(!IsBlank(callback)){
+                    if(typeof callback == 'function')
+                        callback();
+                    else
+                        eval(callback+'()');
+                }
+            }
+        }
+    });
+}
+$.fn.modalAlert = function(group,target,callback_submit,callback_close){ //모달 확인창 정의
+    $.ajax({
+        url: '/modal/modal_alert.html'
+        ,type: 'POST'
+        ,async:true
+        ,data: {
+            'group':group
+            ,'target':target
+        }
+        ,dataType: 'html'
+        ,beforeSend:function(){ }
+        ,success:function(response){
+            $(this).modal(response,'gModal-alert');
+            $('.gModal').on('click resetClick','.use-modal-submit',function(e){
+                e.preventDefault();
+                $('.gModal').modalClose();
+                if(typeof callback_submit == 'function'){
+                    callback_submit();
+                }
+            });
+            $('.gModal').on('click resetClick','.use-modal-close',function(e){
+                e.preventDefault();
+                $('.gModal').modalClose();
+                if(typeof callback_close == 'function'){
+                    callback_close();
+                }
+            });
+        }
+        ,error:function(xhr,ajaxOptions,thrownError){ }
+        ,complete:function(response){ }
+    });
+}
+$.fn.modal = function(contentSource,addClass,flagStatic){ //modal 코어 코드
+	var modal = $('<div>').addClass('gModal');
+	var modalContent = $('<div>').addClass('gModal-content').addClass('fixed').html(contentSource);
+	var modalBG = $('<div>').addClass('gModal-background').attr('id','gModal-background');
+	if(addClass){
+		modalContent.addClass(addClass);
+		modalBG.addClass(addClass);
+	}
+	if(flagStatic){
+		modal.attr('data-fixPosition',1);
+	}
+	modal.append(modalContent);
+	var windowScrollTop = $(window).scrollTop();
+    var windowScrollLeft = $(window).scrollLeft();
+	var documentWidth = $(document).width();
+    //var documentHeight = $(document).height();
+    $('html').addClass('use-gModal');
+    var scrollSize = $(document).width()-documentWidth;
+	$('body').append(modal);
+    if($('.gModal-background').length<1 && $('#connectDescriptionBG').length<1){
+        if($('.sidebar-background').length<1){
+            $('#wrap').css({'top':-windowScrollTop});
+        }
+        $('#header,#footer,.use-fixed').css({'margin-left':-($(document).width()-documentWidth)/2});
+        if($('.sidebar-background').length<1){
+            $('html').css({'margin-left':-($(document).width()-documentWidth)/2});
+            $('#header,#footer,use-fixed').css({'margin-left':0});
+            $('#wrap').append(modalBG);
+            $('.gModal-background').css({'height':$(document).height()+windowScrollTop});
+        }
+        $('html').attr({'data-scrollSize':scrollSize});
+	}
+	modal.modalOpen();
+    if(addClass != 'gModal-alert')
+        $(this).inputGuideTrigger();
+};
+$.fn.modalClose = function(option) {
+    if($('.gModal').length<1 )
+        return;
+	$(this).closest('.gModal').remove();
+    if(IsBlank(option)){
+        if($('.gModal').length<1 && $('.sidebar-background').length<1 && $('#connectDescriptionBG').length<1){
+            $('.gModal-background').remove();
+            $('html').removeClass('use-gModal');
+            var scrollSize = $('.wrap').css('top').replace(/[^0-9]/gi,'');
+            $('#wrap,html,#header,#footer,use-fixed').removeAttr('style');
+            $('#wrap').removeData('documentHeight');
+            $(window).scrollTop(scrollSize);
+        }
+    }
+};
+$.fn.modalOpen = function(){
+	var thisObj = $(this);
+	var thisContentObj = thisObj.find('.gModal-content');
+	thisContentObj.css({
+		top:0,
+		left:0,
+		position:'absolute',
+		visibility: 'visible',
+		opacity: 0
+	});
+	thisContentObj.delay(100).animate({opacity:1}).hide().show();
+	thisObj.modalRePosition();
+};
+$.fn.modalRePosition = function(){
+	var thisObj = $(this);
+	var thisContentObj = thisObj.find('.gModal-content');
+	if(!IsBlank(thisObj.find('img'))){
+		thisContentObj.find('img').load(function(){
+			var maxWidth = thisContentObj.outerWidth()>this.width?thisContentObj.outerWidth():this.width;
+			var maxHeight = thisContentObj.outerHeight()>this.height?thisContentObj.outerHeight():this.height;
+			thisContentObj.modalSetPosition(maxWidth,maxHeight);
+		}).each(function(){
+			if(this.complete)
+				$(this).load();
+		});
+	}
+	else{
+		thisContentObj.modalSetPosition(thisContentObj.outerWidth(),thisContentObj.outerHeight());
+	}
+};
+$.fn.modalSetPosition= function(modalWidth,modalHeight){ //모달 포지션 리사이즈
+	var thisObj = $(this);
+	var modalPosition = thisObj.position();
+	var moalTop=0;
+	var modalLeft =0;
+	var resizeRange = 0;
+    var windowScrollTop = $('.wrap').css('top').replace(/[^0-9]/gi,'');
+	var gModalObj = thisObj.closest('.gModal');
+	var gModalBackgroundObj = $('.gModal').find('.gModal-background');
+	gModalObj.removeClass('use-xScroll').removeClass('use-yScroll');
+	var scrollHeight = $('html').attr('data-scrollSize');
+	if(modalWidth>gModalObj.width()){
+		gModalObj.addClass('use-xScroll');
+	}
+	var modalTop = (($(window).height()-modalHeight-scrollHeight)/2);
+	if(modalTop<0){
+		modalTop=0;
+	}
+	var scrollWidth = $('html').attr('data-scrollSize');
+	if(modalHeight>$(window).height()){
+		gModalObj.addClass('use-yScroll');
+	}
+	var modalLeft = ((gModalObj.width()-modalWidth-scrollWidth)/2);
+	if(modalLeft<0){
+		modalLeft=0;
+	}
+	thisObj.css({top:modalTop,left:modalLeft});
+};
+$.fn.toastMessage = function(message){
+    $('.toastMessage').remove();
+    $.fn.intervalEffect = '';
+    clearInterval($.fn.intervalEffect);
+	var toastMessage = $('<div>').addClass('toastMessage');
+    var modalContent = $('<div>').addClass('gModal-content').addClass('fixed');
+    modalContent.append($('<div>').addClass('opacity-bg'));
+    modalContent.append($('<p>').html(message));
+    toastMessage.append(modalContent);
+    $('body').append(toastMessage);
+    $(this).toastMessageRePosition();
+    $('.toastMessage').animate({opacity:100},500,function(){
+        $.fn.intervalEffect = setInterval(function(){
+            $('.toastMessage').delay(2000).animate({opacity: 0},500,function(){
+                $('.toastMessage').remove();
+            });
+        },1000);
+    });
+};
+$.fn.toastMessageRePosition = function(){
+    var toastMessageObj = $('.toastMessage');
+    var toastMessageWidth = toastMessageObj.width();
+	var windowWidth = $(window).width();
+    if(windowWidth<=toastMessageWidth){
+        toastMessageObj.removeAttr('style');
+        toastMessageObj.css({'left':'0'});
+    }
+    else{
+        var htmlMargin = parseFloat($('html').css('margin-left').replace(/[^0.-9]/gi,''));
+        toastMessageObj.attr({'style':'margin-left:-'+parseInt(((toastMessageWidth)/2)+htmlMargin)+'px'});
+    toastMessageObj.css({'left':'50%'});
+    }
+};
+/* --- Attributes Function ----------------------------------------------------------------------*/
+$.fn.changeAttrType = function(getType,flagSetFocus){ //DOM attributes 값을 재정의함
+	var thisObj = $(this);
+	var thisType = thisObj.attr('type');
+	if(IsBlank(getType) || getType==thisType)
+		return;
+	var thisID = thisObj.attr('id');
+	var thisValue = thisObj.val();
+	var flagSetFocus = !IsBlank(flagSetFocus)?true:false;
+	var timeStamp = getTimestamp();
+	var orgID = 'org'+timeStamp;
+	var newID = 'new'+timeStamp;
+	$(this).attr('id',orgID);
+	var element = document.getElementById(orgID);
+	var tagName = element.tagName;
+	var tagType = getType;
+	var newObj = $('<'+tagName+(!IsBlank(tagType)?' type="'+tagType+'"':'')+' />');
+	for(var i=0,attrs=element.attributes,l=attrs.length;i<l;i++){
+		attr = attrs.item(i);
+		if(attr.nodeName!='type' && attr.nodeName!='id' && attr.nodeName.toLowerCase!='data-defaultTitle'){
+			newObj.attr(attr.nodeName,attr.value);
+			thisObj.attr(attr.nodeName,'');
+		}
+	}
+	newObj.val(thisValue);
+	newObj.attr('id',thisID);
+	newObj.attr('data-findID',newID);
+	thisObj.parent().prepend(newObj);
+	$(tagName+'#'+orgID).remove();
+	if(flagSetFocus==true){
+		$(tagName+'[data-findID="'+newID+'"]').focus();
+		if(navigator.userAgent.toLowerCase().match(/(msie)(\s)([7|8]\.0)/gi)){
+			$(tagName+'[data-findID="'+newID+'"]').focus();
+		}
+	}
+	$(tagName+'[data-findID="'+newID+'"]').removeAttr('data-findID');
+}
+$.fn.removeAttrAll = function(allowedAtt,flagSetFocus){ //페이지의
+	var thisObj = $(this);
+	var thisType = thisObj.attr('type');
+	var thisID = thisObj.attr('id');
+	var thisValue = thisObj.val();
+	var flagSetFocus = !IsBlank(flagSetFocus)?true:false;
+	var timeStamp = getTimestamp();
+	var orgID = 'org'+timeStamp;
+	var newID = 'new'+timeStamp;
+	$(this).attr('id',orgID);
+	var element = document.getElementById(orgID);
+	var tagName = element.tagName;
+	var tagType = element.type;
+	var newObj = $('<'+tagName+(!IsBlank(tagType)?' type="'+tagType+'"':'')+' />');
+	if(!IsBlank(allowedAtt)){
+		for(var i=0,attrs=element.attributes,l=attrs.length;i<l;i++){
+			attr = attrs.item(i);
+			if(allowedAtt.indexOf(attr.nodeName)!=-1){
+				if(attr.nodeName!='type' && attr.nodeName!='id'){
+					newObj.attr(attr.nodeName,attr.nodeValue);
+					thisObj.attr(attr.nodeName,'');
+				}
+			}
+		}
+	}
+	newObj.attr('id',thisID);
+	newObj.attr('data-findID',newID);
+	newObj.val(thisValue);
+	thisObj.parent().prepend(newObj);
+	$(tagName+'#'+orgID).remove();
+	if(flagSetFocus==true){
+		$(tagName+'[data-findID="'+newID+'"]').focus();
+		if(navigator.userAgent.toLowerCase().match(/(msie)(\s)([7|8]\.0)/gi)){
+			$(tagName+'[data-findID="'+newID+'"]').focus();
+		}
+	}
+	$(tagName+'[data-findID="'+newID+'"]').removeAttr('data-findID');
+};
+/* --- Get Shorten Url --------------------------------------------------------------------------
+	getShortenUrlFromGoogle(longURL,function(response){var shortenURL = response.id;}
+------------------------------------------------------------------------------------------------*/
+function getShortenUrlFromGoogle(longUrl,callback){
+	var shortenUrl = '';
+	var xmlHttp = new XMLHttpRequest();
+	xmlHttp.open('POST', 'https://www.googleapis.com/urlshortener/v1/url', true);
+	xmlHttp.setRequestHeader('Content-Type', 'application/json; charset=utf-8');
+	var req = new Object();
+	req.longUrl = longUrl;
+	var jsonStr = JSON.stringify(req);
+	xmlHttp.send(jsonStr);
+	xmlHttp.onreadystatechange = function(){
+		if(xmlHttp.readyState == 4 && xmlHttp.status != 0){
+			var response = JSON.parse(xmlHttp.responseText);
+			callback({id: response.id});
+		}
+	}
+}
+/*===========================================================================
+	General Javascript Function
+===========================================================================*/
+/* --- 가격표시 관련 함수 ----------------------------------------------------------------------*/
+//Default Data
+var CURRENCY_INFO = new Array();
+CURRENCY_INFO[1]= new Array(1,'KRW','￦','원');
+CURRENCY_INFO[2]= new Array(2,'USD','＄','달러');
+CURRENCY_INFO[3]= new Array(3,'EUR','€','유로');
+//currency Print
+function PriceViewFromArray(arrData){
+	var resultData='';
+	for(var item in arrData){
+		var currencyCode = item;
+		var price = arrData[item];
+		if(IsBlank(price))
+			continue;
+		resultData+=(!IsBlank(resultData)?' / ':'');
+		resultData+=PriceViewfromCurrencycode(price,currencyCode);
+	}
+	if(!resultData)
+		resultData = 0;
+	return resultData;
+}
+function PriceViewfromCurrencycode(price, currencyType, flagPrintMark){
+	if(flagPrintMark!=false)
+		flagPrintMark = true;
+	if(!currencyType)
+		currencyType =1;
+	var resultData='';
+	switch(CURRENCY_INFO[parseInt(currencyType)][1]){
+		case 'USD': case 'EUR':
+			if(flagPrintMark==true)
+				resultData=GetCurrencySign(currencyType);
+			resultData+=currencyPrintUSD(price);
+		break;
+		case 'KRW':default:
+			if(flagPrintMark==true)
+				resultData=GetCurrencySign(currencyType);
+			resultData+=currencyPrintKRW(price);
+		break;
+	}
+	return resultData;
+}
+function GetCurrencySign(currencyType)
+{
+	var resultData='';
+	resultData = CURRENCY_INFO[parseInt(currencyType)][2];
+	resultData = !IsBlank(resultData)?resultData:'＄';
+	return resultData;
+}
+function GetCurrencyLabel(currencyType)
+{
+	var resultData='';
+	resultData = CURRENCY_INFO[parseInt(currencyType)][1];
+	resultData = !IsBlank(resultData)?resultData:'USD';
+	return resultData;
+}
+//KRW currency print
+function currencyPrintKRW(str)
+{
+	return formatNumberKRW(str);
+}
+function formatNumberKRW(str){
+	str=formatKRW(str);
+	l=str.length-3;
+	while(l>0) {
+		if (str.substr(0,l) == '-'){
+			l-=3; continue;
+		}
+		str=str.substr(0,l)+','+str.substr(l);
+		l-=3;
+	}
+	return str;
+}
+function formatKRW(str){
+	str=str.toString();
+	str=str.replace(/\.(.)*$/g,'');
+	str=str.replace(/\D/g,'');
+	return str;
+}
+//USD currency print
+function currencyPrintUSD(str) {
+	return formatNumberUSD(str);
+}
+function formatNumberUSD(str,flag1,flag2){
+	str=formatUSD(str,1,flag2);
+	l=str.length-3;
+	if(str.indexOf('.')!=-1)
+		l-=3;
+	if(!flag1){
+		while(l>0) {
+			str=str.substr(0,l)+','+str.substr(l);
+			l-=3;
+		}
+	}
+	return str;
+}
+function formatUSD(str,flag1,flag2){
+	str=str.toString();
+	str=str.replace(/[^0-9.]/g,''); // 숫자만 입력
+	var temp1 = 0;
+	var temp2 = str.length;
+	temp1 = str.indexOf('.');
+	if (temp1==-1){
+		if(!flag2) {
+			temp1 = 0;
+			str = str + '.00';
+		}
+	}
+	else{
+		temp = temp2 - temp1;
+		if (temp1 != 0 && temp == 2)
+			str = str + '0';
+		else
+			str = str.substr(0,temp1+3);
+	}
+	if(flag1)
+		return str;
+	else
+		return parseFloat(str);
+}
+function GetSimplePrice(price,flagCurrencyText){
+    if(price<=0)
+        return '0원';
+    var resultData,decimal,integer,length;
+	price = price.toString();
+    var length = price.length;
+    if(price>=1000000000000){
+        integer = formatNumberKRW(price.substring(0,length-12));
+        decimal = price.substring(length-12,length-11);
+        if(decimal =='0')
+            price = integer;
+        else
+            price = integer+'.'+decimal;
+        resultData = price+'조';
+        if(flagCurrencyText!=false)
+            resultData = resultData+'원';
+    }
+    else if(price>=100000000){
+        integer = formatNumberKRW(price.substring(0,length-8));
+        decimal = price.substring(length-8,length-7);
+        if(decimal =='0')
+            price = integer;
+        else
+            price = integer+'.'+decimal;
+        resultData = price+'억';
+        if(flagCurrencyText!=false)
+            resultData = resultData+'원';
+    }
+    else if(price>=10000){
+        resultData = formatNumberKRW(price.substring(0,length-4))+'만';
+        if(flagCurrencyText!=false)
+            resultData = resultData+'원';
+    }
+    else
+        resultData = formatNumberKRW(price)+'원';
+    return resultData;
+}
+/* --- Replace Permalink ----------------------------------------------------------------------*/
+function CopyUrl(url){ //주소복사
+    if(window.clipboardData.setData('Text', url)){
+        $(this).toastMessage('선택하신 게시물의 고유주소(URL)가 클립보드에 복사되었습니다.\n\Ctrl + V 또는 붙여 넣기를 선택하여 이용하시기 바랍니다.');
+    }
+}
+/* --- Replace Permalink ----------------------------------------------------------------------*/
+function ReplacePermalink(str,type){ //고유주소 리턴 함수
+    var returnData = str;
+    if(IsBlank(type)){
+        returnData = returnData.replace(/ /gi,'-');
+    }
+    returnData = returnData.replace(/[^a-z0-9가-힣-]/gi,'');
+    return returnData;
+}
+/* --- Print Save Path ----------------------------------------------------------------------*/
+function PrintSavePath(savepath,viewOption){ //썸네일 명 정의
+	switch(viewOption){
+		case 1:
+			returnPath = savepath.replace(/(_FThumb|_LThumb)?((\.)+[a-z]*){1}$/i,'_FThumb.jpg');
+		case 2:
+			returnPath = savepath.replace(/(_FThumb|_LThumb)?((\.)+[a-z]*){1}$/i,'_LThumb.jpg');
+		break;
+	}
+	return returnPath;
+}
+/* --- Js Url Parameter Replace or Add ----------------------------------------------------------------------*/
+function encodeUrlEscape(url){
+	url = url.replace(/\[/g,'%5B');
+	url = url.replace(/\]/g,'%5D');
+	return url;
+}
+function decodeUrlEscape(url){
+	url = url.replace(/%5B/g,'[');
+	url = url.replace(/%5D/g,']');
+	return url;
+}
+function updateQueryStringParameter(url, key, value) {
+	url = encodeUrlEscape(url);
+	key = encodeUrlEscape(key);
+	var returnUrl='';
+	var re = new RegExp('([?|&])' + key + '=.*?(&|$)', 'i');
+	separator = url.indexOf('?') !== -1 ? '&' : '?';
+	if (url.match(re)) {
+		returnUrl = url.replace(re, '$1' + key + '=' + value + '$2');
+	}
+	else{
+		returnUrl = url + separator + key + '=' + value;
+	}
+	return decodeUrlEscape(returnUrl);
+}
+/* --- Move Form ----------------------------------------------------------------------*/
+function moveFormMake(url,addParameter,splitOption,method){ //URL을 폼을 이용해서 이동할수 있도록 하는 함수
+    var splitOption = ResetBlankData(splitOption,true);
+    var method = ResetBlankData(method,'POST');
+    var url = url, urlParameter = '';
+    if(splitOption == true){
+        var urlData = url.split('?');
+        if(urlData.length>1)
+            url = urlData[0], urlParameter = urlData[1];
+    }
+    if(!IsBlank(addParameter))
+        urlParameter +=addParameter;
+	var moveForm = IsBlank($('form#move-form'))?$('<form id="move-form" action="'+url+'" method="'+method+'" />'):$('form#move-form');
+	if(!IsBlank(urlParameter)){
+		var parameter = urlParameter.split('&');
+		for(var i=0;i<parameter.length;i++){
+			if(IsBlank(parameter[i]))
+				continue;
+			var parameterRow = parameter[i].split('=');
+            if(IsBlank(parameterRow[1]))
+				continue;
+			if(IsBlank(moveForm.find('input[name="'+parameterRow[0]+'"]')))
+				moveForm.append('<input type="hidden" name="'+parameterRow[0]+'" value="'+parameterRow[1]+'" />');
+			else
+				moveForm.find('input[name="'+parameterRow[0]+'"]').val(parameterRow[1]);
+		}
+	}
+	$('body').append(moveForm);
+    $(this).pageMoveBugCover();
+	$('#move-form').submit();
+}
+/* --- TimeStamp ----------------------------------------------------------------------*/
+function getTimestamp(){
+	var d = new Date();
+	return sprintf('%04d%02d%02d%02d%02d%02d%06d',d.getFullYear(),(d.getMonth()+1),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds(),d.getMilliseconds());
+}
+/* --- String  ----------------------------------------------------------------------*/
+function IsBlank(obj){ //NULL값 확인
+    var bool = true;
+    switch($.type(obj)){
+        case 'undefined':
+        break;
+        case 'object':
+            if(obj.length>0)
+                 bool = false;
+        break;
+        case 'array':
+            for(var i=0;i<obj.length;i++){
+                if(!IsBlank(obj[i]))
+                    bool = false;
+            }
+        break;
+        default:
+            if($.trim(obj) !== '')
+                bool = false;
+        break;
+    }
+    return bool;
+}
+function ResetBlankData(str,defaultData){ //데이터가 존재하는 경우에만 데이터 출력
+    var returnData = !IsBlank($.trim(str))?$.trim(str):(!IsBlank($.trim(defaultData))?$.trim(defaultData):'');
+    return returnData;
+}
+function _ucwords(str){
+	return (str + '').replace(/^([a-z\u00E0-\u00FC])|\s+([a-z\u00E0-\u00FC])/gi, function ($1) {
+		return $1.toUpperCase();
+	});
+}
+function _ucfirst(str){
+	return str.charAt(0).toUpperCase()+str.substr(1);
+}
+function _lcfirst(str){
+	return str.charAt(0).toLowerCase()+str.substr(1);
+}
+function resetValidDate(dateString){ //정상적인 날짜값을 리턴
+	dateString = dateString.replace(/\./gi,'-');
+	var returnDate = new Date(dateString);
+	if(IsBlank(returnDate.getFullYear()))
+		return '';
+	var returnDate = new Date(returnDate.getFullYear(),returnDate.getMonth(),returnDate.getDate());
+	return returnDate;
+}
+function decodeHtmlspecialchars(str){
+	var htmlData = str;
+	htmlData = htmlData.replace(/&lt;/gi,'<');
+	htmlData = htmlData.replace(/&gt;/gi, '>');
+	htmlData = htmlData.replace(/&amp;/gi, '&');
+	return htmlData;
+}
+function encodeHtmlspecialchars(str){
+	var htmlData = str;
+	htmlData = htmlData.replace(/\</gi,'<&lt;');
+	htmlData = htmlData.replace(/\>/gi, '>&gt;');
+	htmlData = htmlData.replace(/&/gi, '&amp;');
+	return htmlData;
+}
+function sprintf(){ //php sprintf를 생성
+	var regex = /%%|%(\d+\$)?([-+\'#0 ]*)(\*\d+\$|\*|\d+)?(\.(\*\d+\$|\*|\d+))?([scboxXuidfegEG])/g;
+	var a = arguments,
+		i = 0,
+		format = a[i++];
+	var pad = function (str, len, chr, leftJustify){
+		if(!chr){
+			chr = ' ';
+		}
+		var padding = (str.length >= len) ? '' : Array(1 + len - str.length >>> 0).join(chr);
+		return leftJustify ? str + padding : padding + str;
+	};
+	var justify = function (value, prefix, leftJustify, minWidth, zeroPad, customPadChar){
+		var diff = minWidth - value.length;
+		if(diff > 0){
+			if(leftJustify || !zeroPad){
+				value = pad(value, minWidth, customPadChar, leftJustify);
+			} else {
+				value = value.slice(0, prefix.length) + pad('', diff, '0', true) + value.slice(prefix.length);
+			}
+		}
+		return value;
+	};
+	var formatBaseX = function (value, base, prefix, leftJustify, minWidth, precision, zeroPad){
+		var number = value >>> 0;
+		prefix = prefix && number && {
+			'2': '0b',
+			'8': '0',
+			'16': '0x'
+		}[base] || '';
+		value = prefix + pad(number.toString(base), precision || 0, '0', false);
+		return justify(value, prefix, leftJustify, minWidth, zeroPad);
+	};
+	var formatString = function (value, leftJustify, minWidth, precision, zeroPad, customPadChar){
+		if(precision != null){
+			value = value.slice(0, precision);
+		}
+		return justify(value, '', leftJustify, minWidth, zeroPad, customPadChar);
+	};
+	var doFormat = function (substring, valueIndex, flags, minWidth, _, precision, type){
+		var number;
+		var prefix;
+		var method;
+		var textTransform;
+		var value;
+		if(substring == '%%'){
+			return '%';
+		}
+		var leftJustify = false,
+			positivePrefix = '',
+			zeroPad = false,
+			prefixBaseX = false,
+			customPadChar = ' ';
+		var flagsl = flags.length;
+		for (var j = 0; flags && j < flagsl; j++){
+			switch (flags.charAt(j)){
+			case ' ':
+				positivePrefix = ' ';
+				break;
+			case '+':
+				positivePrefix = '+';
+				break;
+			case '-':
+				leftJustify = true;
+				break;
+			case "'":
+				customPadChar = flags.charAt(j + 1);
+				break;
+			case '0':
+				zeroPad = true;
+				break;
+			case '#':
+				prefixBaseX = true;
+				break;
+			}
+		}
+		if(!minWidth){
+			minWidth = 0;
+		} else if(minWidth == '*'){
+			minWidth = +a[i++];
+		} else if(minWidth.charAt(0) == '*'){
+			minWidth = +a[minWidth.slice(1, -1)];
+		} else {
+			minWidth = +minWidth;
+		}
+		if(minWidth < 0){
+			minWidth = -minWidth;
+			leftJustify = true;
+		}
+		if(!isFinite(minWidth)){
+			throw new Error('sprintf: (minimum-)width must be finite');
+		}
+		if(!precision){
+			precision = 'fFeE'.indexOf(type) > -1 ? 6 : (type == 'd') ? 0 : undefined;
+		}else if(precision == '*'){
+			precision = +a[i++];
+		}else if(precision.charAt(0) == '*'){
+			precision = +a[precision.slice(1, -1)];
+		}else {
+			precision = +precision;
+		}
+		value = valueIndex ? a[valueIndex.slice(0, -1)] : a[i++];
+		switch (type){
+		case 's':
+			return formatString(String(value), leftJustify, minWidth, precision, zeroPad, customPadChar);
+		case 'c':
+			return formatString(String.fromCharCode(+value), leftJustify, minWidth, precision, zeroPad);
+		case 'b':
+			return formatBaseX(value, 2, prefixBaseX, leftJustify, minWidth, precision, zeroPad);
+		case 'o':
+			return formatBaseX(value, 8, prefixBaseX, leftJustify, minWidth, precision, zeroPad);
+		case 'x':
+			return formatBaseX(value, 16, prefixBaseX, leftJustify, minWidth, precision, zeroPad);
+		case 'X':
+			return formatBaseX(value, 16, prefixBaseX, leftJustify, minWidth, precision, zeroPad).toUpperCase();
+		case 'u':
+			return formatBaseX(value, 10, prefixBaseX, leftJustify, minWidth, precision, zeroPad);
+		case 'i':
+		case 'd':
+			number = (+value) | 0;
+			prefix = number < 0 ? '-' : positivePrefix;
+			value = prefix + pad(String(Math.abs(number)), precision, '0', false);
+			return justify(value, prefix, leftJustify, minWidth, zeroPad);
+		case 'e':
+		case 'E':
+		case 'f':
+		case 'F':
+		case 'g':
+		case 'G':
+			number = +value;
+			prefix = number < 0 ? '-' : positivePrefix;
+			method = ['toExponential', 'toFixed', 'toPrecision']['efg'.indexOf(type.toLowerCase())];
+			textTransform = ['toString', 'toUpperCase']['eEfFgG'.indexOf(type) % 2];
+			value = prefix + Math.abs(number)[method](precision);
+			return justify(value, prefix, leftJustify, minWidth, zeroPad)[textTransform]();
+		default:
+			return substring;
+		}
+	};
+	return format.replace(regex, doFormat);
+}
+/* --- 부동소수점 계산 함수  ----------------------------------------------------------------------*/
+function float_math(val){
+	var math_flag = new Array();
+	var make_val='';
+	for(var i=0; i<val.length; i++){
+		var temp_str=val.charAt(i);
+		if(temp_str.search(/[\-||\+||\*||\/]/g)!=-1){
+			math_flag.push(temp_str);
+			make_val=make_val.concat('^');
+		}
+		else
+			make_val=make_val.concat(temp_str);
+	}
+	var temp_arr=make_val.split('^');
+	for(var i=0;i<math_flag.length;i++){
+		var input_val=new Array();
+		if(!result)
+			var result=temp_arr[i];
+		input_val.push(result.toString());
+		input_val.push(temp_arr[i+1].toString());
+		result=float_math_query(input_val, math_flag[i]);
+	}
+	return parseFloat(result);
+}
+function float_math_query(val_arr, math_flag){
+	var val_arr_length=val_arr.length;
+	var point_length = new Array();
+	var point_max_length=-1;
+	for(var j=0; j<val_arr_length;j++){
+		var val=val_arr[j];
+		var point_temp=-1;
+		var point=false;
+		for(var i=0; i<val.length; i++){
+			var temp=val.charAt(i);
+			if(temp.search(/[\\.]/g)!=-1)
+				point=true;
+			if(point==true)
+				point_temp++;
+		}
+		if(point_max_length < point_temp)
+			point_max_length=point_temp;
+		val_arr[j]=val_arr[j].replace(/[\\.]/g,'');
+		if(val.length>1) val_arr[j]=val_arr[j].replace(/^[0]/g,'');
+		point_length.push(point_temp);
+	}
+	var in_zero='';
+	for(var i=0;i<point_max_length;i++)
+		in_zero=in_zero.concat('0');
+	var return_zero=in_zero;
+	var return_math;
+	for(var i=0;i<val_arr_length;i++){
+		var temp_zero;
+		if(point_length[i]!=-1)
+			temp_zero=in_zero.substring(point_length[i]);
+		else
+			temp_zero=in_zero;
+		if(i==0)
+			return_math=parseInt(val_arr[i].concat(temp_zero));
+		else{
+			if(math_flag=='+')
+				return_math=return_math+parseInt(val_arr[i].concat(temp_zero));
+			else if(math_flag=='-')
+				return_math=return_math-parseInt(val_arr[i].concat(temp_zero));
+			else if(math_flag=='*'){
+				return_math=return_math*parseInt(val_arr[i].concat(temp_zero));
+				return_zero=return_zero.concat(in_zero);
+			}
+			else if(math_flag=='/'){
+				return_math=return_math/parseInt(val_arr[i].concat(temp_zero));
+				var flag='';
+			}
+		}
+	}
+	if(!flag)
+		return_math=return_math/parseInt('1'+return_zero);
+	return parseFloat(return_math);
+}
+function _nl2br(string){ //php nl2br 함수
+    string = string.replace(/\n/g,'\n<br>');
+    return string;
+}
+function _htmlspecialchars(string,quoteStyle){
+    quoteStyle = IsBlank(quoteStyle)?'ENT_COMPAT':quoteStyle;
+    string = string.replace(/&/g,'&amp;');
+    if(quoteStyle == 'ENT_COMPAT' || quoteStyle == 'ENT_QUOTES'){
+		string = string.replace(/"/g,'&quot;');
+		if(quoteStyle == 'ENT_QUOTES')
+			string = string.replace(/\'/g,'&#039;');
+	}
+    string = string.replace(/</g,'&lt;');
+    string = string.replace(/>/g,'&gt;');
+    return string;
+}
+function _htmlspecialchars_decode(string,quoteStyle){
+    quoteStyle = IsBlank(quoteStyle)?'ENT_COMPAT':quoteStyle;
+	string = string.replace(/&lt;/g,'<');
+	string = string.replace(/&gt;/g,'>');
+    if(quoteStyle == 'ENT_COMPAT' || quoteStyle == 'ENT_QUOTES'){
+		string = string.replace(/&quot;/g,'"');
+		if(quoteStyle == 'ENT_QUOTES')
+			string = string.replace(/&#039;|&#39;/g,'\'');
+	}
+	string = string.replace(/&amp;/g,'&', string);
+	return string;
+};
+
+$(document).ready(function(){
+        var jbOffset = $( '.lnb' ).offset();
+        if(jbOffset !== undefined) {
+            $( window ).scroll( function() {
+                if ( $( document ).scrollTop() > jbOffset.top ) {
+                    $( '.lnb' ).addClass( 'lnbFixed' );
+                }
+                else {
+                    $( '.lnb' ).removeClass( 'lnbFixed' );
+                }
+            });
+        }
+});
+
+// 하단 버튼 대기시간에 따른 효과
+var state = true;
+var reActionFlag = false;
+$(window).on('scroll',function(){
+	if ($(window).is(':animated')) return false;
+	if(state) {
+		if(reActionFlag) return;
+		        reActionFlag = true;
+		$('.footer-nav-area-t').fadeIn('500');
+		//$('#footer-nav-area-room').css('display','block');
+		if ($(".txt-ellipsis.type2").text().trim() == 'IRGO')
+		{
+			return false;
+		} else if ($(".txt-ellipsis.type2").text().trim() == 'IR큐더스')
+		{
+			return false;
+		}
+		$('#ir-schedule .footer-nav-area-r, #ir-data .footer-nav-area-r, #ipo .footer-nav-area-r, #report .footer-nav-area-r, #valueChain .footer-nav-area-r, #valueChainVIC .footer-nav-area-r, #reir-schedule .footer-nav-area-r, #meir-data .footer-nav-area-r, #recommendview .footer-nav-area-r').css('display','block');
+		state = false;
+	} else{
+		setTimeout(function (){
+			reActionFlag = false;
+			$('.footer-nav-area-t').fadeOut('500');
+			//$('#ir-schedule #footer-nav-area-room').css('display','none !important');
+			//$('#ir-schedule .footer-nav-area-r, #ir-data .footer-nav-area-r, #ipo .footer-nav-area-r, #report .footer-nav-area-r, #valueChain .footer-nav-area-r, #valueChainVIC .footer-nav-area-r').css('display','none');
+		}, 2500);
+		state = true;
+	}
+});
+
+function SHA256(s){
+      
+        var chrsz   = 8;
+        var hexcase = 0;
+      
+        function safe_add (x, y) {
+            var lsw = (x & 0xFFFF) + (y & 0xFFFF);
+            var msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+            return (msw << 16) | (lsw & 0xFFFF);
+        }
+      
+        function S (X, n) { return ( X >>> n ) | (X << (32 - n)); }
+        function R (X, n) { return ( X >>> n ); }
+        function Ch(x, y, z) { return ((x & y) ^ ((~x) & z)); }
+        function Maj(x, y, z) { return ((x & y) ^ (x & z) ^ (y & z)); }
+        function Sigma0256(x) { return (S(x, 2) ^ S(x, 13) ^ S(x, 22)); }
+        function Sigma1256(x) { return (S(x, 6) ^ S(x, 11) ^ S(x, 25)); }
+        function Gamma0256(x) { return (S(x, 7) ^ S(x, 18) ^ R(x, 3)); }
+        function Gamma1256(x) { return (S(x, 17) ^ S(x, 19) ^ R(x, 10)); }
+      
+        function core_sha256 (m, l) {
+             
+            var K = new Array(0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1,
+                0x923F82A4, 0xAB1C5ED5, 0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3,
+                0x72BE5D74, 0x80DEB1FE, 0x9BDC06A7, 0xC19BF174, 0xE49B69C1, 0xEFBE4786,
+                0xFC19DC6, 0x240CA1CC, 0x2DE92C6F, 0x4A7484AA, 0x5CB0A9DC, 0x76F988DA,
+                0x983E5152, 0xA831C66D, 0xB00327C8, 0xBF597FC7, 0xC6E00BF3, 0xD5A79147,
+                0x6CA6351, 0x14292967, 0x27B70A85, 0x2E1B2138, 0x4D2C6DFC, 0x53380D13,
+                0x650A7354, 0x766A0ABB, 0x81C2C92E, 0x92722C85, 0xA2BFE8A1, 0xA81A664B,
+                0xC24B8B70, 0xC76C51A3, 0xD192E819, 0xD6990624, 0xF40E3585, 0x106AA070,
+                0x19A4C116, 0x1E376C08, 0x2748774C, 0x34B0BCB5, 0x391C0CB3, 0x4ED8AA4A,
+                0x5B9CCA4F, 0x682E6FF3, 0x748F82EE, 0x78A5636F, 0x84C87814, 0x8CC70208,
+                0x90BEFFFA, 0xA4506CEB, 0xBEF9A3F7, 0xC67178F2);
+ 
+            var HASH = new Array(0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A, 0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19);
+ 
+            var W = new Array(64);
+            var a, b, c, d, e, f, g, h, i, j;
+            var T1, T2;
+      
+            m[l >> 5] |= 0x80 << (24 - l % 32);
+            m[((l + 64 >> 9) << 4) + 15] = l;
+      
+            for ( var i = 0; i<m.length; i+=16 ) {
+                a = HASH[0];
+                b = HASH[1];
+                c = HASH[2];
+                d = HASH[3];
+                e = HASH[4];
+                f = HASH[5];
+                g = HASH[6];
+                h = HASH[7];
+      
+                for ( var j = 0; j<64; j++) {
+                    if (j < 16) W[j] = m[j + i];
+                    else W[j] = safe_add(safe_add(safe_add(Gamma1256(W[j - 2]), W[j - 7]), Gamma0256(W[j - 15])), W[j - 16]);
+      
+                    T1 = safe_add(safe_add(safe_add(safe_add(h, Sigma1256(e)), Ch(e, f, g)), K[j]), W[j]);
+                    T2 = safe_add(Sigma0256(a), Maj(a, b, c));
+      
+                    h = g;
+                    g = f;
+                    f = e;
+                    e = safe_add(d, T1);
+                    d = c;
+                    c = b;
+                    b = a;
+                    a = safe_add(T1, T2);
+                }
+      
+                HASH[0] = safe_add(a, HASH[0]);
+                HASH[1] = safe_add(b, HASH[1]);
+                HASH[2] = safe_add(c, HASH[2]);
+                HASH[3] = safe_add(d, HASH[3]);
+                HASH[4] = safe_add(e, HASH[4]);
+                HASH[5] = safe_add(f, HASH[5]);
+                HASH[6] = safe_add(g, HASH[6]);
+                HASH[7] = safe_add(h, HASH[7]);
+            }
+            return HASH;
+        }
+      
+        function str2binb (str) {
+            var bin = Array();
+            var mask = (1 << chrsz) - 1;
+            for(var i = 0; i < str.length * chrsz; i += chrsz) {
+                bin[i>>5] |= (str.charCodeAt(i / chrsz) & mask) << (24 - i%32);
+            }
+            return bin;
+        }
+      
+        function Utf8Encode(string) {
+            string = string.replace(/\r\n/g,"\n");
+            var utftext = "";
+      
+            for (var n = 0; n < string.length; n++) {
+      
+                var c = string.charCodeAt(n);
+      
+                if (c < 128) {
+                    utftext += String.fromCharCode(c);
+                }
+                else if((c > 127) && (c < 2048)) {
+                    utftext += String.fromCharCode((c >> 6) | 192);
+                    utftext += String.fromCharCode((c & 63) | 128);
+                }
+                else {
+                    utftext += String.fromCharCode((c >> 12) | 224);
+                    utftext += String.fromCharCode(((c >> 6) & 63) | 128);
+                    utftext += String.fromCharCode((c & 63) | 128);
+                }
+      
+            }
+      
+            return utftext;
+        }
+      
+        function binb2hex (binarray) {
+            var hex_tab = hexcase ? "0123456789ABCDEF" : "0123456789abcdef";
+            var str = "";
+            for(var i = 0; i < binarray.length * 4; i++) {
+                str += hex_tab.charAt((binarray[i>>2] >> ((3 - i%4)*8+4)) & 0xF) +
+                hex_tab.charAt((binarray[i>>2] >> ((3 - i%4)*8  )) & 0xF);
+            }
+            return str;
+        }
+      
+        s = Utf8Encode(s);
+        return binb2hex(core_sha256(str2binb(s), s.length * chrsz));
+      
+    }
+
+	// connect action - click
+	function submitSurvey(is_reload) {
+		var rad1 = null;
+            $.ajax({
+                url: '/json/ir_room.html',
+                type: 'POST',
+                dataType: 'JSON',
+                async: false,
+                data: 'action=postSurvey&rad1=' + rad1 + '&comp_seq=' + COMP_SEQ + "&date="+ new Date(),
+                success: function (responce) {
+						$(this).toastMessage(responce.message);
+						location.href = window.location.protocol + "//" + window.location.host + window.location.pathname;
+                }
+                ,
+                error: function (responce) {
+                    $(this).toastMessage(responce);
+                }
+
+            });
+    }
+	function disSubmitSurvey() {
+		$.ajax({
+			url: '/json/ir_room.html',
+			type: 'POST',
+			dataType: 'json',
+			async: false,
+			data: 'action=disConnect&comp_seq=' + COMP_SEQ,
+			success: function (responce) {
+				/*
+				changeStatus('discon');
+				IS_CONNECT_USER = 0;
+				*/
+			},
+			error: function (responce) {
+				$(this).toastMessage(responce.message);
+			}
+		});
+	}
+	function transchange(_this){
+		const ca = $(_this).prev().parent();
+		ca.css("transition","border-bottom 1s");
+		ca.css("border-bottom","1px solid black");
+	}
+	function transXchange(_this){
+		const ca = $(_this).prev().parent();
+		ca.css("transition","border-bottom 1s");
+		ca.css("border-bottom","1px solid #b1adad");
+	}
+	function freeOper(){
+		const company_name = $("input[name=company_name]").val();
+		const my_name = $("input[name=my_name]").val();
+		const tel = $("input[name=my_tel]").val();
+		const email = $("input[name=my_email]").val();
+		const comp_code = $("input[name=comp_code]").val();
+		const company_number = $("input[name=company_number]").val();
+		const r_comp_num = $("input[name=comp_reg_num]").val();
+		// var regTel = /^01([0|1|6|7|8|9]?)-([0-9]{3,4})-([0-9]{4})$/;
+		var regTel = /^01([0|1|6|7|8|9]?)([0-9]{3,4})([0-9]{4})$/;
+		var regEmail = /^[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_\.]?[0-9a-zA-Z])*\.[a-zA-Z]{2,3}$/i;
+		if (r_comp_num != company_number.replace(/-/gi,""))
+		{
+			alert("정확한 사업자등록번호를 입력해 주세요.");
+			return false;
+		}else if (!regTel.exec(tel))
+		{
+			alert("정확한 핸드폰번호를 입력해 주세요.");
+			return false;
+		} else if (!regEmail.exec(email))
+		{
+			alert("정확한 이메일을 입력해 주세요.");
+			return false;
+		}
+		$.ajax({
+			url : '/json/v3_ir_room.html',
+			data : {
+				'md':'set_freeTier',
+				'company_name':company_name,
+				'my_name':my_name,
+				'my_tel':tel,
+				'my_email':email,
+				'company_number':company_number,
+				'comp_code':comp_code
+			},
+			dataType : 'JSON',
+			type: 'POST',
+			async: false,
+			success : function(res) {
+				if (res.result == true) {
+					alert('성공적으로 접수되었습니다.');
+					$.ajax({
+						url : "https://m.irgo.co.kr/api/addIRpeo.html",
+						data: "message=#IR담당자신청 : "+company_name+"&date="+new Date(),
+						type: "POST",
+						async: false,
+						success: function(){location.reload(true);}
+					});
+				}	else {
+					alert('정상적으로 접수되지 않았습니다. 잠시 후 다시 시도해주세요.');
+				}
+			}
+		});
+		$(".tabSH").css("display","block");
+		$('#unconnectedIr').css('display','none');
+	}
+
+	function ajaxClickEvent() {
+		if(IS_MEMBER != ""){
+			if(IS_CONNECT_USER == 1){
+				// disconnect
+				disSubmitSurvey();
+				changeStatus('discon');
+				IS_CONNECT_USER = 0;
+			}else{
+				$("#connectFinish").css("display","block");
+				$(".tabSH").css("display","none");
+				// submitSurvey('N');
+				// changeStatus('con');
+				// IS_CONNECT_USER = 1;
+			}
+		}
+	}
+
+	function S_scrollLock(){
+		$('#container').on('scroll touchmove mousewheel', function(event) {
+		  event.preventDefault();
+		  event.stopPropagation();
+		  return false;
+		});
+	}
+
+	function S_UnLockScroll(){
+		$('#container').off('scroll touchmove mousewheel');
+	}
+
+$(function(){
+  var failMessage = function(){
+      return alert("복사하기 기능은 사용하실 수 없습니다."), false;
+  },
+  preventEvent = {
+   "keydown" : function(e) {
+     var keycode = function(e){ 
+             return ('which' in e ? e.which : e.keyCode) 
+         }(e),
+         ctrl_cv = (e.ctrlKey && keycode == 67)
+         if (ctrl_cv){
+             return failMessage();
+         }
+   }
+   ,"mousedown" : function(e) {
+      var rightClick = (e.button == 2);
+        if(rightClick){
+           return false;
+        }
+   }
+   ,"contextmenu" : function(e) {
+           return failMessage();
+   }
+ };
+$(document).bind(preventEvent);
+}());
