@@ -25,8 +25,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q numpy
+      - id: d
+        run: echo "day=$(TZ=Asia/Seoul date +%Y%m%d)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4   # 같은 날 다시 돌릴 땐 수집(약 45분)을 건너뜀
+        with:
+          path: /tmp/picks_long.json
+          key: picks-long-${{ steps.d.outputs.day }}
       - name: 3년 일봉·수급 수집 (시총 500억 이상)
-        run: python scripts/picks/fetch.py --out /tmp/picks_long.json --days 1300 --flow-days 760 --min-mcap 500
+        run: |
+          [ -s /tmp/picks_long.json ] && echo "오늘 수집본 재사용" || python scripts/picks/fetch.py --out /tmp/picks_long.json --days 1300 --flow-days 760 --min-mcap 500
       - name: 백테스트
         run: python scripts/picks/backtest.py --raw /tmp/picks_long.json
       - name: 반영

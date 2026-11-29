@@ -22,7 +22,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 from formulas import FORMULAS, run_all  # noqa: E402
 from factors import to_arrays, at, fin_asof, trend_factors, flow_factors, earn_factors  # noqa: E402
-from build import score_all, gate, DEFAULT_W  # noqa: E402
+from build import score_all, gate, total_score, DEFAULT_W  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "picks" / "data" / "backtest.json"
@@ -90,6 +90,9 @@ def main():
         if len(R) < MIN_N:
             continue
         score_all(R, {}, DEFAULT_W)
+        cov_ = {k: sum(1 for r in R if r["sc"][k] is not None) / len(R) for k in AXES}
+        for r in R:
+            r["_cov"] = cov_
         for h in H:
             v = [r["fw"][h] for r in R if h in r["fw"]]
             mk = float(np.mean(v)) if len(v) >= MIN_N else None
@@ -158,12 +161,7 @@ def main():
 
     # 가중치 격자 탐색(합 1, 0.1 단위)
     def total_with(r, W):
-        sc = r["sc"]
-        parts = [(sc[k], W[k]) for k in AXES if sc[k] is not None and W[k] > 0]
-        if not parts or sum(w for _, w in parts) == 0:
-            return None
-        miss = sum(1 for k in AXES if sc[k] is None and W[k] > 0)
-        return sum(x * w for x, w in parts) / sum(w for _, w in parts) - 8 * miss
+        return total_score(r["sc"], W, r["_cov"])
 
     def topk_ex(rs, W, k=20, gated=False, h=20):
         per = []
@@ -234,7 +232,8 @@ def main():
         "n_stocks": len(SS), "weights": chosen, "weights_train_best": best_train, "weights_default": DEFAULT_W,
         "formulas": res_f, "any": any_hit, "multi": multi, "ic": ic, "strategies": comps, "curve": curve,
         "grid_top": [{"ex20_train": round(m * 100, 2), "w": W} for m, W in grid[:8]],
-        "fin_coverage": round(100 * np.mean([bool(r["ef"]) for _, R in rows for r in R]), 0) if rows else None,
+        "fin_coverage": round(100 * np.mean([r["sc"]["earn"] is not None for _, R in rows for r in R]), 0) if rows else None,
+        "earn_from": next((d for d, R in rows if R and R[0]["_cov"]["earn"] >= 0.5), None),
         "notes": ["매수 = 신호 다음 날 종가, 초과수익 = 같은 날 조건을 맞춘 전체 종목 평균 대비",
                   "지금 상장된 종목만 대상이라 상장폐지 종목이 빠져 있음(생존 편향: 모든 전략에 비슷하게 유리하게 작용 → 전략 간 비교가 의미)",
                   "실적은 공시 시점 이후만 사용. 과거 컨센서스·우리 적정가는 기록이 없어 백테스트 밸류 축은 PER·ROE/PBR만 사용",

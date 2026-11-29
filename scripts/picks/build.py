@@ -143,6 +143,7 @@ def score_all(R, cov, W):
     p_e_eps = pct_rank([clip(r["ef"].get("eps_q_yoy"), -100, 300) for r in R])
     p_e_fwd = pct_rank([clip(r["ef"].get("eps_fwd_growth"), -100, 300) for r in R])
     p_e_rev = pct_rank([r.get("rev20") for r in R])
+    p_e_y = pct_rank([clip(r["ef"].get("op_y_yoy", r["ef"].get("eps_y_yoy")), -100, 300) for r in R])
     p_f20 = pct_rank(g("flow20_pct", "ff"))
     p_f60 = pct_rank(g("flow60_pct", "ff"))
     p_both = pct_rank(g("both_days20", "ff"))
@@ -154,12 +155,13 @@ def score_all(R, cov, W):
         pairs = [(x, (wts[i] if wts else 1)) for i, x in enumerate(xs) if x is not None]
         return sum(x * w for x, w in pairs) / sum(w for _, w in pairs) if pairs else None
 
+    # 그날 절반 이상 종목에 값이 있는 축만 '빠짐 감점' 대상(과거 시점에 자료 자체가 없는 축은 감점하지 않음)
     for i, r in enumerate(R):
         al = r["tf"].get("align")
         hits = min(len(r["hits"]), 3) / 3 * 100
         r["sc"] = {
             "trend": mean(p_hi[i], p_r120[i], al / 3 * 100 if al is not None else None, hits, wts=[0.35, 0.25, 0.2, 0.2]),
-            "earn": mean(p_e_op[i], p_e_eps[i], p_e_fwd[i], p_e_rev[i], wts=[0.3, 0.2, 0.3, 0.2]),
+            "earn": mean(p_e_op[i], p_e_eps[i], p_e_fwd[i], p_e_rev[i], p_e_y[i], wts=[0.25, 0.15, 0.25, 0.15, 0.2]),
             "flow": mean(p_f20[i], p_f60[i], p_both[i], wts=[0.5, 0.3, 0.2]),
             "value": mean(p_ey[i], p_rp[i], p_cov[i], wts=[0.4, 0.3, 0.6 if p_cov[i] is not None else 0]),
         }
@@ -170,18 +172,32 @@ def score_all(R, cov, W):
         d60 = r["tf"].get("disp60")
         if d60 and d60 > 150 and sc["trend"] is not None:
             sc["trend"] -= min(30, (d60 - 150) / 2)
-        tot = mean(*(sc[k] for k in W), wts=[W[k] for k in W])
-        miss = sum(1 for k in W if sc[k] is None)
-        r["sc"]["total"] = None if tot is None else round(tot - 8 * miss, 1)   # 빠진 축이 있으면 감점
+    cover = {k: sum(1 for r in R if r["sc"][k] is not None) / max(len(R), 1) for k in W}
+    for r in R:
+        sc = r["sc"]
+        sc["total"] = total_score(sc, W, cover)
         for k in list(sc):
             if sc[k] is not None:
                 sc[k] = round(sc[k], 1)
 
 
+def total_score(sc, W, cover):
+    """가중 평균. 그날 대부분 종목에 있는 축(커버 50%↑)이 이 종목에 없으면 축당 8점 감점."""
+    parts = [(sc[k], W[k]) for k in W if sc.get(k) is not None and W[k] > 0]
+    if not parts or sum(w for _, w in parts) == 0:
+        return None
+    miss = sum(1 for k in W if sc.get(k) is None and W[k] > 0 and cover.get(k, 0) >= 0.5)
+    return round(sum(x * w for x, w in parts) / sum(w for _, w in parts) - 8 * miss, 1)
+
+
 def gate(r):
     """최종 추천 조건: 트렌드에 맞고(정배열 2단계 이상) · 실적 개선 · 수급 유입 · 흑자."""
     tf, ff, ef = r["tf"], r["ff"], r["ef"]
-    improving = any((ef.get(k) or -1) > 0 for k in ("op_q_yoy", "eps_q_yoy")) or (ef.get("eps_fwd_growth") or 0) > 10
+    q = [ef.get(k) for k in ("op_q_yoy", "eps_q_yoy") if ef.get(k) is not None]
+    if q:   # 분기 실적이 있으면 분기 기준, 없으면(과거 시점) 연간 기준
+        improving = any(x > 0 for x in q) or (ef.get("eps_fwd_growth") or 0) > 10
+    else:
+        improving = (ef.get("op_y_yoy") or ef.get("eps_y_yoy") or -1) > 0 or (ef.get("eps_fwd_growth") or 0) > 10
     return ((tf.get("align") or 0) >= 2 and improving and (ff.get("flow20_pct") or 0) > 0
             and (ef.get("eps_ttm") or 0) > 0 and (tf.get("disp60") or 999) <= 150 and (ff.get("amt20") or 0) >= 3000)
 

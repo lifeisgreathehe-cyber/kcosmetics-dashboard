@@ -125,6 +125,9 @@ def earn_factors(F, price):
         out["op_q_yoy"] = growth(op[-1], op[-5])
     if len(op) >= 2 and op[-1] is not None and op[-2] is not None:
         out["op_q_qoq"] = growth(op[-1], op[-2])
+    oy = F.get("op_y") or []
+    if len(oy) >= 2 and oy[-1] is not None and oy[-2] is not None:
+        out["op_y_yoy"] = growth(oy[-1], oy[-2])   # 최근 결산 연도 영업이익 전년비
     # 최근 4분기 EPS 합(TTM)
     e = [x for x in (F.get("eps_q") or [])[-4:] if x is not None]
     ttm = sum(e) if len(e) == 4 else (F.get("eps_y") or [None])[-1]
