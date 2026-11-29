@@ -4,30 +4,19 @@ K = os.environ.get("DART_API_KEY", "")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
       "Accept-Language": "ko-KR,ko;q=0.9"}
 T = [
- ("opendart_list", f"https://opendart.fss.or.kr/api/list.json?crtfc_key={K}&bgn_de=20261120&end_de=20261129&pblntf_ty=I&page_count=100", None),
- ("dart_main", "https://dart.fss.or.kr/dsab007/main.do", None),
- ("dart_today", "https://dart.fss.or.kr/dsac001/mainAll.do", None),
- ("dart_search", "https://dart.fss.or.kr/dsab007/detailSearch.ax", "currentPage=1&maxResults=100&maxLinks=10&sort=date&series=desc&reportName=%EA%B8%B0%EC%97%85%EC%84%A4%EB%AA%85%ED%9A%8C&startDate=20261101&endDate=20261129"),
- ("dart_viewer", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008900338", None),
- ("kind_main", "https://kind.krx.co.kr/main.do", None),
- ("kind_irsched", "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain", None),
- ("kind_today", "https://kind.krx.co.kr/disclosure/todaydisclosure.do?method=searchTodayDisclosureMain", None),
- ("irgo_home", "https://m.irgo.co.kr/%ED%99%88", None),
- ("irgo_www", "https://www.irgo.co.kr/", None),
- ("kirs_home", "https://www.kirs.or.kr/", None),
- ("kirs_news", "https://www.kirs.or.kr/public/news.html", None),
- ("tg_kirs", "https://t.me/s/kirsofficial", None),
- ("tg_darthacking", "https://t.me/s/darthacking", None),
- ("tg_darthacking_q", "https://t.me/s/darthacking?q=%EA%B8%B0%EC%97%85%EC%84%A4%EB%AA%85%ED%9A%8C", None),
- ("tg_finter", "https://t.me/s/finter_gpt", None),
- ("naver_disc_api", "https://m.stock.naver.com/api/stock/002350/disclosure?page=1&pageSize=20", None),
- ("naver_notice", "https://finance.naver.com/item/news_notice.naver?code=002350&page=1", None),
- ("krx_www", "https://www.krx.co.kr/main/main.jsp", None),
- ("krx_open", "https://open.krx.co.kr/", None),
- ("k38", "https://www.38.co.kr/", None),
- ("bullstory", "https://bullstory.io/earnings/432470", None),
- ("knx", "https://www.knx.co.kr/", None),
- ("kosdaqca", "https://www.kosdaqca.or.kr/", None),
+ ("kind_cal", "https://kind.krx.co.kr/corpgeneral/irschedule.do", "method=searchIRScheduleCalendar&selYear=2026&selMonth=12&gubun=iRScheduleCalendar"),
+ ("kind_list", "https://kind.krx.co.kr/corpgeneral/irschedule.do", "method=searchIRScheduleSub&forward=irschedule_sub&gubun=iRSchedule&currentPageSize=100&pageIndex=1&searchFromDate=2026-11-01&searchToDate=2026-12-31&orderMode=1&orderStat=A"),
+ ("kind_listmain", "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain&gubun=iRSchedule", None),
+ ("kind_popup", "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=1", None),
+ ("irgo_sched", "https://m.irgo.co.kr/IR%EC%9D%BC%EC%A0%95", None),
+ ("dart_doc", f"https://opendart.fss.or.kr/api/document.xml?crtfc_key={K}&rcept_no=20261126800161", None),
+ ("dart_viewer2", "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800161", None),
+ ("k38http", "http://www.38.co.kr/html/fund/index.htm?o=k", None),
+ ("kirs_http", "http://www.kirs.or.kr/", None),
+ ("tg_kirs_before", "https://t.me/s/kirsofficial?before=400", None),
+ ("tg_finter_q", "https://t.me/s/finter_gpt?q=%EA%B8%B0%EC%97%85%EC%84%A4%EB%AA%85%ED%9A%8C", None),
+ ("krx_ir", "https://www.krx.co.kr/contents/MKD/99/MKD99000001.jsp", None),
+ ("naver_api_disc_detail", "https://m.stock.naver.com/api/stock/161890/disclosure?page=1&pageSize=50", None),
 ]
 os.makedirs("raw/ir_probe", exist_ok=True)
 summ = []
@@ -43,8 +32,8 @@ for name, url, post in T:
     try: s = b.decode("utf-8")
     except UnicodeDecodeError: s = b.decode("euc-kr", "replace")
     s = s.replace(K, "KEY") if K else s
-    open(f"raw/ir_probe/{name}.txt", "w", encoding="utf-8").write(s[:400000])
+    open(f"raw/ir_probe/{name}." + ("zip" if b[:2]==b"PK" else "txt"), "wb" if b[:2]==b"PK" else "w", **({} if b[:2]==b"PK" else {"encoding":"utf-8"})).write(b if b[:2]==b"PK" else s[:400000])
     summ.append({"name": name, "status": st, "len": len(b), "sec": round(time.time()-t0, 1),
                  "has_ir": s.count("기업설명회"), "head": s[:200]})
     print(name, st, len(b), s.count("기업설명회"))
-json.dump(summ, open("raw/ir_probe/_summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(summ, open("raw/ir_probe/_summary2.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
