@@ -1,5 +1,6 @@
 // 모든 대시보드 공용: 회사 상세 화면 보강
-// 1) 분기·연간 실적(표·차트)을 회사 상세 맨 위(회사 이름 바로 아래)로 옮긴다.
+// 1) 회사 이름 바로 아래에 내재가치 리포트(적정가·투자 대가 체크리스트·리포트식 점검, 2026-11-29 채진 요청)를 두고,
+//    그 아래로 분기·연간 실적(표·차트)을 옮긴다.
 // 2) 원재료·운임 후보 지표(shared/cost_drivers.json) 중 회사 이익률과 시차 상관이 높은 1~3개만 골라 회사 상세 맨 아래에 세로로 긴 차트로 보여준다.
 // 사용: <script src="../shared/codetail.js"></script> (화장품 루트는 shared/codetail.js)
 (function(){
@@ -19,6 +20,8 @@
     const order=['t-quarter','c-q1','c-q2','t-annual','c-a1','c-a2'].map(card).filter(Boolean);
     if(!order.length) return;
     let after=head;
+    const cv=document.getElementById('co-value');
+    if(cv){head.after(cv);after=cv}
     order.forEach(c=>{after.after(c);after=c});
     const box=document.createElement('div');box.className='card full';box.id='co-cost';box.hidden=true;
     det.appendChild(box);

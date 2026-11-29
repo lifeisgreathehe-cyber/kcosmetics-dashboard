@@ -21,6 +21,8 @@
 """
 import json, os, statistics as st
 
+NC_YIELD = 0.02  # build_valuation.NC_YIELD와 같은 값(순현금 이자분을 정상 이익에서 뺀다)
+
 
 def _yend_price(series, y):
     if not series:
@@ -151,62 +153,93 @@ def _one(code, rec, co, series, recs, grp_per):
     per_src = "과거 연말 PER" if tm else "동종 그룹 현재 PER 중앙값"
     if not tm:
         tm = grp_per.get(rec.get("group")) or 10
-    pb = max(5, min(25, round(tm * 0.85 * 2) / 2))
-    per = {"bear": max(4, round(pb * 0.7 * 2) / 2), "base": pb, "bull": min(30, round(pb * 1.2 * 2) / 2)}
-    # ---------- 5년 기대수익률 ----------
+    # ---------- 5년 기대수익률 (적정가 모델과 하나로 통일, 2026-11-29) ----------
+    # 예전 방식(리포트 그대로): 5년 뒤 이익 × (과거 PER × 85%) + 5년 배당. 적정가(DCF)와 가정이 세 군데서 달라
+    # 같은 회사인데 '괴리율'과 '기대수익률'이 서로 다른 말을 했다. 두 쪽을 비교해 더 합리적인 쪽만 골랐다.
+    #  ① 5년간 현금: 배당만(리포트) → 주주 몫 현금 전부(이익 × 현금전환율 c, 적정가 모델과 같음).
+    #     배당하지 않고 남긴 현금도 빚을 갚거나 쌓여 주주 것이 된다. 배당만 세면 배당성향 낮은 회사가 이유 없이 불리하다.
+    #  ② 5년 뒤 팔 가격: 과거 PER × 85%(리포트) → 5년 뒤 시점의 적정가(같은 이익 경로·할인율·전환율로 계산).
+    #     과거 PER은 '그해 보고 이익' 기준이라 이익이 일시적으로 꺼진 해에 PER이 튀는데(CJ제일제당 2024년 26.6배),
+    #     그 배수를 정상 이익에 곱하면 기준이 섞인다. 85%라는 할인도 근거가 없다.
+    #     단, 시장 현실은 리포트 쪽이 옳다 → 적정가가 가정하는 PER이 과거 시장 PER(절사평균)보다 높으면 과거 평균으로 낮춘다.
+    #     '시장이 예전에 준 적 없는 배수로 팔 수 있다'고 기대하지 않는다.
+    #  ③ 비관: 적정가 모델의 비관(성장 0%)에는 불황이 없다 → 리포트 쪽 생각(비관엔 불황)을 살려,
+    #     5년 안에 불황 경로가 없으면 '팔 때 막 불황이 시작돼 3년 간다'(막스 점검과 같은 불황 이익)로 5년 뒤 가치를 깎는다.
+    # 이 셋을 빼면 기대수익률 = (1 + 할인율) × (적정가 ÷ 주가)^(1/5) − 1 이 정확히 성립해서, 괴리율과 같은 말을 한다.
     E1 = d.get("E1")
     S = d.get("scenarios") or {}
-    if E1 and E1 > 0 and mcap and price and S:
+    if E1 and E1 > 0 and mcap and price and S and shares:
+        r = d.get("r") or 10
+        rr, c = r / 100, d.get("c") or 0.7
+        nc_add = d.get("net_cash_added") or 0
+        E_op = E1 - nc_add * NC_YIELD
         dps = ((rec.get("metrics") or {}).get("dps") or 0)
-        div0 = dps * shares / 1e6 if shares else 0  # 연 배당 총액(백만원)
+        div0 = dps * shares / 1e6
         ttm_ni = (rec.get("ttm") or {}).get("ni")
-        pay = min(1, div0 / ttm_ni) if ttm_ni and ttm_ni > 0 else (min(1, div0 / E1) if E1 else 0)
+        pay = min(1, div0 / ttm_ni) if ttm_ni and ttm_ni > 0 else min(1, div0 / E1)
+        pipe = bool(rec.get("rnpv"))  # 신약 파이프라인 가치(rNPV)가 적정가에 들어 있으면 이익 × PER로 나타낼 수 없어요
+        cap_per = tm if per_src == "과거 연말 PER" and not pipe else None  # 동종 그룹 PER은 상한으로 쓰기엔 근거가 약해요
+        stress = mk.get("stress") or {}
+        E_tr = stress.get("E")
         sc = {}
-        stress_E = (mk.get("stress") or {}).get("E")
         for k in ("bear", "base", "bull"):
-            g = (S.get(k) or {}).get("g", 0) / 100
-            ET = E1 * (1 + g) ** 4  # E1 = 1년 뒤 이익 → 5년 뒤
-            how = ""
-            pk = per[k]
+            s = S.get(k) or {}
+            g = (s.get("g") or 0) / 100
+            V0 = s.get("value") or 0
             path = ((d.get("cycle") or {}).get("ni_paths") or {}).get(k) or []
+            cf, exc = [], 0.0
+            for t in range(1, 6):
+                ex = (path[t - 1] - E1) if t <= len(path) else 0
+                exc += ex * c
+                cf.append((E_op * (1 + g) ** (t - 1) + ex) * c)
+            fv = sum(x * (1 + rr) ** (5 - t) for t, x in enumerate(cf, 1))  # 받은 현금은 할인율로 다시 굴린다
+            ET = E1 * (1 + g) ** 4                                         # 5년 뒤 정상 이익
+            V5 = max(V0 * (1 + rr) ** 5 - fv, 0)                            # 5년 뒤 시점의 적정가(같은 모델)
+            per_fv = (V5 - nc_add) / ET if ET > 0 and not pipe else None
+            capped, how = False, ""
+            if cap_per and per_fv and per_fv > cap_per:
+                V5, capped = ET * cap_per + nc_add, True
             dip = any(x < E1 * 0.9 for x in path[:5])
-            # 비관 경로에 이미 불황 구간이 있으면(예: 2년 뒤 공급 과잉) 5년 뒤에 불황을 한 번 더 넣지 않는다(이중 차감 방지)
-            if k == "bear" and not dip and stress_E is not None and stress_E < ET:
-                ET = max(stress_E, 0)
-                # 이익을 이미 불황 수준으로 낮췄으니 PER까지 크게 깎으면 이중 차감 → 기본 PER의 85%만
-                pk = max(4, round(per["base"] * 0.85 * 2) / 2)
-                how = "불황 " + ((mk.get("stress") or {}).get("how") or "")
-            # 누적 배당: 지금 배당성향 유지, 이익이 정상 이익 쪽으로 움직인다고 보고 직선 보간
-            cum = sum(pay * (E1 + (ET - E1) * (t - 1) / 4) if E1 > 0 else div0 for t in range(1, 6))
-            cum = max(cum, div0 * 5 if k != "bear" else 0) if div0 else cum
-            # 우리 모델과 맞추기: 5년 안의 사이클 초과이익(호황 경로 − 정상 이익) × 현금 전환율은 5년 뒤 현금으로 쌓이고,
-            # 적정가 계산에 더한 순현금도 그대로 남는다고 본다(리포트에는 없는 보정 — 호황 정점 회사의 기대수익률 과소 방지)
-            exc = sum(x - E1 for x in path[:5]) * (d.get("c") or 0.7)
-            nc_add = d.get("net_cash_added") or 0
-            v = ET * pk + exc + nc_add
-            ret = ((max(v + cum, 1)) / mcap) ** 0.2 - 1 if v > 0 else -1
-            sc[k] = {"E_T": round(ET), "per": pk, "g": round(g * 100, 1), "excess": round(exc), "nc": round(nc_add),
-                     "stress": bool(k == "bear" and "불황" in how), "value": round(v), "div": round(cum),
-                     "value_ps": round(v * 1e6 / shares) if shares else None, "E1": E1,
-                     "div_ps": round(cum * 1e6 / shares) if shares else None,
-                     "ret": round(ret * 100, 1), "how": how}
+            st_cut = 0
+            if k == "bear" and not dip and E_tr is not None and E_tr < ET:
+                gap_y = (ET - max(E_tr, 0)) * c + max(-E_tr, 0)
+                st_cut = sum(gap_y / (1 + rr) ** t for t in range(1, 4))
+                V5 = max(V5 - st_cut, 0)
+                how = "불황 " + (stress.get("how") or "")
+            tot = V5 + fv
+            ret = (tot / mcap) ** 0.2 - 1 if tot > 0 else -1
+            ret_fv = (1 + rr) * (max(V0, 1) / mcap) ** 0.2 - 1                # 적정가 괴리율만으로 본 값(상한·불황 전)
+            # 참고: 예전 리포트식(과거 PER × 85%, 배당만) — 무엇이 달라졌는지 보여 주기용
+            pb_old = max(5, min(25, round(tm * 0.85 * 2) / 2))
+            pk_old = {"bear": max(4, round(pb_old * 0.7 * 2) / 2), "base": pb_old, "bull": min(30, round(pb_old * 1.2 * 2) / 2)}[k]
+            cum_old = sum(pay * (E1 + (ET - E1) * (t - 1) / 4) for t in range(1, 6))
+            if div0 and k != "bear":
+                cum_old = max(cum_old, div0 * 5)
+            v_old = ET * pk_old + exc + nc_add + cum_old
+            sc[k] = {"E_T": round(ET), "E1": E1, "g": round(g * 100, 1), "V0": round(V0), "up": s.get("upside"),
+                     "per": round((V5 - nc_add) / ET, 1) if ET > 0 and not pipe else None, "pipeline": pipe, "per_fv": round(per_fv, 1) if per_fv else None,
+                     "capped": capped, "stress": st_cut > 0, "stress_cut": round(st_cut), "how": how,
+                     "excess": round(exc), "nc": round(nc_add), "value": round(V5), "cash": round(sum(cf)), "cash_fv": round(fv),
+                     "div": round(cum_old), "value_ps": round(V5 * 1e6 / shares), "cash_ps": round(fv * 1e6 / shares),
+                     "div_ps": round(cum_old * 1e6 / shares),
+                     "ret": round(ret * 100, 1), "ret_fv": round(ret_fv * 100, 1),
+                     "ret_old": round(((v_old / mcap) ** 0.2 - 1) * 100, 1) if v_old > 0 else -100.0}
         w = mk.get("weights") or {"bear": 0.25, "base": 0.5, "bull": 0.25}
         wret = sum(w.get(k, 0) * sc[k]["ret"] for k in sc)
-        r = d.get("r") or 10
-        # 기본 기대수익률이 r이 되는 가격(나눠 사기 시작), 막스 안전마진 매수가(비중 확대), 낙관 가치(비중 축소)
-        base = sc["base"]
-        p_r = (base["value"] + base["div"]) / (1 + r / 100) ** 5 * 1e6 / shares if shares else None
-        L["er5"] = {"years": 5, "per": per, "per_hist": hp, "per_mean": round(tm, 1), "per_src": per_src,
-                    "payout": round(pay * 100, 1), "sc": sc, "weighted": round(wret, 1), "weights": w, "r": r}
-        # 비중 축소: 리포트처럼 '정상 이익 기준 PER이 낙관 종료 PER을 넘는 가격'(+ 적정가에 더한 순현금)
-        cut = ((E1 * per["bull"] + (d.get("net_cash_added") or 0)) * 1e6 / shares) if shares else None
-        if cut and p_r and cut < p_r:
+        base, bull = sc["base"], sc["bull"]
+        # 나눠 사기 시작 = 기본 시나리오로 할인율만큼 버는 가격(상한이 없으면 기준 적정가와 같다)
+        p_r = (base["value"] + base["cash_fv"]) / (1 + rr) ** 5 * 1e6 / shares
+        # 비중 축소 = 낙관 시나리오로도 할인율밖에 못 버는 가격
+        cut = (bull["value"] + bull["cash_fv"]) / (1 + rr) ** 5 * 1e6 / shares
+        if cut < p_r * 1.1:
             cut = p_r * 1.3
-        L["plan"] = {"start_ps": round(p_r) if p_r else None, "add_ps": mk.get("buy_ps"), "trim_ps": round(cut) if cut else None,
-                     "trim_per": per["bull"], "price": price,
+        L["er5"] = {"years": 5, "method": "unified-2026-11-29", "per_hist": hp, "per_mean": round(tm, 1), "per_src": per_src,
+                    "cap_per": round(cap_per, 1) if cap_per else None, "c": c, "payout": round(pay * 100, 1),
+                    "sc": sc, "weighted": round(wret, 1), "weights": w, "r": r}
+        L["plan"] = {"start_ps": round(p_r), "add_ps": mk.get("buy_ps"), "trim_ps": round(cut), "price": price,
                      "zone": ("매수 구간(안전마진 확보)" if mk.get("buy_ps") and price <= mk["buy_ps"] else
-                              "나눠 사기 구간" if p_r and price <= p_r else
-                              "비중 축소 구간" if cut and price >= cut else "보유·관찰 구간")}
+                              "나눠 사기 구간" if price <= p_r else
+                              "비중 축소 구간" if price >= cut else "보유·관찰 구간")}
     # ---------- 이익률 충격 사례 ----------
     Q = co.get("quarterly") or {}
     if len(Q) >= 6:
