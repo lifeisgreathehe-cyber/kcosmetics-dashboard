@@ -42,7 +42,7 @@ function buildModel(d, ov) {
   const qk = Object.keys(Q).sort();
   const cyq = qk.filter(k => k.startsWith(CY + 'Q'));
   const n = cyq.length;
-  const sumQ = (ks, f) => ks.reduce((s, k) => s + (isNum(Q[k][f]) ? Q[k][f] : 0), 0);
+  const sumQ = (ks, f) => ks.reduce((s, k) => s + (Q[k] && isNum(Q[k][f]) ? Q[k][f] : 0), 0);
   const prevSame = cyq.map(k => FY + k.slice(4));
   const prevRest = [1, 2, 3, 4].map(i => FY + 'Q' + i).filter(k => !prevSame.includes(k));
   const ytd = n ? { rev: sumQ(cyq, 'rev'), gp: sumQ(cyq, 'gp'), op: sumQ(cyq, 'op'), ni: sumQ(cyq, 'ni'), n, prev_rev: sumQ(prevSame, 'rev'), prev_op: sumQ(prevSame, 'op'), prev_ni: sumQ(prevSame, 'ni') } : null;
@@ -57,8 +57,9 @@ function buildModel(d, ov) {
     const fyOpmSame = ytd.prev_rev ? sumQ(prevSame, 'op') / ytd.prev_rev : null;
     const restPrevRev = sumQ(prevRest, 'rev');
     const fyOpmRest = restPrevRev ? sumQ(prevRest, 'op') / restPrevRev : null;
-    const season = (fyOpmSame > 0 && isNum(fyOpmRest)) ? clamp(fyOpmRest / fyOpmSame, 0.3, 1.5) : 1;
-    const restOp = restRev * opmY * season;
+    const season = (fyOpmSame > 0 && isNum(fyOpmRest)) ? clamp(fyOpmRest / fyOpmSame, 0.3, 1.2) : 1;
+    const qMax = Math.max(...cyq.map(k => Q[k].rev ? Q[k].op / Q[k].rev : -1));
+    const restOp = restRev * Math.min(opmY * season, qMax > 0 ? qMax : opmY * season);   // 남은 분기 이익률은 올해 최고 분기를 넘지 않게
     const conv = ytd.op > 0 ? clamp(ytd.ni / ytd.op, 0, 1.2) : 0.7;
     const gpmRest = hasGP && isNum(gpmY) ? gpmY - (opmY - opmY * season) * 0.5 : null;
     cy = { rev: ytd.rev + restRev, gp: hasGP ? ytd.gp + restRev * gpmRest : null, op: ytd.op + restOp, ni: ytd.ni + restOp * conv };
@@ -273,7 +274,7 @@ function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v
   return `<div class="chart">${s}<div class="legend">${lg.map(([t, c]) => `<span><i style="background:${c}"></i>${esc(t)}</span>`).join('')}</div></div>`;
 }
 function niceStep(raw) { if (!(raw > 0)) return 1; const e = 10 ** Math.floor(Math.log10(raw)), f = raw / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
-const fE = v => Math.round(v / 100).toLocaleString('ko-KR');           // 백만원 → 억원 축
+const fE = v => { const e = v / 100; return Math.abs(e) >= 10000 ? (e / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '조' : Math.round(e).toLocaleString('ko-KR'); };  // 백만원 → 억원·조원 축
 const fP = v => (v * 100).toFixed(0) + '%';
 
 // ---------------------------------------------------------------- 원고/자동 문장
@@ -287,11 +288,13 @@ function txt(s) {   // 원고 문단: 빈 줄 = 문단, "- " = 목록, **굵게*
   }).join('');
 }
 const autoP = s => s ? `<p class="auto-p"><span class="tag">자동</span>${s}</p>` : '';
-const wait = s => `<div class="wait">원고 대기 · ${s}</div>`;
+const wait = s => `<div class="wait">자료 대기 · ${s}</div>`;
 function secText(key, autoHtml, waitMsg) {
   const m = S.d.manual && S.d.manual.sections && S.d.manual.sections[key];
-  if (m) return txt(m) + (autoHtml && autoHtml.always ? autoHtml.html : '');
-  if (autoHtml && (autoHtml.html || typeof autoHtml === 'string')) return typeof autoHtml === 'string' ? autoHtml : autoHtml.html;
+  const body = m ? txt(m) : synth(key);
+  const auto = autoHtml ? (typeof autoHtml === 'string' ? autoHtml : autoHtml.html) : '';
+  const autoPart = m ? (autoHtml && autoHtml.always ? autoHtml.html : '') : auto;
+  if (body || autoPart) return (body || '') + (autoPart || '');
   return waitMsg ? wait(waitMsg) : '';
 }
 const always = html => ({ always: true, html });
@@ -303,6 +306,72 @@ const biz = k => (S.d.biz || []).find(b => b.k === k);
 const bizBox = (k, t) => { const b = biz(k); return b ? srcBox(t || b.title, b.text, S.d.biz_src && S.d.biz_src[0] && S.d.biz_src[0].url) : ''; };
 const firstSentences = (t, n = 2) => { if (!t) return ''; const c = t.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').replace(/^[^가-힣A-Za-z]*/, ''); const m = c.split(/(?<=다\.)\s*/).filter(x => x.length > 8); return m.length ? m.slice(0, n).join(' ').slice(0, 480) : c.slice(0, 300); };
 
+// ---------------------------------------------------------------- 자료 종합(리포트 툴의 '자료 → 해석' 단계)
+// 원본 리포트는 장마다 정해진 자료(사업보고서·IR·언론·연관기업)를 읽어 문단을 썼다. 여기서는 업종 대시보드 파이프라인이
+// 매일 만드는 같은 종류의 자료 해석(사업보고서 발췌, IR 판독·과거 IR 비교, 뉴스 해석, 고객·경쟁사 신호)을 장별로 배치한다.
+const strip = t => String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const SRCNAME = { deep: '사업보고서·IR·언론 종합', dart: '사업보고서', ir: 'IR 자료', news: '뉴스 해석', rel: '고객·경쟁사 뉴스', rev: '최근 분기 실적·뉴스' };
+const srcP = (t, k) => t ? `<p>${esc(strip(t))} <span class="srcnote">[${SRCNAME[k] || k}]</span></p>` : '';
+const srcL = (arr, k) => (arr && arr.length) ? `<ul>${arr.filter(Boolean).map(x => `<li>${esc(strip(x))}</li>`).join('')}</ul><div class="srcnote">[${SRCNAME[k] || k}]</div>` : '';
+const sigList = (arr, lab) => arr.length ? `<ul class="news">${arr.slice(0, 6).map(n => `<li><span class="d">${esc(n.date)}</span>${n.who ? `<b>${esc(n.who)}</b> ` : ''}<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a> <small>${esc(n.office || n.src || '')}</small>${n.read ? `<div class="note">해석: ${esc(strip(n.read))}</div>` : ''}</li>`).join('')}</ul><div class="srcnote">[${lab}]</div>` : '';
+function synth(key) {
+  const X = (S.d && S.d.src) || {}, D = X.deep || {}, C = X.ctx || {}, F = C.facts || {}, I = X.ira || {}, V = X.rev || {};
+  const E = D.explain || {}, G = D.diagnosis || {}, O = D.outlook || {}, MO = D.moat || {};
+  const sig = (sec, tone) => (C.signals || []).filter(n => (!sec || n.sec === sec) && (!tone || n.tone === tone));
+  const revNews = imp => (V.news || []).filter(n => n.impact === imp);
+  const ex = (E.sections || []);
+  switch (key) {
+    case 'intro': return srcP((F.overview || []).join(' '), 'dart') + srcP(D.products, 'deep');
+    case 'founding': {
+      const h = (S.d.biz || []).find(b => b.k === 'history'); const t = h ? h.text.replace(/\s*\|\s*/g, ' ') : '';
+      const m = t.match(/[^.]*(경영진은|대표이사)[^.]*\./); const mm = t.match(/최대주주[^.]*\./);
+      return (m ? srcP(m[0], 'dart') : '') + (mm ? srcP(mm[0], 'dart') : '');
+    }
+    case 'value_chain': return ex[0] ? `<p><b>${esc(ex[0].h)}</b> ${esc(strip(ex[0].p))} <span class="srcnote">[${SRCNAME.deep}]</span></p>` : '';
+    case 'products': return ex.slice(1).map(x => `<p><b>${esc(x.h)}</b> ${esc(strip(x.p))}</p>`).join('') + (ex.length > 1 ? `<div class="srcnote">[${SRCNAME.deep}]</div>` : '') + srcL(F.products, 'dart');
+    case 'customers': return srcP(D.customers, 'deep') + srcL(F.customers, 'dart') + sigList(sig('customers'), '고객사 뉴스');
+    case 'subs': return srcL(F.channel, 'dart');
+    case 'strategy': {
+      let h = I.summary ? srcP(I.summary, 'ir') : '';
+      if (I.strategy && I.strategy.length) h += `<ul>${I.strategy.map(x => `<li><b>${esc(x.h)}</b>: ${esc(strip(x.detail))} <i>달성 가능성 ${esc(x.odds || '')}</i> — ${esc(strip(x.why))}</li>`).join('')}</ul>`;
+      if (I.change && I.change.length) h += `<p><b>과거 IR과 달라진 점</b>${I.prev ? `(${esc(I.prev)} 대비)` : ''}</p>` + srcL(I.change, 'ir');
+      if (I.cross && I.cross.length) h += `<p><b>연관 기업 IR로 교차 검증</b></p><ul>${I.cross.map(x => `<li>${esc(x.who)}: ${esc(strip(x.check))} (${esc(x.verdict || '')})</li>`).join('')}</ul>`;
+      return h + srcL(F.strategy, 'dart');
+    }
+    case 'market': return srcL(G.cycle, 'deep') + (C.check && C.check.verdict ? srcP(C.check.verdict.join(' — '), 'rel') : '');
+    case 'downstream': return (C.check && C.check.notes ? srcL(C.check.notes, 'rel') : '') + sigList(sig('cycle').concat(sig('outlook')), '업황·전방 뉴스');
+    case 'upstream': return srcP(D.sourcing, 'deep') + srcL(F.materials, 'dart') + sigList(sig('sourcing'), '원재료 뉴스');
+    case 'competition': return srcP(D.competition, 'deep') + srcL(F.competition, 'dart') + sigList(sig('competition'), '경쟁사 뉴스');
+    case 'switching': return MO.reason ? srcP(MO.reason, 'deep') : '';
+    case 'cost_adv': return MO.sources && MO.sources.length ? `<p>경쟁우위의 원천으로 꼽히는 것: ${MO.sources.map(esc).join(', ')}. <span class="srcnote">[${SRCNAME.deep}]</span></p>` : '';
+    case 'moat_sum': return '';
+    case 'ytd': return V.trend ? srcL(V.trend, 'rev') + (V.eval ? srcP(V.eval.split('이전 분석')[0], 'rev') : '') : '';
+    case 'drivers_future': {
+      const L = (O.upside || []).map(x => '긍정 변수: ' + x).concat((O.risks || []).map(x => '부정 변수: ' + x)).concat((V.watch || []).map(x => '확인할 것: ' + x));
+      return srcP(O.summary, 'deep') + srcL(L, 'deep');
+    }
+    case 'bull': return sigList(revNews('pos'), '뉴스 해석') + sigList(sig(null, '+').filter(n => n.rel !== 'self'), '고객·경쟁사·업종 긍정 신호');
+    case 'bear': return sigList(revNews('neg'), '뉴스 해석') + sigList(sig(null, '-'), '고객·경쟁사·업종 부정 신호');
+    case 'debate': return G.summary ? `<p><b>${esc(G.verdict || '')}</b> ${esc(strip(G.summary))} <span class="srcnote">[${SRCNAME.deep}]</span></p>` + (G.structural ? srcL(G.structural, 'deep') : '') : '';
+    case 'judgment': return G.summary ? `<p>업황 판단: <b>${esc(G.verdict || '')}</b>. ${esc(strip(O.summary || ''))} <span class="srcnote">[${SRCNAME.deep}]</span></p>` : '';
+    default: return '';
+  }
+}
+function synthCover() {
+  const X = (S.d && S.d.src) || {}, D = X.deep || {}, V = X.rev || {}, C = (X.ctx || {}).facts || {}, G = D.diagnosis || {}, O = D.outlook || {}, MO = D.moat || {};
+  if (!D.products && !C.overview) return null;
+  return {
+    title: D.explain && D.explain.title ? `${D.explain.title}${G.verdict ? ' · ' + G.verdict : ''}` : null,
+    overview: [strip(D.products || (C.overview || []).slice(0, 2).join(' ')), MO.reason ? '경쟁우위: ' + strip(MO.reason) : ''].filter(Boolean).join(' '),
+    outlook: [V.title ? strip(V.title) + '.' : '', strip((V.trend || [])[0] || ''), strip(O.summary || '')].filter(Boolean).join(' '),
+  };
+}
+function synthPoints(risk) {
+  const D = ((S.d && S.d.src) || {}).deep || {}, O = D.outlook || {}, G = D.diagnosis || {};
+  const arr = risk ? (O.risks || []) : (O.upside || []);
+  return arr.map((h, i) => ({ h, body: '', check: risk ? '' : (G.check || [])[i] || '' }));
+}
+
 // ---------------------------------------------------------------- 표
 function table(head, rows, opts = {}) {
   const estCol = opts.estFrom;
@@ -313,7 +382,7 @@ const yl = (M, y) => M.rows[y] && M.rows[y].est ? y + 'E' : String(y);
 // ---------------------------------------------------------------- 리포트
 function render() {
   const d = S.d, M = S.M = buildModel(d, S.ov), man = d.manual || {};
-  if (!M) { $('#out').innerHTML = `<div class="paper">${esc(d.name)}: 재무 자료가 아직 없습니다.</div>`; return; }
+  if (!M) { $('#out').innerHTML = `<div class="paper"><h1>${esc(d.name)}</h1>${wait('DART 재무 자료가 아직 수집되지 않은 회사입니다. PC에서 scripts\\dart_all.bat 을 실행하면 리포트가 만들어집니다.')}${synth('intro')}${synth('products')}${synth('strategy')}</div>`; return; }
   const R = M.rows, FY = M.FY, CY = M.CY, base = M.sc[1];
   const cyRow = R[CY], nxt = R[CY + 1];
   const name = d.name, Nm = eunNeun(name);
@@ -340,14 +409,15 @@ function render() {
 
   // ---- 표지
   let h = '';
-  const title = man.title || autoTitle(d, M);
+  const SC = synthCover();
+  const title = man.title || (SC && SC.title) || autoTitle(d, M);
   h += `<section class="paper" id="cover">
     <div class="kicker">${esc(d.industry_name)} · ${esc(d.group || '')} · ${esc(d.market || '')} ${esc(d.code)}</div>
     <h1>${esc(name)}<br><span style="font-size:.72em">${esc(title)}</span></h1>
-    <div class="byline">${esc(name)} · ${esc(man.asof || d.built)} 기준 · ${man.cover ? '원고 + 자동 계산' : '자동 생성'}${man.cover ? '<span class="badge">원고</span>' : '<span class="badge auto">자동 문장</span>'} · 주가 ${esc(d.price_time || '')}</div>
+    <div class="byline">${esc(name)} · ${esc(man.asof || d.built)} 기준 · ${man.cover ? '원고 + 자동 계산' : '자료 종합 + 자동 계산'}${man.cover ? '<span class="badge">원고</span>' : '<span class="badge auto">자동 생성</span>'} · 주가 ${esc(d.price_time || '')}</div>
     <div class="cover"><div>
-      <h3>개요</h3>${man.cover && man.cover.overview ? txt(man.cover.overview) : autoP(`${Nm} ${esc(d.industry_name)} 업종(${esc(d.group || '')})의 ${esc(d.market || '')} 상장사입니다. ${esc(firstSentences(biz('overview') && biz('overview').text, 2))} ${FY}년 매출은 ${eok(R[FY].rev)}억원, 영업이익률 ${pct(R[FY].opm)}이고${isNum(rev10) ? `, ${hy[0]}~${FY}년 매출은 연평균 ${sg(rev10, 1)} 변했습니다` : ''}.`)}
-      <h3>전망</h3>${man.cover && man.cover.outlook ? txt(man.cover.outlook) : autoP(`${ytdTxt} ${gpmLqTxt} 기본 가정은 ${d1 ? `${d1.y}년 매출 ${sg(d1.g)}${M.hasGP ? `, 매출총이익률 ${pct(d1.m)}` : `, 영업이익률 ${pct(d1.m)}`}로 영업이익 ${eok(R[d1.y].op)}억원(${sg(opChg(d1.y - 1, d1.y))})` : ''}입니다.`)}
+      <h3>개요</h3>${man.cover && man.cover.overview ? txt(man.cover.overview) : (SC && SC.overview ? `<p>${esc(SC.overview)} <span class="srcnote">[사업보고서·IR·언론 종합]</span></p>` : '') + autoP(`${Nm} ${esc(d.industry_name)} 업종(${esc(d.group || '')})의 ${esc(d.market || '')} 상장사입니다. ${esc(firstSentences(biz('overview') && biz('overview').text, 2))} ${FY}년 매출은 ${eok(R[FY].rev)}억원, 영업이익률 ${pct(R[FY].opm)}이고${isNum(rev10) ? `, ${hy[0]}~${FY}년 매출은 연평균 ${sg(rev10, 1)} 변했습니다` : ''}.`)}
+      <h3>전망</h3>${man.cover && man.cover.outlook ? txt(man.cover.outlook) : (SC && SC.outlook ? `<p>${esc(SC.outlook)} <span class="srcnote">[최근 실적·뉴스 해석]</span></p>` : '') + autoP(`${ytdTxt} ${gpmLqTxt} 기본 가정은 ${d1 ? `${d1.y}년 매출 ${sg(d1.g)}${M.hasGP ? `, 매출총이익률 ${pct(d1.m)}` : `, 영업이익률 ${pct(d1.m)}`}로 영업이익 ${eok(R[d1.y].op)}억원(${sg(opChg(d1.y - 1, d1.y))})` : ''}입니다.`)}
       <h3>투자의견</h3>${man.cover && man.cover.opinion ? txt(man.cover.opinion) : autoP(`${isNum(fwdPer) ? `주가는 ${CY + 1}년 추정 PER ${x1(fwdPer)}배로 과거 연말 PER 평균(${x1(histPerAvg)}배)보다 ${fwdPer < histPerAvg ? '낮습니다' : '높습니다'}. ` : ''}5년 기대수익률은 기본 연 ${pct(base.ret)}, 비관 ${pct(M.sc[0].ret)}, 낙관 ${pct(M.sc[2].ret)}로 ${verdict}.`)}
     </div><table class="stats"><tbody>${statRows(d, M).map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>
     ${summaryTable(d, M)}
@@ -355,8 +425,8 @@ function render() {
 
   // ---- 1. 기업 개요
   let s1 = H2('s1', '기업 개요');
-  s1 += H3('s1-intro', '회사 소개') + secText('intro', always(autoP(`${esc(firstSentences(biz('overview') && biz('overview').text, 3))}`) + bizBox('overview')), '사업보고서 본문이 아직 없습니다.');
-  s1 += H3('s1-founding', '창업 배경과 경영진') + secText('founding', d.dart_sections && d.dart_sections.executives ? always(srcBox('임원 현황', d.dart_sections.executives, d.dart_sections.url)) : null, '창업 배경·지배구조 정점·대표 이력은 원고에서 씁니다(언론·사업보고서 임원 현황).');
+  s1 += H3('s1-intro', '회사 소개') + secText('intro', always(autoP(`${esc(firstSentences(biz('overview') && biz('overview').text, 3))}`) + bizBox('overview')), '이 회사는 사업보고서 본문을 아직 받지 못했습니다(다음 DART 수집 때 채워집니다).');
+  s1 += H3('s1-founding', '창업 배경과 경영진') + secText('founding', d.dart_sections && d.dart_sections.executives ? always(srcBox('임원 현황', d.dart_sections.executives, d.dart_sections.url)) : null, '창업 배경·경영진은 사업보고서 임원 현황(PC 추가 수집) 후 채워집니다.');
   const histTxt = (d.dart_sections && d.dart_sections.history) || (biz('history') && biz('history').text);
   s1 += H3('s1-history', '연혁') + secText('history', histTxt ? always(srcBox('회사의 연혁', histTxt)) : null, '연혁 원문은 PC 추가 수집(scripts\\report_dart.bat) 후 표시됩니다.') + revChart(M, hy);
   s1 += H3('s1-holders', '주주 구성과 주주 친화도') + secText('holders', always(holdersBlock(d, M)));
@@ -404,7 +474,7 @@ function render() {
   s6 += H3('s6-ytd', `${CY}년 실적`) + secText('ytd', always(autoP(`${ytdTxt} ${gpmLqTxt} ${M.cyNote ? `연간 추정: ${M.cyNote} → 매출 ${eok(cyRow && cyRow.rev)}억원, 영업이익 ${eok(cyRow && cyRow.op)}억원, 지배순이익 ${eok(cyRow && cyRow.ni)}억원.` : ''}`) + quarterChart(d)));
   s6 += H3('s6-future', '향후 변화 요인') + secText('drivers_future', always(driverTable(M)), '');
   s6 += H3('s6-fc', '추정 실적') + forecastBlock(M) + secText('forecast', null, '');
-  s6 += H3('s6-cons', '가이던스와 컨센서스 비교') + secText('consensus', consensusBlock(d, M), '증권사 추정치·회사 목표를 원고에 넣으면 모델과 나란히 비교합니다.');
+  s6 += H3('s6-cons', '가이던스와 컨센서스 비교') + secText('consensus', consensusBlock(d, M), '컨센서스 기록(매일 자동 수집)과 증권사 목표주가 기사가 아직 없습니다.');
 
   // ---- 7. 시장의 시각
   const nb = newsBuckets(d);
@@ -416,8 +486,8 @@ function render() {
   s7 += H3('s7-disc', '경쟁사 대비 할인·할증 이유') + secText('discount', always(autoP(discountTxt(d, M))));
 
   // ---- 8. 투자포인트, 9. 리스크
-  let s8 = H2('s8', '투자포인트') + points(man.points, autoPoints(d, M), false);
-  let s9 = H2('s9', '리스크') + points(man.risks, autoRisks(d, M), true);
+  let s8 = H2('s8', '투자포인트') + points(man.points && man.points.length ? man.points : synthPoints(false).concat(autoPoints(d, M).filter(p => p.h !== '두드러진 숫자 신호 없음')), autoPoints(d, M), false, !(man.points && man.points.length));
+  let s9 = H2('s9', '리스크') + points(man.risks && man.risks.length ? man.risks : synthPoints(true).concat(autoRisks(d, M)), autoRisks(d, M), true, !(man.risks && man.risks.length));
 
   // ---- 10. 결론
   let s10 = H2('s10', '결론');
@@ -703,10 +773,54 @@ function forecastBlock(M) {
 }
 
 function consensusBlock(d, M) {
+  const R = M.rows, parts = [];
   const c = d.manual && d.manual.consensus;
-  if (!c || !c.length) return null;
-  const R = M.rows;
-  return always(table(['출처', '연도', '영업이익(억원)', '우리 추정', '차이'], c.map(x => ({ c: [esc(x.src), esc(x.year), won(x.op), eok(R[x.year] && R[x.year].op), R[x.year] ? sg(R[x.year].op / (x.op * 100) - 1) : '–'] }))));
+  if (c && c.length) parts.push(table(['출처', '연도', '영업이익(억원)', '우리 추정', '차이'], c.map(x => ({ c: [esc(x.src), esc(x.year), won(x.op), eok(R[x.year] && R[x.year].op), R[x.year] ? sg(R[x.year].op / (x.op * 100) - 1) : '–'] }))));
+  // 1) 컨센서스 스냅숏(매일 쌓임) → 월별 변화와 주가 변화
+  const H = (d.cons_hist || []).filter(r => r[1] && (r[1].cy || r[1].tp));
+  if (H.length) {
+    const byM = {}; H.forEach(r => { byM[r[0].slice(0, 7)] = r; });
+    const rows = Object.values(byM); if (rows[rows.length - 1] !== H[H.length - 1]) rows.push(H[H.length - 1]);
+    const f = rows[0][1], cyY = f.cy && f.cy.y;
+    const pr = r => r[1].price || priceAt(d, r[0]);
+    parts.push(table(['날짜', `${cyY || ''} 영업이익 컨센서스(억원)`, '다음 분기 영업이익(억원)', '목표주가 평균(원)', '주가(원)', '컨센서스 변화', '주가 변화'], rows.slice(-8).map(r => {
+      const s = r[1], same = s.cy && s.cy.y === cyY;
+      return { c: [esc(r[0]), s.cy ? won(s.cy.op) + (same ? '' : ` (${s.cy.y})`) : '–', s.nq ? `${won(s.nq.op)} (${esc(s.nq.q)})` : '–', won(s.tp), won(pr(r)),
+        same && f.cy && f.cy.op ? sg(s.cy.op / f.cy.op - 1, 1) : '–', pr(rows[0]) && pr(r) ? sg(pr(r) / pr(rows[0]) - 1, 1) : '–'] };
+    })));
+    const last = H[H.length - 1][1];
+    const my = last.cy && R[last.cy.y] && R[last.cy.y].op;
+    let note = `네이버 금융(FnGuide) 컨센서스를 매일 기록합니다(${esc(H[0][0])}부터 ${H.length}일).`;
+    if (isNum(my) && last.cy.op) note += ` 이 리포트 모델의 ${last.cy.y}년 영업이익 ${eok(my)}억원은 컨센서스 ${won(last.cy.op)}억원보다 ${sg(my / (last.cy.op * 100) - 1)} ${my >= last.cy.op * 100 ? '높습니다' : '낮습니다'}.`;
+    if (rows.length > 1 && f.cy && last.cy && f.cy.y === last.cy.y && f.cy.op && pr(rows[0]) && pr(rows[rows.length - 1])) {
+      const dc = last.cy.op / f.cy.op - 1, dp = pr(rows[rows.length - 1]) / pr(rows[0]) - 1;
+      note += ` 같은 기간 컨센서스는 ${sg(dc, 1)}, 주가는 ${sg(dp, 1)} 움직여 ${Math.abs(dp - dc) < 0.05 ? '주가가 이익 추정 변화만큼 움직였습니다' : dp > dc ? '주가가 이익 추정보다 더 올랐습니다(기대가 먼저 반영)' : '주가가 이익 추정보다 덜 올랐거나 더 내렸습니다(이익 대비 할인 확대)'}.`;
+    }
+    const lp = last.price || d.price;
+    if (last.tp && lp && last.tp / lp > 1.6) note += ` 목표주가 평균이 주가보다 ${sg(last.tp / lp - 1)} 높습니다. 이렇게 차이가 크면 대개 주가가 급락한 뒤 증권사들이 목표주가를 아직 내리지 않았다는 뜻이라(평균에는 몇 달 전 리포트가 섞임), 평균보다 최근 리포트의 방향을 보는 것이 맞습니다.`;
+    parts.push(`<div class="note">${note}</div>`);
+  }
+  // 2) 증권사 목표주가 언급(뉴스) → 시장과 다른 의견 표시
+  const T = d.tp_mentions || [];
+  if (T.length) {
+    const ref = (H.length && H[H.length - 1][1].tp) || median(T.map(x => x.tp));
+    const odd = x => ref && Math.abs(x.tp / ref - 1) >= 0.25;
+    parts.push(table(['날짜', '증권사', '목표주가(원)', ref ? '평균 대비' : '', '당시 주가 대비', '기사'], T.slice(0, 10).map(x => {
+      const p = priceAt(d, x.date);
+      return { c: [esc(x.date), esc(x.broker || '–'), won(x.tp) + (odd(x) ? ' <span class="tag">다른 의견</span>' : ''), ref ? sg(x.tp / ref - 1) : '', p ? sg(x.tp / p - 1) : '–',
+        `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc((x.title || '').slice(0, 34))}</a>`] };
+    })));
+    const n = T.filter(odd).length;
+    parts.push(`<div class="note">뉴스 제목·요약에 나온 증권사 목표주가입니다. ${ref ? `기준은 ${H.length && H[H.length - 1][1].tp ? '컨센서스 목표주가 평균' : '언급된 목표주가의 중앙값'} ${won(ref)}원이고, 25% 이상 벗어난 의견 ${n}건에 '다른 의견' 표시를 했습니다. 이런 리포트는 원고에서 근거(어느 가정이 다른지)를 깊게 분석합니다.` : ''}</div>`);
+  }
+  return parts.length ? always(parts.join('')) : null;
+}
+function priceAt(d, date) {
+  const P = d.prices || {}, ms = P.months || [], cl = P.close || [];
+  if (!date || !ms.length) return null;
+  const k = date.slice(0, 7); const i = ms.indexOf(k);
+  if (k >= ms[ms.length - 1]) return d.price || cl[cl.length - 1];
+  return i >= 0 ? cl[i] : null;
 }
 
 const POSW = /(최대|사상\s*최|증가|상향|수주|흑자|호조|성장|신고가|매수|확대|돌파|개선|공급\s*시작|양산|승인|편입|상승|급등|순항)/;
@@ -736,9 +850,9 @@ function discountTxt(d, M) {
   return `최근 사업연도 이익 기준 PER은 ${x1(me)}배로 비교 대상 중앙값 ${x1(mp)}배보다 ${pct(Math.abs(dsc), 0)} ${dsc < 0 ? '낮습니다(할인)' : '높습니다(할증)'}. ${dsc < -0.2 ? '이익률·고객 집중·지배구조·주주환원 가운데 무엇이 할인의 원인인지 원고에서 따져 봅니다.' : ''}`;
 }
 
-function points(man, auto, risk) {
+function points(man, auto, risk, isAuto) {
   const arr = (man && man.length) ? man : auto;
-  const tag = (man && man.length) ? '' : '<p class="auto-p"><span class="tag">자동</span>숫자로 드러나는 포인트만 골랐습니다. 원고가 있으면 원고가 우선합니다.</p>';
+  const tag = isAuto ? '<p class="auto-p"><span class="tag">자동</span>업종 대시보드의 전망·위험 해석(사업보고서·IR·뉴스)과 숫자 규칙(영업레버리지·밸류에이션·FCF·배당·민감도)을 합쳤습니다.</p>' : '';
   return tag + `<div class="pts">${arr.map(p => `<div class="pt ${risk ? 'risk' : ''}"><b>${esc(p.h)}</b>${txt(p.body)}${p.check ? `<div class="chk">확인할 지표: ${esc(p.check)}</div>` : ''}</div>`).join('')}</div>`;
 }
 function autoPoints(d, M) {
@@ -937,7 +1051,7 @@ async function live(d) {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h === 'method') return renderMethod();
-  const code = /^\d{6}$/.test(h) ? h : (S.list.companies.find(c => c.manual) || S.list.companies[0]).code;
+  const code = /^[0-9A-Z]{6}$/.test(h) ? h : (S.list.companies.find(c => c.manual) || S.list.companies[0]).code;
   if (!S.d || S.d.code !== code) loadCompany(code);
   else if (!h.startsWith('s') && !h.startsWith('ap')) render();
 }
@@ -949,8 +1063,8 @@ async function init() {
   const fill = () => { const f = $('#ind').value; $('#cos').innerHTML = cos.filter(c => !f || c.ind === f).map(c => `<option value="${esc(c.name)} (${c.code})">${esc(c.ind_name)} · ${esc(c.group || '')}${c.manual ? ' · 원고' : ''}</option>`).join(''); };
   fill(); $('#ind').onchange = fill;
   $('#hint').textContent = `${S.list.n}개사 · 원고 ${cos.filter(c => c.manual).length}개 · 빌드 ${S.list.built}`;
-  $('#q').addEventListener('change', () => { const m = $('#q').value.match(/(\d{6})/) || [null, (cos.find(c => c.name === $('#q').value.trim()) || {}).code]; if (m[1]) location.hash = m[1]; });
-  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'method' || /^\d{6}$/.test(h)) route(); });
+  $('#q').addEventListener('change', () => { const m = $('#q').value.match(/([0-9][0-9A-Z]{5})/) || [null, (cos.find(c => c.name === $('#q').value.trim()) || {}).code]; if (m[1]) location.hash = m[1]; });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'method' || /^[0-9A-Z]{6}$/.test(h)) route(); });
   route();
 }
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => S.d && render());

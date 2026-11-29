@@ -1,0 +1,770 @@
+{
+ "note": "회사별 이익 사이클을 움직이는 원재료·운임·가격 지표. 경로는 docs/ 기준. 지표 데이터는 각 업종 KOSIS 수집(update.py)이 매주 갱신. 후보 지표 중 회사 이익률(매출총이익률 또는 영업이익률)과 0~3분기 시차 상관이 0.5 이상인 것만 최대 3개 화면에 보여요(codetail.js). sign -1은 원가 지표라 이익률과 반대로 움직일 때만(상관<0) 고르고, 0은 판가·환율처럼 양쪽 다 가능한 지표예요.",
+ "drivers": {
+  "nr": {
+   "path": "auto/data/import_price.json",
+   "series": "천연고무",
+   "label": "천연고무 수입물가(원화)",
+   "why": "타이어 원가의 약 20%를 차지하는 핵심 원료예요. 태국·인도네시아 작황과 원/달러 환율에 따라 움직이고, 보통 1~2분기 뒤 타이어 매출원가에 반영돼요.",
+   "sign": -1
+  },
+  "sr": {
+   "path": "auto/data/import_price.json",
+   "series": "합성고무",
+   "label": "합성고무 수입물가(원화)",
+   "why": "부타디엔·스티렌 같은 석유화학 원료로 만들어 유가와 같이 움직여요. 타이어·호스·방진고무 원가에 들어가요.",
+   "sign": -1
+  },
+  "cb": {
+   "path": "auto/data/import_price.json",
+   "series": "카본블랙",
+   "label": "카본블랙 수입물가(원화)",
+   "why": "타이어를 검고 단단하게 만드는 보강재로, 원료가 중질유라 유가에 연동돼요. 다음 데이터 갱신(매주 월요일)부터 채워져요.",
+   "sign": -1
+  },
+  "nr_usd": {
+   "path": "auto/data/import_price_usd.json",
+   "series": "천연고무",
+   "label": "천연고무 수입물가(달러)",
+   "why": "환율 효과를 뺀 국제 천연고무 가격 흐름이에요. 원화 지수와 비교하면 원가 상승이 고무 자체 때문인지 환율 때문인지 나눠 볼 수 있어요.",
+   "sign": -1
+  },
+  "al": {
+   "path": "auto/data/import_price.json",
+   "series": "알루미늄정련품",
+   "label": "알루미늄 수입물가(원화)",
+   "why": "알루미늄 휠·다이캐스팅·열교환기 원가예요. LME 가격에 연동되고 고객사 판가 전가는 1~2분기 늦어요.",
+   "sign": -1
+  },
+  "ocean": {
+   "path": "logistics/data/freight_ppi.json",
+   "series": "외항화물",
+   "label": "해상 운임(외항화물 생산자물가)",
+   "why": "국적 선사가 받는 컨테이너·벌크 운임 지수예요. 수출 기업에는 운반비(비용)로, 해운사에는 매출 단가로 작용해요.",
+   "sign": 0
+  },
+  "air": {
+   "path": "logistics/data/freight_ppi.json",
+   "series": "항공화물",
+   "label": "항공화물 운임(생산자물가)",
+   "why": "항공사 화물 매출 단가예요. 반도체·전자부품 수출 물량과 해상 운임이 오를 때 같이 올라요.",
+   "sign": 0
+  },
+  "road": {
+   "path": "logistics/data/freight_ppi.json",
+   "series": "도로화물운송",
+   "label": "도로화물 운임(생산자물가)",
+   "why": "택배·육상 물류 매출 단가이자 화주의 물류비예요.",
+   "sign": 0
+  },
+  "fx": {
+   "path": "travel/data/market.json",
+   "series": "원/달러",
+   "label": "원/달러 환율(월말)",
+   "why": "수출 비중이 높으면 환율 상승(원화 약세)이 이익을 늘리고, 원재료를 달러로 사오는 회사엔 원가를 올려요.",
+   "sign": 0
+  },
+  "brent": {
+   "path": "travel/data/market.json",
+   "series": "브렌트유(달러/배럴)",
+   "label": "브렌트유(달러/배럴)",
+   "why": "항공·해운 연료비, 석유화학 원료(나프타)와 합성고무·플라스틱 가격의 출발점이에요.",
+   "sign": 0
+  },
+  "crude": {
+   "path": "chem/data/crude_price.json",
+   "series": "달러기준",
+   "label": "원유 수입물가(달러)",
+   "why": "정유·석유화학 원가의 출발점이에요. 정유사는 유가 상승기에 재고 이익, 하락기에 재고 손실이 생겨요.",
+   "sign": 0
+  },
+  "petro": {
+   "path": "chem/data/export_price.json",
+   "series": "석유제품",
+   "label": "석유제품 수출물가",
+   "why": "정유사 판매 단가예요. 원유 가격과의 차이(정제마진)가 이익을 좌우해요.",
+   "sign": 0
+  },
+  "basic": {
+   "path": "chem/data/export_price.json",
+   "series": "기초유기화학물질",
+   "label": "기초유기화학 수출물가",
+   "why": "에틸렌·프로필렌 같은 석유화학 제품 단가예요. 원유(나프타) 대비 스프레드가 이익이에요.",
+   "sign": 0
+  },
+  "chemx": {
+   "path": "chem/data/export_price.json",
+   "series": "화학제품",
+   "label": "화학제품 수출물가",
+   "why": "스페셜티·정밀화학 제품 판매 단가 흐름이에요.",
+   "sign": 0
+  },
+  "hrc": {
+   "path": "steel/data/steel_ppi.json",
+   "series": "열연강대및강판",
+   "label": "열연강판 생산자물가",
+   "why": "자동차·조선·강관의 기본 소재 가격이에요. 철강사에는 판가, 부품사에는 원가(고객사 사급이면 전가가 쉬움)예요.",
+   "sign": 0
+  },
+  "plate": {
+   "path": "steel/data/steel_ppi.json",
+   "series": "중후판",
+   "label": "후판 생산자물가",
+   "why": "조선·건설 강재 가격이에요.",
+   "sign": 0
+  },
+  "rebar": {
+   "path": "steel/data/steel_ppi.json",
+   "series": "일반철근",
+   "label": "철근 생산자물가",
+   "why": "건설 경기에 연동되는 전기로 제품 가격이에요.",
+   "sign": 0
+  },
+  "wire": {
+   "path": "steel/data/steel_ppi.json",
+   "series": "선재",
+   "label": "선재 생산자물가",
+   "why": "와이어·볼트·스프링 소재 가격이에요.",
+   "sign": 0
+  },
+  "ore": {
+   "path": "steel/data/raw_price.json",
+   "series": "철광석",
+   "label": "철광석 수입물가(원화)",
+   "why": "고로 원가의 핵심이에요. 중국 철강 생산에 따라 움직여요.",
+   "sign": -1
+  },
+  "coal": {
+   "path": "steel/data/raw_price.json",
+   "series": "유연탄",
+   "label": "유연탄 수입물가(원화)",
+   "why": "고로용 원료탄·발전용 연료탄 원가예요.",
+   "sign": -1
+  },
+  "scrap": {
+   "path": "steel/data/raw_price.json",
+   "series": "고철",
+   "label": "고철 수입물가(원화)",
+   "why": "전기로 원가의 대부분이에요. 철근·형강 가격과의 차이(스프레드)가 이익이에요.",
+   "sign": -1
+  },
+  "cu": {
+   "path": "steel/data/raw_price.json",
+   "series": "동광석",
+   "label": "동광석 수입물가(원화)",
+   "why": "구리 가격 흐름이에요. 전선·동박·커넥터 원가이자 제련사 판가예요.",
+   "sign": -1
+  },
+  "zn": {
+   "path": "steel/data/raw_price.json",
+   "series": "아연광석",
+   "label": "아연광석 수입물가(원화)",
+   "why": "아연 제련사의 원료 가격이에요. 제련 수수료(TC)와 아연 판가의 차이가 이익이에요.",
+   "sign": -1
+  },
+  "zn_metal": {
+   "path": "steel/data/steel_ppi.json",
+   "series": "아연1차정련품",
+   "label": "아연 정련품 생산자물가",
+   "why": "제련사가 파는 아연 가격이에요.",
+   "sign": 0
+  },
+  "cu_metal": {
+   "path": "steel/data/steel_ppi.json",
+   "series": "동1차정련품",
+   "label": "전기동 생산자물가",
+   "why": "전선·동박·신동 제품의 원재료 가격이에요.",
+   "sign": 0
+  },
+  "al_metal": {
+   "path": "steel/data/steel_ppi.json",
+   "series": "알루미늄1차정련품",
+   "label": "알루미늄 정련품 생산자물가",
+   "why": "알루미늄 압연·섀시 제품 원가예요.",
+   "sign": 0
+  },
+  "lioh": {
+   "path": "battery/data/import_price.json",
+   "series": "수산화리튬",
+   "label": "수산화리튬 수입물가",
+   "why": "하이니켈 양극재 원료예요. 양극재 판가가 리튬 가격에 연동돼 리튬 하락기엔 재고 손실이 생겨요.",
+   "sign": 0
+  },
+  "li2co3": {
+   "path": "battery/data/import_price.json",
+   "series": "탄산리튬",
+   "label": "탄산리튬 수입물가",
+   "why": "LFP·미드니켈 양극재와 전해질(LiPF6) 원료예요.",
+   "sign": 0
+  },
+  "graphite": {
+   "path": "battery/data/import_price.json",
+   "series": "흑연및탄소제품",
+   "label": "흑연·탄소제품 수입물가",
+   "why": "음극재 원료예요. 중국 의존도가 높아요.",
+   "sign": 0
+  },
+  "ni": {
+   "path": "battery/data/import_price.json",
+   "series": "니켈괴",
+   "label": "니켈 수입물가",
+   "why": "하이니켈 양극재·전구체 원료예요.",
+   "sign": 0
+  },
+  "batx": {
+   "path": "battery/data/export_price.json",
+   "series": "전지",
+   "label": "전지 수출물가",
+   "why": "배터리 판매 단가 흐름이에요. 메탈 가격 연동 계약이라 원료값과 같이 움직여요.",
+   "sign": 0
+  },
+  "semix": {
+   "path": "semi/data/export_price.json",
+   "series": "반도체",
+   "label": "반도체 수출물가",
+   "why": "메모리 가격 사이클의 대리 지표예요. 반도체 기업 이익과 가장 직접 연결돼요.",
+   "sign": 0
+  },
+  "wheat": {
+   "path": "food/data/import_price.json",
+   "series": "밀",
+   "label": "밀 수입물가",
+   "why": "라면·제과·제분 원가예요. 보통 3~6개월 재고를 거쳐 원가에 반영돼요.",
+   "sign": -1
+  },
+  "corn": {
+   "path": "food/data/import_price.json",
+   "series": "옥수수",
+   "label": "옥수수 수입물가",
+   "why": "사료·전분당·주정 원가예요.",
+   "sign": -1
+  },
+  "soy": {
+   "path": "food/data/import_price.json",
+   "series": "콩",
+   "label": "콩 수입물가",
+   "why": "식용유·장류·사료(대두박) 원가예요.",
+   "sign": -1
+  },
+  "sugar": {
+   "path": "food/data/import_price.json",
+   "series": "원당",
+   "label": "원당 수입물가",
+   "why": "제당·제과·음료 원가예요.",
+   "sign": -1
+  },
+  "milk": {
+   "path": "food/data/import_price.json",
+   "series": "우유",
+   "label": "우유(유제품) 수입물가",
+   "why": "유가공 원재료 가격 흐름이에요.",
+   "sign": -1
+  },
+  "beef": {
+   "path": "food/data/import_price.json",
+   "series": "쇠고기",
+   "label": "쇠고기 수입물가",
+   "why": "식자재·외식 원가예요.",
+   "sign": -1
+  },
+  "pork": {
+   "path": "food/data/import_price.json",
+   "series": "돼지고기",
+   "label": "돼지고기 수입물가",
+   "why": "육가공·식자재 원가예요.",
+   "sign": -1
+  },
+  "oil_ed": {
+   "path": "food/data/import_price.json",
+   "series": "식용정제유",
+   "label": "식용유 수입물가",
+   "why": "라면·제과 튀김유 원가예요.",
+   "sign": -1
+  },
+  "coffee": {
+   "path": "food/data/import_price.json",
+   "series": "커피",
+   "label": "커피 수입물가",
+   "why": "커피 음료·믹스 원가예요.",
+   "sign": -1
+  },
+  "cement": {
+   "path": "construction/data/material_ppi.json",
+   "series": "포틀랜드시멘트",
+   "label": "시멘트 생산자물가",
+   "why": "시멘트사 판가이자 건설사 원가예요. 유연탄 가격과의 차이가 시멘트사 이익이에요.",
+   "sign": 0
+  },
+  "remicon": {
+   "path": "construction/data/material_ppi.json",
+   "series": "레미콘",
+   "label": "레미콘 생산자물가",
+   "why": "건설 현장 원가예요.",
+   "sign": 0
+  },
+  "glass": {
+   "path": "construction/data/material_ppi.json",
+   "series": "판유리",
+   "label": "판유리 생산자물가",
+   "why": "유리·창호 업체 판가예요.",
+   "sign": 0
+  },
+  "surimi": {
+   "path": "food/data/import_price.json",
+   "series": "어육",
+   "label": "어육(연육) 수입물가",
+   "why": "맛살·어묵의 주원료인 연육(수리미) 원가예요.",
+   "sign": -1
+  },
+  "fish": {
+   "path": "food/data/import_price.json",
+   "series": "냉동수산물",
+   "label": "냉동수산물 수입물가",
+   "why": "참치·명태 등 수산 가공 원료 원가예요.",
+   "sign": -1
+  },
+  "chicken": {
+   "path": "food/data/import_price.json",
+   "series": "닭고기",
+   "label": "닭고기 수입물가",
+   "why": "수입 닭고기 가격으로 국내 닭고기 시세·가공육 원가에 영향을 줘요.",
+   "sign": -1
+  }
+ },
+ "industries": {
+  "auto": {
+   "groups": {
+    "완성차": [
+     "hrc",
+     "fx",
+     "ocean"
+    ],
+    "모듈·핵심부품": [
+     "hrc",
+     "al",
+     "fx"
+    ],
+    "차체·섀시": [
+     "hrc",
+     "plate",
+     "fx"
+    ],
+    "파워트레인·구동": [
+     "hrc",
+     "al",
+     "fx"
+    ],
+    "내외장": [
+     "brent",
+     "sr",
+     "fx"
+    ],
+    "전장·자율주행": [
+     "cu_metal",
+     "fx"
+    ],
+    "타이어·고무": [
+     "nr",
+     "nr_usd",
+     "sr",
+     "cb",
+     "ocean",
+     "fx"
+    ]
+   },
+   "codes": {
+    "122350": [
+     "al",
+     "al_metal",
+     "fx"
+    ],
+    "143210": [
+     "al",
+     "al_metal",
+     "fx"
+    ],
+    "013520": [
+     "sr",
+     "nr",
+     "cb",
+     "fx"
+    ],
+    "090080": [
+     "sr",
+     "nr",
+     "cb",
+     "fx"
+    ],
+    "007340": [
+     "nr",
+     "sr",
+     "hrc",
+     "fx"
+    ],
+    "018880": [
+     "al",
+     "cu_metal",
+     "fx"
+    ],
+    "000240": [
+     "nr",
+     "sr",
+     "ocean",
+     "fx"
+    ],
+    "005720": [
+     "nr",
+     "nr_usd",
+     "sr",
+     "cb",
+     "ocean",
+     "fx"
+    ],
+    "004490": [
+     "fx"
+    ],
+    "307950": [],
+    "054450": [
+     "fx"
+    ],
+    "396270": [],
+    "424960": [],
+    "464080": []
+   }
+  },
+  "chem": {
+   "groups": {
+    "정유": [
+     "crude",
+     "petro",
+     "fx"
+    ],
+    "윤활유·석유유통": [
+     "crude",
+     "petro"
+    ],
+    "석유화학(NCC·대형)": [
+     "crude",
+     "basic",
+     "fx"
+    ],
+    "정밀·스페셜티": [
+     "crude",
+     "chemx",
+     "fx"
+    ],
+    "합성섬유·필름": [
+     "crude",
+     "basic"
+    ],
+    "도료·건자재": [
+     "crude",
+     "fx"
+    ],
+    "비료·농화학": [
+     "crude",
+     "fx"
+    ]
+   }
+  },
+  "energy": {
+   "groups": {
+    "전력·발전(유틸리티)": [
+     "brent",
+     "coal",
+     "fx"
+    ],
+    "가스·LPG·도시가스": [
+     "brent",
+     "fx"
+    ],
+    "정유·윤활유": [
+     "crude",
+     "petro",
+     "fx"
+    ],
+    "전선·케이블": [
+     "cu_metal",
+     "al_metal"
+    ],
+    "전력기기(변압기·차단기)": [
+     "cu_metal",
+     "hrc"
+    ],
+    "풍력": [
+     "plate",
+     "hrc"
+    ]
+   }
+  },
+  "steel": {
+   "groups": {
+    "고로·일관제철": [
+     "ore",
+     "coal",
+     "hrc",
+     "plate",
+     "fx"
+    ],
+    "전기로·봉형강": [
+     "scrap",
+     "rebar"
+    ],
+    "특수강·합금철": [
+     "scrap",
+     "wire"
+    ],
+    "판재(냉연·도금·컬러·STS)": [
+     "hrc",
+     "zn_metal"
+    ],
+    "강관·주철관": [
+     "hrc"
+    ],
+    "선재·와이어": [
+     "wire",
+     "scrap"
+    ],
+    "유통·가공·피팅": [
+     "hrc",
+     "rebar"
+    ],
+    "단조·내화물·원료": [
+     "scrap",
+     "hrc"
+    ],
+    "비철 제련": [
+     "zn",
+     "zn_metal",
+     "cu",
+     "fx"
+    ],
+    "동·알루미늄 가공": [
+     "cu_metal",
+     "al_metal"
+    ],
+    "전선(구리)": [
+     "cu_metal",
+     "al_metal"
+    ],
+    "철강 무역·IT": [
+     "hrc",
+     "fx"
+    ]
+   }
+  },
+  "battery": {
+   "groups": {
+    "셀": [
+     "batx",
+     "lioh",
+     "ni"
+    ],
+    "양극재·전구체": [
+     "lioh",
+     "li2co3",
+     "ni",
+     "batx"
+    ],
+    "리튬·원료·재활용": [
+     "li2co3",
+     "lioh",
+     "ni"
+    ],
+    "음극재·도전재": [
+     "graphite"
+    ],
+    "전해액·첨가제": [
+     "li2co3"
+    ],
+    "분리막": [
+     "batx"
+    ],
+    "동박·알루미늄박": [
+     "cu_metal",
+     "al_metal"
+    ],
+    "부품·케이스": [
+     "al_metal",
+     "hrc"
+    ]
+   }
+  },
+  "food": {
+   "groups": {
+    "종합식품": [
+     "wheat",
+     "corn",
+     "soy",
+     "sugar",
+     "oil_ed",
+     "surimi",
+     "fish",
+     "pork",
+     "fx"
+    ],
+    "라면": [
+     "wheat",
+     "oil_ed",
+     "sugar",
+     "fx"
+    ],
+    "제과·빙과·제빵": [
+     "wheat",
+     "sugar",
+     "milk",
+     "oil_ed",
+     "coffee",
+     "fx"
+    ],
+    "유가공": [
+     "milk",
+     "fx"
+    ],
+    "음료·주류": [
+     "sugar",
+     "corn",
+     "wheat",
+     "coffee",
+     "fx"
+    ],
+    "소재(제분·제당·전분)": [
+     "wheat",
+     "sugar",
+     "corn",
+     "fx"
+    ],
+    "육류·사료": [
+     "corn",
+     "soy",
+     "wheat",
+     "chicken",
+     "pork",
+     "fx"
+    ],
+    "식자재·급식": [
+     "beef",
+     "pork",
+     "chicken",
+     "wheat",
+     "fx"
+    ],
+    "수산": [
+     "fish",
+     "surimi",
+     "fx",
+     "brent"
+    ]
+   },
+   "codes": {
+    "003960": [
+     "surimi",
+     "fish",
+     "wheat",
+     "oil_ed",
+     "soy",
+     "fx"
+    ]
+   }
+  },
+  "logistics": {
+   "groups": {
+    "해운": [
+     "ocean",
+     "brent",
+     "fx"
+    ],
+    "항공": [
+     "brent",
+     "air",
+     "fx"
+    ],
+    "택배·종합물류": [
+     "road",
+     "ocean"
+    ],
+    "항만·하역·포워딩": [
+     "ocean",
+     "air"
+    ],
+    "육운·물류설비": [
+     "brent",
+     "road"
+    ]
+   }
+  },
+  "travel": {
+   "groups": {
+    "항공": [
+     "brent",
+     "fx"
+    ],
+    "여행사": [
+     "fx"
+    ],
+    "면세점": [
+     "fx"
+    ],
+    "카지노": [
+     "fx"
+    ]
+   }
+  },
+  "semi": {
+   "groups": {
+    "메모리·종합": [
+     "semix",
+     "fx"
+    ],
+    "지주·투자": [
+     "semix"
+    ],
+    "소재·부품": [
+     "semix"
+    ],
+    "기판·PCB": [
+     "semix",
+     "cu_metal"
+    ],
+    "후공정(OSAT)": [
+     "semix"
+    ],
+    "테스트 부품": [
+     "semix"
+    ]
+   }
+  },
+  "construction": {
+   "groups": {
+    "대형 종합건설": [
+     "rebar",
+     "remicon"
+    ],
+    "중견 건설": [
+     "rebar",
+     "remicon"
+    ],
+    "지방 주택": [
+     "rebar",
+     "remicon"
+    ],
+    "시멘트·레미콘": [
+     "cement",
+     "coal",
+     "remicon"
+    ],
+    "건자재": [
+     "glass",
+     "brent"
+    ],
+    "건설기계": [
+     "hrc",
+     "fx"
+    ],
+    "전문건설·설비": [
+     "rebar"
+    ]
+   }
+  }
+ }
+}

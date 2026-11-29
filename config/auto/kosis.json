@@ -101,13 +101,30 @@
   "orgId": "301",
   "tblId": "DT_401Y017",
   "itmId": "ALL",
-  "objL1": "13102134644ACC_CD.10113401AA+13102134644ACC_CD.30521201AA+13102134644ACC_CD.30721201AA+13102134644ACC_CD.30722201AA",
+  "objL1": "13102134644ACC_CD.10113401AA+13102134644ACC_CD.30521201AA+13102134644ACC_CD.30721201AA+13102134644ACC_CD.30722201AA+13102134644ACC_CD.30512201AA",
   "objL2": "ALL",
   "prdSe": "M",
   "start": "201501",
   "series_key": "C1_NM",
   "where": {
    "C2_NM": "원화기준"
+  }
+ },
+ {
+  "file": "import_price_usd.json",
+  "title": "타이어 원재료 수입물가지수 (달러 기준)",
+  "source": "한국은행 수출입물가조사 (2020=100, 달러기준)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_401Y017",
+  "orgId": "301",
+  "tblId": "DT_401Y017",
+  "itmId": "ALL",
+  "objL1": "13102134644ACC_CD.10113401AA+13102134644ACC_CD.30521201AA+13102134644ACC_CD.30512201AA",
+  "objL2": "ALL",
+  "prdSe": "M",
+  "start": "201501",
+  "series_key": "C1_NM",
+  "where": {
+   "C2_NM": "달러기준"
   }
  }
 ]

@@ -85,4 +85,4 @@ def RV(tone, title, eval_, watch, news, points=None):
     return dict(tone=tone, title=title, eval=eval_, watch=watch, news=news, points=points or [])
 
 
-Q3_NOTE = "분기보고서(11월 14일 공시) 숫자는 PC에서 DART 수집을 돌리면 위 실적 표와 4분기 추이에 자동으로 채워져요."
+Q3_NOTE = ""  # 11/29 DART 분기보고서 수집 완료(57/58개사) — 실적 표·4분기 추이에 반영돼 안내 문구를 뺐어요.
