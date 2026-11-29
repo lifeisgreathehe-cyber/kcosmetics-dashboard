@@ -122,6 +122,22 @@ def ohlcv(code, start):
     return {"d": d, "o": cols[0], "h": cols[1], "l": cols[2], "c": cols[3], "v": cols[4]}
 
 
+def index_series(sym, days):
+    """코스피·코스닥 종가 {date: close}. 네이버가 안 되면 야후(^KS11·^KQ11)."""
+    p = ohlcv(sym, (dt.datetime.now(KST) - dt.timedelta(days=days)).strftime("%Y%m%d"))
+    if p and len(p["d"]) > 5:
+        return dict(zip(p["d"], p["c"]))
+    y = {"KOSPI": "%5EKS11", "KOSDAQ": "%5EKQ11"}[sym]
+    now = int(time.time())
+    j = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{y}?period1={now - days * 86400}&period2={now}&interval=1d")
+    try:
+        r = j["chart"]["result"][0]
+        cl = r["indicators"]["quote"][0]["close"]
+        return {dt.datetime.fromtimestamp(ts, KST).strftime("%Y-%m-%d"): c for ts, c in zip(r["timestamp"], cl) if c}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def flows(code, days):
     """외국인·기관 순매수 수량 {date: (fq, iq)} 최근 days 거래일."""
     out, biz = {}, None
@@ -217,6 +233,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--no-fin", action="store_true")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--index-days", type=int, default=40, help="코스피·코스닥 지수 달력일 수")
     a = ap.parse_args()
     t0 = time.time()
     U, ex = universe(a.min_mcap)
@@ -237,9 +254,8 @@ def main():
     # 벤치마크 지수(코스피·코스닥)와, 지난 추천 종목 중 오늘 대상에서 빠진 종목의 종가(추천 성과 추적용)
     index = {}
     for sym in ("KOSPI", "KOSDAQ"):
-        p = ohlcv(sym, (dt.datetime.now(KST) - dt.timedelta(days=40)).strftime("%Y%m%d"))
-        if p:
-            index[sym] = dict(zip(p["d"], p["c"]))
+        index[sym] = index_series(sym, a.index_days)
+        print(f"  지수 {sym} {len(index[sym])}일", flush=True)
     extra = {}
     try:
         H = json.loads((Path(__file__).resolve().parents[2] / "raw" / "picks" / "history.json").read_text("utf-8"))

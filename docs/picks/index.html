@@ -95,6 +95,7 @@ ul.m{margin:4px 0 0 0;padding-left:18px} ul.m li{margin-bottom:6px}
     <a data-t="strat">대안 전략</a>
     <a data-t="bt">백테스트</a>
     <a data-t="perf">추천 성과 추적</a>
+    <a data-t="tm">타임머신</a>
     <a data-t="method">방법·출처</a>
   </nav>
   <section id="v-best"></section>
@@ -102,6 +103,7 @@ ul.m{margin:4px 0 0 0;padding-left:18px} ul.m li{margin-bottom:6px}
   <section id="v-strat" hidden></section>
   <section id="v-bt" hidden></section>
   <section id="v-perf" hidden></section>
+  <section id="v-tm" hidden></section>
   <section id="v-method" hidden></section>
 </div>
 <script src="../shared/nav.js"></script>
@@ -125,7 +127,8 @@ function init(){
   const h=location.hash.slice(1); if(h&&$('#v-'+h)) show(h);
 }
 function show(t){document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.t===t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current')});
-  document.querySelectorAll('section[id^="v-"]').forEach(s=>s.hidden=s.id!=='v-'+t); history.replaceState(null,'','#'+t);}
+  document.querySelectorAll('section[id^="v-"]').forEach(s=>s.hidden=s.id!=='v-'+t); history.replaceState(null,'','#'+t);
+  if(t==='tm') loadTM();}
 
 function fisherTag(c){const v=c.cov; if(!v||v.fisher==null) return '';
   return `<span class="fsc" title="필립 피셔 질문 점수 (충족 2·부분 1·미흡 0점) — ${esc(v.ind_name)} 대시보드 심층 분석">피셔 ${v.fisher}/${v.fisher_max}</span>`;}
@@ -267,6 +270,36 @@ function renderPerf(){
   <tr class="detail" data-d="${c.date}"><td colspan="${4+M.length}"><div class="dwrap">${c.stocks.map(([code,nm,r,ex])=>`<span class="chip" title="지수 대비 ${ex==null?'–':ex+'%p'}">${esc(nm||code)} ${r==null?'':(r>0?'+':'')+r.toFixed(1)+'%'}</span>`).join(' ')}</div></td></tr>`).join('')}</tbody></table></div></div>`;
   wire(el);
 }
+
+// ---------- 타임머신: 과거 날짜로 돌아가 그날 정보만으로 뽑은 추천과 이후 성과 ----------
+let TM=null,TMload=null;
+function loadTM(){const el=$('#v-tm'); if(TM||TMload) return;
+  el.innerHTML='<p class="muted">불러오는 중…</p>';
+  TMload=fetch('data/timemachine.json').then(r=>r.ok?r.json():null).then(j=>{TM=j;renderTM()}).catch(()=>{TM=null;renderTM()});}
+function renderTM(sel){
+  const el=$('#v-tm');
+  if(!TM||!TM.days){el.innerHTML='<div class="note">타임머신 자료를 아직 만드는 중이에요. 2019년부터의 주가·수급과 DART 공시 실적을 처음 모으는 데 2~3시간 걸리고, 끝나면 여기에 2020년 7월 이후 매주 추천이 나타나요.</div>';return;}
+  const ds=Object.keys(TM.days).sort(), H=TM.horizons;
+  const pick=d=>{let x=ds[0];for(const k of ds){if(k<=d)x=k;else break}return x};
+  const d=sel?pick(sel):pick('2026-06-01'); const v=TM.days[d];
+  const pp=o=>o==null?'–':sgn(o,1);
+  const ex=(a,b)=>a==null||b==null?'<span class="muted">대기</span>':`${sgn(a,1)}<br><span class="muted">코스피 ${b>0?'+':''}${b.toFixed(1)}% · 차이 ${(a-b)>0?'+':''}${(a-b).toFixed(1)}%p</span>`;
+  const S=TM.summary||{};
+  el.innerHTML=`<div class="note"><b>그날로 돌아가 그날까지의 정보만으로</b> 최종 추천 30종목을 다시 뽑고, 그 뒤 1·3·6·12개월 성과를 보여줘요. 2020년 7월부터 매주 첫 거래일마다 미리 계산해 두었어요(고른 날짜가 주중이면 그 주 첫 거래일 기준).<br>
+  규칙: ${TM.rules.map(esc).join(' · ')}.<br><b>한계</b>: ${TM.limits.map(esc).join(' · ')}.</div>
+  <div class="card"><h2>날짜 고르기</h2><p class="sub">${TM.first} ~ ${TM.last} · 매주 ${ds.length}개 시점 · 대상 ${TM.n_stocks.toLocaleString()}종목(DART 실적 ${TM.n_fin.toLocaleString()}개사)</p>
+  <input type="date" id="tm-date" min="${TM.first}" max="${TM.last}" value="${d}" style="font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">
+  <span class="muted" style="margin-left:8px">기준일 <b>${d}</b> · 그날 대상 ${v.n}종목 · 60일선 위 종목 ${v.breadth}%</span></div>
+  <div class="kpis">${H.map(([h,l])=>`<div class="kpi"><div class="l">${l} 뒤 (추천 ${v.best.length}종목 평균)</div><div class="v">${v.ret[h]==null?'<span class="muted">아직</span>':sgn(v.ret[h],1)}</div><div class="s">${v.ret[h]==null?'그 기간이 아직 안 지났어요':`코스피 ${pp(v.kospi[h])} · 코스닥 ${pp(v.kosdaq[h])} · 대상 전체 평균 ${pp(v.univ[h])} · CAN SLIM ${pp(v.cs_ret[h])}`}</div></div>`).join('')}</div>
+  <div class="card"><h2>${d}에 뽑았을 최종 추천</h2><p class="sub">점수·타이밍은 그날 기준, 수익률은 다음 거래일 종가에 샀을 때</p><div class="tbl"><table><thead><tr><th class="num">#</th><th class="l nos">종목</th><th class="nos">그날 종가</th><th class="nos">종합</th><th class="l nos">추세·실적·수급·밸류</th><th class="nos">타이밍</th><th class="nos">검색식</th>${H.map(([h,l])=>`<th class="nos">${l}</th>`).join('')}</tr></thead><tbody>
+  ${v.best.map((r,i)=>`<tr><td class="num">${i+1}</td><td class="l"><b>${esc(r[1])}</b><span class="pill">${r[2]==='KOSPI'?'코스피':'코스닥'}</span></td><td class="num">${won(r[3])}</td><td class="num">${f1(r[4])}</td><td class="l">${bars({trend:r[5][0],earn:r[5][1],flow:r[5][2],value:r[5][3]})}</td><td>${esc(r[6])}</td><td class="num">${r[7]}</td>${r[8].map(x=>`<td class="num">${x==null?'<span class="muted">–</span>':sgn(x,1)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${7+H.length}" class="muted">그날은 조건을 모두 통과한 종목이 없었어요.</td></tr>`}</tbody></table></div></div>
+  <div class="card"><h2>전체 기간 요약 (모든 주 평균)</h2><p class="sub">매주 추천 30종목을 똑같이 나눠 샀다고 할 때 · '코스피 이긴 비율'은 추천 묶음이 코스피보다 나았던 주의 비율</p><div class="tbl"><table><thead><tr><th class="l nos">보유 기간</th><th class="nos">추천일 수</th><th class="nos">평균</th><th class="nos">중앙값</th><th class="nos">코스피</th><th class="nos">대상 전체</th><th class="nos">CAN SLIM</th><th class="nos">코스피 대비</th><th class="nos">코스피 이긴 비율</th><th class="nos">플러스 비율</th></tr></thead><tbody>
+  ${H.map(([h,l])=>{const o=S[h];return o?`<tr><td class="l">${l}</td><td class="num">${o.dates}</td><td class="num">${pp(o.avg)}</td><td class="num">${pp(o.median)}</td><td class="num">${pp(o.kospi)}</td><td class="num">${pp(o.univ)}</td><td class="num">${pp(o.canslim)}</td><td class="num">${o.ex_kospi==null?'–':sgn(o.ex_kospi,1,'%p')}</td><td class="num">${o.win_kospi??'–'}%</td><td class="num">${o.pos}%</td></tr>`:''}).join('')}</tbody></table></div></div>
+  <div class="card"><h2>연도별</h2><div class="tbl"><table><thead><tr><th class="l nos">연도</th><th class="nos">1개월 평균</th><th class="nos">같은 때 코스피</th><th class="nos">3개월 평균</th><th class="nos">같은 때 코스피</th><th class="nos">1년 평균</th><th class="nos">같은 때 코스피</th></tr></thead><tbody>
+  ${Object.entries(TM.years).map(([y,o])=>`<tr><td class="l">${y}</td>${[21,63,250].map(h=>{const x=o[h];return x?`<td class="num">${pp(x.avg)}</td><td class="num">${pp(x.kospi)}</td>`:'<td class="num muted">–</td><td class="num muted">–</td>'}).join('')}</tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h2>같은 날 CAN SLIM 통과 종목 (비교용)</h2><p class="sub">상대강도 순 상위 30</p><div class="dwrap">${v.canslim.map(r=>`<span class="chip">${esc(r[1])} ${r[8][0]==null?'':(r[8][0]>0?'+':'')+r[8][0].toFixed(1)+'%(1개월)'}</span>`).join(' ')||'<span class="muted">없음</span>'}</div></div>`;
+  $('#tm-date').onchange=e=>renderTM(e.target.value);
+}
 function renderMethod(){
   const N=D.notes||{};
   $('#v-method').innerHTML=`<div class="card"><h2>네 축 점수는 이렇게 만들어요</h2><ul class="m">
@@ -284,7 +317,7 @@ function renderMethod(){
   <li>${esc(N.amt)} · ${esc(N.flow)}</li>
   <li>${esc(N.excl)} — 제외 수: ${Object.entries(D.excluded||{}).map(([k,v])=>esc(k)+' '+v).join(', ')}. 정리매매·불성실공시 지정 목록은 해외 서버에서 받을 수 없어 관리종목 목록으로 대신했어요.</li></ul></div>
   <div class="card"><h2>출처·갱신</h2><ul class="m"><li>네이버 금융(일봉·투자자별 매매동향·재무·컨센서스, FnGuide 제공) — 평일 18:40 자동 갱신(GitHub Actions)</li>
-  <li>업종 대시보드 적정가·피셔 점수 — 각 대시보드 valuation.json·deep.json</li><li>백테스트 — 매주 토요일 10:00 다시 계산</li>
+  <li>업종 대시보드 적정가·피셔 점수 — 각 대시보드 valuation.json·deep.json</li><li>백테스트 — 매주 토요일 10:00 다시 계산</li><li>타임머신 — DART 분기 실적(실제 공시일 포함)과 2019년 이후 일봉·수급으로 매주 일요일 05:00 다시 계산</li>
   <li>투자 권유가 아니라 선별 도구예요. 최종 판단 전에 회사 공시와 업종 대시보드 분석을 함께 보세요.</li></ul></div>`;
 }
 </script>

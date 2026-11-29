@@ -44,8 +44,12 @@ def fin_asof(fin, date_str=None):
         return None
     d = dt.date.fromisoformat(date_str) if date_str else None
     qk, yk = fin.get("q_keys") or [], fin.get("y_keys") or []
-    qi = [i for i, k in enumerate(qk) if k and (d is None or _avail(k) <= d)]
-    yi = [i for i, k in enumerate(yk) if k and (d is None or _avail(k, True) <= d)]
+    # 실제 공시일(DART 접수일)이 있으면 그 날짜, 없으면 결산월+45/90일로 추정
+    qd, yd = fin.get("q_dates"), fin.get("y_dates")
+    okq = lambda i, k: _avail(k) <= d if not qd or not qd[i] else dt.date.fromisoformat(qd[i]) <= d  # noqa: E731
+    oky = lambda i, k: _avail(k, True) <= d if not yd or not yd[i] else dt.date.fromisoformat(yd[i]) <= d  # noqa: E731
+    qi = [i for i, k in enumerate(qk) if k and (d is None or okq(i, k))]
+    yi = [i for i, k in enumerate(yk) if k and (d is None or oky(i, k))]
     pick = lambda arr, idx: [arr[i] for i in idx if i < len(arr)]  # noqa: E731
     out = {
         "eps_q": pick(fin.get("eps_q") or [], qi),
@@ -56,6 +60,8 @@ def fin_asof(fin, date_str=None):
         "roe_y": pick(fin.get("roe_y") or [], yi),
         "q_last": qk[qi[-1]] if qi else None,
     }
+    eq = [x for x in pick(fin.get("eq_q") or [], qi) if x]
+    out["eq_last"] = eq[-1] if eq else None   # 시점 기준 최근 자본총계(원) → PBR 계산용
     out["roe_q"] = fin.get("roe_q") if (d is None and qi) else (out["roe_y"][-1] if out["roe_y"] else None)
     if d is None:  # 오늘 기준일 때만 컨센서스·현재 지표
         for k in ("per", "pbr", "eps", "cns_eps", "cns_per", "div_yield", "cns_y", "cns_op_y", "cns_q"):

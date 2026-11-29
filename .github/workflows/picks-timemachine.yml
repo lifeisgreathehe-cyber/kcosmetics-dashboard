@@ -1,0 +1,61 @@
+name: 종목 추천 타임머신 (매주)
+# 2020년 7월부터 매주 첫 거래일마다 '그날까지의 정보만으로' 최종 추천 30종목을 다시 뽑고 이후 성과를 기록
+# → docs/picks/data/timemachine.json. 첫 수집은 2~3시간 걸림(같은 주 재실행은 캐시 사용).
+
+on:
+  schedule:
+    - cron: "0 20 * * 6"   # 매주 일요일 05:00 KST
+  push:
+    branches: [claude/project-thread-eo7hbq]
+    paths: [scripts/picks/timemachine.py, scripts/picks/dart_hist.py, .github/workflows/picks-timemachine.yml]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: picks-timemachine-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  timemachine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - id: w
+        run: echo "week=$(TZ=Asia/Seoul date +%G%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4   # 수집본은 계산이 실패해도 바로 저장해 두고 같은 주 재실행 때 재사용
+        with: {path: /tmp/tm_raw.json, key: "picks-tm-raw-${{ steps.w.outputs.week }}"}
+      - uses: actions/cache/restore@v4
+        with: {path: /tmp/dart_hist.json, key: "picks-tm-dart-${{ steps.w.outputs.week }}"}
+      - name: 2019년부터 일봉·수급·지수 수집 (지금 시총 300억 이상)
+        run: |
+          [ -s /tmp/tm_raw.json ] && echo "이번 주 수집본 재사용" || python scripts/picks/fetch.py --out /tmp/tm_raw.json --days 2900 --flow-days 1900 --min-mcap 300 --no-fin --index-days 2900
+      - uses: actions/cache/save@v4
+        continue-on-error: true
+        with: {path: /tmp/tm_raw.json, key: "picks-tm-raw-${{ steps.w.outputs.week }}"}
+      - name: DART 분기 실적 + 실제 공시일 (2018~)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          [ -s /tmp/dart_hist.json ] && echo "이번 주 수집본 재사용" || python scripts/picks/dart_hist.py --codes-from /tmp/tm_raw.json --out /tmp/dart_hist.json --from-year 2018
+      - uses: actions/cache/save@v4
+        continue-on-error: true
+        with: {path: /tmp/dart_hist.json, key: "picks-tm-dart-${{ steps.w.outputs.week }}"}
+      - name: 타임머신 계산
+        run: python scripts/picks/timemachine.py --raw /tmp/tm_raw.json --dart /tmp/dart_hist.json
+      - name: 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/picks/data/timemachine.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "data: 종목 추천 타임머신 $(TZ=Asia/Seoul date '+%Y-%m-%d')"
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+          fi
