@@ -18,7 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from formulas import FORMULAS, run_all  # noqa: E402
-from factors import to_arrays, at, fin_asof, trend_factors, flow_factors, earn_factors, pct_rank, clip  # noqa: E402
+from factors import to_arrays, at, fin_asof, trend_factors, flow_factors, earn_factors, pct_rank, clip, timing  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "picks" / "data"
@@ -89,7 +89,11 @@ def explain(r, cov):
     tf, ff, ef = r["tf"], r["ff"], r["ef"]
     w = {}
     al = {3: "완전 정배열(주가>20>60>120일선)", 2: "정배열 진행 중", 1: "역배열에서 반등 시도", 0: "역배열"}.get(tf.get("align"), "")
-    w["trend"] = f"52주 고가의 {tf['hi52'] * 100:.0f}% 위치 · 6개월 {pc(tf['r120'] and tf['r120'] * 100)} · {al}" if tf.get("hi52") else ""
+    mm = tf.get("mom12_1") if tf.get("mom12_1") is not None else tf.get("mom6_1")
+    w["trend"] = (f"52주 고가의 {tf['hi52'] * 100:.0f}% 위치 · 최근 1개월 제외 {'12' if tf.get('mom12_1') is not None else '6'}개월 {pc(mm and mm * 100)}"
+                  f" · 1개월 {pc(tf.get('r20') and tf['r20'] * 100)} · {al}") if tf.get("hi52") else ""
+    if r.get("no_earn_support"):
+        w["trend"] += " · 실적 뒷받침이 약한 상승이라 감점"
     e = []
     if ef.get("op_q_yoy") is not None:
         e.append(f"{qlabel(r['q_last'])} 영업이익 전년비 {pc(ef['op_q_yoy'])}")
@@ -138,7 +142,8 @@ def score_all(R, cov, W):
     """4축 점수(0~100). 모두 같은 날 전 종목 안에서의 백분위."""
     g = lambda key, src: [r[src].get(key) for r in R]  # noqa: E731
     p_hi = pct_rank(g("hi52", "tf"))
-    p_r120 = pct_rank(g("r120", "tf"))
+    p_mom = pct_rank([r["tf"]["mom12_1"] if r["tf"].get("mom12_1") is not None else r["tf"].get("mom6_1") for r in R])
+    p_vadj = pct_rank(g("vadj", "tf"))
     p_e_op = pct_rank([clip(r["ef"].get("op_q_yoy"), -100, 300) for r in R])
     p_e_eps = pct_rank([clip(r["ef"].get("eps_q_yoy"), -100, 300) for r in R])
     p_e_fwd = pct_rank([clip(r["ef"].get("eps_fwd_growth"), -100, 300) for r in R])
@@ -160,7 +165,7 @@ def score_all(R, cov, W):
         al = r["tf"].get("align")
         hits = min(len(r["hits"]), 3) / 3 * 100
         r["sc"] = {
-            "trend": mean(p_hi[i], p_r120[i], al / 3 * 100 if al is not None else None, hits, wts=[0.35, 0.25, 0.2, 0.2]),
+            "trend": mean(p_hi[i], p_mom[i], p_vadj[i], al / 3 * 100 if al is not None else None, hits, wts=[0.3, 0.15, 0.2, 0.15, 0.2]),
             "earn": mean(p_e_op[i], p_e_eps[i], p_e_fwd[i], p_e_rev[i], p_e_y[i], wts=[0.25, 0.15, 0.25, 0.15, 0.2]),
             "flow": mean(p_f20[i], p_f60[i], p_both[i], wts=[0.5, 0.3, 0.2]),
             "value": mean(p_ey[i], p_rp[i], p_cov[i], wts=[0.4, 0.3, 0.6 if p_cov[i] is not None else 0]),
@@ -172,6 +177,10 @@ def score_all(R, cov, W):
         d60 = r["tf"].get("disp60")
         if d60 and d60 > 150 and sc["trend"] is not None:
             sc["trend"] -= min(30, (d60 - 150) / 2)
+        # 실적이 뒷받침하지 않는 강한 상승은 감점(테마성 급등이 꺼질 위험)
+        r["no_earn_support"] = bool(sc["trend"] is not None and sc["trend"] >= 70 and sc["earn"] is not None and sc["earn"] < 40)
+        if r["no_earn_support"]:
+            sc["trend"] -= 10
     cover = {k: sum(1 for r in R if r["sc"][k] is not None) / max(len(R), 1) for k in W}
     for r in R:
         sc = r["sc"]
@@ -188,6 +197,35 @@ def total_score(sc, W, cover):
         return None
     miss = sum(1 for k in W if sc.get(k) is None and W[k] > 0 and cover.get(k, 0) >= 0.5)
     return round(sum(x * w for x, w in parts) / sum(w for _, w in parts) - 8 * miss, 1)
+
+
+def canslim_prep(R):
+    """상대강도 순위(RS 0~99)와 시장 방향(M: 60일선 위 종목 비율)."""
+    rs = pct_rank([r["tf"].get("rs_raw") for r in R])
+    for r, x in zip(R, rs):
+        r["rs"] = None if x is None else round(x * 0.99)
+    br = [r["tf"].get("above60") for r in R]
+    return round(100 * sum(br) / max(len(br), 1), 1)
+
+
+def canslim(r, breadth, need_m=True):
+    """윌리엄 오닐 CAN SLIM을 쓸 수 있는 자료로 옮긴 것. 통과 항목 목록을 돌려준다."""
+    tf, ff, ef = r["tf"], r["ff"], r["ef"]
+    y = ef.get("eps_y_yoy") if ef.get("eps_y_yoy") is not None else ef.get("op_y_yoy")
+    q = next((ef.get(k) for k in ("eps_q_yoy", "op_q_yoy") if ef.get(k) is not None), None)
+    if q is None:   # 과거 시점(백테스트)엔 분기 전년비 자료가 없어 전분기비, 그것도 없으면 연간으로 대체
+        q = ef.get("eps_q_qoq") if ef.get("eps_q_qoq") is not None else y
+    ok = {
+        "C": q is not None and q >= 25,                                          # 최근 분기 EPS 전년비 25%↑
+        "A": (y is not None and y >= 20) and (ef.get("roe") or 0) >= 15,         # 연간 EPS 20%↑ + ROE 15%↑
+        "N": (tf.get("hi52") or 0) >= 0.85,                                      # 52주 신고가 15% 이내
+        "S": (tf.get("udvr") or 0) >= 1.1,                                       # 상승일 거래량 > 하락일
+        "L": (r.get("rs") or 0) >= 80,                                           # 상대강도 상위 20%
+        "I": (ff.get("flow60_pct") or 0) > 0,                                    # 60일 외국인+기관 순매수
+        "M": breadth >= 50,                                                      # 60일선 위 종목 50%↑
+    }
+    keys = "CANSLI" + ("M" if need_m else "")
+    return all(ok[k] for k in keys), ok
 
 
 def gate(r):
@@ -284,6 +322,9 @@ def main():
     rev, cns_from = consensus_revision(raw["stocks"], today)
     for r in R:
         r["rev20"] = rev.get(r["code"])
+    breadth = canslim_prep(R)
+    for r in R:
+        r["cs_pass"], r["cs"] = canslim(r, breadth, need_m=False)
     score_all(R, cov, W)
     R.sort(key=lambda r: -(r["sc"]["total"] or -999))
     best = [r["code"] for r in R if gate(r) and r["sc"]["total"] is not None][:30]
@@ -293,6 +334,9 @@ def main():
         return [r["code"] for r in sorted([r for r in R if fn(r)], key=key)[:n]]
 
     strategies = [
+        {"key": "canslim", "name": "CAN SLIM (윌리엄 오닐)",
+         "desc": f"C 최근 분기 EPS 전년비 25%↑ · A 연간 EPS 20%↑+ROE 15%↑ · N 52주 고가 15% 이내 · S 50일 상승일 거래량이 하락일보다 많음 · L 상대강도 상위 20% · I 60일 외국인+기관 순매수 · M 시장 방향(지금 60일선 위 종목 {breadth}% → {'상승장, 매수 가능' if breadth >= 50 else '약세장 — 오닐은 신규 매수 보류를 권함'}). 종목 조건 6개를 모두 통과한 종목을 상대강도 순으로 보여 줍니다.",
+         "codes": top(lambda r: r["cs_pass"], lambda r: -(r.get("rs") or 0))},
         {"key": "hi52_earn", "name": "52주 신고가 근접 + 이익 개선",
          "desc": "52주 고가의 90% 이상에 있으면서 최근 분기 영업이익이 전년보다 늘고 컨센서스도 증가를 보는 종목. 52주 신고가 효과(George·Hwang 2004)와 실적 발표 후 추세(PEAD)를 합친 전략으로 한국 시장에서도 효과가 확인된 편입니다.",
          "codes": top(lambda r: (r["tf"].get("hi52") or 0) >= 0.9 and (r["ef"].get("op_q_yoy") or -1) > 0 and (r["ef"].get("eps_fwd_growth") or 0) > 0,
@@ -320,7 +364,8 @@ def main():
             "name": r["name"], "market": r["market"], "mcap": r["mcap"], "close": r["close"], "chg": r["chg"],
             "hits": r["hits"], "sc": r["sc"], "gate": r["code"] in best,
             "tf": r["tf"], "ff": r["ff"], "ef": r["ef"], "q": qlabel(r["q_last"]), "rev20": r.get("rev20"),
-            "why": explain(r, cv), "cov": cv, "summary": f.get("summary"), "spark": r["spark"],
+            "cs": r.get("cs"), "rs": r.get("rs"),
+            "why": explain(r, cv), "cov": cv, "timing": timing(r["tf"], r["close"]), "no_earn": r.get("no_earn_support"), "summary": f.get("summary"), "spark": r["spark"],
             "op_q": list(zip([qlabel(k) for k in f.get("q_keys") or []], f.get("op_q") or [])),
         }
     closes = {r["code"]: r["close"] for r in R}
@@ -328,7 +373,7 @@ def main():
     HIST.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")), "utf-8")
     out = {
         "asof": asof, "date": today, "n_universe": len(R), "excluded": raw.get("excluded"),
-        "weights": W, "weights_src": W_src, "best": best,
+        "weights": W, "weights_src": W_src, "best": best, "breadth": breadth,
         "formulas": [{"key": k, "name": n, "desc": d, "codes": hits_by[k]} for k, n, _, d in FORMULAS],
         "strategies": strategies, "stocks": stocks, "perf": perf,
         "notes": {"amt": "거래대금 = 종가×거래량(네이버 일봉에 거래대금이 없어 근사)",

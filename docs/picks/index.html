@@ -67,6 +67,9 @@ tbody tr.row:hover td:nth-child(2),tbody tr.sel td:nth-child(2){background:var(-
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 18px;font-size:13.5px}
 .why b{display:block;font-size:12px;color:var(--ink-2);font-weight:600}
 .why .risk{color:var(--down)}
+.tm{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
+.tm.hot{background:var(--down);color:#fff;border-color:var(--down)} .tm.warm{color:var(--down);border-color:var(--down)} .tm.dip{background:var(--up);color:#fff;border-color:var(--up)}
+.qbar{display:inline-block;height:9px;border-radius:2px;vertical-align:middle}
 .links a{color:var(--accent);margin-right:12px;font-size:13px}
 select,button.seg{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
 button.seg[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
@@ -131,16 +134,18 @@ function spark(a){if(!a||a.length<3) return ''; const w=64,h=20,mn=Math.min(...a
   const pts=a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-2-(v-mn)/r*(h-4)).toFixed(1)}`).join(' ');
   const col=a[a.length-1]>=a[0]?'var(--up)':'var(--down)';
   return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="1.4" points="${pts}"/></svg>`}
+function tmChip(s){const t=s.timing||{};const cls={'추격 주의':'hot','다소 과열':'warm','눌림 매수':'dip'}[t.state]||'';
+  return t.state&&t.state!=='–'?`<span class="tm ${cls}" title="${esc((t.why||[]).join(' · ')||'과열 신호 없음')}">${esc(t.state)}</span>`:'';}
 function hitsChips(c){return (c.hits||[]).map(k=>`<span class="chip">${esc(FN[k]||k)}</span>`).join('')}
 
 function table(id,codes,opts={}){
   const rows=codes.map(c=>[c,D.stocks[c]]).filter(x=>x[1]);
   if(!rows.length) return `<p class="muted">오늘 조건을 맞춘 종목이 없어요.</p>`;
-  const cols=[['rank','#'],['name','종목'],['total','종합'],['axes','추세·실적·수급·밸류'],['close','종가'],['chg','등락'],['r120','6개월'],['flow','20일 외국인+기관'],['per','PER'],['op','영업이익 YoY'],['hits','해당 검색식'],['spark','6개월 주가']];
+  const cols=[['rank','#'],['name','종목'],['total','종합'],['axes','추세·실적·수급·밸류'],['close','종가'],['chg','등락'],['tm','타이밍'],['r120','6개월'],['flow','20일 외국인+기관'],['per','PER'],['op','영업이익 YoY'],['hits','해당 검색식'],['spark','6개월 주가']];
   return `<div class="tbl"><table class="pick" id="${id}"><thead><tr>${cols.map(([k,n])=>`<th class="${['name','hits','axes','spark'].includes(k)?'l nos':''}" data-k="${k}">${n}</th>`).join('')}</tr></thead><tbody>${
     rows.map(([c,s],i)=>{const per=s.ef.ey_fwd?100/s.ef.ey_fwd:(s.ef.ey_ttm?100/s.ef.ey_ttm:null);
       return `<tr class="row" tabindex="0" data-c="${c}"><td class="num">${i+1}</td><td class="l"><b>${esc(s.name)}</b><span class="pill">${s.market==='KOSPI'?'코스피':'코스닥'}</span>${s.cov?`<span class="pill">${esc(s.cov.ind_name)}</span>`:''}${fisherTag(s)}</td>
-      <td class="num score">${f1(s.sc.total,0)}</td><td class="l">${bars(s.sc)}</td><td class="num">${won(s.close)}</td><td class="num">${sgn(s.chg,2)}</td>
+      <td class="num score">${f1(s.sc.total,0)}</td><td class="l">${bars(s.sc)}</td><td class="num">${won(s.close)}</td><td class="num">${sgn(s.chg,2)}</td><td>${tmChip(s)}</td>
       <td class="num">${sgn(s.tf.r120!=null?s.tf.r120*100:null,0)}</td><td class="num">${s.ff.f20!=null?eok(s.ff.f20+s.ff.i20):'–'} <span class="muted">(${f1(s.ff.flow20_pct,2)}%)</span></td>
       <td class="num">${per!=null&&per>0?f1(per,1):'적자'}</td><td class="num">${s.ef.op_q_yoy==null?'–':s.ef.op_q_yoy>=999?'<span class="up">흑전</span>':sgn(s.ef.op_q_yoy,0)}</td>
       <td class="l">${hitsChips(s)||'<span class="muted">–</span>'}</td><td>${spark(s.spark)}</td></tr>
@@ -150,10 +155,12 @@ function detail(c,s){const w=s.why||{},v=s.cov;
   const op=(s.op_q||[]).filter(x=>x[1]!=null);
   return `<div class="why">
    <div><b>추세 (점수 ${f1(s.sc.trend,0)})</b>${esc(w.trend)||'–'}</div>
+   <div><b>매수 타이밍: ${tmChip(s)}</b>${(s.timing&&s.timing.why&&s.timing.why.length)?esc(s.timing.why.join(' · '))+' — 추세는 좋지만 단기 과열이라 한 번에 사기보다 눌림을 기다리는 편이 유리할 수 있어요.':'과열 신호 없음.'}${s.timing&&s.timing.zone?`<div class="muted">눌림 매수 구간(20일선 부근): ${won(s.timing.zone[0])} ~ ${won(s.timing.zone[1])}원</div>`:''}</div>
    <div><b>실적 (점수 ${f1(s.sc.earn,0)})</b>${esc(w.earn)}${op.length?`<div class="muted">분기 영업이익(억원): ${op.map(x=>esc(x[0])+' '+Math.round(x[1]).toLocaleString()).join(' → ')}</div>`:''}</div>
    <div><b>수급 (점수 ${f1(s.sc.flow,0)})</b>${esc(w.flow)||'–'}</div>
    <div><b>밸류 (점수 ${f1(s.sc.value,0)})</b>${esc(w.value)||'–'}${v&&v.buy_ps?`<div class="muted">막스식 안전마진 매수가 ${won(v.buy_ps)}원</div>`:''}</div>
    ${w.risk?`<div class="risk"><b>주의할 점</b>${esc(w.risk)}</div>`:''}
+   ${s.cs?`<div><b>CAN SLIM 점검 (RS ${s.rs??'–'})</b>${Object.entries(s.cs).map(([k,v])=>`<span class="chip" style="${v?'':'opacity:.45;text-decoration:line-through'}">${k}</span>`).join('')}</div>`:''}
    ${s.hits&&s.hits.length?`<div><b>해당 검색식</b>${hitsChips(s)}</div>`:''}
    ${s.summary?`<div style="grid-column:1/-1"><b>회사 개요</b>${esc(s.summary)}</div>`:''}
   </div><div class="links" style="margin-top:10px">${v?`<a href="${esc(v.url)}#${c}">${esc(v.ind_name)} 대시보드 심층 분석</a>`:''}<a href="https://m.stock.naver.com/domestic/stock/${c}/total" target="_blank" rel="noopener">네이버 증권</a><a href="https://dart.fss.or.kr/dsab001/main.do?textCrpNm=${encodeURIComponent(s.name)}" target="_blank" rel="noopener">DART 공시</a></div>`}
@@ -206,17 +213,47 @@ function renderBT(){
   const el=$('#v-bt');
   if(!B){el.innerHTML='<p class="muted">백테스트가 아직 실행되지 않았어요 (매주 토요일 자동 실행).</p>';return;}
   const r=(o,keys)=>keys.map(k=>`<td class="num">${k.startsWith('ex')?sgn(o[k],2):o[k]==null?'–':o[k]}</td>`).join('');
-  const fr=[...B.formulas,B.any,B.multi].sort((a,b)=>(b.ex20??-99)-(a.ex20??-99));
+  const fr=[...B.formulas,B.any,B.multi,...(B.alt||[])].sort((a,b)=>(b.ex20??-99)-(a.ex20??-99));
   el.innerHTML=`<div class="note">기간 ${B.period[0]} ~ ${B.period[1]} · 매주 ${B.n_stocks.toLocaleString()}개 종목(시총 500억↑ 중 그날 시총 1,000억↑·거래대금 10억↑)을 그날까지의 데이터로만 판정 → 다음 날 종가에 사서 5·20·60거래일 보유했을 때, 같은 날 전체 평균 대비 <b>초과수익</b>입니다. 앞 60%(~${B.split})로 가중치를 고르고 뒤 40%로 검증했어요.</div>
   <div class="card"><h2>전략별 누적 수익 (20거래일마다 교체)</h2><p class="sub">거래 비용 미반영 · 겹치지 않는 20일 구간을 이어 붙임</p>${lineChart(B.curve)}</div>
   <div class="card"><h2>종합 점수 방식 비교</h2><p class="sub">상위 20종목 평균 20일 초과수익 — 학습/검증 구간을 나눠 과최적화 여부 확인</p><div class="tbl"><table><thead><tr><th class="l nos">전략</th><th class="nos">가중치(추세·실적·수급·밸류)</th><th class="nos">20일 전체</th><th class="nos">학습</th><th class="nos">검증</th><th class="nos">60일</th><th class="nos">t값</th><th class="nos">승률(주)</th></tr></thead><tbody>
   ${B.strategies.map(s=>`<tr><td class="l">${esc(s.name)}</td><td class="num">${AX.map(([k])=>Math.round(s.weights[k]*100)).join(' · ')}</td>${r(s,['ex20_all','ex20_train','ex20_test','ex60_all','t20','win20'])}</tr>`).join('')}</tbody></table></div></div>
-  <div class="card"><h2>검색식별 성과</h2><p class="sub">신호가 난 모든 종목 기준 · t값 2 이상이면 우연일 가능성이 낮음</p><div class="tbl"><table><thead><tr><th class="l nos">검색식</th><th class="nos">신호 수</th><th class="nos">5일</th><th class="nos">20일</th><th class="nos">20일 검증구간</th><th class="nos">60일</th><th class="nos">t(20일)</th><th class="nos">종목 승률</th></tr></thead><tbody>
-  ${fr.map(f=>`<tr><td class="l">${esc(f.name)}</td><td class="num">${(f.n||0).toLocaleString()}</td>${r(f,['ex5','ex20','ex20_test','ex60','t20','hit20'])}</tr>`).join('')}</tbody></table></div></div>
+  <div class="card"><h2>검색식·CAN SLIM 성과</h2><p class="sub">신호가 난 모든 종목 기준 · t값 2 이상이면 우연일 가능성이 낮음</p><div class="tbl"><table><thead><tr><th class="l nos">검색식</th><th class="nos">신호 수</th><th class="nos">5일</th><th class="nos">20일</th><th class="nos">20일 검증구간</th><th class="nos">60일</th><th class="nos">120일</th><th class="nos">t(20일)</th><th class="nos">종목 승률</th></tr></thead><tbody>
+  ${fr.map(f=>`<tr><td class="l">${esc(f.name)}</td><td class="num">${(f.n||0).toLocaleString()}</td>${r(f,['ex5','ex20','ex20_test','ex60','ex120','t20','hit20'])}</tr>`).join('')}</tbody></table></div></div>
   <div class="card"><h2>네 축의 예측력 (순위 상관 IC)</h2><p class="sub">매주 점수 순위와 이후 20일 초과수익 순위의 상관 평균 · 0.03 이상이면 실전에서 의미 있는 편</p><div class="tbl"><table><thead><tr><th class="l nos">축</th><th class="nos">IC</th><th class="nos">t값</th><th class="nos">양(+)인 주 비율</th></tr></thead><tbody>
   ${[...AX,['total','종합']].map(([k,n])=>{const o=B.ic[k]||{};return `<tr><td class="l">${n}</td><td class="num">${o.ic??'–'}</td><td class="num">${o.t??'–'}</td><td class="num">${o.pos??'–'}%</td></tr>`}).join('')}</tbody></table></div>
   <p class="muted">실적 자료가 있는 표본 비율 ${B.fin_coverage??'–'}% (네이버 재무는 최근 5분기·3년이라 앞쪽 기간은 실적 축이 비어 있음)</p></div>
+  ${trendStudy()}
   <div class="card"><h2>한계</h2><ul class="m">${B.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`;
+}
+function trendStudy(){
+  const T=B.trend_study; if(!T) return '';
+  const cell=(o,h)=>`<td class="num">${sgn(o['ex'+h],2)}</td>`;
+  const tm=T.timing, by=Object.fromEntries(tm.map(o=>[o.state,o]));
+  const hot=by['추격 주의']||{},nor=by['보통']||{},dip=by['눌림 매수']||{};
+  const say=[];
+  if(hot.ex20!=null&&nor.ex20!=null){
+    say.push(hot.ex20<nor.ex20?`강한 추세 종목 중 '추격 주의'(단기 과열)에서 산 경우 20일 성과가 '보통'보다 ${(nor.ex20-hot.ex20).toFixed(1)}%p 낮았어요 — 과열 때는 기다리는 편이 유리했다는 뜻이에요.`
+      :`강한 추세 종목은 '추격 주의'(단기 과열) 상태에서 사도 20일 성과가 '보통'보다 ${(hot.ex20-nor.ex20).toFixed(1)}%p 높았어요 — 이 기간엔 많이 오른 종목이 더 오르는 힘이 컸어요.`);
+    if(hot.ex120!=null&&nor.ex120!=null) say.push(`120일(약 6개월)로 길게 보면 추격 주의 ${hot.ex120>0?'+':''}${hot.ex120}% vs 보통 ${nor.ex120>0?'+':''}${nor.ex120}% 였어요.`);
+  }
+  if(dip.ex60!=null&&nor.ex60!=null) say.push(`'눌림 매수'(정배열인데 20일선 근처로 쉬어 가는 중)는 60일 성과가 ${dip.ex60>nor.ex60?'보통보다 좋았어요':'보통보다 낫지 않았어요'} (${dip.ex60>0?'+':''}${dip.ex60}% vs ${nor.ex60>0?'+':''}${nor.ex60}%).`);
+  const r20=(T.quintiles.find(q=>q.key==='r20')||{}).q||[];
+  if(r20.length===5&&r20[4].ex20!=null&&r20[2].ex20!=null) say.push(`최근 1개월 가장 많이 오른 20%는 이후 20일 ${r20[4].ex20>0?'+':''}${r20[4].ex20}%로, 중간 20%(${r20[2].ex20>0?'+':''}${r20[2].ex20}%)보다 ${r20[4].ex20<r20[2].ex20?'못했어요 — 한 달 급등 뒤엔 쉬어 가는 경향(단기 반전)이 있었어요.':'좋았어요 — 이 기간엔 단기 급등이 이어지는 경향이 있었어요.'}`);
+  const es=T.earn_support; if(es&&es[0].ex60!=null&&es[1].ex60!=null) say.push(`같은 강한 추세라도 실적이 뒷받침된 종목은 60일 ${es[0].ex60>0?'+':''}${es[0].ex60}%, 실적이 약한 종목은 ${es[1].ex60>0?'+':''}${es[1].ex60}% 였어요.`);
+  const qrow=q=>`<tr><td class="l">${esc(q.label)}</td>${q.q.map(o=>`<td class="num">${sgn(o.ex60,1)}</td>`).join('')}<td class="num">${q.q[4].ex60!=null&&q.q[0].ex60!=null?sgn(q.q[4].ex60-q.q[0].ex60,1,'%p'):'–'}</td></tr>`;
+  return `<div class="card"><h2>추세 연구: 많이 오른 종목, 더 갈까 쉬어 갈까</h2><p class="sub">'무엇을 살까(선별)'와 '지금 살까(타이밍)'를 나눠 과거 성과를 비교했어요 · 같은 날 전체 평균 대비 초과수익</p>
+  <div class="note" style="margin:8px 0 12px">${say.map(x=>'• '+esc(x)).join('<br>')||'자료가 더 쌓이면 해석이 표시돼요.'}</div>
+  <h3 style="font-size:14px;margin:6px 0">① 강한 추세 종목(추세 점수 상위 30%)을 매수 타이밍별로 나눴을 때</h3>
+  <div class="tbl"><table><thead><tr><th class="l nos">타이밍</th><th class="nos">신호 수</th><th class="nos">20일</th><th class="nos">60일</th><th class="nos">120일</th><th class="nos">t(60일)</th></tr></thead><tbody>
+  ${tm.map(o=>`<tr><td class="l">${esc(o.state)}</td><td class="num">${(o.n||0).toLocaleString()}</td>${cell(o,20)}${cell(o,60)}${cell(o,120)}<td class="num">${o.t60??'–'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="muted">추격 주의 = 20일선 +15%↑·RSI 75↑·1개월 +30%↑·거래량 폭증 중 2개 이상 / 다소 과열 = 1개 / 눌림 매수 = 정배열인데 20일선 ±4%·RSI 60 이하</p>
+  <h3 style="font-size:14px;margin:14px 0 6px">② 실적이 뒷받침하는 상승인가</h3>
+  <div class="tbl"><table><thead><tr><th class="l nos">구분</th><th class="nos">신호 수</th><th class="nos">20일</th><th class="nos">60일</th><th class="nos">120일</th></tr></thead><tbody>
+  ${T.earn_support.map(o=>`<tr><td class="l">${esc(o.label)}</td><td class="num">${(o.n||0).toLocaleString()}</td>${cell(o,20)}${cell(o,60)}${cell(o,120)}</tr>`).join('')}</tbody></table></div>
+  <h3 style="font-size:14px;margin:14px 0 6px">③ 지표별 5분위 — 이후 60일 초과수익 (1분위 = 가장 낮음, 5분위 = 가장 높음)</h3>
+  <div class="tbl"><table><thead><tr><th class="l nos">지표</th><th class="nos">1분위</th><th class="nos">2</th><th class="nos">3</th><th class="nos">4</th><th class="nos">5분위</th><th class="nos">5−1</th></tr></thead><tbody>${T.quintiles.map(qrow).join('')}</tbody></table></div>
+  <p class="muted">모멘텀은 최근 1개월을 빼고 계산해요(1개월 급등 뒤 되돌림 효과를 따로 보기 위해). 변동성 조정 모멘텀 = 수익률 ÷ 변동성 — 꾸준히 오른 종목이 높게 나와요.</p></div>`;
 }
 function renderPerf(){
   const el=$('#v-perf'),P=D.perf||[];
