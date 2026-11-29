@@ -298,7 +298,7 @@ function renderList(F){
     const naver=e.code?`<a href="https://m.stock.naver.com/domestic/stock/${e.code}/total" target="_blank" rel="noopener">네이버 시세</a>`:'';
     const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
     h+=`<details class="it" data-id="${esc(e.id)}"><summary><span class="ar">▶</span><span class="vb ${e.ch}"></span><div><span class="nm">${esc(e.corp)}</span><span class="cd">${e.code||''}</span><span class="tm">${tm}</span>
-      <div class="hosts">${e.H.map(x=>`<span>${esc(x)}</span>`).join('')}${e.kind&&e.kind!=='SINGLE'?`<span>${KIND[e.kind]||e.kind}</span>`:''}</div>${e.venue?`<div class="ven">${esc(e.venue)}</div>`:''}</div>
+      <div class="hosts">${e.H.filter(x=>x!=='(미기재)').map(x=>`<span>${esc(x)}</span>`).join('')}${e.kind&&e.kind!=='SINGLE'?`<span>${KIND[e.kind]||e.kind}</span>`:''}</div>${e.venue?`<div class="ven">${esc(e.venue)}</div>`:''}</div>
       <div class="rt"><span class="chb ${e.ch}">${e.ch==='HOSTED'?'주최측 특정':CH[e.ch]||'미상'}</span><span class="srcs">${(e.src||[]).map(s=>`<span class="sb">${esc(srcBadge(s))}</span>`).join('')}</span></div></summary>
       <div class="det"><dl>${row('일시',e.date+' '+tm)}${row('장소',e.venue)}${row('방법',e.how)}${row('대상',e.target)}${row('목적',e.purpose)}${row('내용',e.content)}${row('주최·후원',(e.hosts||[]).join(', '))}${row('공시일',e.disc)}${row('정보원',(e.src||[]).map(srcBadge).join(', '))}</dl>
       <div class="btns">${indL}${links}${naver}</div></div></details>`;
