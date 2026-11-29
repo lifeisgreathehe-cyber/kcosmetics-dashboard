@@ -20,6 +20,7 @@ import sys
 import threading
 import time
 import urllib.request
+from pathlib import Path
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
       "Referer": "https://m.stock.naver.com/"}
@@ -233,7 +234,24 @@ def main():
                 stocks[code] = p
             if n % 200 == 0:
                 print(f"  {n}/{len(U)} {time.time()-t0:.0f}s 요청 {_stats}", flush=True)
-    out = {"asof": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "universe": U, "excluded": ex, "stocks": stocks}
+    # 벤치마크 지수(코스피·코스닥)와, 지난 추천 종목 중 오늘 대상에서 빠진 종목의 종가(추천 성과 추적용)
+    index = {}
+    for sym in ("KOSPI", "KOSDAQ"):
+        p = ohlcv(sym, (dt.datetime.now(KST) - dt.timedelta(days=40)).strftime("%Y%m%d"))
+        if p:
+            index[sym] = dict(zip(p["d"], p["c"]))
+    extra = {}
+    try:
+        H = json.loads((Path(__file__).resolve().parents[2] / "raw" / "picks" / "history.json").read_text("utf-8"))
+        want = {row[0] for d in H.get("days", {}).values() for row in d.get("best", [])} - set(stocks)
+        for code in sorted(want):
+            p = ohlcv(code, (dt.datetime.now(KST) - dt.timedelta(days=10)).strftime("%Y%m%d"))
+            if p:
+                extra[code] = p["c"][-1]
+    except Exception as e:  # noqa: BLE001
+        print("추천 이력 종가 수집 실패:", e)
+    out = {"asof": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "universe": U, "excluded": ex, "stocks": stocks,
+           "index": index, "extra_close": extra}
     with open(a.out, "w", encoding="utf-8") as fp:
         json.dump(out, fp, ensure_ascii=False, separators=(",", ":"))
     print(f"[picks] 수집 {len(stocks)}/{len(U)} {time.time()-t0:.0f}s {_stats}", flush=True)

@@ -270,24 +270,78 @@ def consensus_revision(raw_stocks, today):
     return rev, first
 
 
-def track(history, closes, today, best, hits_by):
-    """지난 추천 성과: 추천일 종가 → 오늘 종가."""
+MILESTONES = [(21, "1개월"), (63, "3개월"), (126, "6개월"), (250, "1년")]
+
+
+def track(history, closes, today, best, hits_by, names, markets, index):
+    """날짜별 최종 추천(최대 30종목)을 영구 보관하고 1·3·6·12개월 뒤 성과를 고정 기록.
+    추천일 종가 기준(실제로는 다음 날 사게 되므로 약간 차이), 같은 시장 지수(코스피·코스닥) 대비 초과수익."""
     history = history or {"days": {}}
     days = history.setdefault("days", {})
-    days[today] = {"best": [[c, closes.get(c)] for c in best[:20]],
-                   "formula": {k: [[c, closes.get(c)] for c in v[:30]] for k, v in hits_by.items()}}
-    keep = sorted(days)[-260:]
-    history["days"] = {d: days[d] for d in keep}
-    perf = []
-    for d in sorted(history["days"]):
-        if d == today:
+    idx_today = {m: (index.get(m) or {}).get(today) for m in ("KOSPI", "KOSDAQ")}
+    days[today] = {"best": [[c, closes.get(c), names.get(c), markets.get(c)] for c in best[:30]],
+                   "idx": idx_today,
+                   "formula": {k: [[c, closes.get(c)] for c in v[:30]] for k, v in hits_by.items()},
+                   "ms": (days.get(today) or {}).get("ms", {})}
+    # 거래일 달력: 기록된 추천일 + 지수 날짜
+    cal = sorted(set(days) | {d for m in index.values() for d in m})
+    pos = {d: i for i, d in enumerate(cal)}
+    for d, x in days.items():
+        if d != today and len(cal) > 0 and d < cal[-1]:
+            pass
+        # 검색식 목록은 260일만 보관(용량), 최종 추천은 영구 보관
+        if d < sorted(days)[max(0, len(days) - 260)]:
+            x.pop("formula", None)
+        elapsed = len([c for c in cal if d < c <= today])
+        ms = x.setdefault("ms", {})
+        for h, _ in MILESTONES:
+            if str(h) not in ms and elapsed >= h:
+                ms[str(h)] = {"date": today, "px": {c: closes.get(c) for c, *_ in x["best"]}, "idx": idx_today}
+        x["elapsed"] = elapsed
+
+    def stats(x, px, idx):
+        rows, rs, ex = [], [], []
+        for c, p0, *meta in x["best"]:
+            p1 = px.get(c)
+            mk = (meta[1] if len(meta) > 1 else None) or markets.get(c) or "KOSPI"
+            i0, i1 = (x.get("idx") or {}).get(mk), (idx or {}).get(mk)
+            r = (p1 / p0 - 1) * 100 if p0 and p1 else None
+            b = (i1 / i0 - 1) * 100 if i0 and i1 else None
+            rows.append([c, (meta[0] if meta else None) or names.get(c), None if r is None else round(r, 2), None if (r is None or b is None) else round(r - b, 2)])
+            if r is not None:
+                rs.append(r)
+                if b is not None:
+                    ex.append(r - b)
+        return {"n": len(rs), "ret": round(float(np.mean(rs)), 2) if rs else None,
+                "ex": round(float(np.mean(ex)), 2) if ex else None,
+                "hit": round(100 * float(np.mean([e > 0 for e in ex])), 0) if ex else None,
+                "win": round(100 * float(np.mean([r > 0 for r in rs])), 0) if rs else None}, rows
+
+    cohorts = []
+    for d in sorted(days, reverse=True):
+        x = days[d]
+        if not x.get("best"):
             continue
-        x = history["days"][d]
-        rs = [closes[c] / p0 - 1 for c, p0 in x["best"] if p0 and closes.get(c)]
-        allr = [closes[c] / p0 - 1 for k in x.get("formula", {}).values() for c, p0 in k if p0 and closes.get(c)]
-        perf.append({"date": d, "n": len(rs), "best": round(float(np.mean(rs)) * 100, 2) if rs else None,
-                     "formula_avg": round(float(np.mean(allr)) * 100, 2) if allr else None})
-    return history, perf
+        now, rows = stats(x, closes, idx_today)
+        co = {"date": d, "n": len(x["best"]), "elapsed": x.get("elapsed", 0), "now": now if d != today else None, "ms": {}, "stocks": rows if d != today else
+              [[c, (m[0] if m else None) or names.get(c), None, None] for c, p0, *m in x["best"]]}
+        for h, _ in MILESTONES:
+            m = x["ms"].get(str(h))
+            if m:
+                co["ms"][str(h)], _r = stats(x, m["px"], m["idx"])
+                co["ms"][str(h)]["date"] = m["date"]
+        cohorts.append(co)
+    summ = {}
+    for h, lab in [(0, "현재까지")] + MILESTONES:
+        xs = [c["now"] if h == 0 else c["ms"].get(str(h)) for c in cohorts]
+        xs = [v for v in xs if v and v.get("ret") is not None]
+        summ[str(h)] = {"label": lab, "cohorts": len(xs),
+                        "ret": round(float(np.mean([v["ret"] for v in xs])), 2) if xs else None,
+                        "ex": round(float(np.mean([v["ex"] for v in xs if v["ex"] is not None])), 2) if any(v["ex"] is not None for v in xs) else None,
+                        "hit": round(float(np.mean([v["hit"] for v in xs if v["hit"] is not None])), 0) if any(v["hit"] is not None for v in xs) else None,
+                        "beat": round(100 * float(np.mean([v["ex"] > 0 for v in xs if v["ex"] is not None])), 0) if any(v["ex"] is not None for v in xs) else None}
+    perf = [{"date": c["date"], "n": c["now"]["n"], "best": c["now"]["ret"], "formula_avg": None} for c in cohorts if c["now"]]
+    return history, perf, {"updated": today, "milestones": [[h, l] for h, l in MILESTONES], "summary": summ, "cohorts": cohorts}
 
 
 def main():
@@ -369,7 +423,17 @@ def main():
             "op_q": list(zip([qlabel(k) for k in f.get("q_keys") or []], f.get("op_q") or [])),
         }
     closes = {r["code"]: r["close"] for r in R}
-    history, perf = track(jload(HIST), closes, today, best, hits_by)
+    names = {r["code"]: r["name"] for r in R}
+    markets = {r["code"]: r["market"] for r in R}
+    for d in (jload(HIST, {}) or {}).get("days", {}).values():   # 대상에서 빠진 과거 추천 종목
+        for row in d.get("best", []):
+            if len(row) > 3:
+                names.setdefault(row[0], row[2])
+                markets.setdefault(row[0], row[3])
+    closes.update({c: v for c, v in (raw.get("extra_close") or {}).items() if c not in closes})
+    history, perf, tracker = track(jload(HIST), closes, today, best, hits_by, names, markets, raw.get("index") or {})
+    (OUT / "track.json").parent.mkdir(parents=True, exist_ok=True)
+    (OUT / "track.json").write_text(json.dumps(tracker, ensure_ascii=False, separators=(",", ":")), "utf-8")
     HIST.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")), "utf-8")
     out = {
         "asof": asof, "date": today, "n_universe": len(R), "excluded": raw.get("excluded"),

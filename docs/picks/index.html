@@ -94,7 +94,7 @@ ul.m{margin:4px 0 0 0;padding-left:18px} ul.m li{margin-bottom:6px}
     <a data-t="formula">검색식별</a>
     <a data-t="strat">대안 전략</a>
     <a data-t="bt">백테스트</a>
-    <a data-t="perf">지난 추천 성과</a>
+    <a data-t="perf">추천 성과 추적</a>
     <a data-t="method">방법·출처</a>
   </nav>
   <section id="v-best"></section>
@@ -107,15 +107,15 @@ ul.m{margin:4px 0 0 0;padding-left:18px} ul.m li{margin-bottom:6px}
 <script src="../shared/nav.js"></script>
 <script>
 const AX=[['trend','추세','var(--a1)'],['earn','실적','var(--a2)'],['flow','수급','var(--a3)'],['value','밸류','var(--a4)']];
-let D=null,B=null,FN={},sortState={};
+let D=null,B=null,TR=null,FN={},sortState={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f1=(v,d=1)=>v==null?'–':Number(v).toFixed(d);
 const sgn=(v,d=1,suf='%')=>v==null?'–':`<span class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${Number(v).toFixed(d)}${suf}</span>`;
 const eok=v=>v==null?'–':(Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'조':Math.round(v/100).toLocaleString()+'억');
 const won=v=>v==null?'–':Math.round(v).toLocaleString();
-Promise.all([fetch('data/picks.json').then(r=>r.json()),fetch('data/backtest.json').then(r=>r.ok?r.json():null).catch(()=>null)])
-.then(([d,b])=>{D=d;B=b;(d.formulas||[]).forEach(f=>FN[f.key]=f.name);init()})
+Promise.all([fetch('data/picks.json').then(r=>r.json()),fetch('data/backtest.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('data/track.json').then(r=>r.ok?r.json():null).catch(()=>null)])
+.then(([d,b,t])=>{D=d;B=b;TR=t;(d.formulas||[]).forEach(f=>FN[f.key]=f.name);init()})
 .catch(e=>{$('#meta').textContent='데이터를 아직 만들지 못했어요 (첫 자동 실행 후 표시)';});
 
 function init(){
@@ -256,9 +256,16 @@ function trendStudy(){
   <p class="muted">모멘텀은 최근 1개월을 빼고 계산해요(1개월 급등 뒤 되돌림 효과를 따로 보기 위해). 변동성 조정 모멘텀 = 수익률 ÷ 변동성 — 꾸준히 오른 종목이 높게 나와요.</p></div>`;
 }
 function renderPerf(){
-  const el=$('#v-perf'),P=D.perf||[];
-  el.innerHTML=`<div class="card"><h2>지난 추천의 실제 성과</h2><p class="sub">매일 최종 추천 상위 20종목과 검색식 해당 종목의 추천일 종가를 기록해 오늘 종가와 비교 (거래 비용 미반영)</p>
-  ${P.length?`<div class="tbl"><table><thead><tr><th class="l nos">추천일</th><th class="nos">최종 추천 평균</th><th class="nos">검색식 해당 평균</th><th class="nos">종목 수</th></tr></thead><tbody>${P.slice().reverse().map(p=>`<tr><td class="l">${p.date}</td><td class="num">${sgn(p.best,2)}</td><td class="num">${sgn(p.formula_avg,2)}</td><td class="num">${p.n}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">오늘부터 기록을 시작했어요. 내일부터 성과가 쌓입니다.</p>'}</div>`;
+  const el=$('#v-perf');
+  if(!TR||!TR.cohorts||!TR.cohorts.length){el.innerHTML='<p class="muted">추천 기록이 아직 없어요.</p>';return;}
+  const M=TR.milestones, S=TR.summary;
+  const cellv=o=>o&&o.ret!=null?`${sgn(o.ret,1)}<br><span class="muted">지수 대비 ${o.ex==null?'–':(o.ex>0?'+':'')+o.ex.toFixed(1)+'%p'}</span>`:'<span class="muted">대기</span>';
+  el.innerHTML=`<div class="note">매일 '최종 추천' 종목(최대 30개)을 추천일 종가와 함께 영구 보관하고, 1개월(21거래일)·3개월(63)·6개월(126)·1년(250) 뒤 가격을 그날 그대로 고정 기록해요. 같은 시장 지수(코스피·코스닥) 대비 초과수익과, 지수를 이긴 종목 비율을 함께 봅니다. 추천일 종가 기준이라 실제로 다음 날 사면 조금 달라질 수 있고, 거래 비용은 빠져 있어요.</div>
+  <div class="kpis">${[['0','현재까지']].concat(M.map(([h,l])=>[String(h),l])).map(([k,l])=>{const o=S[k]||{};return `<div class="kpi"><div class="l">${l} 평균 (${o.cohorts||0}개 추천일)</div><div class="v">${o.ret==null?'–':sgn(o.ret,1)}</div><div class="s">${o.ret==null?(k==='0'?'내일부터 집계':'아직 도달한 추천일 없음'):`지수 대비 ${o.ex==null?'–':(o.ex>0?'+':'')+o.ex+'%p'} · 지수 이긴 종목 ${o.hit??'–'}% · 지수 이긴 날 ${o.beat??'–'}%`}</div></div>`}).join('')}</div>
+  <div class="card"><h2>추천일별 성과</h2><p class="sub">행을 누르면 그날 추천 종목별 수익률이 펼쳐져요 (현재까지 기준)</p><div class="tbl"><table id="t-track"><thead><tr><th class="l nos">추천일</th><th class="nos">종목 수</th><th class="nos">경과 거래일</th><th class="nos">현재까지</th>${M.map(([h,l])=>`<th class="nos">${l}</th>`).join('')}</tr></thead><tbody>
+  ${TR.cohorts.map(c=>`<tr class="row" tabindex="0" data-c="${c.date}"><td class="l">${c.date}</td><td class="num">${c.n}</td><td class="num">${c.elapsed}</td><td class="num">${c.now?cellv(c.now):'<span class="muted">오늘 추천</span>'}</td>${M.map(([h])=>`<td class="num">${cellv(c.ms[String(h)])}</td>`).join('')}</tr>
+  <tr class="detail" data-d="${c.date}"><td colspan="${4+M.length}"><div class="dwrap">${c.stocks.map(([code,nm,r,ex])=>`<span class="chip" title="지수 대비 ${ex==null?'–':ex+'%p'}">${esc(nm||code)} ${r==null?'':(r>0?'+':'')+r.toFixed(1)+'%'}</span>`).join(' ')}</div></td></tr>`).join('')}</tbody></table></div></div>`;
+  wire(el);
 }
 function renderMethod(){
   const N=D.notes||{};

@@ -5,7 +5,7 @@ on:
     - cron: "40 9 * * 1-5"   # 평일 18:40 KST (외국인·기관 수급이 확정된 뒤)
   push:
     branches: [claude/project-thread-eo7hbq]
-    paths: [scripts/picks/build.py, .github/workflows/update-picks.yml]
+    paths: [scripts/picks/build.py, scripts/picks/fetch.py, .github/workflows/update-picks.yml]
   workflow_dispatch: {}
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/picks/data/picks.json raw/picks/history.json raw/picks/consensus.json
+          git add docs/picks/data/picks.json docs/picks/data/track.json raw/picks/history.json raw/picks/consensus.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "data: 종목 추천 $(TZ=Asia/Seoul date '+%Y-%m-%d')"
             for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
