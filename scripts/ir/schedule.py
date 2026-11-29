@@ -58,6 +58,11 @@ import http.cookiejar
 OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
 
+def redact(s):
+    """로그에 API 키가 남지 않게 가린다 (URL·예외문 모두)."""
+    return re.sub(r"(crtfc_key|serviceKey|apiKey|api_key|key|token)=[^&\s]+", r"\1=***", str(s), flags=re.I)
+
+
 def get(url, data=None, headers=None, raw=False, timeout=40, tries=3):
     p = urllib.parse.urlsplit(url)   # 한글 경로·쿼리는 퍼센트 인코딩
     url = urllib.parse.urlunsplit(p._replace(path=urllib.parse.quote(p.path, safe="/%"), query=urllib.parse.quote(p.query, safe="=&%+:/?")))
@@ -78,7 +83,7 @@ def get(url, data=None, headers=None, raw=False, timeout=40, tries=3):
                     pass
             return b.decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
-            log(f"  GET 실패({i + 1}/{tries}) {urllib.parse.unquote(url)[:90]} — {e}")
+            log(f"  GET 실패({i + 1}/{tries}) {redact(urllib.parse.unquote(url))[:90]} — {redact(e)}")
             if getattr(e, "code", 0) in (403, 404, 410):
                 break
             time.sleep(2 * (i + 1))
@@ -693,8 +698,8 @@ def main():
         try:
             r = fn()
         except Exception as ex:  # noqa: BLE001
-            log("  실패:", ex)
-            r = (None, f"오류: {ex}")
+            log("  실패:", redact(ex))
+            r = (None, f"오류: {redact(ex)}")
         if isinstance(r, dict):
             return r
         evs, msg = r
@@ -715,7 +720,7 @@ def main():
         try:
             tg = src_tg()
         except Exception as ex:  # noqa: BLE001
-            log("  실패:", ex)
+            log("  실패:", redact(ex))
             tg = {}
         for ch, name, note in TG:
             sid = "tg:" + ch
