@@ -57,7 +57,9 @@ hr.rule{border:0;border-top:2px solid var(--ink);margin:16px 0 18px}
 .mnav b{font:600 15px var(--font-mono);min-width:90px;text-align:center}
 select,input[type=search]{font:inherit;font-size:13.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:0}
 input[type=search]{flex:1 1 200px;max-width:320px}
-label.lb{font-size:12.5px;color:var(--ink-3)}
+label.fl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-3);min-width:0}
+label.fl select{max-width:220px}
+@media (max-width:600px){input[type=search]{flex-basis:100%;max-width:none}label.fl{flex:1 1 calc(50% - 8px)}label.fl select{flex:1;width:0;max-width:none}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
 .chip{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:99px;padding:3px 11px;cursor:pointer}
 .chip i{font-style:normal;font-family:var(--font-mono);color:var(--ink-3);margin-left:6px}
@@ -149,10 +151,10 @@ table.src td.n{font-family:var(--font-mono);text-align:right;white-space:nowrap}
   <div class="bar" id="chbar"></div>
   <div class="bar">
     <input type="search" id="q" placeholder="회사명·종목코드·주최 검색" aria-label="검색">
-    <label class="lb" for="fhost">주최측</label><select id="fhost"></select>
-    <label class="lb" for="fkind">형태</label><select id="fkind"></select>
-    <label class="lb" for="fsrc">정보원</label><select id="fsrc"></select>
-    <label class="lb" for="find">업종</label><select id="find"></select>
+    <label class="fl">주최측<select id="fhost"></select></label>
+    <label class="fl">형태<select id="fkind"></select></label>
+    <label class="fl">정보원<select id="fsrc"></select></label>
+    <label class="fl">업종<select id="find"></select></label>
   </div>
   <div class="chips" id="chips"></div>
   <div class="bar"><div class="legend" id="legend"></div><div class="sp"></div>
@@ -234,7 +236,7 @@ function render(){
     .map(([l,v,c,b])=>`<div class="tile ${b||''}"><small>${l}</small><b class="${c}">${v.toLocaleString()}</b></div>`).join('');
   // 주최측 칩: 현재 필터 기준 빈도
   const pool=st.past?all:all.filter(e=>e.date>=T), hc={};
-  pool.forEach(e=>e.H.forEach(h=>hc[h]=(hc[h]||0)+1));
+  pool.forEach(e=>e.H.forEach(h=>{if(h!=='(미기재)')hc[h]=(hc[h]||0)+1}));
   const hs=Object.entries(hc).sort((a,b)=>b[1]-a[1]);
   $('fhost').innerHTML=`<option value="">전체 (${hs.length}곳)</option>`+hs.map(([h,n])=>`<option value="${esc(h)}" ${h===st.host?'selected':''}>${esc(h)} (${n})</option>`).join('');
   const show=st.moreHosts?hs:hs.slice(0,14);
