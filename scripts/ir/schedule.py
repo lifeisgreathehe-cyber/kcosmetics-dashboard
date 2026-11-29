@@ -45,6 +45,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--days", type=int, default=14, help="DART 공시 목록을 며칠 전부터 볼지")
 ap.add_argument("--only", default="", help="쉼표 구분 정보원 (dart,kind,irgo,tg)")
 ap.add_argument("--tg-pages", type=int, default=6, help="텔레그램 채널마다 뒤로 넘길 페이지 수(페이지당 20개 글)")
+ap.add_argument("--irgo-days", type=int, default=75, help="IRGO 일정을 오늘부터 며칠 뒤까지 볼지")
+ap.add_argument("--kind-months", type=int, default=5, help="KIND 달력을 지난달부터 몇 달 볼지")
 A = ap.parse_args()
 ONLY = set(filter(None, A.only.split(",")))
 want = lambda s: not ONLY or s in ONLY
@@ -493,7 +495,7 @@ def src_kind():
     months = []
     d = TODAY.replace(day=1) - dt.timedelta(days=1)
     d = d.replace(day=1)
-    for _ in range(5):          # 지난달 ~ 석 달 뒤
+    for _ in range(A.kind_months):          # 지난달부터 (기본 5 = 석 달 뒤까지)
         months.append((d.year, d.month))
         d = (d + dt.timedelta(days=32)).replace(day=1)
     evs, seqs, newn = [], 0, 0
@@ -561,7 +563,7 @@ def find_hosts(txt):
 def src_irgo():
     cache = jload(RAW / "irgo_cache.json", {})
     evs, newn, fails = [], 0, 0
-    for k in range(-7, 75):
+    for k in range(-7, A.irgo_days):
         d = (TODAY + dt.timedelta(days=k)).isoformat()
         s = get(f"{IRGO}/json/datepicker_data.html", {"action": "getIRschedule", "date": d},
                 headers={"X-Requested-With": "XMLHttpRequest", "Referer": IRGO + "/IR%EC%9D%BC%EC%A0%95"}, tries=2)
@@ -731,10 +733,27 @@ def main():
             fresh += evs or []
 
     # 누적: 이번에 다시 본 정보원의 '앞으로의' 일정은 새 값으로 교체, 지난 일정과 못 본 정보원 몫은 보관
-    seen_src = {e["src"][0]["s"] for e in fresh}
+    # 정보원마다 '이번에 다시 훑은 범위' 안의 앞으로 일정만 교체한다(짧게 도는 시간별 갱신이 범위 밖 일정을 지우지 않도록).
+    seen_src = {sid for sid, m in meta.items() if m.get("ok") and m.get("fetched") == NOW.strftime("%Y-%m-%d %H:%M")}
+    t0 = TODAY.isoformat()
+    disc_from = (TODAY - dt.timedelta(days=max(A.days - 1, 0))).isoformat()
+    kend = TODAY.replace(day=1) - dt.timedelta(days=1)
+    for _ in range(A.kind_months):
+        kend = (kend.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
+    kind_end = (kend - dt.timedelta(days=1)).isoformat()
+    irgo_end = (TODAY + dt.timedelta(days=A.irgo_days - 1)).isoformat()
+
+    def covered(sid, e):
+        if sid not in seen_src or e["date"] < t0:
+            return False
+        if sid == "kind":
+            return e["date"] <= kind_end
+        if sid == "irgo":
+            return e["date"] <= irgo_end
+        return bool(e.get("disc")) and e["disc"] >= disc_from      # dart·텔레그램: 다시 본 공시일 범위
     old = []
     for e in store.get("events", []):
-        srcs = [s for s in e.get("src", []) if not (s["s"] in seen_src and e["date"] >= TODAY.isoformat())]
+        srcs = [s for s in e.get("src", []) if not covered(s["s"], e)]
         if srcs and e["date"] >= (TODAY - dt.timedelta(days=150)).isoformat():
             old.append(dict(e, src=srcs))
     events = [finish(e) for e in merge(fresh + old)]
@@ -746,6 +765,10 @@ def main():
     short = {"dart": "DART", "kind": "KIND", "irgo": "IRGO"}
     for sid, m in meta.items():
         m.setdefault("short", short.get(sid, sid))
+    prev = jload(RAW / "store.json", {}).get("events")
+    if prev == json.loads(json.dumps(events, ensure_ascii=False)):
+        log(f"변경 없음: 일정 {len(events)}건 그대로 (파일을 다시 쓰지 않아 커밋도 생기지 않음)")
+        return
     store = {"updated": NOW.strftime("%Y-%m-%d %H:%M"), "sources": meta, "events": events}
     (RAW / "store.json").write_text(json.dumps(store, ensure_ascii=False, indent=0), "utf-8")
     OUT.parent.mkdir(parents=True, exist_ok=True)

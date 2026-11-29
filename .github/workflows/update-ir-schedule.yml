@@ -1,12 +1,13 @@
 name: update-ir-schedule
-# IR 일정 대시보드(docs/ir): DART·KIND·IRGO·텔레그램에서 IR 일정을 모아 하루 두 번 갱신
+# IR 일정 대시보드(docs/ir): DART·KIND·IRGO·텔레그램
+#  - 매일 07:40 KST: 전체 수집(공시 14일, KIND 5개월, IRGO 75일)
+#  - 평일 08~20시 매시간 + 주말 12·18시: 빠른 확인(최근 공시 3일, KIND 3개월, IRGO 21일) — 바뀐 게 있을 때만 커밋
 on:
   schedule:
-    - cron: "40 22 * * *"   # 매일 07:40 KST
-    - cron: "40 9 * * *"    # 매일 18:40 KST (장 마감 뒤 공시 반영)
-  push:
-    branches: [claude/project-thread-inljzn]
-    paths: [scripts/ir/schedule.py, .github/workflows/update-ir-schedule.yml]
+    - cron: "40 22 * * *"      # 07:40 KST 전체
+    - cron: "10 23 * * 0-4"    # 08:10 KST 평일
+    - cron: "10 0-11 * * 1-5"  # 09:10~20:10 KST 평일 매시간
+    - cron: "10 3,9 * * 0,6"   # 12:10·18:10 KST 주말
   workflow_dispatch:
     inputs:
       days: {description: "DART 공시를 며칠 전부터 볼지 (처음엔 90)", required: false, default: "14"}
@@ -24,9 +25,13 @@ jobs:
       - name: collect
         env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
         run: |
-          DAYS="${{ inputs.days }}"; ONLY="${{ inputs.only }}"
-          if [ "${{ github.event_name }}" = "push" ]; then DAYS=90; fi
-          python scripts/ir/schedule.py --days "${DAYS:-14}" ${ONLY:+--only "$ONLY"}
+          ONLY="${{ inputs.only }}"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "40 22 * * *" ]; then
+            python scripts/ir/schedule.py --days 3 --tg-pages 2 --kind-months 3 --irgo-days 21
+          else
+            DAYS="${{ inputs.days }}"
+            python scripts/ir/schedule.py --days "${DAYS:-14}" ${ONLY:+--only "$ONLY"}
+          fi
       - name: commit
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"

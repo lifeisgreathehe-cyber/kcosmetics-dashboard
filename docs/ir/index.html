@@ -170,7 +170,7 @@ table.src td.n{font-family:var(--font-mono);text-align:right;white-space:nowrap}
   <div id="list"></div>
 
   <h2>정보원</h2>
-  <p class="sub">매일 GitHub Actions가 자동으로 모읍니다. DART 공시 본문은 국내 PC의 <code>scripts\dart_all.bat</code> 실행 때도 함께 채워집니다.</p>
+  <p class="sub">GitHub Actions가 평일 08~20시에는 매시간 새 일정을 확인하고, 매일 07:40에 전체를 다시 모읍니다. 바뀐 게 있을 때만 갱신됩니다. DART 공시 본문은 국내 PC의 <code>scripts\dart_all.bat</code> 실행 때도 함께 채워집니다.</p>
   <div class="tw"><table class="src" id="srcs"></table></div>
 </div>
 <script>
@@ -195,7 +195,7 @@ function init(){
   D.events.forEach(e=>{e.H=(e.hosts||[]).map(hostNorm).filter(Boolean); if(!e.H.length) e.H=['(미기재)'];});
   st.ym=T.slice(0,7);
   const srcN=(D.sources||[]).filter(s=>s.count>0).length;
-  $('meta').innerHTML=`기준 ${esc(D.asof)} · 수집 ${esc(D.generated)} · 일정 ${D.events.length.toLocaleString()}건 · 정보원 ${srcN}곳에서 수집`;
+  $('meta').innerHTML=`기준 ${esc(D.asof)} · 마지막 변경 ${esc(D.generated)} (새 일정을 평일 08~20시 매시간 확인) · 일정 ${D.events.length.toLocaleString()}건 · 정보원 ${srcN}곳에서 수집`;
   // 채널 토글
   $('chbar').innerHTML=['ONLINE','ONSITE','HYBRID','HOSTED','UNKNOWN'].map(c=>`<button class="tg" data-ch="${c}" aria-pressed="true"><i class="dot ${c}"></i>${CH[c]}</button>`).join('')+`<button class="tg" id="pastbtn" aria-pressed="${st.past}">지난 일정</button>`;
   $('chbar').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const c=b.dataset.ch; st.ch.has(c)?st.ch.delete(c):st.ch.add(c); b.setAttribute('aria-pressed',st.ch.has(c)); render()});
