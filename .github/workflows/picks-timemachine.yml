@@ -20,7 +20,7 @@ concurrency:
 jobs:
   timemachine:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,12 +39,13 @@ jobs:
       - uses: actions/cache/save@v4
         continue-on-error: true
         with: {path: /tmp/tm_raw.json, key: "picks-tm-raw-${{ steps.w.outputs.week }}"}
-      - name: DART 분기 실적 + 실제 공시일 (2018~)
+      - name: DART 분기 실적 + 실제 공시일 (2019~)
+        timeout-minutes: 100
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: |
           echo "::add-mask::$DART_API_KEY"
-          [ -s /tmp/dart_hist.json ] && echo "이번 주 수집본 재사용" || python scripts/picks/dart_hist.py --codes-from /tmp/tm_raw.json --out /tmp/dart_hist.json --from-year 2018
+          [ -s /tmp/dart_hist.json ] && echo "이번 주 수집본 재사용" || python scripts/picks/dart_hist.py --codes-from /tmp/tm_raw.json --out /tmp/dart_hist.json --from-year 2019 --workers 12 --budget 85
       - uses: actions/cache/save@v4
         continue-on-error: true
         with: {path: /tmp/dart_hist.json, key: "picks-tm-dart-${{ steps.w.outputs.week }}"}

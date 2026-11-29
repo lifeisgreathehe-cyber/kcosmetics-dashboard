@@ -5,7 +5,7 @@
 
 출력: {"updated", "rows": {종목코드: [[공시일, "YYYYMM", 매출, 영업이익, 순이익, 자본총계, 연간여부(0/1)], ...]}} (원 단위)
 분기 손익은 3개월치(4분기 = 사업보고서 연간 − 1~3분기 합).
-사용: python scripts/picks/dart_hist.py --codes-from /tmp/hist.json.gz --out /tmp/dart_hist.json --from-year 2018
+사용: python scripts/picks/dart_hist.py --codes-from /tmp/hist.json.gz --out /tmp/dart_hist.json --from-year 2019
 """
 import argparse
 import gzip
@@ -23,12 +23,12 @@ API = "https://opendart.fss.or.kr/api/"
 REPORTS = [("11013", 3), ("11012", 6), ("11014", 9), ("11011", 12)]
 
 
-def call(name, params, raw=False):
+def call(name, params, raw=False, timeout=40):
     key = os.environ.get("DART_API_KEY", "")
     url = API + name + "?" + urllib.parse.urlencode({"crtfc_key": key, **params})
     for i in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout) as r:
                 b = r.read()
             return b if raw else json.loads(b.decode("utf-8"))
         except Exception as e:  # noqa: BLE001
@@ -62,7 +62,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--codes-from", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--from-year", type=int, default=2018)
+    ap.add_argument("--from-year", type=int, default=2019)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--batch", type=int, default=100)
+    ap.add_argument("--budget", type=float, default=85, help="분. 넘으면 모은 만큼만 저장")
     a = ap.parse_args()
     if not os.environ.get("DART_API_KEY"):
         sys.exit("DART_API_KEY 없음")
@@ -76,40 +79,58 @@ def main():
     raw = {}   # code -> {(year, month): {...}}
     import datetime as dt
     this_year = dt.date.today().year
+    jobs = [(y, rc, mon, [cc for _, cc in corps[i:i + a.batch]])
+            for y in range(a.from_year, this_year + 1) for rc, mon in REPORTS for i in range(0, len(corps), a.batch)]
+    print(f"[dart] 호출 예정 {len(jobs)}건 (동시 {a.workers})", flush=True)
+    t0 = time.time()
+    stat = {}
+
+    def fetch(job):
+        y, rc, mon, batch = job
+        t = time.time()
+        if t - t0 > a.budget * 60:   # 시간 예산 초과 → 남은 호출은 건너뛰고 모은 만큼 저장
+            return job, None, 0.0
+        j = call("fnlttMultiAcnt.json", {"corp_code": ",".join(batch), "bsns_year": str(y), "reprt_code": rc})
+        return job, j, time.time() - t
+
+    import concurrent.futures as cf
     n = 0
-    for y in range(a.from_year, this_year + 1):
-        for rc, mon in REPORTS:
-            for i in range(0, len(corps), 100):
-                batch = [cc for _, cc in corps[i:i + 100]]
-                j = call("fnlttMultiAcnt.json", {"corp_code": ",".join(batch), "bsns_year": str(y), "reprt_code": rc})
-                n += 1
-                if not j or j.get("status") != "000":
+    with cf.ThreadPoolExecutor(a.workers) as ex:
+        for job, j, sec in ex.map(fetch, jobs):
+            y, rc, mon, _ = job
+            n += 1
+            st = (j or {}).get("status", "실패")
+            stat[st] = stat.get(st, 0) + 1
+            if n <= 3 or n % 50 == 0:
+                print(f"  {n}/{len(jobs)} {y}-{mon:02d} 상태 {st} {sec:.1f}초 · 누적 {time.time() - t0:.0f}초 · {stat}", flush=True)
+            if st == "020":
+                sys.exit("DART 하루 호출 한도 초과")
+            if st != "000":
+                continue
+            for it in j.get("list", []):
+                code = rev.get(it.get("corp_code"))
+                if not code:
                     continue
-                for it in j.get("list", []):
-                    code = rev.get(it.get("corp_code"))
-                    if not code:
-                        continue
-                    rec = raw.setdefault(code, {}).setdefault((y, mon), {"fs": None})
-                    fs = it.get("fs_div")
-                    if rec["fs"] == "CFS" and fs != "CFS":
-                        continue
-                    if rec["fs"] != fs and fs == "CFS":   # 연결 우선: 별도로 채운 값은 버림
-                        rec.clear()
-                        rec["fs"] = "CFS"
-                    rec["fs"] = rec["fs"] or fs
-                    rec["date"] = (it.get("rcept_no") or "")[:8]
-                    nm = re.sub(r"\s", "", it.get("account_nm", ""))
-                    v = amt(it.get("thstrm_amount"))
-                    if nm in ("매출액", "매출", "수익(매출액)", "영업수익", "매출액(수익)") and "rev" not in rec:
-                        rec["rev"] = v
-                    elif re.fullmatch(r"영업이익(\(손실\))?", nm) and "op" not in rec:
-                        rec["op"] = v
-                    elif re.fullmatch(r"(당기|분기|반기)?순이익(\(손실\))?", nm) and "ni" not in rec:
-                        rec["ni"] = v
-                    elif nm == "자본총계" and "eq" not in rec:
-                        rec["eq"] = v
-                time.sleep(0.15)
-        print(f"  {y}년 완료 · 호출 {n} · 회사 {len(raw)}", flush=True)
+                rec = raw.setdefault(code, {}).setdefault((y, mon), {"fs": None})
+                fs = it.get("fs_div")
+                if rec["fs"] == "CFS" and fs != "CFS":
+                    continue
+                if rec["fs"] != fs and fs == "CFS":   # 연결 우선: 별도로 채운 값은 버림
+                    rec.clear()
+                    rec["fs"] = "CFS"
+                rec["fs"] = rec["fs"] or fs
+                rec["date"] = (it.get("rcept_no") or "")[:8]
+                nm = re.sub(r"\s", "", it.get("account_nm", ""))
+                v = amt(it.get("thstrm_amount"))
+                if nm in ("매출액", "매출", "수익(매출액)", "영업수익", "매출액(수익)") and "rev" not in rec:
+                    rec["rev"] = v
+                elif re.fullmatch(r"영업이익(\(손실\))?", nm) and "op" not in rec:
+                    rec["op"] = v
+                elif re.fullmatch(r"(당기|분기|반기)?순이익(\(손실\))?", nm) and "ni" not in rec:
+                    rec["ni"] = v
+                elif nm == "자본총계" and "eq" not in rec:
+                    rec["eq"] = v
+    print(f"[dart] 수집 끝 {time.time() - t0:.0f}초 · 회사 {len(raw)} · {stat}", flush=True)
     rows = {}
     for code, per in raw.items():
         out = []
