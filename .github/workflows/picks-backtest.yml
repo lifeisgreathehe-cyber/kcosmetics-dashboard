@@ -1,0 +1,40 @@
+name: 종목 추천 백테스트 (매주)
+
+on:
+  schedule:
+    - cron: "0 1 * * 6"   # 매주 토요일 10:00 KST
+  push:
+    branches: [claude/project-thread-eo7hbq]
+    paths: [scripts/picks/backtest.py, scripts/picks/formulas.py, scripts/picks/factors.py, .github/workflows/picks-backtest.yml]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: picks-backtest
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - name: 3년 일봉·수급 수집 (시총 500억 이상)
+        run: python scripts/picks/fetch.py --out /tmp/picks_long.json --days 1300 --flow-days 760 --min-mcap 500
+      - name: 백테스트
+        run: python scripts/picks/backtest.py --raw /tmp/picks_long.json
+      - name: 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/picks/data/backtest.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "data: 종목 추천 백테스트 $(TZ=Asia/Seoul date '+%Y-%m-%d')"
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+          fi
