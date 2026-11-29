@@ -30,6 +30,8 @@ jobs:
           done
           # 새 실적(잠정실적·분기보고서)이 나온 회사는 '최근 4개 분기 리뷰'를 다시 쓴다 (scripts/reviews/refresh.py)
           timeout 900 python scripts/reviews/refresh.py --industry all --fetch || true
+          # 자동 분류 뉴스 해석·지난 예고가 남은 판단 정리 (refresh.py 안에서도 돌지만, refresh가 시간 초과로 끊겨도 모든 업종에 적용되게 한 번 더)
+          timeout 300 python scripts/news/freshness.py --industry all || true
           timeout 120 python scripts/update.py --only stock_hist || true
           for d in config/*/; do
             ind=$(basename "$d")

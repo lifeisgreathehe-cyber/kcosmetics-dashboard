@@ -23,6 +23,7 @@ INDUSTRIES.append("steel")  # 철강 대시보드(docs/steel)
 FIELDS = ("tone", "title", "trend", "eval", "watch", "next")
 TODAY = dt.datetime.now(E.KST).date().isoformat()
 QNAME = lambda q: f"{q[:4]}년 {q[-1]}분기"
+INDUSTRIES.append("auto")  # 자동차 대시보드 (11/29: 빠져 있어서 리뷰가 11/27에 멈춰 있었음)
 INDUSTRIES.append("travel")  # 여행 대시보드 (다른 업종 추가와 줄이 겹치지 않게 따로 둠)
 INDUSTRIES += [i for i in ("bio", "construction", "ship", "energy") if os.path.exists(os.path.join(ROOT, "config", i, "companies.json"))]  # 바이오·건설·조선·에너지: 설정이 생긴 업종만(공용 등록, 4개 업종 PR이 같은 줄을 공유)
 
@@ -368,6 +369,13 @@ def refresh(ind, fetch=False):
     with open(rp, "w", encoding="utf-8") as f:
         json.dump(rv, f, ensure_ascii=False, indent=1)
     print(f"[{ind}] 리뷰 갱신: 손글씨 {n_manual} · 자동 {n_auto} · 원고 유지 {n_keep} · 대기 {n_wait}")
+    # 리뷰를 다시 쓴 뒤 '최근 뉴스와 읽는 법'·'최신 뉴스를 반영한 판단'을 오늘 기준으로 맞춘다 (scripts/news/freshness.py)
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "scripts", "news"))
+        import freshness
+        freshness.run(ind)
+    except Exception as e:  # noqa: BLE001
+        print(f"[{ind}] 뉴스 최신화 실패: {e}")
 
 
 def main(argv=None):

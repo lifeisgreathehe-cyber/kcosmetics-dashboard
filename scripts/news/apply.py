@@ -23,7 +23,8 @@ for code, items in mod.NEWS.items():
         out.append({"date": d, "src": src, "title": title, "url": url, "impact": imp, "read": read, "val": val})
     # 이전 해석은 남기고(같은 제목은 새 해석으로 교체) 최신순으로 해석 8개 + 링크만 있는 기사 4개까지 보관
     prev = [n for n in rv["companies"].get(code, {}).get("news", [])
-            if not any(norm(n["title"]) == norm(o["title"]) for o in out)]
+            if not n.get("auto") and not (n.get("read") or "").startswith("[자동 분류]")  # freshness.py 자동 분류는 매번 다시 붙음
+            and not any(norm(n["title"]) == norm(o["title"]) for o in out)]
     allr = sorted(out + [n for n in prev if n.get("read")], key=lambda n: n["date"], reverse=True)[:8]
     plain = [n for n in prev if not n.get("read")][:4]
     rv["companies"].setdefault(code, {})["news"] = allr + plain
