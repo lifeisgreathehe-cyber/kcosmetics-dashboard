@@ -300,7 +300,7 @@ function renderList(F){
     h+=`<details class="it" data-id="${esc(e.id)}"><summary><span class="ar">▶</span><span class="vb ${e.ch}"></span><div><span class="nm">${esc(e.corp)}</span><span class="cd">${e.code||''}</span><span class="tm">${tm}</span>
       <div class="hosts">${e.H.map(x=>`<span>${esc(x)}</span>`).join('')}${e.kind&&e.kind!=='SINGLE'?`<span>${KIND[e.kind]||e.kind}</span>`:''}</div>${e.venue?`<div class="ven">${esc(e.venue)}</div>`:''}</div>
       <div class="rt"><span class="chb ${e.ch}">${e.ch==='HOSTED'?'주최측 특정':CH[e.ch]||'미상'}</span><span class="srcs">${(e.src||[]).map(s=>`<span class="sb">${esc(srcBadge(s))}</span>`).join('')}</span></div></summary>
-      <div class="det"><dl>${row('일시',e.date+' '+tm)}${row('장소',e.venue)}${row('방법',e.how)}${row('대상',e.target)}${row('목적·내용',e.purpose)}${row('주최·후원',(e.hosts||[]).join(', '))}${row('공시일',e.disc)}${row('정보원',(e.src||[]).map(srcBadge).join(', '))}</dl>
+      <div class="det"><dl>${row('일시',e.date+' '+tm)}${row('장소',e.venue)}${row('방법',e.how)}${row('대상',e.target)}${row('목적',e.purpose)}${row('내용',e.content)}${row('주최·후원',(e.hosts||[]).join(', '))}${row('공시일',e.disc)}${row('정보원',(e.src||[]).map(srcBadge).join(', '))}</dl>
       <div class="btns">${indL}${links}${naver}</div></div></details>`;
   });
   if(L.length>MAX) h+=`<p class="sub">외 ${L.length-MAX}건은 필터나 검색으로 좁혀 보세요.</p>`;

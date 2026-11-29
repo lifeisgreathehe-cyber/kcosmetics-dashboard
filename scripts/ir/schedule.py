@@ -54,14 +54,20 @@ def log(*a):
     print(*a, flush=True)
 
 
+import http.cookiejar
+OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+
 def get(url, data=None, headers=None, raw=False, timeout=40, tries=3):
+    p = urllib.parse.urlsplit(url)   # 한글 경로·쿼리는 퍼센트 인코딩
+    url = urllib.parse.urlunsplit(p._replace(path=urllib.parse.quote(p.path, safe="/%"), query=urllib.parse.quote(p.query, safe="=&%+:/?")))
     h = dict(UA, **(headers or {}))
     if data is not None and not isinstance(data, bytes):
         data = urllib.parse.urlencode(data).encode()
         h.setdefault("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8")
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=timeout) as r:
+            with OPENER.open(urllib.request.Request(url, data=data, headers=h), timeout=timeout) as r:
                 b = r.read()
             if raw:
                 return b
@@ -72,7 +78,9 @@ def get(url, data=None, headers=None, raw=False, timeout=40, tries=3):
                     pass
             return b.decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
-            log(f"  GET 실패({i + 1}/{tries}) {url[:90]} — {e}")
+            log(f"  GET 실패({i + 1}/{tries}) {urllib.parse.unquote(url)[:90]} — {e}")
+            if getattr(e, "code", 0) in (403, 404, 410):
+                break
             time.sleep(2 * (i + 1))
     return None
 
@@ -484,6 +492,7 @@ def src_kind():
         months.append((d.year, d.month))
         d = (d + dt.timedelta(days=32)).replace(day=1)
     evs, seqs, newn = [], 0, 0
+    get(KIND + "?method=searchIRScheduleMain&gubun=iRScheduleCalendar", tries=1)   # 쿠키 받기
     for y, m in months:
         s = get(KIND, {"method": "searchIRScheduleCalendar", "selYear": y, "selMonth": f"{m:02d}", "gubun": "iRScheduleCalendar"},
                 headers={"X-Requested-With": "XMLHttpRequest", "Referer": KIND + "?method=searchIRScheduleMain&gubun=iRScheduleCalendar"})
@@ -501,7 +510,7 @@ def src_kind():
             date = dt.date(y, m, int(dm.group(1))).isoformat()
             for seq, mk, name in re.findall(r"fnPopupIRInfoDetail\('(\d+)'\).*?alt=\"([^\"]*)\"\s*/?>\s*([^<]+?)\s*</a>", td, re.S):
                 seqs += 1
-                if seq not in cache:
+                if not cache.get(seq):
                     p = get(f"{KIND}?method=searchIRSchedulePopup&irSeq={seq}")
                     cache[seq] = kv_pairs(strip(re.sub(r"<[^>]+>", " | ", p or "")), {"회사명", "시장구분", "URL", "장소", "일자", "시작시간", "제목", "내용"}) if p else {}
                     newn += 1
@@ -526,10 +535,10 @@ IRGO = "https://m.irgo.co.kr"
 HOST_RX = re.compile(r"((?:[A-Za-z가-힣&.]+\s?)?(?:증권|투자증권|금융투자|Securities|Morgan|JP모건|모건스탠리|골드만삭스|노무라|Nomura|UBS|CLSA|Citi|씨티|HSBC|BofA|Macquarie|맥쿼리|Daiwa|다이와|Jefferies|CS|BNP|Raymond James|한국IR협의회|한국거래소|KRX|코스닥협회|코넥스협회))", re.I)
 
 
-BROKERS = [("NH투자증권", r"NH\s*(?:투자)?|농협"), ("KB증권", r"KB"), ("iM증권", r"iM|하이투자"), ("DB증권", r"DB\s*(?:금융)?(?:투자)?증권|DB\s"),
+BROKERS = [("NH투자증권", r"NH\s*(?:투자)?|농협"), ("KB증권", r"KB"), ("iM증권", r"iM\s*증권|\biM\b|하이투자"), ("DB증권", r"DB\s*(?:금융)?(?:투자)?증권|DB\s"),
            ("IBK투자증권", r"IBK"), ("BNK투자증권", r"BNK"), ("SK증권", r"SK증권"), ("LS증권", r"LS증권|이베스트"), ("유진투자증권", r"유진"),
            ("신한투자증권", r"신한"), ("삼성증권", r"삼성증권"), ("한화투자증권", r"한화투자|한화증권"), ("키움증권", r"키움"), ("대신증권", r"대신"),
-           ("하나증권", r"하나증권|하나금융투자"), ("미래에셋증권", r"미래에셋"), ("한국투자증권", r"한국투자증권|한투"), ("교보증권", r"교보"),
+           ("하나증권", r"하나증권|하나금융투자"), ("미래에셋증권", r"미래에셋"), ("한국투자증권", r"한국투자증권|(?<!신)한투(?!자)"), ("교보증권", r"교보"),
            ("메리츠증권", r"메리츠"), ("유안타증권", r"유안타"), ("현대차증권", r"현대차증권"), ("다올투자증권", r"다올"), ("상상인증권", r"상상인"),
            ("신영증권", r"신영증권"), ("흥국증권", r"흥국"), ("DS투자증권", r"DS투자"), ("부국증권", r"부국"), ("한양증권", r"한양증권"),
            ("케이프투자증권", r"케이프"), ("JP Morgan", r"J\.?P\.?\s?Morgan|JP모건|제이피모간"), ("Morgan Stanley", r"Morgan Stanley|모건스탠리"),
@@ -570,8 +579,8 @@ def src_irgo():
             iid = iid.group(1) if iid else url
             if cur != d:
                 continue
-            if iid not in cache:
-                p = get(url.replace(IRGO + "/IR일정", IRGO + "/IR%EC%9D%BC%EC%A0%95") if "IR일정" in url else url, tries=2)
+            if not cache.get(iid):
+                p = get(url, tries=2)
                 t = ""
                 if p:
                     i = p.find('id="content"')
@@ -641,6 +650,8 @@ def merge(evs):
 def canon_hosts(hs, txt=""):
     out = []
     for h in hs or []:
+        if re.fullmatch(r"(당사|자사|회사|본사|자체|당사\s*주최|당사\s*자체|.*\(당사\))", h.strip()):
+            h = "자사"
         f = find_hosts(h)
         for x in (f or [re.sub(r"\(주\)|주식회사|\s+외(\s*\d+\s*개?사)?$", "", h).strip()]):
             if x and x not in out:
@@ -654,6 +665,8 @@ def finish(e):
     if not e.get("code"):
         e["code"] = code_of(e["corp"])
     e["hosts"] = canon_hosts(e.get("hosts"), " ".join(str(e.get(k) or "") for k in ("purpose", "title")))
+    if not e.get("range"):
+        e.pop("range", None)
     if e.get("range"):
         e["how"] = (e.get("how") or "") + (" · " if e.get("how") else "") + "기간 " + e.pop("range")
     if e.get("hosts") == [] and e.get("title", "").startswith("기업설명회") and any(x["s"] == "dart" for x in e["src"]):
