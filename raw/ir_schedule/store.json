@@ -1,5 +1,5 @@
 {
-"updated": "2026-11-29 17:37",
+"updated": "2026-11-29 18:25",
 "sources": {
 "dart": {
 "id": "dart",
@@ -8,7 +8,7 @@
 "note": "OpenDART 거래소공시 중 '기업설명회(IR)개최' 본문: 일시·장소·방법·대상·목적·후원기관",
 "ok": true,
 "msg": "공시 1263건",
-"fetched": "2026-11-29 17:37",
+"fetched": "2026-11-29 18:25",
 "count_new": 1226,
 "count": 1225,
 "short": "DART"
@@ -18,11 +18,11 @@
 "name": "KIND IR일정",
 "url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain&gubun=iRScheduleCalendar",
 "note": "한국거래소 KIND에 등록된 IR 일정(합동 IR·거래소 주관 포함)",
-"ok": false,
-"msg": "접속 실패",
-"fetched": "",
-"count_new": 0,
-"count": 0,
+"ok": true,
+"msg": "5개월 달력 219건",
+"fetched": "2026-11-29 18:25",
+"count_new": 219,
+"count": 173,
 "short": "KIND"
 },
 "irgo": {
@@ -32,7 +32,7 @@
 "note": "한국IR협의회 IR 플랫폼의 일정(IPO IR·온라인 IR 포함)",
 "ok": true,
 "msg": "154건",
-"fetched": "2026-11-29 17:37",
+"fetched": "2026-11-29 18:25",
 "count_new": 154,
 "count": 151,
 "short": "IRGO"
@@ -44,7 +44,7 @@
 "url": "https://t.me/s/darthacking",
 "note": "공시 요약 채널: 기업설명회 공시의 개최일자·시각·목적",
 "ok": true,
-"fetched": "2026-11-29 17:37",
+"fetched": "2026-11-29 18:25",
 "count_new": 22,
 "count": 22
 },
@@ -55,7 +55,7 @@
 "url": "https://t.me/s/finter_gpt",
 "note": "공시 요약 채널: 기업설명회 공시의 일시·장소·대상",
 "ok": true,
-"fetched": "2026-11-29 17:37",
+"fetched": "2026-11-29 18:25",
 "count_new": 22,
 "count": 22
 },
@@ -66,7 +66,7 @@
 "url": "https://t.me/s/kirsofficial",
 "note": "한국IR협의회 공식 채널: IPO IR·합동 IR·중계 링크",
 "ok": true,
-"fetched": "2026-11-29 17:37",
+"fetched": "2026-11-29 18:25",
 "count_new": 18,
 "count": 18
 }
@@ -8541,6 +8541,31 @@
 "id": "145020_20260930_"
 },
 {
+"corp": "씨앤씨인터내셔널",
+"code": "352480",
+"date": "2026-10-01",
+"start": "09:00",
+"end": "",
+"venue": "여의도",
+"how": "",
+"target": "",
+"purpose": "Corporate Day 참가 — 최근 경영 현황 설명 및 질의응답",
+"hosts": [],
+"title": "Corporate Day 참가",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46464"
+}
+],
+"ch": "ONSITE",
+"kind": "CORP_DAY",
+"ind": "",
+"id": "352480_20261001_0900"
+},
+{
 "corp": "현대백화점",
 "code": "069960",
 "date": "2026-10-01",
@@ -8560,9 +8585,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928800343"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46433"
 }
 ],
 "content": "최근 경영현황 및 전략, 주요 관심사항에 대한 Q&A 진행",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "travel",
@@ -8588,9 +8618,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930800225"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46446"
 }
 ],
 "content": "주요 사업 현황 설명, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "ind": "",
@@ -8616,9 +8651,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001800065"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46472"
 }
 ],
 "content": "주요 경영현황 설명 및 질의응답",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CORP_DAY",
 "id": "035720_20261001_1400"
@@ -8877,25 +8917,57 @@
 "date": "2026-10-02",
 "start": "10:00",
 "end": "",
-"venue": "",
+"venue": "한국IR협의회 IR Room (생중계: kirs.or.kr)",
 "how": "유튜브 중계 https://youtube.com/live/ugWW9re9Gxw?feature=share",
 "target": "",
-"purpose": "IR",
+"purpose": "회사현황 소개 및 투자자 이해증진 — 2026년 반기 주요실적 및 사업추진 현황, 비전 등 소개",
 "hosts": [
 "한국IR협의회"
 ],
-"title": "IR",
+"title": "회사현황 소개 및 투자자 이해증진",
 "disc": "2026-10-02",
+"market": "코스닥",
 "src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46484"
+},
 {
 "s": "tg:kirsofficial",
 "url": "https://t.me/kirsofficial/1543"
 }
 ],
-"ch": "ONLINE",
+"ch": "HYBRID",
 "kind": "SINGLE",
 "ind": "bio",
 "id": "394800_20261002_1000"
+},
+{
+"corp": "에코프로비엠",
+"code": "247540",
+"date": "2026-10-02",
+"start": "13:00",
+"end": "",
+"venue": "온라인 컨퍼런스 콜",
+"how": "",
+"target": "",
+"purpose": "다올투자증권 '2026 가을 Corporate Day' 참가 — 당사 주요 경영현황 설명 및 질의응답",
+"hosts": [
+"다올투자증권"
+],
+"title": "다올투자증권 '2026 가을 Corporate Day' 참가",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46478"
+}
+],
+"ch": "HYBRID",
+"kind": "CORP_DAY",
+"ind": "battery",
+"id": "247540_20261002_1300"
 },
 {
 "corp": "마키나락스",
@@ -8976,6 +9048,30 @@
 "id": "263750_20261002_"
 },
 {
+"corp": "디티앤씨",
+"code": "187220",
+"date": "2026-10-04",
+"start": "10:00",
+"end": "",
+"venue": "경기도 용인시 처인구 유림로 154번길 42, 디티앤씨 창의동 4층 대강당",
+"how": "",
+"target": "",
+"purpose": "당사 사업 현황 설명 및 주주 소통을 위한 주주간담회 — 당사 사업 현황 및 사업 계획 설명(로봇 시험인증 사업 비전 포함) 및 주주 의견 청취",
+"hosts": [],
+"title": "당사 사업 현황 설명 및 주주 소통을 위한 주주간담회",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46139"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "187220_20261004_1000"
+},
+{
 "corp": "이수스페셜티케미컬",
 "code": "457190",
 "date": "2026-10-06",
@@ -8995,8 +9091,13 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928800469"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46435"
 }
 ],
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "SINGLE",
 "ind": "battery",
@@ -9022,9 +9123,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002800132"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46482"
 }
 ],
 "content": "주요 사업 현황 설명, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "SINGLE",
 "ind": "",
@@ -9101,9 +9207,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930801127"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46467"
 }
 ],
 "content": "최근 경영실적 등 주요 관심사항 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "139130_20261006_"
@@ -9991,12 +10102,42 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930801140"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46466"
 }
 ],
 "content": "경영실적, 영업시황 등 투자자 주요 관심사항 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "id": "329180_20261007_0900"
+},
+{
+"corp": "비나텍",
+"code": "126340",
+"date": "2026-10-07",
+"start": "09:00",
+"end": "",
+"venue": "한국거래소 2층 홍보관",
+"how": "",
+"target": "",
+"purpose": "- 코스닥 대표 상장기업과 기관투자자 간 소통 기회를 확대\n- 2026년 2분기 사업 현황 및 향후 사업계획 설명을 통한 투자자의 이해 증진 — - 2026년 2분기 경영실적 및 주요경영 현황 \n- 질의응답",
+"hosts": [],
+"title": "- 코스닥 대표 상장기업과 기관투자자 간 소통 기회를 확대\n- 2026년 2분기 사업 현황 및 향후 사업계획 설명을 통한 투자자의 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46511"
+}
+],
+"ch": "ONSITE",
+"kind": "EARNINGS",
+"ind": "energy",
+"id": "126340_20261007_0900"
 },
 {
 "corp": "한미사이언스",
@@ -10101,9 +10242,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930800330"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46448"
 }
 ],
 "content": "독립이사와 투자자 간 직접 소통 강화 및 당사 ESG 경영에 대한 이해도 제고를 위한 주요 관심사항 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "auto",
@@ -10154,9 +10300,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930800679"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46457"
 }
 ],
 "content": "주요 경영현황 및 재무실적, Q&A 등",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "auto",
@@ -10444,6 +10595,30 @@
 "id": "256150_20261007_"
 },
 {
+"corp": "제이에스링크",
+"code": "127120",
+"date": "2026-10-08",
+"start": "09:00",
+"end": "",
+"venue": "여의도",
+"how": "",
+"target": "",
+"purpose": "투자자 대상 글로벌 진출전략 및 성장비전 공유 — 회사 주요 사업 현황 소개, 해외 진출 전략 및 비전 제시",
+"hosts": [],
+"title": "투자자 대상 글로벌 진출전략 및 성장비전 공유",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46445"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "127120_20261008_0900"
+},
+{
 "corp": "SK케미칼",
 "code": "285130",
 "date": "2026-10-08",
@@ -10463,13 +10638,75 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008800076"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46533"
 }
 ],
 "content": "SK케미칼 비전 및 중장기 경영 전략",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "ind": "chem",
 "id": "285130_20261008_1030"
+},
+{
+"corp": "케이엔제이",
+"code": "272110",
+"date": "2026-10-08",
+"start": "11:00",
+"end": "",
+"venue": "케이엔제이 아산사업장",
+"how": "",
+"target": "",
+"purpose": "투자자 미팅을 통한 당사에 대한 이해 증진 — 주요 경영현황 설명 및 질의응답 진행",
+"hosts": [],
+"title": "투자자 미팅을 통한 당사에 대한 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46520"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "semi",
+"id": "272110_20261008_1100"
+},
+{
+"corp": "플래티어",
+"code": "367000",
+"date": "2026-10-08",
+"start": "13:00",
+"end": "",
+"venue": "여의도",
+"how": "",
+"target": "기관투자자",
+"purpose": "주요 경영현황 설명 및 질의응답 - 2분기 흑자전환 및 AX 솔루션 사업 현황 관련",
+"hosts": [
+"IR큐더스"
+],
+"title": "기업설명회(IR)개최",
+"disc": "2026-10-08",
+"rcept_no": "20261008900122",
+"src": [
+{
+"s": "dart",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008900122"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46536"
+}
+],
+"content": "주요 경영현황 설명 및 질의응답 - 2분기 흑자전환 및 AX 솔루션 사업 현황 관련",
+"market": "코스닥",
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "367000_20261008_1300"
 },
 {
 "corp": "CJ ENM",
@@ -10822,31 +11059,100 @@
 "id": "440110_20261008_"
 },
 {
-"corp": "플래티어",
-"code": "367000",
-"date": "2026-10-08",
-"start": "",
+"corp": "디오",
+"code": "039840",
+"date": "2026-10-10",
+"start": "14:00",
 "end": "",
-"venue": "여의도",
+"venue": "서울 강남구 영동대로 513 코엑스(COEX)",
 "how": "",
-"target": "기관투자자",
-"purpose": "주요 경영현황 설명 및 질의응답 - 2분기 흑자전환 및 AX 솔루션 사업 현황 관련",
-"hosts": [
-"IR큐더스"
-],
-"title": "기업설명회(IR)개최",
-"disc": "2026-10-08",
-"rcept_no": "20261008900122",
+"target": "",
+"purpose": "경영현황과 비전 공유를 통한 투자자 이해증진 및 기업가치 제고 — 1) DIO AX Vision 및 추진전략 소개\n2) 주요경영현황 및 사업전략 설명\n3) 질의응답",
+"hosts": [],
+"title": "경영현황과 비전 공유를 통한 투자자 이해증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
 "src": [
 {
-"s": "dart",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008900122"
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46537"
 }
 ],
-"content": "주요 경영현황 설명 및 질의응답 - 2분기 흑자전환 및 AX 솔루션 사업 현황 관련",
 "ch": "ONSITE",
 "kind": "SINGLE",
-"id": "367000_20261008_"
+"id": "039840_20261010_1400"
+},
+{
+"corp": "에스피지",
+"code": "058610",
+"date": "2026-10-12",
+"start": "09:00",
+"end": "",
+"venue": "당사 회의실, 서울 여의도, 강남, 광화문 외",
+"how": "",
+"target": "",
+"purpose": "당사 로보틱스 사업내용에 대한 국내외 기관투자자 이해증진 및 이를 통한 기업가치 제고 — 주요 경영현황 및 로보틱스 사업내용 설명(업데이트)",
+"hosts": [],
+"title": "당사 로보틱스 사업내용에 대한 국내외 기관투자자 이해증진 및 이를 통한 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46543"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "058610_20261012_0900"
+},
+{
+"corp": "파두",
+"code": "440110",
+"date": "2026-10-12",
+"start": "09:00",
+"end": "",
+"venue": "USA",
+"how": "",
+"target": "",
+"purpose": "Enhancement of Investors' Understanding of the Company's Management Status and Explanation of Business Operations — Company Overview, Explanation of Industry Trends, and Q&A",
+"hosts": [],
+"title": "Enhancement of Investors' Understanding of the Company's Management Status and Explanation of Business Operations",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46564"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "440110_20261012_0900"
+},
+{
+"corp": "한컴",
+"code": "030520",
+"date": "2026-10-12",
+"start": "09:00",
+"end": "",
+"venue": "미국(뉴욕, 시카고)",
+"how": "",
+"target": "",
+"purpose": "해외 NDR — 주요 경영 현황, 전략방향 설명 및 Q&A",
+"hosts": [],
+"title": "해외 NDR",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46500"
+}
+],
+"ch": "ONSITE",
+"kind": "NDR",
+"id": "030520_20261012_0900"
 },
 {
 "corp": "현대모비스",
@@ -10868,9 +11174,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008800513"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46553"
 }
 ],
 "content": "최근 경영현황 및 전략, 주요 관심사항 등",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "ind": "auto",
@@ -11366,9 +11677,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012800123"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46567"
 }
 ],
 "content": "경영 현황 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "005690_20261013_0910"
@@ -11421,9 +11737,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002800190"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46485"
 }
 ],
 "content": "최근 경영현황 및 전략, 주요 관심사항에 대한 Q&A 진행",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "id": "005440_20261013_1000"
@@ -11473,9 +11794,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006800185"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46503"
 }
 ],
 "content": "2026년 2분기 경영실적 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "138930_20261013_"
@@ -11811,12 +12137,91 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013800488"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46619"
 }
 ],
 "content": "당사 주요 경영현황 및 투자자의 당사 이해도 제고",
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "CORP_DAY",
 "id": "395400_20261014_0900"
+},
+{
+"corp": "삼양컴텍",
+"code": "484590",
+"date": "2026-10-14",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "사업 현황 및 경영 실적 업데이트 — 회사소개, 주요 경영현황 설명 및 질의응답",
+"hosts": [],
+"title": "사업 현황 및 경영 실적 업데이트",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46560"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "484590_20261014_0900"
+},
+{
+"corp": "서부T&D",
+"code": "006730",
+"date": "2026-10-14",
+"start": "09:00",
+"end": "",
+"venue": "Seoul area",
+"how": "",
+"target": "",
+"purpose": "Enhancing institutional investors’ understanding through explanations of the Company’s profile and recent developments — Company introduction and current operations, Q&A",
+"hosts": [],
+"title": "Enhancing institutional investors’ understanding through explanations of the Company’s profile and recent developments",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46608"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "travel",
+"id": "006730_20261014_0900"
+},
+{
+"corp": "쓰리빌리언",
+"code": "394800",
+"date": "2026-10-14",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "회사에 관한 이해증진 및 기업가치 제고를 위한 NDR 진행 — 경영실적, 경영현황 설명 및 질의응답",
+"hosts": [],
+"title": "회사에 관한 이해증진 및 기업가치 제고를 위한 NDR 진행",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46601"
+}
+],
+"ch": "ONSITE",
+"kind": "NDR",
+"ind": "bio",
+"id": "394800_20261014_0900"
 },
 {
 "corp": "한화리츠",
@@ -12168,6 +12573,103 @@
 "ch": "ONSITE",
 "kind": "SINGLE",
 "id": "294570_20261014_"
+},
+{
+"corp": "엔비티",
+"code": "236810",
+"date": "2026-10-15",
+"start": "09:10",
+"end": "",
+"venue": "금융투자교육원 7층(서울 여의도)",
+"how": "",
+"target": "",
+"purpose": "회사의 경영현황 및 사업전략 소개를 통한 투자자 이해 증진 — 회사 개요, 사업 현황, 성장 전략 소개 및 질의응답",
+"hosts": [],
+"title": "회사의 경영현황 및 사업전략 소개를 통한 투자자 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46547"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "236810_20261015_0910"
+},
+{
+"corp": "큐리언트",
+"code": "115180",
+"date": "2026-10-15",
+"start": "10:00",
+"end": "",
+"venue": "온라인",
+"how": "",
+"target": "",
+"purpose": "이중 페이로드 ADC 연구 및 사업개발 현황 설명 — 1) 이중 페이로드 ADC 플랫폼 공동사업화 계약 설명\n2) Q&A",
+"hosts": [],
+"title": "이중 페이로드 ADC 연구 및 사업개발 현황 설명",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46605"
+}
+],
+"ch": "ONLINE",
+"kind": "SINGLE",
+"ind": "bio",
+"id": "115180_20261015_1000"
+},
+{
+"corp": "에코프로에이치엔",
+"code": "383310",
+"date": "2026-10-15",
+"start": "10:10",
+"end": "",
+"venue": "Financial Investment Education Center, KOFIA",
+"how": "",
+"target": "",
+"purpose": "Company overview and enhancement of investor understanding — 1) Company overview \n2) Presenation of key managemenbt status and business outlook \n3) Q&A",
+"hosts": [],
+"title": "Company overview and enhancement of investor understanding",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46597"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "383310_20261015_1010"
+},
+{
+"corp": "플래티어",
+"code": "367000",
+"date": "2026-10-15",
+"start": "10:20",
+"end": "",
+"venue": "금융투자교육원 (서울 여의도)",
+"how": "",
+"target": "",
+"purpose": "회사현황 소개 및 투자자 이해 증진 — 주요 경영현황 설명 및 질의응답\n- 2분기 흑자전환 및 AX 솔루션 사업 현황 관련",
+"hosts": [],
+"title": "회사현황 소개 및 투자자 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46497"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "367000_20261015_1020"
 },
 {
 "corp": "코스맥스",
@@ -12542,6 +13044,85 @@
 "id": "233990_20261015_"
 },
 {
+"corp": "네패스",
+"code": "033640",
+"date": "2026-10-16",
+"start": "10:10",
+"end": "",
+"venue": "서울 여의도 금융투자교육원",
+"how": "",
+"target": "",
+"purpose": "회사소개, 주요 사업현황에 대한 투자자 이해도 증진 및 기업가치 제고 — 1. 회사소개\n2. 주요 경영현황 및 최근 실적\n3. 질의응답",
+"hosts": [],
+"title": "회사소개, 주요 사업현황에 대한 투자자 이해도 증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46646"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "semi",
+"id": "033640_20261016_1010"
+},
+{
+"corp": "보로노이",
+"code": "310210",
+"date": "2026-10-16",
+"start": "13:00",
+"end": "",
+"venue": "여의도 금융투자교육원",
+"how": "",
+"target": "",
+"purpose": "연구개발 현황 및 향후 계획에 대한 이해 증진 — 회사 연구개발 현황 및 파이프라인 진행 사항, 질의 응답 등",
+"hosts": [],
+"title": "연구개발 현황 및 향후 계획에 대한 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46613"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "bio",
+"id": "310210_20261016_1300"
+},
+{
+"corp": "노브메타파마",
+"code": "229500",
+"date": "2026-10-16",
+"start": "14:00",
+"end": "",
+"venue": "(주)노브메타파마 회의실(온라인 IR진행)",
+"how": "",
+"target": "",
+"purpose": "회사현황 소개 및 투자자 이해증진 — 1) 회사소개\n2) 주요 경영현황 및 향후계획 설명\n3) 질의응답",
+"hosts": [],
+"title": "기업설명회(IR)개최결과",
+"disc": "2026-10-16",
+"rcept_no": "20261016600830",
+"src": [
+{
+"s": "dart",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016600830"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46434"
+}
+],
+"market": "코넥스",
+"ch": "HYBRID",
+"kind": "SINGLE",
+"id": "229500_20261016_1400"
+},
+{
 "corp": "디아이",
 "code": "003160",
 "date": "2026-10-16",
@@ -12561,9 +13142,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261013800146"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46599"
 }
 ],
 "content": "경영현황 설명 및 관련 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "ind": "semi",
@@ -12673,30 +13259,6 @@
 "id": "095340_20261016_"
 },
 {
-"corp": "노브메타파마",
-"code": "229500",
-"date": "2026-10-16",
-"start": "",
-"end": "",
-"venue": "(주)노브메타파마 회의실(온라인 IR진행)",
-"how": "",
-"target": "",
-"purpose": "",
-"hosts": [],
-"title": "기업설명회(IR)개최결과",
-"disc": "2026-10-16",
-"rcept_no": "20261016600830",
-"src": [
-{
-"s": "dart",
-"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016600830"
-}
-],
-"ch": "HYBRID",
-"kind": "SINGLE",
-"id": "229500_20261016_"
-},
-{
 "corp": "대한항공",
 "code": "003490",
 "date": "2026-10-16",
@@ -12716,9 +13278,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800518"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46663"
 }
 ],
 "content": "2026년 3분기 실적 설명 및 당사 이해도 증진",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "logistics",
@@ -12744,12 +13311,42 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016800753"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46698"
 }
 ],
 "content": "2026년 2분기 경영실적 및 전략 설명, 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "010580_20261019_1000"
+},
+{
+"corp": "올릭스",
+"code": "226950",
+"date": "2026-10-19",
+"start": "10:00",
+"end": "",
+"venue": "경기도 성남시 수정구 대왕판교로 953, 올릭스 주식회사",
+"how": "",
+"target": "",
+"purpose": "회사 소개 및 주요 사업현황에 대한 투자자 이해 증진 — - 주요 연구개발 진행상황 및 경영 현황 설명\n- 질의응답",
+"hosts": [],
+"title": "회사 소개 및 주요 사업현황에 대한 투자자 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46627"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "bio",
+"id": "226950_20261019_1000"
 },
 {
 "corp": "현대로템",
@@ -12769,9 +13366,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261001800654"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46481"
 }
 ],
 "content": "26년 3분기 경영실적 및 주요 경영현황 설명",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CONFERENCE",
 "id": "064350_20261019_1410"
@@ -12846,9 +13448,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016800219"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46680"
 }
 ],
 "content": "주요 사업 현황 설명, Q&A",
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "CONFERENCE",
 "ind": "",
@@ -12960,6 +13567,54 @@
 "ch": "HYBRID",
 "kind": "JOINT",
 "id": "169670_20261019_"
+},
+{
+"corp": "DH오토리드",
+"code": "290120",
+"date": "2026-10-20",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "사업현황 소개 및 투자자 이해 증진 — 회사소개, 경영실적, 경영현황 설명 및 질의응답",
+"hosts": [],
+"title": "사업현황 소개 및 투자자 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46701"
+}
+],
+"ch": "ONSITE",
+"kind": "EARNINGS",
+"id": "290120_20261020_0900"
+},
+{
+"corp": "쿠콘",
+"code": "294570",
+"date": "2026-10-20",
+"start": "14:00",
+"end": "",
+"venue": "한국투자신탁운용 본사",
+"how": "",
+"target": "",
+"purpose": "2026년 2분기 경영실적 및 사업현황 설명 — - 2026년 2분기 사업 및 재무 실적 요약 보고\n- 2026년 신사업 추진 현황 및 하반기 시장 전망\n- 질의응답",
+"hosts": [],
+"title": "2026년 2분기 경영실적 및 사업현황 설명",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46631"
+}
+],
+"ch": "ONSITE",
+"kind": "EARNINGS",
+"id": "294570_20261020_1400"
 },
 {
 "corp": "이에스티",
@@ -13091,6 +13746,54 @@
 "id": "116100_20261020_"
 },
 {
+"corp": "바이오톡스텍",
+"code": "086040",
+"date": "2026-10-21",
+"start": "13:00",
+"end": "",
+"venue": "서울 소재 기관투자자 회의실",
+"how": "",
+"target": "",
+"purpose": "투자자들의 회사에 대한 이해증진 및 기업가치 제고 — 회사소개, 경영실적, 경영현황 설명 및 질의응답",
+"hosts": [],
+"title": "투자자들의 회사에 대한 이해증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46736"
+}
+],
+"ch": "ONSITE",
+"kind": "EARNINGS",
+"id": "086040_20261021_1300"
+},
+{
+"corp": "가온그룹",
+"code": "078890",
+"date": "2026-10-21",
+"start": "14:00",
+"end": "",
+"venue": "가온그룹(주) 본사 회의실(온라인 IR 진행)",
+"how": "",
+"target": "",
+"purpose": "투자자들의 회사에 대한 이해증진 및 기업가치 제고 — 1) 회사소개\n2) 주요 경영현황 및 향후계획 설명\n3) 질의응답",
+"hosts": [],
+"title": "투자자들의 회사에 대한 이해증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46737"
+}
+],
+"ch": "HYBRID",
+"kind": "SINGLE",
+"id": "078890_20261021_1400"
+},
+{
 "corp": "엘에스일렉트릭",
 "code": "010120",
 "date": "2026-10-21",
@@ -13110,9 +13813,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021800160"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46770"
 }
 ],
 "content": "'26년 3분기 경영실적, Q&A",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CONFERENCE",
 "ind": "energy",
@@ -13231,6 +13939,30 @@
 "id": "200670_20261021_"
 },
 {
+"corp": "KH바텍",
+"code": "060720",
+"date": "2026-10-22",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "투자자 미팅을 통한 당사 이해도 제고 — 2026년 하반기 및 향후 사업전망\n - KH바텍 미래성장사업 추진 현황\n 1) AI데이터센터 / 반도체패키징\n 2) 롤러블 디지털콕핏 / 칙소몰딩\n 3) Robot / 감속기\n 4) 고신뢰성 금속(무기공, 고내구성, 고정밀도) 부품 : 의료기기 등",
+"hosts": [],
+"title": "투자자 미팅을 통한 당사 이해도 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46573"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "060720_20261022_0900"
+},
+{
 "corp": "엘에스일렉트릭",
 "code": "010120",
 "date": "2026-10-22",
@@ -13250,9 +13982,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021800162"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46771"
 }
 ],
 "content": "'26년 3분기 경영실적, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "ind": "energy",
@@ -13278,9 +14015,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021800239"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46774"
 }
 ],
 "content": "2026년 3분기 경영실적 및 현황/ 투자자 주요 관심사항 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "chem",
@@ -13385,9 +14127,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800102"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46703"
 }
 ],
 "content": "회사소개, 주요 경영현황 설명 및 질의 응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "energy",
@@ -13718,9 +14465,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022800159"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46794"
 }
 ],
 "content": "주요 경영현황 설명, Q&A",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CONFERENCE",
 "ind": "construction",
@@ -13746,9 +14498,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800450"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46661"
 }
 ],
 "content": "2026년 3분기 경영실적 및 R&D 현황 설명",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CONFERENCE",
 "ind": "bio",
@@ -13774,12 +14531,42 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800202"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46651"
 }
 ],
 "content": "2026년도 3분기 경영실적 및 주요 현안",
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "EARNINGS",
 "id": "086790_20261023_1500"
+},
+{
+"corp": "레이크머티리얼즈",
+"code": "281740",
+"date": "2026-10-23",
+"start": "15:30",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "투자자 이해증진 — 회사실적, 주요 경영현황 설명, Q&A",
+"hosts": [],
+"title": "투자자 이해증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46822"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "battery",
+"id": "281740_20261023_1530"
 },
 {
 "corp": "우리금융지주",
@@ -13890,6 +14677,54 @@
 "id": "338840_20261023_"
 },
 {
+"corp": "멕아이씨에스",
+"code": "058110",
+"date": "2026-10-24",
+"start": "11:00",
+"end": "",
+"venue": "서울시 마포구 모래내로7길12, MEK빌딩 7층",
+"how": "",
+"target": "",
+"purpose": "투자자들의 회사에 대한 이해증진 및 향후 사업내용 설명 — 1) 회사의 현황\n2) 주요 사업내용의 변화 및 설명\n3) 질의 응답",
+"hosts": [],
+"title": "투자자들의 회사에 대한 이해증진 및 향후 사업내용 설명",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46505"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "058110_20261024_1100"
+},
+{
+"corp": "아이엠바이오로직스",
+"code": "493280",
+"date": "2026-10-26",
+"start": "09:10",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "사업현황 및 주요 연구개발 진행현황에 대한 투자자 이해도 제고 — 회사 사업현황 및 주요 연구개발 진행현황 설명, 질의응답",
+"hosts": [],
+"title": "사업현황 및 주요 연구개발 진행현황에 대한 투자자 이해도 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46710"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "493280_20261026_0910"
+},
+{
 "corp": "HD현대마린솔루션",
 "code": "443060",
 "date": "2026-10-26",
@@ -13909,9 +14744,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022800494"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46816"
 }
 ],
 "content": "2026년 3분기 경영실적 및 Q&A",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CONFERENCE",
 "id": "443060_20261026_1330"
@@ -14016,9 +14856,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800231"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46826"
 }
 ],
 "content": "2026년 3분기 경영실적 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "energy",
@@ -14075,9 +14920,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016800581"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46692"
 }
 ],
 "content": "당사 경영실적 설명 및 Q&A 진행",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "ind": "",
@@ -14181,13 +15031,42 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019800445"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46716"
 }
 ],
 "content": "'26년 3분기 경영실적 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "construction",
 "id": "267270_20261027_0900"
+},
+{
+"corp": "아이엘",
+"code": "307180",
+"date": "2026-10-27",
+"start": "09:00",
+"end": "",
+"venue": "서울시 일대(여의도, 강남 등)",
+"how": "",
+"target": "",
+"purpose": "투자자 미팅을 통한 당사 이해 증진 — 1) 2026년 사업 진행 현황 및 향후 전략\n2) 주요 사업 진행에 대한 투자자 이해증진\n3) 질의응답",
+"hosts": [],
+"title": "투자자 미팅을 통한 당사 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46791"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "307180_20261027_0900"
 },
 {
 "corp": "LG디스플레이",
@@ -14209,9 +15088,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800086"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46824"
 }
 ],
 "content": "2026년 3분기 경영실적 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "034220_20261027_0910"
@@ -15209,9 +16093,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800577"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46841"
 }
 ],
 "content": "2026년 3분기 경영실적 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "138930_20261028_"
@@ -15264,9 +16153,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800233"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46827"
 }
 ],
 "content": "2026년 3분기 경영실적 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "energy",
@@ -15292,9 +16186,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800587"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46912"
 }
 ],
 "content": "2026년도 3분기 경영실적 등 주요 관심사항 설명",
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "CONFERENCE",
 "id": "139130_20261028_"
@@ -15488,6 +16387,56 @@
 "id": "145020_20261028_"
 },
 {
+"corp": "HK이노엔",
+"code": "195940",
+"date": "2026-10-29",
+"start": "09:00",
+"end": "",
+"venue": "Seoul",
+"how": "",
+"target": "",
+"purpose": "To enhance investors' understanding of the Company and improve corporate value — Explanation of key business updates and Q&A session",
+"hosts": [],
+"title": "To enhance investors' understanding of the Company and improve corporate value",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46927"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "bio",
+"id": "195940_20261029_0900"
+},
+{
+"corp": "ISC",
+"code": "095340",
+"date": "2026-10-29",
+"start": "09:00",
+"end": "",
+"venue": "Seoul Yeouido and others",
+"how": "",
+"target": "",
+"purpose": "Explanation of Business Performance and Management Status for Q3 2026 — Business Performance and Management Status for Q3 2026",
+"hosts": [],
+"title": "Explanation of Business Performance and Management Status for Q3 2026",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46767"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "semi",
+"id": "095340_20261029_0900"
+},
+{
 "corp": "NH투자증권",
 "code": "005940",
 "date": "2026-10-29",
@@ -15534,9 +16483,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800480"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46746"
 }
 ],
 "content": "2026년 3분기 실적 및 경영현황",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "ind": "battery",
@@ -16131,9 +17085,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028800535"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46946"
 }
 ],
 "content": "주요 경영현황 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "construction",
@@ -16613,9 +17572,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014800271"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46630"
 }
 ],
 "content": "2026년 3분기 경영실적 설명 및 질의응답",
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "CONFERENCE",
 "ind": "auto",
@@ -16776,9 +17740,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800334"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46968"
 }
 ],
 "content": "2026년 3분기 실적 및 사업현황 설명, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "ind": "chem",
@@ -16804,12 +17773,41 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008800488"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46556"
 }
 ],
 "content": "2026년 3분기 경영실적 및 전망, 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "012450_20261030_"
+},
+{
+"corp": "GC메디아이",
+"code": "032620",
+"date": "2026-10-31",
+"start": "15:00",
+"end": "",
+"venue": "Youtube채널 삼프로TV 기업돋보기 내 영상 업로드\nhttps://www.youtube.com/playlist?list=PLQvqXcm97CTDravSd-ywtfVP2Dr4nPi4R",
+"how": "",
+"target": "",
+"purpose": "경영현황에 대한 투자자의 이해 증진 — 비즈니스 현황 공유",
+"hosts": [],
+"title": "경영현황에 대한 투자자의 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46970"
+}
+],
+"ch": "HYBRID",
+"kind": "SINGLE",
+"id": "032620_20261031_1500"
 },
 {
 "corp": "DL이앤씨",
@@ -17061,9 +18059,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800373"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46896"
 }
 ],
 "content": "2026년 3분기 경영실적 및 주요 경영현황 설명",
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "CONFERENCE",
 "ind": "auto",
@@ -17483,9 +18486,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800257"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46834"
 }
 ],
 "content": "2026년 3분기 경영실적 설명 및 Q&A",
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "CONFERENCE",
 "ind": "construction",
@@ -17728,9 +18736,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800210"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46960"
 }
 ],
 "content": "2026년 3분기 실적리뷰 및 향후 전망",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "489790_20261102_"
@@ -17755,9 +18768,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800307"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46963"
 }
 ],
 "content": "당사 주요 경영현황 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "travel",
@@ -17784,9 +18802,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800092"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46950"
 }
 ],
 "content": "경영실적 및 사업전략 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "018260_20261103_0900"
@@ -17811,9 +18834,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800503"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46994"
 }
 ],
 "content": "2026년 3분기 경영실적 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "039490_20261103_0900"
@@ -17838,9 +18866,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800310"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46965"
 }
 ],
 "content": "2026년 3분기 경영실적 발표 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "logistics",
@@ -17867,9 +18900,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030800729"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47002"
 }
 ],
 "content": "2026년 3분기 경영실적 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "ind": "semi",
@@ -18550,9 +19588,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261027800400"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46899"
 }
 ],
 "content": "2026년 3분기 경영실적 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "travel",
@@ -19046,9 +20089,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030801258"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47027"
 }
 ],
 "content": "2026년 3분기 경영실적 및 주요 경영현황 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "auto",
@@ -19183,9 +20231,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800461"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46871"
 }
 ],
 "content": "국내 기관투자자 대상 기업설명회 ('26년 3분기 경영실적 및 주요 경영현황 설명, Q&A 등)",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "047810_20261104_"
@@ -19267,8 +20320,13 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103800375"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47064"
 }
 ],
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "ind": "semi",
@@ -19294,9 +20352,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104800079"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47079"
 }
 ],
 "content": "'26년 3분기 실적리뷰 및 주요 관심사항 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "007070_20261105_0900"
@@ -19375,9 +20438,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030801330"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47028"
 }
 ],
 "content": "2026년 3분기 경영실적 등 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CONFERENCE",
 "ind": "steel",
@@ -19430,12 +20498,42 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016800036"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46674"
 }
 ],
 "content": "2026년 3분기 실적 및 사업 설명, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "000880_20261105_0900"
+},
+{
+"corp": "휴젤",
+"code": "145020",
+"date": "2026-11-05",
+"start": "09:00",
+"end": "",
+"venue": "Seoul, Singapore, Hong Kong",
+"how": "",
+"target": "",
+"purpose": "To introduce the company and enhance the investors' understanding of the status of main business — 1. Review of Q3 and annual business performance for 2026\n2. Explanation and Q&A on major business status",
+"hosts": [],
+"title": "To introduce the company and enhance the investors' understanding of the status of main business",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47097"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "",
+"id": "145020_20261105_0900"
 },
 {
 "corp": "DL",
@@ -20147,13 +21245,43 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028800140"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46919"
 }
 ],
 "content": "경영실적 및 주요 관심사항 Q&A 진행",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "chem",
 "id": "078930_20261106_0900"
+},
+{
+"corp": "파마리서치",
+"code": "214450",
+"date": "2026-11-06",
+"start": "09:00",
+"end": "",
+"venue": "온라인, 오프라인(서울, 영국, 싱가포르, 홍콩, 미국)",
+"how": "",
+"target": "",
+"purpose": "회사소개 및 주요 사업현황에 대한 투자자 이해 증진 — 1. 2026년 3분기(잠정) 경영실적 리뷰\n2. 주요 경영현황 설명 및 질의응답",
+"hosts": [],
+"title": "회사소개 및 주요 사업현황에 대한 투자자 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47129"
+}
+],
+"ch": "HYBRID",
+"kind": "EARNINGS",
+"ind": "",
+"id": "214450_20261106_0900"
 },
 {
 "corp": "한미사이언스",
@@ -20529,9 +21657,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800309"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46832"
 }
 ],
 "content": "'26년 3분기 영업(잠정)실적 및 사업 현황에 대한 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "battery",
@@ -20744,8 +21877,13 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103800382"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47065"
 }
 ],
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "CONFERENCE",
 "ind": "semi",
@@ -21075,9 +22213,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800113"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46952"
 }
 ],
 "content": "'26년 3분기 영업(잠정)실적 및 회사 현황에 대한 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "079550_20261109_"
@@ -21429,9 +22572,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104800410"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47093"
 }
 ],
 "content": "해외 기관투자자 대상 기업설명회",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "323410_20261109_"
@@ -21547,9 +22695,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102800589"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47040"
 }
 ],
 "content": "주요 경영현황 설명, Q&A 등",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "id": "047810_20261109_"
@@ -21685,9 +22838,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105800603"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47121"
 }
 ],
 "content": "2026년 3분기 경영실적 및 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "454910_20261110_0900"
@@ -22041,9 +23199,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023800313"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46833"
 }
 ],
 "content": "주요 경영 현황 및 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "ind": "battery",
@@ -22069,9 +23232,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800502"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47201"
 }
 ],
 "content": "주요 경영현황 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "construction",
@@ -22314,9 +23482,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800785"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47214"
 }
 ],
 "content": "26년 3분기 경영실적 및 사업 현황 설명, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "011070_20261111_0900"
@@ -22751,9 +23924,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104800482"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47096"
 }
 ],
 "content": "2026년 3분기 경영실적 및 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "food",
@@ -22779,9 +23957,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800146"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47172"
 }
 ],
 "content": "2026년도 3분기 경영실적 등 주요 관심사항 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "id": "139130_20261111_"
@@ -24004,9 +25187,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029800329"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46967"
 }
 ],
 "content": "2026년 3분기 경영실적 설명 및 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "439260_20261112_"
@@ -24138,9 +25326,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110800782"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47240"
 }
 ],
 "content": "ㅁ경영실적 및 주요사업 설명 ㅁQ&A 진행",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "travel",
@@ -24324,9 +25517,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110800419"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47227"
 }
 ],
 "content": "주요 경영실적 및 관심사",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "id": "086790_20261112_"
@@ -24351,9 +25549,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105800459"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47116"
 }
 ],
 "content": "'26년 3분기 경영실적 및 주요 사업전략 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "016360_20261113_0900"
@@ -24378,9 +25581,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800519"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47280"
 }
 ],
 "content": "주요 경영현황 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "battery",
@@ -24406,9 +25614,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106800405"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47149"
 }
 ],
 "content": "최근 경영현황 및 전략, 주요 관심사항에 대한 Q&A 진행",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "005440_20261113_0900"
@@ -25056,9 +26269,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106800690"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47163"
 }
 ],
 "content": "2026년 3분기 실적 설명 및 질의응답",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CONFERENCE",
 "ind": "logistics",
@@ -25600,9 +26818,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800482"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47200"
 }
 ],
 "content": "2026년 3분기 경영실적 및 주요 경영현황 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "auto",
@@ -25820,9 +27043,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026800711"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46877"
 }
 ],
 "content": "주요 경영현황 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "ind": "construction",
@@ -25904,9 +27132,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016800625"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46693"
 }
 ],
 "content": "주요 경영 현황 및 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "id": "462870_20261116_"
@@ -27262,9 +28495,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800461"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47272"
 }
 ],
 "content": "2026년 3분기 경영실적 및 영업현황 등",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "id": "055550_20261117_"
@@ -27452,9 +28690,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800485"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47282"
 }
 ],
 "content": "국내 기관투자자 대상 기업설명회",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "323410_20261117_"
@@ -27563,9 +28806,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800428"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47271"
 }
 ],
 "content": "2026년 3분기 실적 및 사업현황 설명, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "ind": "chem",
@@ -28275,9 +29523,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113800756"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47347"
 }
 ],
 "content": "2026년 3분기 경영실적 및 주요 관심사항",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "id": "006800_20261118_"
@@ -28414,9 +29667,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261111800522"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47281"
 }
 ],
 "content": "2026년 3분기 경영실적 및 영업현황 등",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "id": "055550_20261118_"
@@ -28571,9 +29829,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113801383"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47360"
 }
 ],
 "content": "2026년 3분기 경영실적 및 투자자 주요 관심사항 등",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "id": "316140_20261118_"
@@ -28836,9 +30099,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113801137"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47353"
 }
 ],
 "content": "주요 경영실적 및 관심사",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "id": "086790_20261118_"
@@ -28892,9 +30160,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112800356"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47304"
 }
 ],
 "content": "최근 경영현황 및 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "SINGLE",
 "ind": "auto",
@@ -28958,6 +30231,33 @@
 "id": "018880_20261118_"
 },
 {
+"corp": "네오위즈",
+"code": "095660",
+"date": "2026-11-19",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도 등",
+"how": "",
+"target": "",
+"purpose": "국내 기관 대상 NDR(Non-Deal Roadshow) 실시\n- 11/19 신영증권 NDR\n- 11/20, 23 BNK투자증권 NDR — 2026년 3분기 경영실적 및 사업현황 설명",
+"hosts": [
+"BNK투자증권",
+"신영증권"
+],
+"title": "국내 기관 대상 NDR(Non-Deal Roadshow) 실시\n- 11/19 신영증권 NDR\n- 11/20, 23 BNK투자증권 NDR",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47243"
+}
+],
+"ch": "ONSITE",
+"kind": "NDR",
+"id": "095660_20261119_0900"
+},
+{
 "corp": "미래에셋생명",
 "code": "085620",
 "date": "2026-11-19",
@@ -28977,12 +30277,66 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109800652"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47209"
 }
 ],
 "content": "2026년 3분기 경영실적에 대한 설명 및 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "085620_20261119_0900"
+},
+{
+"corp": "퓨릿",
+"code": "445180",
+"date": "2026-11-19",
+"start": "09:00",
+"end": "",
+"venue": "온라인",
+"how": "",
+"target": "",
+"purpose": "2026년 3분기 경영실적 발표 — 2026년 3분기 경영실적 및 주요 경영사항",
+"hosts": [],
+"title": "2026년 3분기 경영실적 발표",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47492"
+}
+],
+"ch": "ONLINE",
+"kind": "EARNINGS",
+"id": "445180_20261119_0900"
+},
+{
+"corp": "한솔아이원스",
+"code": "114810",
+"date": "2026-11-19",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도 등",
+"how": "",
+"target": "",
+"purpose": "회사현황 소개 및 투자자 이해 증진 — 1. 2026년 3분기 경영실적 설명\n2. 질의응답(Q&A)",
+"hosts": [],
+"title": "회사현황 소개 및 투자자 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47448"
+}
+],
+"ch": "ONSITE",
+"kind": "EARNINGS",
+"ind": "semi",
+"id": "114810_20261119_0900"
 },
 {
 "corp": "영진약품",
@@ -29459,9 +30813,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116802251"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47418"
 }
 ],
 "content": "주요 경영현황 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "battery",
@@ -29495,6 +30854,30 @@
 "id": "475960_20261119_"
 },
 {
+"corp": "포인트모바일",
+"code": "318020",
+"date": "2026-11-20",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "회사 경영현황 및 사업전략 소개를 통한 투자자 이해 증진 — 사업 현황 및 성장 전략 소개, 질의응답",
+"hosts": [],
+"title": "회사 경영현황 및 사업전략 소개를 통한 투자자 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47465"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "318020_20261120_0900"
+},
+{
 "corp": "DB증권",
 "code": "016610",
 "date": "2026-11-20",
@@ -29514,9 +30897,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120800197"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47519"
 }
 ],
 "content": "2026년 3분기 경영실적 및 주요 경영현황 설명",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "EARNINGS",
 "id": "016610_20261120_0930"
@@ -29541,9 +30929,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116802492"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47428"
 }
 ],
 "content": "3분기 실적 및 주요 R&D 파이프라인 설명, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "ind": "bio",
@@ -29788,9 +31181,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117800235"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47440"
 }
 ],
 "content": "회사소개, 주요 경영현황 설명 및 질의 응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "energy",
@@ -30220,6 +31618,34 @@
 "id": "067310_20261120_"
 },
 {
+"corp": "디오",
+"code": "039840",
+"date": "2026-11-23",
+"start": "08:00",
+"end": "",
+"venue": "-",
+"how": "",
+"target": "",
+"purpose": "회사에 대한 투자자 이해증진 및 기업가치 제고 — 1) 주요경영현황 및 사업전략 설명\n2) 질의응답",
+"hosts": [],
+"title": "회사에 대한 투자자 이해증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47527"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40537/TCPI/디오-디오-국내-NDRNon-Deal-Roadshow"
+}
+],
+"ch": "UNKNOWN",
+"kind": "SINGLE",
+"id": "039840_20261123_0800"
+},
+{
 "corp": "NC",
 "code": "036570",
 "date": "2026-11-23",
@@ -30252,6 +31678,35 @@
 "ch": "HYBRID",
 "kind": "SINGLE",
 "id": "036570_20261123_0900"
+},
+{
+"corp": "엠케이전자",
+"code": "033160",
+"date": "2026-11-23",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도 외",
+"how": "",
+"target": "",
+"purpose": "기업설명회를 통한 투자자 이해증진 — 회사 소개 및 주요 사업현황 설명, 질의응답",
+"hosts": [],
+"title": "기업설명회를 통한 투자자 이해증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47544"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40551/TCPI/엠케이전자-엠케이전자-회사-소개-및-주요-사업현황-설명-질의응답"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "semi",
+"id": "033160_20261123_0900"
 },
 {
 "corp": "코웨이",
@@ -30472,11 +31927,16 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116800981"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47396"
+},
+{
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40416/TCPI/iM금융지주-iM금융지주-CLSA증권-NDR"
 }
 ],
 "content": "최근 경영실적 등 주요 관심사항 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "139130_20261123_"
@@ -30585,30 +32045,6 @@
 "kind": "SINGLE",
 "ind": "semi",
 "id": "033640_20261123_"
-},
-{
-"corp": "디오",
-"code": "039840",
-"date": "2026-11-23",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "국내 NDR(Non-Deal Roadshow)",
-"hosts": [],
-"title": "국내 NDR(Non-Deal Roadshow)",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40537/TCPI/디오-디오-국내-NDRNon-Deal-Roadshow"
-}
-],
-"ch": "UNKNOWN",
-"kind": "NDR",
-"id": "039840_20261123_"
 },
 {
 "corp": "리가켐바이오",
@@ -30787,9 +32223,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016800629"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=46694"
 }
 ],
 "content": "주요 경영 현황 및 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "462870_20261123_"
@@ -30843,31 +32284,6 @@
 "ch": "UNKNOWN",
 "kind": "EARNINGS",
 "id": "058970_20261123_"
-},
-{
-"corp": "엠케이전자",
-"code": "033160",
-"date": "2026-11-23",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "회사 소개 및 주요 사업현황 설명, 질의응답",
-"hosts": [],
-"title": "회사 소개 및 주요 사업현황 설명, 질의응답",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40551/TCPI/엠케이전자-엠케이전자-회사-소개-및-주요-사업현황-설명-질의응답"
-}
-],
-"ch": "UNKNOWN",
-"kind": "SINGLE",
-"ind": "semi",
-"id": "033160_20261123_"
 },
 {
 "corp": "예선테크",
@@ -31095,11 +32511,16 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119800486"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47513"
+},
+{
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40523/TCPI/LG-LG-Nomura증권-NDR"
 }
 ],
 "content": "3분기 실적 및 주요 경영현황 관련 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "id": "003550_20261124_0900"
@@ -32186,9 +33607,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261119800508"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47516"
 }
 ],
 "content": "영업실적 및 주요경영환경, Q&A 등",
+"market": "유가증권",
 "ch": "ONLINE",
 "kind": "CONFERENCE",
 "ind": "construction",
@@ -32420,9 +33846,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118800225"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47474"
 }
 ],
 "content": "주요 경영실적 및 관심사",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "id": "086790_20261124_"
@@ -32448,9 +33879,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118800273"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47477"
 }
 ],
 "content": "[2027년 한미반도체의 글로벌 성장 전략] - HBM TC본더 시장점유율 확대, HBM4/4E 생산용 TC본더 공급 - 파운드리ㆍOSAT 고객사에 AI패키지용 TC 본더(3종), FC 본더(2종) 장비 공급 개시 - 대면적 싱귤레이션 장비(MSVP) 공급 확대 → 패널레벨패키징ㆍFCBGAㆍ유리기판 수요 대응 - AI반도체 장비 쇼티지 대응 → 제7공장 건설 + 신규 8공장 매입 : 생산캐파 증설 - 미국 반도체 시장 진출, 신규 고객 기반 확대 → TC본더(AI패키지/HBM용)ㆍ우주항공용 EMI 장비 공급",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "semi",
@@ -32478,14 +33914,47 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800576"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47577"
+},
+{
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40571/TCPI/DS단석-DS단석-2026년-3분기-주요-경영현황-설명"
 }
 ],
 "content": "2026년 3분기 주요 경영현황 설명, Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "SINGLE",
 "id": "017860_20261125_0900"
+},
+{
+"corp": "NHN KCP",
+"code": "060250",
+"date": "2026-11-25",
+"start": "09:00",
+"end": "",
+"venue": "서울(여의도)",
+"how": "",
+"target": "",
+"purpose": "당사 경영현황에 대한 투자자 이해 증진 및 사업내용 설명 — 2026년 3분기 경영 실적 및 주요 사업 설명",
+"hosts": [],
+"title": "당사 경영현황에 대한 투자자 이해 증진 및 사업내용 설명",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47234"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40295/TCPI/NHN-KCP-NHN-KCP-2026년-3분기-경영-실적"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "060250_20261125_0900"
 },
 {
 "corp": "세방전지",
@@ -32510,14 +33979,77 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800390"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47562"
+},
+{
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40562/TCPI/세방전지-세방전지-2026년-3분기-실적"
 }
 ],
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "CONFERENCE",
 "ind": "auto",
 "id": "004490_20261125_0900"
+},
+{
+"corp": "엔바이오니아",
+"code": "317870",
+"date": "2026-11-25",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "당사 경영현황에 대한 투자자 이해증진 및 사업내용 설명 — 주요 사업현황 설명 및 질의응답",
+"hosts": [],
+"title": "당사 경영현황에 대한 투자자 이해증진 및 사업내용 설명",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47589"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40581/TCPI/엔바이오니아-엔바이오니아-주요-사업현황-설명"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "317870_20261125_0900"
+},
+{
+"corp": "인트론바이오",
+"code": "048530",
+"date": "2026-11-25",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "회사에 대한 투자자 이해증진 및 기업가치 제고 — 1) 주요경영현황, 사업전략, 연구개발 현황 등 설명\n2) 질의응답",
+"hosts": [
+"교보증권"
+],
+"title": "회사에 대한 투자자 이해증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47599"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40590/TCPI/인트론바이오-인트론바이오-교보증권-NDR"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "048530_20261125_0900"
 },
 {
 "corp": "한국금융지주",
@@ -32823,30 +34355,6 @@
 "id": "067630_20261125_"
 },
 {
-"corp": "NHN KCP",
-"code": "060250",
-"date": "2026-11-25",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "2026년 3분기 경영 실적",
-"hosts": [],
-"title": "2026년 3분기 경영 실적",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40295/TCPI/NHN-KCP-NHN-KCP-2026년-3분기-경영-실적"
-}
-],
-"ch": "UNKNOWN",
-"kind": "SINGLE",
-"id": "060250_20261125_"
-},
-{
 "corp": "SOOP",
 "code": "067160",
 "date": "2026-11-25",
@@ -33145,30 +34653,6 @@
 "id": "481070_20261125_"
 },
 {
-"corp": "엔바이오니아",
-"code": "317870",
-"date": "2026-11-25",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "주요 사업현황 설명",
-"hosts": [],
-"title": "주요 사업현황 설명",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40581/TCPI/엔바이오니아-엔바이오니아-주요-사업현황-설명"
-}
-],
-"ch": "UNKNOWN",
-"kind": "SINGLE",
-"id": "317870_20261125_"
-},
-{
 "corp": "엘리스",
 "code": "0158S0",
 "date": "2026-11-25",
@@ -33267,32 +34751,6 @@
 "ch": "HYBRID",
 "kind": "SINGLE",
 "id": "337840_20261125_"
-},
-{
-"corp": "인트론바이오",
-"code": "048530",
-"date": "2026-11-25",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "교보증권 NDR",
-"hosts": [
-"교보증권"
-],
-"title": "교보증권 NDR",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40590/TCPI/인트론바이오-인트론바이오-교보증권-NDR"
-}
-],
-"ch": "HOSTED",
-"kind": "NDR",
-"id": "048530_20261125_"
 },
 {
 "corp": "주성엔지니어링",
@@ -34467,9 +35925,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800600"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47629"
 }
 ],
 "content": "주요 경영현황 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "construction",
@@ -34549,11 +36012,16 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125800295"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47617"
+},
+{
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40606/TCPI/솔루엠-솔루엠-IBK투자증권-NDR"
 }
 ],
 "content": "2026년 3분기 경영실적 리뷰 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "EARNINGS",
 "id": "248070_20261126_"
@@ -34578,9 +36046,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124800724"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47602"
 }
 ],
 "content": "2026년 3분기 경영실적 및 영업현황 등",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "id": "055550_20261126_"
@@ -34705,11 +36178,16 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800471"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47569"
+},
+{
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40567/TCPI/우리금융지주-우리금융지주-NH-Corporate-Day-2026"
 }
 ],
 "content": "2026년 3분기 경영실적 및 투자자 주요 관심사항 등",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "id": "316140_20261126_"
@@ -35010,6 +36488,93 @@
 "id": "475830_20261127_0900"
 },
 {
+"corp": "티엘비",
+"code": "356860",
+"date": "2026-11-27",
+"start": "09:00",
+"end": "",
+"venue": "여의도 등에 소재한 국내기관투자자 사옥내 미팅룸",
+"how": "",
+"target": "",
+"purpose": "회사소개 등 설명을 통한 투자자 이해증진 — 기 공시된 실적 등에 대한 설명 및 질의응답",
+"hosts": [],
+"title": "회사소개 등 설명을 통한 투자자 이해증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47619"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40608/TCPI/티엘비-티엘비-기-공시된-실적-등에-대한-설명"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "semi",
+"id": "356860_20261127_0900"
+},
+{
+"corp": "이뮨온시아",
+"code": "424870",
+"date": "2026-11-27",
+"start": "09:10",
+"end": "",
+"venue": "서울 여의도 전경련회관 컨퍼런스센터 2F (오팔)",
+"how": "",
+"target": "",
+"purpose": "대신 C-Level Corporate Day 참가 — 주요 경영현황 설명 및 질의응답",
+"hosts": [
+"대신증권"
+],
+"title": "대신 C-Level Corporate Day 참가",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47596"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40587/TCPI/이뮨온시아-이뮨온시아-대신-C-Level-Corporate-Day"
+}
+],
+"ch": "ONSITE",
+"kind": "CORP_DAY",
+"id": "424870_20261127_0910"
+},
+{
+"corp": "진코스텍",
+"code": "250030",
+"date": "2026-11-27",
+"start": "10:00",
+"end": "",
+"venue": "경기도 안산시 단원구 별망로 115 (주)진코스텍 회의실",
+"how": "",
+"target": "",
+"purpose": "회사현황 소개 및 투자자 이해증진 — 1. 회사소개\n2. 경영현황 및 향후계획설명\n3. 질의응답",
+"hosts": [],
+"title": "회사현황 소개 및 투자자 이해증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47268"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40318/TCPI/진코스텍-진코스텍-경영현황-및-향후계획설명"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "250030_20261127_1000"
+},
+{
 "corp": "오로스테크놀로지",
 "code": "322310",
 "date": "2026-11-27",
@@ -35308,6 +36873,10 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126800680"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47642"
+},
+{
 "s": "tg:darthacking",
 "url": "https://t.me/darthacking/159791"
 },
@@ -35317,6 +36886,7 @@
 }
 ],
 "content": "당사 경영실적 설명 및 Q&A 진행",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CORP_DAY",
 "ind": "",
@@ -35575,32 +37145,6 @@
 "id": "476060_20261127_"
 },
 {
-"corp": "이뮨온시아",
-"code": "424870",
-"date": "2026-11-27",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "대신 C-Level Corporate Day",
-"hosts": [
-"대신증권"
-],
-"title": "대신 C-Level Corporate Day",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40587/TCPI/이뮨온시아-이뮨온시아-대신-C-Level-Corporate-Day"
-}
-],
-"ch": "HOSTED",
-"kind": "CORP_DAY",
-"id": "424870_20261127_"
-},
-{
 "corp": "이비테크",
 "code": "208850",
 "date": "2026-11-27",
@@ -35644,9 +37188,14 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116802265"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47419"
 }
 ],
 "content": "주요 경영현황 설명 및 Q&A",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "battery",
@@ -35702,30 +37251,6 @@
 "id": "388050_20261127_"
 },
 {
-"corp": "진코스텍",
-"code": "250030",
-"date": "2026-11-27",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "경영현황 및 향후계획설명",
-"hosts": [],
-"title": "경영현황 및 향후계획설명",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40318/TCPI/진코스텍-진코스텍-경영현황-및-향후계획설명"
-}
-],
-"ch": "UNKNOWN",
-"kind": "SINGLE",
-"id": "250030_20261127_"
-},
-{
 "corp": "코윈로보틱스",
 "code": "282880",
 "date": "2026-11-27",
@@ -35775,31 +37300,6 @@
 "ch": "HOSTED",
 "kind": "CORP_DAY",
 "id": "494120_20261127_"
-},
-{
-"corp": "티엘비",
-"code": "356860",
-"date": "2026-11-27",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "기 공시된 실적 등에 대한 설명",
-"hosts": [],
-"title": "기 공시된 실적 등에 대한 설명",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40608/TCPI/티엘비-티엘비-기-공시된-실적-등에-대한-설명"
-}
-],
-"ch": "UNKNOWN",
-"kind": "SINGLE",
-"ind": "semi",
-"id": "356860_20261127_"
 },
 {
 "corp": "티움바이오",
@@ -35859,6 +37359,36 @@
 "id": "318020_20261127_"
 },
 {
+"corp": "RFHIC",
+"code": "218410",
+"date": "2026-11-30",
+"start": "09:00",
+"end": "",
+"venue": "홍콩, 싱가포르",
+"how": "",
+"target": "",
+"purpose": "한국투자증권 주관 홍콩, 싱가포르 해외 기업설명회 NDR — 회사소개, 주요 경영현황 설명 및 질의응답",
+"hosts": [
+"한국투자증권"
+],
+"title": "한국투자증권 주관 홍콩, 싱가포르 해외 기업설명회 NDR",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47500"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40512/TCPI/RFHIC-RFHIC-회사소개-주요-경영현황"
+}
+],
+"ch": "ONSITE",
+"kind": "NDR",
+"id": "218410_20261130_0900"
+},
+{
 "corp": "강원랜드",
 "code": "035250",
 "date": "2026-11-30",
@@ -35880,15 +37410,48 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120800350"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47528"
+},
+{
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40539/TCPI/강원랜드-강원랜드-기관투자자-방문-미팅Non-Deal-Roadshow"
 }
 ],
 "content": "영업실적리뷰, 영업현황, 주요현안, 질의응답",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "travel",
 "id": "035250_20261130_0900"
+},
+{
+"corp": "나무AX",
+"code": "242040",
+"date": "2026-11-30",
+"start": "09:00",
+"end": "",
+"venue": "서울시 여의도",
+"how": "",
+"target": "",
+"purpose": "1. 투자가치 및 기업가치 제고\n2. 3분기 경영실적 업데이트 — - 2026년 3분기 실적\n- 주요 경영현황 및 사업 내용\n- 기타 질의응답",
+"hosts": [],
+"title": "1. 투자가치 및 기업가치 제고\n2. 3분기 경영실적 업데이트",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47652"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40635/TCPI/나무AX-나무AX-2026년-3분기-실적"
+}
+],
+"ch": "ONSITE",
+"kind": "EARNINGS",
+"id": "242040_20261130_0900"
 },
 {
 "corp": "LB인베스트먼트",
@@ -35913,30 +37476,6 @@
 "ch": "UNKNOWN",
 "kind": "SINGLE",
 "id": "309960_20261130_"
-},
-{
-"corp": "RFHIC",
-"code": "218410",
-"date": "2026-11-30",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "회사소개, 주요 경영현황",
-"hosts": [],
-"title": "회사소개, 주요 경영현황",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40512/TCPI/RFHIC-RFHIC-회사소개-주요-경영현황"
-}
-],
-"ch": "UNKNOWN",
-"kind": "SINGLE",
-"id": "218410_20261130_"
 },
 {
 "corp": "RF머트리얼즈",
@@ -35982,37 +37521,18 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800239"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47553"
 }
 ],
 "content": "2026년 3분기 경영실적 및 주요 경영현황 설명",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "NDR",
 "ind": "auto",
 "id": "000270_20261130_"
-},
-{
-"corp": "나무AX",
-"code": "242040",
-"date": "2026-11-30",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "2026년 3분기 실적",
-"hosts": [],
-"title": "2026년 3분기 실적",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40635/TCPI/나무AX-나무AX-2026년-3분기-실적"
-}
-],
-"ch": "UNKNOWN",
-"kind": "EARNINGS",
-"id": "242040_20261130_"
 },
 {
 "corp": "네오리진",
@@ -36061,6 +37581,66 @@
 "ch": "UNKNOWN",
 "kind": "EARNINGS",
 "id": "059210_20261130_"
+},
+{
+"corp": "SOOP",
+"code": "067160",
+"date": "2026-12-01",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도 등",
+"how": "",
+"target": "",
+"purpose": "당사 경영현황에 대한 투자자 이해증진 및 사업내용 설명 — 주요 전략 설명 및 질의 응답",
+"hosts": [
+"유진투자증권"
+],
+"title": "당사 경영현황에 대한 투자자 이해증진 및 사업내용 설명",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47624"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40613/TCPI/SOOP-SOOP-유진투자증권-NDR"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "067160_20261201_0900"
+},
+{
+"corp": "나무가",
+"code": "190510",
+"date": "2026-12-01",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "투자자들의 회사에 대한 이해증진 및 기업가치 제고 — - 당사 중장기 비전(로보틱스 및 차세대 3D 센싱) 공유\n- AI 기반 S/W 솔루션 사업 추진 현황 설명\n- 비모바일 사업 진척도 및 Q&A 진행",
+"hosts": [
+"교보증권"
+],
+"title": "투자자들의 회사에 대한 이해증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47648"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40632/TCPI/나무가-나무가-교보증권-NDR"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "190510_20261201_0900"
 },
 {
 "corp": "트리니티항공",
@@ -36157,6 +37737,10 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800620"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47649"
+},
+{
 "s": "tg:darthacking",
 "url": "https://t.me/darthacking/159847"
 },
@@ -36166,62 +37750,11 @@
 }
 ],
 "content": "회사실적, 주요 경영현황 및 전략",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "SINGLE",
 "ind": "battery",
 "id": "051910_20261201_"
-},
-{
-"corp": "SOOP",
-"code": "067160",
-"date": "2026-12-01",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "유진투자증권 NDR",
-"hosts": [
-"유진투자증권"
-],
-"title": "유진투자증권 NDR",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40613/TCPI/SOOP-SOOP-유진투자증권-NDR"
-}
-],
-"ch": "HOSTED",
-"kind": "NDR",
-"id": "067160_20261201_"
-},
-{
-"corp": "나무가",
-"code": "190510",
-"date": "2026-12-01",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "교보증권 NDR",
-"hosts": [
-"교보증권"
-],
-"title": "교보증권 NDR",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40632/TCPI/나무가-나무가-교보증권-NDR"
-}
-],
-"ch": "HOSTED",
-"kind": "NDR",
-"id": "190510_20261201_"
 },
 {
 "corp": "녹십자웰빙",
@@ -36303,24 +37836,28 @@
 "date": "2026-12-01",
 "start": "",
 "end": "",
-"venue": "",
+"venue": "홍콩",
 "how": "",
 "target": "",
-"purpose": "UBS 증권 NDR",
+"purpose": "당사 경영현황에 대한 투자자 이해증진 및 사업내용 설명 — 당사의 분해제 항체 접합체(DAC)플랫폼 및 파이프라인 개발현황, 향후 성장전략 설명",
 "hosts": [
 "UBS"
 ],
-"title": "UBS 증권 NDR",
+"title": "당사 경영현황에 대한 투자자 이해증진 및 사업내용 설명",
 "disc": "",
-"range": "",
+"market": "코스닥",
 "src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47655"
+},
 {
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40637/TCPI/오름테라퓨틱-오름테라퓨틱-UBS-증권-NDR"
 }
 ],
-"ch": "HOSTED",
-"kind": "NDR",
+"ch": "ONSITE",
+"kind": "SINGLE",
 "ind": "bio",
 "id": "475830_20261201_"
 },
@@ -36398,6 +37935,35 @@
 "id": "318020_20261201_"
 },
 {
+"corp": "에프에스티",
+"code": "036810",
+"date": "2026-12-02",
+"start": "09:00",
+"end": "",
+"venue": "서울 여의도",
+"how": "",
+"target": "",
+"purpose": "회사 사업현황 설명 및 투자자 이해 증진 — 1) 2026년 경영현황 리뷰\n2) 주요 사업현황 및 경영 계획 설명\n3) Q&A 질의 응답",
+"hosts": [],
+"title": "회사 사업현황 설명 및 투자자 이해 증진",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47520"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40531/TCPI/에프에스티-에프에스티-2026년-경영현황-리뷰"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "semi",
+"id": "036810_20261202_0900"
+},
+{
 "corp": "유수홀딩스",
 "code": "000700",
 "date": "2026-12-02",
@@ -36419,6 +37985,10 @@
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127800627"
 },
 {
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47650"
+},
+{
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40634/TCPI/유수홀딩스-유수홀딩스-2026년-3분기-경영실적"
 },
@@ -36432,10 +38002,97 @@
 }
 ],
 "content": "2026년 3분기 경영실적 및 사업현황 등 설명 / Q&A",
+"market": "유가증권",
 "ch": "HYBRID",
 "kind": "EARNINGS",
 "ind": "logistics",
 "id": "000700_20261202_1000"
+},
+{
+"corp": "엠엑스로보틱스",
+"code": "007820",
+"date": "2026-12-02",
+"start": "14:00",
+"end": "",
+"venue": "(주)엠엑스로보틱스 테크 허브(경기도 오산시)",
+"how": "",
+"target": "",
+"purpose": "회사의 제조AI 통합 로봇 물류 플랫폼 로드맵을 통한 투자자 이해 증진 및 기업가치 제고 — 1. 대표이사 사업 현황 및 중장기 성장 전략 발표\n2. 반도체 공정 물류 자동화 장비/설비 및 로봇 시스템 테스트 라인 투어",
+"hosts": [],
+"title": "회사의 제조AI 통합 로봇 물류 플랫폼 로드맵을 통한 투자자 이해 증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47463"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40481/TCPI/엠엑스로보틱스-엠엑스로보틱스-엠엑스온엠엑스로보틱스-공동-IR-행사-ONE-MX-Day"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "007820_20261202_1400"
+},
+{
+"corp": "엠엑스온",
+"code": "347890",
+"date": "2026-12-02",
+"start": "14:00",
+"end": "",
+"venue": "(주)엠엑스로보틱스 테크 허브",
+"how": "",
+"target": "",
+"purpose": "회사의 제조AI 통합 로봇 물류 플랫폼 로드맵을 통한 투자자 이해 증진 및 기업가치 제고 — 1. 대표이사 사업 현황 및 중장기 성장 전략 발표\n2. 반도체 공정 물류 자동화 장비/설비 및 로봇 시스템 테스트 라인 투어",
+"hosts": [],
+"title": "회사의 제조AI 통합 로봇 물류 플랫폼 로드맵을 통한 투자자 이해 증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47459"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40476/TCPI/엠엑스온-엠엑스온--엠엑스온엠엑스로보틱스-공동-IR-행사-One-MX-Day"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "347890_20261202_1400"
+},
+{
+"corp": "엘티씨",
+"code": "170920",
+"date": "2026-12-02",
+"start": "15:00",
+"end": "",
+"venue": "서울 여의도 금융투자교육원",
+"how": "",
+"target": "",
+"purpose": "회사소개, 주요 사업현황에 대한 투자자 이해도 증진 및 기업 가치 제고 — 1. 회사소개\n2. 주요 경영현황 및 2027년 경영전망\n3. 질의응답",
+"hosts": [
+"BNK투자증권"
+],
+"title": "회사소개, 주요 사업현황에 대한 투자자 이해도 증진 및 기업 가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47595"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40586/TCPI/엘티씨-엘티씨-BNK투자증권-주관-반도체-Corporate-Day"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "170920_20261202_1500"
 },
 {
 "corp": "LG씨엔에스",
@@ -36477,105 +38134,6 @@
 "id": "064400_20261202_1540"
 },
 {
-"corp": "에프에스티",
-"code": "036810",
-"date": "2026-12-02",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "2026년 경영현황 리뷰",
-"hosts": [],
-"title": "2026년 경영현황 리뷰",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40531/TCPI/에프에스티-에프에스티-2026년-경영현황-리뷰"
-}
-],
-"ch": "UNKNOWN",
-"kind": "SINGLE",
-"ind": "semi",
-"id": "036810_20261202_"
-},
-{
-"corp": "엘티씨",
-"code": "170920",
-"date": "2026-12-02",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "BNK투자증권 주관 반도체 Corporate Day",
-"hosts": [
-"BNK투자증권"
-],
-"title": "BNK투자증권 주관 반도체 Corporate Day",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40586/TCPI/엘티씨-엘티씨-BNK투자증권-주관-반도체-Corporate-Day"
-}
-],
-"ch": "HOSTED",
-"kind": "CORP_DAY",
-"id": "170920_20261202_"
-},
-{
-"corp": "엠엑스로보틱스",
-"code": "007820",
-"date": "2026-12-02",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "엠엑스온ㆍ엠엑스로보틱스 공동 IR 행사 ′ONE MX Day′",
-"hosts": [],
-"title": "엠엑스온ㆍ엠엑스로보틱스 공동 IR 행사 ′ONE MX Day′",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40481/TCPI/엠엑스로보틱스-엠엑스로보틱스-엠엑스온엠엑스로보틱스-공동-IR-행사-ONE-MX-Day"
-}
-],
-"ch": "UNKNOWN",
-"kind": "JOINT",
-"id": "007820_20261202_"
-},
-{
-"corp": "엠엑스온",
-"code": "347890",
-"date": "2026-12-02",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "엠엑스온·엠엑스로보틱스 공동 IR 행사 ′One MX Day′",
-"hosts": [],
-"title": "엠엑스온·엠엑스로보틱스 공동 IR 행사 ′One MX Day′",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40476/TCPI/엠엑스온-엠엑스온--엠엑스온엠엑스로보틱스-공동-IR-행사-One-MX-Day"
-}
-],
-"ch": "UNKNOWN",
-"kind": "JOINT",
-"id": "347890_20261202_"
-},
-{
 "corp": "피스피스스튜디오",
 "code": "0117P0",
 "date": "2026-12-02",
@@ -36605,52 +38163,60 @@
 "corp": "크리에이츠",
 "code": "439270",
 "date": "2026-12-03",
-"start": "",
+"start": "09:00",
 "end": "",
-"venue": "",
+"venue": "서울 여의도",
 "how": "",
 "target": "",
-"purpose": "회사 주요 사업현황",
+"purpose": "회사에 대한 투자자 이해 증진 및 기업가치 제고 — 회사 주요 사업현황 설명 및 질의응답",
 "hosts": [],
-"title": "회사 주요 사업현황",
+"title": "회사에 대한 투자자 이해 증진 및 기업가치 제고",
 "disc": "",
-"range": "",
+"market": "코스닥",
 "src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47427"
+},
 {
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40435/TCPI/크리에이츠-크리에이츠-회사-주요-사업현황"
 }
 ],
-"ch": "UNKNOWN",
+"ch": "ONSITE",
 "kind": "SINGLE",
-"id": "439270_20261203_"
+"id": "439270_20261203_0900"
 },
 {
 "corp": "오로스테크놀로지",
 "code": "322310",
 "date": "2026-12-07",
-"start": "",
+"start": "10:30",
 "end": "",
-"venue": "",
+"venue": "온라인(비대면)",
 "how": "",
 "target": "",
-"purpose": "유진 온라인 CORPORATE DAY",
+"purpose": "IR 미팅을 통한 당사의 이해 증진 — 1. 산업현황 및 회사소개\n2. 비즈니스 포트폴리오 및 R&D 현황\n3. 재무실적\n4. Q&A",
 "hosts": [
 "유진투자증권"
 ],
-"title": "유진 온라인 CORPORATE DAY",
+"title": "IR 미팅을 통한 당사의 이해 증진",
 "disc": "",
-"range": "",
+"market": "코스닥",
 "src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47644"
+},
 {
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40629/TCPI/오로스테크놀로지-오로스테크놀로지-유진-온라인-CORPORATE-DAY"
 }
 ],
-"ch": "ONLINE",
-"kind": "CORP_DAY",
+"ch": "HYBRID",
+"kind": "SINGLE",
 "ind": "semi",
-"id": "322310_20261207_"
+"id": "322310_20261207_1030"
 },
 {
 "corp": "카카오페이",
@@ -36673,114 +38239,135 @@
 {
 "s": "dart",
 "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123800485"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47575"
 }
 ],
 "content": "해외 기관투자자 대상 기업설명회",
+"market": "유가증권",
 "ch": "ONSITE",
 "kind": "CONFERENCE",
 "id": "377300_20261207_"
 },
 {
-"corp": "선익시스템",
-"code": "171090",
-"date": "2026-12-08",
-"start": "",
-"end": "",
-"venue": "",
-"how": "",
-"target": "",
-"purpose": "IBK투자증권 코스닥 붐업데이 참여",
-"hosts": [
-"IBK투자증권"
-],
-"title": "IBK투자증권 코스닥 붐업데이 참여",
-"disc": "",
-"range": "",
-"src": [
-{
-"s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40535/TCPI/선익시스템-선익시스템-IBK투자증권-코스닥-붐업데이-참여"
-}
-],
-"ch": "HOSTED",
-"kind": "SINGLE",
-"id": "171090_20261208_"
-},
-{
 "corp": "스피어",
 "code": "347700",
 "date": "2026-12-08",
-"start": "",
+"start": "09:00",
 "end": "",
-"venue": "",
+"venue": "서울 여의도 금융투자교육원",
 "how": "",
 "target": "",
-"purpose": "IBK투자증권 KOSDAQ 붐업데이",
+"purpose": "- 회사 주요 현황 설명을 통한 투자자 이해 증진\n- 기업가치 제고 — - 회사 소개\n- 경영현황 및 사업내용 설명\n- 질의응답",
 "hosts": [
 "IBK투자증권"
 ],
-"title": "IBK투자증권 KOSDAQ 붐업데이",
+"title": "- 회사 주요 현황 설명을 통한 투자자 이해 증진\n- 기업가치 제고",
 "disc": "",
-"range": "",
+"market": "코스닥",
 "src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47501"
+},
 {
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40513/TCPI/스피어-스피어-IBK투자증권-KOSDAQ-붐업데이"
 }
 ],
-"ch": "HOSTED",
+"ch": "ONSITE",
 "kind": "SINGLE",
-"id": "347700_20261208_"
+"id": "347700_20261208_0900"
+},
+{
+"corp": "선익시스템",
+"code": "171090",
+"date": "2026-12-08",
+"start": "10:00",
+"end": "",
+"venue": "여의도 금융투자교육원",
+"how": "",
+"target": "",
+"purpose": "IBK투자증권 코스닥 붐업데이 참여 — 기업소개 및 주요 경영현황, 질의응답",
+"hosts": [
+"IBK투자증권"
+],
+"title": "IBK투자증권 코스닥 붐업데이 참여",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47524"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40535/TCPI/선익시스템-선익시스템-IBK투자증권-코스닥-붐업데이-참여"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "171090_20261208_1000"
 },
 {
 "corp": "다원넥스뷰",
 "code": "323350",
 "date": "2026-12-09",
-"start": "",
+"start": "13:00",
 "end": "",
-"venue": "",
+"venue": "Two IFC",
 "how": "",
 "target": "",
-"purpose": "메리츠증권 Corporate Day",
+"purpose": "회사현황 소개 및 투자자 이해증진 — 주요 사업현황 설명 및 질의응답",
 "hosts": [
 "메리츠증권"
 ],
-"title": "메리츠증권 Corporate Day",
+"title": "회사현황 소개 및 투자자 이해증진",
 "disc": "",
-"range": "",
+"market": "코스닥",
 "src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47476"
+},
 {
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40493/TCPI/다원넥스뷰-다원넥스뷰-메리츠증권-Corporate-Day"
 }
 ],
-"ch": "HOSTED",
-"kind": "CORP_DAY",
-"id": "323350_20261209_"
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "323350_20261209_1300"
 },
 {
 "corp": "엠엑스온",
 "code": "347890",
 "date": "2026-12-10",
-"start": "",
+"start": "11:30",
 "end": "",
-"venue": "",
+"venue": "서울 여의도",
 "how": "",
 "target": "",
-"purpose": "사업 현황 및 중장기 성장 전략 발표",
+"purpose": "대표이사 IR을 통한 회사에 대한 투자자 이해 증진 및 기업가치 제고 — - 사업 현황 및 중장기 성장 전략 발표\n- 질의응답",
 "hosts": [],
-"title": "사업 현황 및 중장기 성장 전략 발표",
+"title": "대표이사 IR을 통한 회사에 대한 투자자 이해 증진 및 기업가치 제고",
 "disc": "",
-"range": "",
+"market": "코스닥",
 "src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47633"
+},
 {
 "s": "irgo",
 "url": "https://m.irgo.co.kr/IR일정/40621/TCPI/엠엑스온-엠엑스온-사업-현황-및-중장기-성장-전략-발표"
 }
 ],
-"ch": "UNKNOWN",
+"ch": "ONSITE",
 "kind": "SINGLE",
-"id": "347890_20261210_"
+"id": "347890_20261210_1130"
 }
 ]
 }
