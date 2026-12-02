@@ -287,8 +287,10 @@ def track(history, closes, today, best, hits_by, names, markets, index):
     cal = sorted(set(days) | {d for m in index.values() for d in m})
     pos = {d: i for i, d in enumerate(cal)}
     for d, x in days.items():
-        if d != today and len(cal) > 0 and d < cal[-1]:
-            pass
+        # 예전 형식 기록([코드, 종가]만) 보완: 그날 지수·종목명·시장
+        if not x.get("idx") and any((index.get(m) or {}).get(d) for m in ("KOSPI", "KOSDAQ")):
+            x["idx"] = {m: (index.get(m) or {}).get(d) for m in ("KOSPI", "KOSDAQ")}
+        x["best"] = [r if len(r) >= 4 else [r[0], r[1], names.get(r[0]), markets.get(r[0])] for r in x.get("best", [])]
         # 검색식 목록은 260일만 보관(용량), 최종 추천은 영구 보관
         if d < sorted(days)[max(0, len(days) - 260)]:
             x.pop("formula", None)
