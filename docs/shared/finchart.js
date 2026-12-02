@@ -564,7 +564,7 @@
     }
     if (v.orders && v.orders.top && v.orders.top.length) {
       const o = v.orders, y0 = String(+y - 1);
-      h += `<div class="fc-fact"><div class="t">수주 공시 (단일판매·공급계약) <small>${y0}년 ${o.n[y0] || 0}건 ${fmt(o.amt[y0] || 0)}억 · ${y}년 ${o.n[y] || 0}건 ${fmt(o.amt[y] || 0)}억 — 수주는 보통 그다음 1~2년에 걸쳐 매출이 돼요</small></div><ul>${o.top.map(x => `<li>${esc(x.d)} ${esc(x.who || '')} ${x.what ? '· ' + esc(x.what) : ''} ${x.amt ? `<b>${fmt(x.amt)}억</b>` : ''}${x.pct ? ` (매출 대비 ${x.pct}%)` : ''}${x.from ? ` <small>${esc(x.from)}~${esc(x.to || '')}</small>` : ''} ${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">공시</a>` : ''}</li>`).join('')}</ul></div>`;
+      h += `<div class="fc-fact"><div class="t">수주 공시 (단일판매·공급계약) <small>${y0}년 ${o.n[y0] || 0}건 ${fmt(o.amt[y0] || 0)}억 · ${y}년 ${o.n[y] || 0}건 ${fmt(o.amt[y] || 0)}억 — 수주는 보통 그다음 1~2년에 걸쳐 매출이 돼요</small></div><ul>${o.top.map(x => `<li>${esc(x.d)} ${esc(x.who || '')} ${x.what ? '· ' + esc(x.what) : ''} ${x.amt ? `<b>${fmt(x.amt)}억</b>` : (x.hold ? `<small>금액 유보(${esc(String(x.hold))}까지)</small>` : '')}${x.pct ? ` (매출 대비 ${x.pct}%)` : ''}${x.from ? ` <small>${esc(x.from)}~${esc(x.to || '')}</small>` : ''} ${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">공시</a>` : ''}</li>`).join('')}</ul></div>`;
     }
     return h;
   }

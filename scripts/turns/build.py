@@ -925,7 +925,7 @@ def load_year_inputs(data, ind):
             if it.get("k") != "c" or not it.get("d"):
                 continue
             by.setdefault(it["d"][:4], []).append({"d": it["d"], "who": it.get("cp", ""), "what": it.get("w", ""), "amt": it.get("a"),
-                                                   "pct": it.get("pct"), "from": it.get("s", ""), "to": it.get("e", ""),
+                                                   "pct": it.get("pct"), "hold": it.get("hold"), "from": it.get("s", ""), "to": it.get("e", ""),
                                                    "u": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={it['rn']}" if it.get("rn") else ""})
         if by:
             dart.setdefault(code, {})["orders"] = by
@@ -1109,7 +1109,7 @@ def year_notes(U, ind, co, news, dart=None, research=None):
             tot = {yy: round(sum(o.get("amt") or 0 for o in od if o["y"] == yy), 1) for yy in (str(int(y) - 1), y)}
             top = sorted(od, key=lambda o: -(o.get("amt") or 0))[:6]
             rec["orders"] = {"n": {yy: sum(1 for o in od if o["y"] == yy) for yy in tot}, "amt": tot,
-                             "top": [{k: o.get(k) for k in ("d", "who", "what", "amt", "pct", "from", "to", "u")} for o in top]}
+                             "top": [{k: o.get(k) for k in ("d", "who", "what", "amt", "hold", "pct", "from", "to", "u")} for o in top]}
             who = [o["who"] for o in top if o.get("who")][:2]
             if not R and not dr:
                 why.insert(0, f"수주 공시 {int(y) - 1}~{y}년 {len(od)}건·{sum(tot.values()):,.0f}억" + (f"(주요 발주처 {', '.join(dict.fromkeys(who))})" if who else ""))
