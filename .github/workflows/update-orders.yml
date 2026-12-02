@@ -3,9 +3,6 @@ name: update-orders
 on:
   schedule:
     - cron: "20 10 * * *"   # 매일 19:20 KST (장 마감 뒤 수시공시 반영)
-  push:
-    branches: [claude/project-thread-l0weze]
-    paths: [scripts/orders/collect.py, .github/workflows/update-orders.yml]
   workflow_dispatch:
     inputs:
       days: {description: "전체 공시 목록을 며칠 전부터 볼지", required: false, default: "10"}
@@ -29,7 +26,6 @@ jobs:
           ARGS="--days ${{ inputs.days || '10' }} --max-docs ${{ inputs.max_docs || '3000' }}"
           if [ -n "${{ inputs.codes }}" ]; then ARGS="$ARGS --codes ${{ inputs.codes }}"; fi
           if [ "${{ inputs.rescan }}" = "yes" ]; then ARGS="$ARGS --rescan"; fi
-          if [ "${{ github.event_name }}" = "push" ]; then ARGS="--days 10 --max-docs 3000"; fi
           python scripts/orders/collect.py $ARGS
       - name: commit
         if: always()
