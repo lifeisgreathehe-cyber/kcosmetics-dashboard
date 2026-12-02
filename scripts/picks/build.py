@@ -228,6 +228,27 @@ def canslim(r, breadth, need_m=True):
     return all(ok[k] for k in keys), ok
 
 
+def core_portfolio(R, index, top=50, cap=0.30):
+    """코스피 이기기 포트폴리오(타임머신 실험 1등 방식): 시총 상위 50개를 시총 × (0.5 + 추세점수/100) 비중으로,
+    한 종목 최대 30%. 코스피가 200일 평균선 아래면 전부 현금. 한 달에 한 번 맞추는 것을 전제로 함."""
+    k = index.get("KOSPI") or {}
+    ds = sorted(k)
+    ma200 = float(np.mean([k[d] for d in ds[-200:]])) if len(ds) >= 200 else None
+    last = k[ds[-1]] if ds else None
+    ok = None if ma200 is None else bool(last >= ma200)
+    rs = sorted([r for r in R if r["sc"].get("trend") is not None], key=lambda r: -r["mcap"])[:top]
+    w = np.array([r["mcap"] * (0.5 + r["sc"]["trend"] / 100) for r in rs], dtype=float)
+    cw = np.array([r["mcap"] for r in rs], dtype=float)
+    w, cw = w / w.sum(), cw / cw.sum()
+    for _ in range(8):
+        w = np.minimum(w, cap)
+        w = w / w.sum()
+    hold = sorted([[r["code"], r["name"], round(float(x) * 100, 2), round(float(c) * 100, 2), round(r["sc"]["trend"], 1)]
+                   for r, x, c in zip(rs, w, cw)], key=lambda x: -x[2])
+    return {"regime_ok": ok, "kospi": last, "kospi_date": ds[-1] if ds else None, "ma200": None if ma200 is None else round(ma200, 2),
+            "gap": None if ma200 is None else round((last / ma200 - 1) * 100, 2), "holdings": hold}
+
+
 def gate(r):
     """최종 추천 조건: 트렌드에 맞고(정배열 2단계 이상) · 실적 개선 · 수급 유입 · 흑자."""
     tf, ff, ef = r["tf"], r["ff"], r["ef"]
@@ -437,7 +458,9 @@ def main():
     (OUT / "track.json").parent.mkdir(parents=True, exist_ok=True)
     (OUT / "track.json").write_text(json.dumps(tracker, ensure_ascii=False, separators=(",", ":")), "utf-8")
     HIST.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    core = core_portfolio(R, raw.get("index") or {})
     out = {
+        "core": core,
         "asof": asof, "date": today, "n_universe": len(R), "excluded": raw.get("excluded"),
         "weights": W, "weights_src": W_src, "best": best, "breadth": breadth,
         "formulas": [{"key": k, "name": n, "desc": d, "codes": hits_by[k]} for k, n, _, d in FORMULAS],

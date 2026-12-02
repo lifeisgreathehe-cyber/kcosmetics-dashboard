@@ -91,6 +91,7 @@ ul.m{margin:4px 0 0 0;padding-left:18px} ul.m li{margin-bottom:6px}
   </header>
   <nav class="tabs" id="tabs">
     <a data-t="best" aria-current="page">최종 추천</a>
+    <a data-t="core">코스피 이기기</a>
     <a data-t="formula">검색식별</a>
     <a data-t="strat">대안 전략</a>
     <a data-t="bt">백테스트</a>
@@ -99,6 +100,7 @@ ul.m{margin:4px 0 0 0;padding-left:18px} ul.m li{margin-bottom:6px}
     <a data-t="method">방법·출처</a>
   </nav>
   <section id="v-best"></section>
+  <section id="v-core" hidden></section>
   <section id="v-formula" hidden></section>
   <section id="v-strat" hidden></section>
   <section id="v-bt" hidden></section>
@@ -132,7 +134,7 @@ Promise.all([fetch('data/picks.json').then(r=>r.json()),fetch('data/backtest.jso
 function init(){
   $('#meta').innerHTML=`기준일 ${D.date} 종가 · 수집 ${esc(D.asof)}<br>대상 ${D.n_universe.toLocaleString()}종목 · 가중치: ${esc(D.weights_src)}`;
   document.querySelectorAll('#tabs a').forEach(a=>a.onclick=()=>show(a.dataset.t));
-  renderBest();renderFormula(D.formulas[0].key);renderStrat(D.strategies[0].key);renderBT();renderPerf();renderMethod();
+  renderBest();renderCore();renderFormula(D.formulas[0].key);renderStrat(D.strategies[0].key);renderBT();renderPerf();renderMethod();
   const h=location.hash.slice(1); if(h&&$('#v-'+h)) show(h);
 }
 function show(t){document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.t===t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current')});
@@ -327,6 +329,16 @@ function renderTM(sel){
   ${Object.entries(TM.years).map(([y,o])=>`<tr><td class="l">${y}</td>${[21,63,250].map(h=>{const x=o[h];return x?`<td class="num">${pp(x.avg)}</td><td class="num">${pp(x.kospi)}</td>`:'<td class="num muted">–</td><td class="num muted">–</td>'}).join('')}</tr>`).join('')}</tbody></table></div></div>
   <div class="card"><h2>같은 날 CAN SLIM 통과 종목 (비교용)</h2><p class="sub">상대강도 순 상위 30 · ${Object.entries(CSL).map(([k,[,ko]])=>k+' '+ko).join(' · ')} — 최종 추천에는 반영 안 함</p><div class="dwrap">${v.canslim.map(r=>`<span class="chip">${esc(r[1])} ${r[8][0]==null?'':(r[8][0]>0?'+':'')+r[8][0].toFixed(1)+'%(1개월)'}</span>`).join(' ')||'<span class="muted">없음</span>'}</div></div>`;
   $('#tm-date').onchange=e=>renderTM(e.target.value);
+}
+function renderCore(){
+  const el=$('#v-core'),C=D.core;
+  if(!C||!C.holdings){el.innerHTML='<p class="muted">다음 자동 갱신부터 표시돼요.</p>';return;}
+  const st=C.regime_ok==null?['–','지수 자료 부족']:C.regime_ok?['투자 구간',`코스피 ${f1(C.kospi,0)} · 200일 평균 ${f1(C.ma200,0)}보다 ${f1(C.gap)}% 위`]:['현금 구간',`코스피 ${f1(C.kospi,0)} · 200일 평균 ${f1(C.ma200,0)}보다 ${f1(-C.gap)}% 아래 → 규칙상 전부 현금`];
+  el.innerHTML=`<div class="note"><b>왜 따로 있나요?</b> 2020년 7월부터 그날 정보만으로 17가지 방식을 실제 계좌처럼 굴려 봤더니(타임머신 탭 '코스피를 이기는 방식 찾기'), 중소형주 30종목 고르기는 거래비용과 대형 반도체 장세 때문에 코스피에 졌고, 이 방식만 앞 구간(2020~2023)과 뒤 구간(2024~2026) 모두 코스피를 이겼어요(연 +18.8% vs 코스피 +13.6%, 거래비용 반영). 17가지 중 1등이라 실제로는 이보다 낮을 수 있어요.</div>
+  <div class="kpis"><div class="kpi"><div class="l">지금 시장 신호 (${esc(C.kospi_date||'')})</div><div class="v">${st[0]}</div><div class="s">${esc(st[1])}</div></div>
+  <div class="kpi"><div class="l">규칙</div><div class="v" style="font-size:16px">한 달에 한 번 맞추기</div><div class="s">시총 상위 50개를 시총 비중으로 담되 추세 점수로 0.5~1.5배 조절, 한 종목 최대 30% · 코스피가 200일 평균선 아래면 전부 현금</div></div></div>
+  <div class="card"><h2>오늘 기준 목표 비중</h2><p class="sub">'코스피 대비'는 시총 비중(코스피와 비슷하게 담았을 때)보다 얼마나 더/덜 담는지 · 추세 점수는 그날 전 종목 중 백분위</p><div class="tbl"><table><thead><tr><th class="num">#</th><th class="l nos">종목</th><th class="nos">목표 비중</th><th class="nos">시총 비중</th><th class="nos">코스피 대비</th><th class="nos">추세 점수</th></tr></thead><tbody>
+  ${C.holdings.map((h,i)=>`<tr><td class="num">${i+1}</td><td class="l"><b>${esc(h[1])}</b> <a class="muted" href="https://m.stock.naver.com/domestic/stock/${h[0]}/total" target="_blank" rel="noopener">${h[0]}</a></td><td class="num"><b>${f1(h[2],1)}%</b></td><td class="num">${f1(h[3],1)}%</td><td class="num">${sgn(h[2]-h[3],1,'%p')}</td><td class="num">${f1(h[4],0)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function renderMethod(){
   const N=D.notes||{};
