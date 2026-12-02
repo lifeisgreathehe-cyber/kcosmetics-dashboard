@@ -1,0 +1,38 @@
+name: update-dividends
+# 모든 업종 대시보드의 회사별 배당(최근 5개 사업연도 주당배당금·배당수익률·배당성향)을 OpenDART에서 갱신.
+# 매일 돌지만 회사별로 7일이 지난 것만 다시 받는다(하루 약 1/7, 모든 회사가 최대 7일 안에 최신화).
+on:
+  schedule:
+    - cron: "20 21 * * *"   # 매일 06:20 KST
+  push:
+    branches: [claude/project-thread-l38sn4]
+    paths: [scripts/dividends.py, .github/workflows/update-dividends.yml]
+  workflow_dispatch:
+    inputs:
+      force: {description: "모든 회사를 지금 다시 받기 (yes)", required: false, default: ""}
+      industry: {description: "업종만 (semi, chem … 비우면 전체)", required: false, default: ""}
+permissions: {contents: write}
+concurrency: {group: dividends, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: collect
+        env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          ARGS=""
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "yes" ]; then ARGS="--force"; fi
+          IND="${{ inputs.industry }}"
+          python scripts/dividends.py $ARGS ${IND:+--industry "$IND"}
+      - name: commit
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add raw/dividends docs/data/dividends.json docs/*/data/dividends.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "data: 배당 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((i*5)); done
