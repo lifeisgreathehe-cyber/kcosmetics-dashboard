@@ -1,0 +1,41 @@
+name: update-orders
+# 수주공시(단일판매ㆍ공급계약 체결·해지) 월별 금액 3년치 — 전 업종 대시보드의 docs/<업종>/data/orders.json
+on:
+  schedule:
+    - cron: "20 10 * * *"   # 매일 19:20 KST (장 마감 뒤 수시공시 반영)
+  push:
+    branches: [claude/project-thread-l0weze]
+    paths: [scripts/orders/collect.py, .github/workflows/update-orders.yml]
+  workflow_dispatch:
+    inputs:
+      days: {description: "전체 공시 목록을 며칠 전부터 볼지", required: false, default: "10"}
+      max_docs: {description: "이번에 새로 받을 원문 수 상한", required: false, default: "3000"}
+      codes: {description: "일부 종목만 (쉼표 구분, 비우면 전체)", required: false, default: ""}
+      rescan: {description: "모든 회사 3년 목록 다시 훑기 (yes/no)", required: false, default: "no"}
+permissions: {contents: write}
+concurrency: {group: orders, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: collect
+        env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          ARGS="--days ${{ inputs.days || '10' }} --max-docs ${{ inputs.max_docs || '3000' }}"
+          if [ -n "${{ inputs.codes }}" ]; then ARGS="$ARGS --codes ${{ inputs.codes }}"; fi
+          if [ "${{ inputs.rescan }}" = "yes" ]; then ARGS="$ARGS --rescan"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then ARGS="--days 5 --max-docs 400 --codes 000720,010120,247540,066970,028050,298040,267260"; fi
+          python scripts/orders/collect.py $ARGS
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add raw/orders docs/data/orders.json docs/*/data/orders.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "data: 수주공시 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((i*7)); done
