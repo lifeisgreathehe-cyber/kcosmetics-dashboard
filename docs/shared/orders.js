@@ -27,7 +27,8 @@
     const el=card();if(!el)return;
     el.style.display='none';
     load().then(D=>{
-      if(!D||!D.cos||!D.cos[code]){el.style.display='none';return}
+      const o=D&&D.cos&&D.cos[code];
+      if(!o||!o.items.some(i=>i.d.slice(0,7)>=D.months[0])){el.style.display='none';return}
       draw(el,D,D.cos[code]);
     });
   }
@@ -48,18 +49,19 @@
   }
 
   function draw(el,D,o){
-    const M=D.months, m=o.m.map(v=>v||0), x=o.x.map(v=>v||0), n=o.n||[];
+    const M=D.months, all=o.items, W=all.filter(i=>i.d.slice(0,7)>=M[0]), old=all.filter(i=>i.d.slice(0,7)<M[0]);
+    const m=o.m.map(v=>v||0), x=o.x.map(v=>v||0), n=o.n||[];
     const net=m.map((v,i)=>v-x[i]);
     const roll=net.map((_,i)=>i<11?null:sum(net.slice(i-11,i+1)));
     const L=M.length, last12=sum(net.slice(L-12)), prev12=sum(net.slice(L-24,L-12));
     const yoy=prev12>0?(last12/prev12-1)*100:null;
     const cnt12=sum(n.slice(L-12));
-    const sl=(o.items.find(i=>i.sl)||{}).sl;           // 가장 최근 공시에 적힌 최근 매출액(억원)
+    const sl=(W.find(i=>i.sl)||{}).sl;           // 가장 최근 공시에 적힌 최근 매출액(억원)
     const years=[...new Set(M.map(s=>s.slice(0,4)))];
     const ysum=years.map(y=>{const idx=M.map((s,i)=>s.startsWith(y)?i:-1).filter(i=>i>=0);
       return {y,v:sum(idx.map(i=>net[i])),c:sum(idx.map(i=>n[i]||0)),part:idx.length<12}});
-    const big=o.items.filter(i=>i.k==='c'&&i.a!=null).sort((a,b)=>b.a-a.a)[0];
-    const pend=o.items.filter(i=>i.pending||(i.a==null&&!i.unlinked)).length;
+    const big=W.filter(i=>i.k==='c'&&i.a!=null).sort((a,b)=>b.a-a.a)[0];
+    const pend=W.filter(i=>i.pending).length, hid=W.filter(i=>!i.pending&&i.a==null&&!i.unlinked).length;
     const kpi=(t,v,s)=>`<div style="flex:1 1 150px;min-width:140px"><div class="sub" style="margin:0">${t}</div><div style="font-size:20px;font-weight:600;font-family:var(--font-mono)">${v}</div>${s?`<div class="sub" style="margin:0;font-size:11.5px">${s}</div>`:''}</div>`;
     el.innerHTML=`<h2>수주공시 월별 금액 · 최근 3년</h2>
       <p class="sub">단위: 억원 · 막대는 공시일이 속한 달의 <b>단일판매ㆍ공급계약 체결</b> 금액 합계(자율공시·자회사 공시 포함), 빨간 막대는 계약 해지 금액, 선은 최근 12개월 누적(해지 차감)이에요. 정정공시가 나오면 최종 금액으로 바꿔 원래 공시 달에 넣어요.</p>
@@ -70,11 +72,12 @@
         ${big?kpi('3년 중 최대 계약',f0(big.a)+'억',esc(big.d)):''}
       </div>
       <div class="chart" style="height:460px"><canvas></canvas></div>
-      <p class="sub" style="margin-top:8px">읽는 법: 수주는 보통 몇 분기~몇 년에 걸쳐 매출로 잡혀요. 최근 12개월 누적이 매출액보다 크게 늘면 앞으로 매출이 늘어날 여지가, 줄면 둔화 신호일 수 있어요. 다만 최근 매출액의 일정 비율(회사 규모·시장마다 다름) 이상인 계약만 공시 의무가 있어 작은 계약은 빠지고, 여러 해짜리 계약은 체결한 달에 한꺼번에 잡히므로 실제 수주 전체가 아니라 <b>큰 계약의 흐름</b>으로 보세요.${pend?` 원문을 아직 못 읽은 공시 ${pend}건은 금액에서 빠져 있어요.`:''}</p>
-      <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--ink-2)">공시 목록 ${o.items.length}건 보기</summary>
+      <p class="sub" style="margin-top:8px">읽는 법: 수주는 보통 몇 분기~몇 년에 걸쳐 매출로 잡혀요. 최근 12개월 누적이 매출액보다 크게 늘면 앞으로 매출이 늘어날 여지가, 줄면 둔화 신호일 수 있어요. 다만 최근 매출액의 일정 비율(회사 규모·시장마다 다름) 이상인 계약만 공시 의무가 있어 작은 계약은 빠지고, 여러 해짜리 계약은 체결한 달에 한꺼번에 잡히므로 실제 수주 전체가 아니라 <b>큰 계약의 흐름</b>으로 보세요.${hid?` 금액을 공시유보(비공개)한 계약 ${hid}건은 합계에서 빠져 있어요.`:''}${pend?` 원문을 아직 못 읽은 공시 ${pend}건도 빠져 있어요(다음 갱신 때 채워져요).`:''}</p>
+      <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--ink-2)">최근 3년 공시 목록 ${W.length}건 보기</summary>
       <div class="tbl" style="max-height:520px;overflow:auto"><table><thead><tr><th>공시일</th><th>계약 내용</th><th>계약상대</th><th class="num">금액(억)</th><th class="num">매출 대비</th><th>계약기간</th></tr></thead><tbody>
-      ${o.items.map(row).join('')}
+      ${W.map(row).join('')}
       </tbody></table></div></details>
+      ${old.length?`<details style="margin-top:6px"><summary style="cursor:pointer;color:var(--ink-2)">그 이전 공시 ${old.length}건 보기 (${esc(D.items_from||'')}부터)</summary><div class="tbl" style="max-height:520px;overflow:auto"><table><thead><tr><th>공시일</th><th>계약 내용</th><th>계약상대</th><th class="num">금액(억)</th><th class="num">매출 대비</th><th>계약기간</th></tr></thead><tbody>${old.map(row).join('')}</tbody></table></div></details>`:''}
       <p class="src" style="margin-top:6px">출처: ${esc(D.src)} · ${esc(D.updated)} 갱신</p>`;
     el.style.display='';
     if(!window.Chart)return;

@@ -29,7 +29,7 @@ jobs:
           ARGS="--days ${{ inputs.days || '10' }} --max-docs ${{ inputs.max_docs || '3000' }}"
           if [ -n "${{ inputs.codes }}" ]; then ARGS="$ARGS --codes ${{ inputs.codes }}"; fi
           if [ "${{ inputs.rescan }}" = "yes" ]; then ARGS="$ARGS --rescan"; fi
-          if [ "${{ github.event_name }}" = "push" ]; then ARGS="--days 10 --max-docs 9000"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then ARGS="--days 10 --max-docs 3000"; fi
           python scripts/orders/collect.py $ARGS
       - name: commit
         if: always()

@@ -1,7 +1,7 @@
-"""수주공시(단일판매ㆍ공급계약 체결·해지) 월별 금액 — 최근 3년, 전 업종 대시보드 공용.
+"""수주공시(단일판매ㆍ공급계약 체결·해지) 월별 금액 — 최근 3년(공시 목록은 2016년부터), 전 업종 대시보드 공용.
 
 정보원: OpenDART (저장소 Secret DART_API_KEY). 2026-11-29 점검에서 GitHub Actions에서도 접속됨.
-  1) 회사별 list.json (pblntf_ty=I 거래소공시, 최근 37개월) — 처음 보는 회사 또는 30일 지난 회사만
+  1) 회사별 list.json (pblntf_ty=I 거래소공시, 2016년부터) — 처음 보는 회사 또는 30일 지난 회사만
   2) 전체 list.json 최근 N일 (매일 새 공시를 잡는 용도, 대시보드 종목만 골라냄)
   3) document.xml 원문 → 계약금액·최근매출액·매출액대비·계약상대·계약명·기간 추출
 정정공시([기재정정] 등)는 '정정관련 공시서류제출일'로 원공시를 찾아 최종 금액으로 바꾸고, 달은 원공시 달에 둔다.
@@ -36,12 +36,13 @@ API = "https://opendart.fss.or.kr/api"
 KST = dt.timezone(dt.timedelta(hours=9))
 TODAY = dt.datetime.now(KST).date()
 MONTHS_BACK = 36          # 화면에 보이는 달 수 (이번 달 포함)
-RESCAN_DAYS = 30          # 회사별 3년 목록을 다시 훑는 주기
+RESCAN_DAYS = 30          # 회사별 목록을 다시 훑는 주기
+HIST_FROM = "2016-01"     # 공시 목록(items)은 이때부터 모은다 — 연도별 실적 설명(이익 브리지)이 함께 씀. 월별 차트는 36개월
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--days", type=int, default=10, help="전체 공시 목록을 며칠 전부터 볼지")
 ap.add_argument("--max-docs", type=int, default=3000, help="이번 실행에서 새로 받을 원문 수 상한 (OpenDART 하루 2만 건 한도 보호)")
-ap.add_argument("--max-scan", type=int, default=900, help="이번 실행에서 회사별 3년 목록을 훑을 회사 수 상한")
+ap.add_argument("--max-scan", type=int, default=400, help="이번 실행에서 회사별 3년 목록을 훑을 회사 수 상한")
 ap.add_argument("--codes", default="", help="쉼표로 구분한 종목코드만 (시험용)")
 ap.add_argument("--rescan", action="store_true", help="모든 회사의 3년 목록을 다시 훑는다")
 ap.add_argument("--build-only", action="store_true", help="내려받지 않고 캐시로 결과 파일만 다시 만든다")
@@ -67,6 +68,7 @@ def jsave(p, obj, indent=None):
 
 KEY = (os.getenv("DART_API_KEY") or "").strip().split("=")[-1].strip()
 CALLS = {"n": 0}
+STOP = {"v": False}
 
 
 def dart(endpoint, params, raw=False, tries=3):
@@ -291,7 +293,7 @@ def list_pages(params, max_pages=60):
         if st != "000":
             log("  list.json 상태:", st, (j.get("message") or "")[:60])
             if st in ("020", "011", "012", "901"):   # 한도 초과·키 문제 → 중단
-                raise SystemExit("OpenDART 한도/키 문제로 중단")
+                STOP["v"] = True        # 한도 초과·키 문제 → 지금까지 받은 것만 저장하고 멈춤
             break
         out += j.get("list") or []
         if page >= int(j.get("total_page") or 1):
@@ -327,8 +329,9 @@ def collect(uni):
         return items, texts
     cc = corp_codes()
     log(f"대상 {len(codes_all)}개사, corp_code {sum(1 for k in codes_all if k in cc)}개 확인")
-    first_month = window_months()[0]
-    bgn3 = (dt.date(int(first_month[:4]), int(first_month[5:]), 1) - dt.timedelta(days=31)).strftime("%Y%m%d")
+    first_month = HIST_FROM
+    bgn3 = HIST_FROM.replace("-", "") + "01"
+    tag = "|" + bgn3
     found = {}
 
     def take(r, code):
@@ -345,13 +348,15 @@ def collect(uni):
         if not corp:
             continue
         last = state.get(code)
-        if not A.rescan and last and last >= (TODAY - dt.timedelta(days=RESCAN_DAYS)).isoformat():
+        if not A.rescan and last and last.endswith(tag) and last >= (TODAY - dt.timedelta(days=RESCAN_DAYS)).isoformat():
             continue
-        if scanned >= A.max_scan:
+        if scanned >= A.max_scan or STOP["v"]:
             break
-        for r in list_pages({"corp_code": corp, "bgn_de": bgn3, "end_de": TODAY.strftime("%Y%m%d"), "pblntf_ty": "I"}):
+        for r in list_pages({"corp_code": corp, "bgn_de": bgn3, "end_de": TODAY.strftime("%Y%m%d"), "pblntf_ty": "I"}, max_pages=120):
             take(r, code)
-        state[code] = TODAY.isoformat()
+        if STOP["v"]:
+            break
+        state[code] = TODAY.isoformat() + tag
         scanned += 1
         if scanned % 50 == 0:
             log(f"  회사별 목록 {scanned}개사 훑음 (수주 관련 공시 {len(found)}건)")
@@ -361,7 +366,7 @@ def collect(uni):
     # 2) 최근 N일 전체 목록 (3개월 넘으면 나눠서)
     end = TODAY
     lim = TODAY - dt.timedelta(days=A.days)
-    while end > lim:
+    while end > lim and not STOP["v"]:
         bgn = max(end - dt.timedelta(days=85), lim)
         for r in list_pages({"bgn_de": bgn.strftime("%Y%m%d"), "end_de": end.strftime("%Y%m%d"), "pblntf_ty": "I"}, max_pages=200):
             sc = (r.get("stock_code") or "").strip()
@@ -379,7 +384,13 @@ def collect(uni):
     log(f"새로 받을 원문 {len(todo)}건 (이번 실행 상한 {A.max_docs})")
     got = 0
     for rn in todo[:A.max_docs]:
+        if STOP["v"]:
+            break
         b = dart("document.xml", {"rcept_no": rn}, raw=True)
+        if b and b[:1] == b"{" and b'"020"' in b[:200]:
+            STOP["v"] = True
+            log("  OpenDART 하루 한도 도달 — 남은 원문은 다음 실행에서")
+            break
         if b and b[:2] == b"PK":
             try:
                 texts[rn] = table_only(doc_text(b))
@@ -416,7 +427,7 @@ def resolve(items, texts):
         o = dict(items[rn], rn=rn)
         by.setdefault(o["code"], []).append(o)
     out = {}
-    first = window_months()[0]
+    first = HIST_FROM
     for code, lst in by.items():
         byrn = {o["rn"]: o for o in lst}
 
@@ -499,8 +510,8 @@ def build(uni, items, texts):
         cos_out = {}
         for c in cos:
             eff, unl = res.get(c["code"], ([], []))
-            eff = [e for e in eff if e["dt"][:7] in mi]
-            unl = [u for u in unl if u["dt"][:7] in mi]
+            eff = [e for e in eff if e["dt"][:7] >= HIST_FROM]
+            unl = [u for u in unl if u["dt"][:7] >= HIST_FROM]
             if not eff and not unl:
                 continue
             m = [0.0] * len(months)
@@ -509,11 +520,11 @@ def build(uni, items, texts):
             its = []
             for e in sorted(eff, key=lambda e: e["rn"], reverse=True):
                 p = e["p"]
-                i = mi[e["dt"][:7]]
+                i = mi.get(e["dt"][:7])
                 a = p.get("amt")
-                if a is not None and a > 0:
+                if i is not None and a is not None and a > 0:
                     (x if e["k"] == "x" else m)[i] += a
-                if e["k"] == "c":
+                if i is not None and e["k"] == "c":
                     n[i] += 1
                 stats["items"] += 1
                 if a is not None:
@@ -536,15 +547,17 @@ def build(uni, items, texts):
                 if e["rn"] not in texts:
                     it["pending"] = 1
                 its.append(it)
+            w0 = months[0]
             for u in unl:
-                if u["p"].get("amt") is None:
+                # 금액이 없거나, 3년 전에 맺은 계약의 정정이면 화면에서 뺀다(그 원공시는 아직 못 받았을 수 있음)
+                if u["p"].get("amt") is None or (u["p"].get("cdate") or "9999") < w0 or (u["p"].get("orig_dt") or "9999") < w0:
                     continue
                 stats["unlinked"] += 1
                 its.append({"d": u["dt"], "rn": u["rn"], "k": u["k"], "a": eok(u["p"].get("amt")), "t": re.sub(r"^\s*(\[[^\]]+\])+", "", u["nm"]).strip(),
                             "unlinked": 1, **({"cp": u["p"]["cp"]} if u["p"].get("cp") else {})})
             its.sort(key=lambda i: (i["d"], i["rn"]), reverse=True)
             cos_out[c["code"]] = {"name": c["name"], "m": [eok(v) for v in m], "x": [eok(v) for v in x], "n": n, "items": its}
-        out = {"updated": TODAY.isoformat(), "months": months,
+        out = {"updated": TODAY.isoformat(), "months": months, "items_from": HIST_FROM,
                "src": "OpenDART 거래소공시 ‘단일판매ㆍ공급계약체결/해지’ (자율공시·자회사 공시 포함, 정정공시는 최종 금액으로 원공시 달에 반영)",
                "unit": "억원", "cos": cos_out}
         jsave(dd / "orders.json", out)
@@ -562,8 +575,7 @@ def main():
     else:
         items, texts = collect(uni)
     # 캐시는 화면 기간 + 3개월만 유지
-    keep_from = window_months()[0]
-    keep_from = f"{int(keep_from[:4]) - (1 if int(keep_from[5:]) <= 3 else 0):04d}-{(int(keep_from[5:]) - 4) % 12 + 1:02d}"
+    keep_from = HIST_FROM
     items = {rn: o for rn, o in items.items() if o["dt"][:7] >= keep_from}
     texts = {rn: t for rn, t in texts.items() if rn in items}
     clean = {rn: {k: v for k, v in o.items() if k != "p"} for rn, o in items.items()}
