@@ -54,7 +54,7 @@ def http_get(url: str, params: dict, retries: int = 3, raw: bool = False):
                 body = r.read()
             return body if raw else body.decode("utf-8", errors="replace")
         except Exception as e:  # noqa: BLE001
-            log(f"GET 실패 ({i + 1}/{retries}): {url} — {e}")
+            log(f"GET 실패 ({i + 1}/{retries}): {url} — {type(e).__name__}")   # 키가 섞인 전체 URL·오류문은 찍지 않음
             time.sleep(2 * (i + 1))
     return None
 
