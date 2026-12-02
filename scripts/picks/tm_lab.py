@@ -44,12 +44,22 @@ VARIANTS = [
     {"key": "leaders_mix", "name": "주도주 + 종합 점수", "desc": "시총 상위 150개 중 추세 45 가중 종합 점수 상위 15 · 조건 통과 · 시총 제곱근 비중",
      "top_cap": 150, "n": 15, "W": TREND_W, "weight": "sqrtcap", "no_hot": True},
     {"key": "core", "name": "코스피 절반 + 주도주 절반", "desc": "자금 50%는 코스피 지수, 50%는 '시장 주도주'", "of": "leaders", "core": 0.5},
-    {"key": "leaders_regime", "name": "시장 주도주 + 하락장 절반 현금", "desc": "코스피가 200일 평균선 아래면 절반만 투자(나머지 현금)", "of": "leaders", "regime": True},
+    {"key": "leaders_regime", "name": "시장 주도주 + 하락장 절반 현금", "desc": "코스피가 200일 평균선 아래면 절반만 투자(나머지 현금)", "of": "leaders", "regime": 0.5},
+    # 2차: 1차에서 과열 제외·잦은 교체가 오히려 손해 → 과열 허용, 교체 완충, 지수형 기울이기, 지수 타이밍
+    {"key": "base_buf", "name": "지금 방식 + 교체 완충", "desc": "과열 허용 · 기존 보유 종목은 순위 60위 안이면 계속 보유(거래비용↓)", "buffer": 2},
+    {"key": "leaders_hot", "name": "시장 주도주(과열 허용) + 완충", "desc": "시총 상위 150개 중 추세 상위 15 · 과열이어도 보유 · 30위 안이면 계속 보유 · 시총 제곱근 비중",
+     "top_cap": 150, "n": 15, "rank": "trend", "gate": "light", "weight": "sqrtcap", "buffer": 2},
+    {"key": "tilt", "name": "코스피 대형주 추세 기울이기", "desc": "시총 상위 50개를 시총 비중으로 담되 추세 점수로 0.5~1.5배 조절(한 종목 최대 30%)",
+     "top_cap": 50, "n": 50, "rank": "cap", "gate": "none", "weight": "tilt"},
+    {"key": "tilt_strong", "name": "대형주 추세 강하게 기울이기", "desc": "시총 상위 50개 · 추세 하위 절반은 빼고 남은 종목을 시총×추세 비중",
+     "top_cap": 50, "n": 25, "rank": "trend", "gate": "none", "weight": "tilt", "buffer": 1.6},
+    {"key": "index_timing", "name": "코스피 + 하락장 현금", "desc": "코스피 지수를 보유하되 200일 평균선 아래면 전부 현금(종목 선택 없음, 비교용)", "index_timing": True},
+    {"key": "tilt_timing", "name": "추세 기울이기 + 하락장 현금", "desc": "'코스피 대형주 추세 기울이기'에 200일선 아래면 현금", "of": "tilt", "regime": 0.0},
 ]
 
 
-def pick(rows, v):
-    """그날 후보(rows) → [(code, weight)]."""
+def pick(rows, v, prev=()):
+    """그날 후보(rows) → [(code, weight)]. prev: 지금 보유 종목(완충 규칙용)."""
     rs = rows
     if v.get("univ"):
         rs = [r for r in rs if r["mcap"] >= v["univ"] * 100]
@@ -59,18 +69,32 @@ def pick(rows, v):
         rs = [r for r in rs if r["tm"] != "추격 주의"]
     if v.get("gate") == "light":
         rs = [r for r in rs if r["eps_pos"] and (r["align"] or 0) >= 2]
-    else:
+    elif v.get("gate") != "none":
         rs = [r for r in rs if r["gate"]]
-    if v.get("rank") == "trend":
+    if v.get("rank") == "cap":
+        rs = sorted(rs, key=lambda r: -r["mcap"])
+    elif v.get("rank") == "trend":
         rs = sorted([r for r in rs if r["sc"]["trend"] is not None], key=lambda r: -r["sc"]["trend"])
     else:
         W = v.get("W", DEFAULT_W)
         sc = [(total_score(r["sc"], W, r["cover"]), r) for r in rs]
         rs = [r for s, r in sorted([x for x in sc if x[0] is not None], key=lambda x: -x[0])]
-    rs = rs[:v.get("n", 30)]
+    n = v.get("n", 30)
+    if v.get("buffer") and prev:   # 기존 보유 종목은 순위 n×buffer 안이면 유지
+        keep = [r for r in rs[:int(n * v["buffer"])] if r["code"] in prev]
+        rest = [r for r in rs if r["code"] not in {k["code"] for k in keep}]
+        rs = (keep + rest)[:n] if len(keep) < n else keep[:n]
+    else:
+        rs = rs[:n]
     if not rs:
         return []
-    if v.get("weight") == "sqrtcap":
+    if v.get("weight") == "tilt":
+        w = np.array([r["mcap"] * (0.5 + (r["sc"]["trend"] or 50) / 100) for r in rs])
+        w = w / w.sum()
+        for _ in range(8):
+            w = np.minimum(w, 0.30)
+            w = w / w.sum()
+    elif v.get("weight") == "sqrtcap":
         w = np.sqrt([r["mcap"] for r in rs])
         w = w / w.sum()
         for _ in range(5):   # 한 종목 15% 상한
@@ -167,11 +191,15 @@ def main():
             d1 = dates[rebal[j + 1] + 1] if j + 1 < len(rebal) and rebal[j + 1] + 1 < len(dates) else dates[-1]
             if d1 <= d0:
                 break
-            new = dict(pick(weeks[gi], base))
-            frac = 1.0
-            if v.get("regime") and not regime_ok(dates[gi]):
-                frac = 0.5
-            core = v.get("core", 0.0)
+            ok = regime_ok(dates[gi])
+            if v.get("index_timing"):
+                new, frac, core = {}, 1.0, (1.0 if ok else 0.0)
+            else:
+                new = dict(pick(weeks[gi], base, set(hold)))
+                frac = 1.0
+                if v.get("regime") is not None and not ok:
+                    frac = v["regime"]
+                core = v.get("core", 0.0)
             new = {c: w * frac * (1 - core) for c, w in new.items()}
             tv = sum(abs(new.get(c, 0) - hold.get(c, 0)) for c in set(new) | set(hold))
             turn.append(tv)
@@ -274,7 +302,11 @@ def main():
         res.append(o)
         print(f"  {v['name']}: 연 {o['full']['cagr']}% (코스피 {o['full']['kospi_cagr']}%) 초과 {o['full']['ex']}%p {o['ex_range']} · "
               f"학습 {o['train']['ex']} · 확인 {o['test']['ex']} {o['test_range']} · MDD {o['full']['mdd']}% · 이긴 해 {o['beat_years']}/{o['n_years']}", flush=True)
-    out = {"updated": dt.date.today().isoformat(), "split": SPLIT, "cost": COST, "variants": res, "curve": curve,
+    lw = weeks[wk[-1]]
+    diag = [[r["code"], (U.get(r["code"]) or {}).get("name"), round(r["mcap"] / 1e6, 1), r["sc"]["trend"], r["align"], r["eps_pos"], r["gate"], r["tm"]]
+            for r in sorted(lw, key=lambda r: -r["mcap"])[:15]]
+    print("  마지막 주 시총 상위:", diag[:8], flush=True)
+    out = {"diag": diag, "updated": dt.date.today().isoformat(), "split": SPLIT, "cost": COST, "variants": res, "curve": curve,
            "rules": ["4주마다 그날 정보로 종목·비중을 정해 다음 거래일 종가에 교체", "바뀐 비중 1당 거래비용 0.25%", "배당 제외(코스피도 가격 지수)",
                      "교체 시작 주를 4가지로 바꿔 평균(괄호는 최저~최고)", "학습 2020-07~2023-12 / 확인 2024-01~"]}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":"), default=lambda o: o.item() if isinstance(o, np.generic) else str(o)), "utf-8")
