@@ -21,12 +21,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from formulas import FORMULAS, run_all  # noqa: E402
-from factors import to_arrays, at, fin_asof, trend_factors, flow_factors, earn_factors  # noqa: E402
-from build import score_all, gate, total_score, DEFAULT_W  # noqa: E402
+from factors import to_arrays, at, fin_asof, trend_factors, flow_factors, earn_factors, timing  # noqa: E402
+from build import score_all, gate, total_score, canslim_prep, canslim, DEFAULT_W  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "picks" / "data" / "backtest.json"
-H = (5, 20, 60)
+H = (5, 20, 60, 120)
 MIN_N = int(__import__("os").environ.get("BT_MIN_N", "50"))
 AXES = ("trend", "earn", "flow", "value")
 
@@ -85,14 +85,21 @@ def main():
             for h in H:
                 if t + 1 + h < len(S["c"]):
                     fw[h] = S["c"][t + 1 + h] / S["c"][t + 1] - 1
-            R.append({"code": code, "hits": run_all(S, t, F), "tf": trend_factors(S, t), "ff": flow_factors(S, t),
+            R.append({"code": code, "close": float(S["c"][t]), "hits": run_all(S, t, F), "tf": trend_factors(S, t), "ff": flow_factors(S, t),
                       "ef": earn_factors(F, S["c"][t]), "rev20": None, "fw": fw})
         if len(R) < MIN_N:
             continue
+        br = canslim_prep(R)
+        for r in R:
+            r["cs_pass"], _ = canslim(r, br, need_m=False)
+            r["cs_m"] = r["cs_pass"] and br >= 50
         score_all(R, {}, DEFAULT_W)
         cov_ = {k: sum(1 for r in R if r["sc"][k] is not None) / len(R) for k in AXES}
+        tcut = np.nanpercentile([r["sc"]["trend"] for r in R if r["sc"]["trend"] is not None] or [0], 70)
         for r in R:
             r["_cov"] = cov_
+            r["_strong"] = r["sc"]["trend"] is not None and r["sc"]["trend"] >= tcut
+            r["_timing"] = timing(r["tf"], r["close"])["state"]
         for h in H:
             v = [r["fw"][h] for r in R if h in r["fw"]]
             mk = float(np.mean(v)) if len(v) >= MIN_N else None
@@ -145,6 +152,10 @@ def main():
     any_hit.update({"key": "any", "name": "검색식 10종 중 하나 이상"})
     multi = summary(lambda r: len(r["hits"]) >= 2)
     multi.update({"key": "multi", "name": "검색식 2개 이상 동시 해당"})
+    cs1 = summary(lambda r: r["cs_pass"])
+    cs1.update({"key": "canslim", "name": "CAN SLIM (C·A·N·S·L·I, 시장 방향 무시)"})
+    cs2 = summary(lambda r: r["cs_m"])
+    cs2.update({"key": "canslim_m", "name": "CAN SLIM + M(시장 상승장일 때만)"})
 
     # 축별 예측력(IC)
     ic = {}
@@ -226,11 +237,57 @@ def main():
         for k in acc:
             curve[k].append(round((acc[k] - 1) * 100, 1))
 
+
+    # ---------- 추세 연구: 많이 오른 종목, 더 갈까 쉬어 갈까 ----------
+    def bucket_ex(pick):
+        o = {}
+        for h in (20, 60, 120):
+            per = []
+            n = 0
+            for _, R in rows:
+                v = [r["ex"][h] for r in R if pick(r) and r["ex"].get(h) is not None]
+                n += len(v)
+                if v:
+                    per.append(float(np.mean(v)))
+            o[f"ex{h}"] = round(float(np.mean(per)) * 100, 2) if per else None
+            o[f"t{h}"] = None if tstat(per) is None else round(tstat(per), 2)
+            if h == 20:
+                o["n"] = n
+        return o
+
+    def quint(key, label, f=lambda r, k: r["tf"].get(k)):
+        out = []
+        for q in range(5):
+            def pick(r, q=q):
+                return r.get("_q_" + key) == q
+            out.append(bucket_ex(pick))
+        return {"key": key, "label": label, "q": out}
+
+    for _, R in rows:   # 날짜별 5분위 배정
+        for key in ("mom12_1", "mom6_1", "vadj", "hi52", "r20", "disp20", "rsi"):
+            vals = [(r["tf"].get(key), r) for r in R if r["tf"].get(key) is not None]
+            if len(vals) < 25:
+                continue
+            vals.sort(key=lambda x: x[0])
+            for i, (_, r) in enumerate(vals):
+                r["_q_" + key] = min(4, i * 5 // len(vals))
+    trend_study = {
+        "quintiles": [quint("mom12_1", "12-1개월 모멘텀"), quint("mom6_1", "6-1개월 모멘텀"), quint("vadj", "변동성 조정 모멘텀"),
+                      quint("hi52", "52주 고가 근접도"), quint("r20", "최근 1개월 수익률"), quint("disp20", "20일선 이격도"), quint("rsi", "RSI(14)")],
+        "timing": [dict(bucket_ex(lambda r, s_=s_: r["_strong"] and r["_timing"] == s_), state=s_) for s_ in ("눌림 매수", "보통", "다소 과열", "추격 주의")],
+        "timing_all": [dict(bucket_ex(lambda r, s_=s_: r["_timing"] == s_), state=s_) for s_ in ("눌림 매수", "보통", "다소 과열", "추격 주의")],
+        "earn_support": [
+            dict(bucket_ex(lambda r: r["_strong"] and r["sc"]["earn"] is not None and r["sc"]["earn"] >= 50), label="강한 추세 + 실적 뒷받침(실적 점수 50↑)"),
+            dict(bucket_ex(lambda r: r["_strong"] and r["sc"]["earn"] is not None and r["sc"]["earn"] < 50), label="강한 추세 + 실적 약함(50 미만)"),
+            dict(bucket_ex(lambda r: r["_strong"] and r["sc"]["earn"] is None), label="강한 추세 + 실적 자료 없음"),
+        ],
+    }
     out = {
+        "trend_study": trend_study,
         "built": raw.get("asof"), "period": [rows[0][0], rows[-1][0]] if rows else None,
         "split": rows[cut][0] if rows and cut < len(rows) else None, "n_dates": len(rows),
         "n_stocks": len(SS), "weights": chosen, "weights_train_best": best_train, "weights_default": DEFAULT_W,
-        "formulas": res_f, "any": any_hit, "multi": multi, "ic": ic, "strategies": comps, "curve": curve,
+        "formulas": res_f, "any": any_hit, "multi": multi, "alt": [cs1, cs2], "ic": ic, "strategies": comps, "curve": curve,
         "grid_top": [{"ex20_train": round(m * 100, 2), "w": W} for m, W in grid[:8]],
         "fin_coverage": round(100 * np.mean([r["sc"]["earn"] is not None for _, R in rows for r in R]), 0) if rows else None,
         "earn_from": next((d for d, R in rows if R and R[0]["_cov"]["earn"] >= 0.5), None),
