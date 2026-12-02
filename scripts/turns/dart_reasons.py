@@ -41,6 +41,7 @@ DART = "https://opendart.fss.or.kr/api"
 START = "20160101"
 REASON_PAT = re.compile(r"매출액\s*또는\s*손익구조")
 ORDER_PAT = re.compile(r"단일판매|공급계약")
+PARSER = 2
 
 
 def log(*a):
@@ -195,6 +196,16 @@ def parse_reason(t):
     if m:
         why = re.sub(r"\s*\|\s*", " ", m.group(1))
         why = re.sub(r"\s+", " ", why).strip(" -:|")
+        why = re.sub(r"\s*\d{1,2}\s*\.?\s*$", "", why).strip(" -:|")     # 다음 항목 번호 꼬리("5.") 제거
+        # 같은 문장이 두 번 실린 경우(표 칸 중복) 한 번만
+        half = len(why) // 2
+        if half > 20 and why[:half].strip() == why[half:].strip():
+            why = why[:half].strip()
+        parts = []
+        for seg in re.split(r"(?=\s-\s)|(?=\s\d\)\s)", why):
+            if seg.strip(" -") and seg.strip(" -") not in [x.strip(" -") for x in parts]:
+                parts.append(seg)
+        why = "".join(parts).strip(" -")
     return {"basis": basis, "rev": rev, "op": op, "ni": ni, "why": why[:900]}
 
 
@@ -209,16 +220,13 @@ def _field(t, pats, maxlen=160):
 def parse_order(t):
     what = _field(t, [r"판매\s*[ㆍ·]?\s*공급\s*계약\s*(?:내용|구분)\s*(?:\|\s*-\s*체결계약명)?", r"체결\s*계약명", r"계약\s*내용"])
     who = _field(t, [r"계약\s*상대(?:방)?\s*(?:\|\s*-?\s*회사명)?", r"계약상대"])
-    amt_line = ""
-    for line in t.split("\n"):
-        if re.search(r"계약\s*금액", line) and _nums(line):
-            amt_line = line
-            break
     amt = None
-    if amt_line:
-        n = [x for x in _nums(amt_line) if x > 1000]
-        if n:
-            amt = round(n[0] / 1e8, 1)  # 원 → 억원
+    m = re.search(r"계약\s*금액[^\n]{0,40}?([\d,]{7,})", t) or re.search(r"계약\s*금액(?:.|\n){0,200}?([\d,]{7,})", t)
+    if m:
+        try:
+            amt = round(float(m.group(1).replace(",", "")) / 1e8, 1)  # 원 → 억원
+        except ValueError:
+            pass
     pct = None
     m = re.search(r"매출액\s*대비\s*\(?%?\)?\s*\|?\s*([\d.,]+)", t)
     if m:
@@ -290,6 +298,9 @@ def main():
     cache = jload(CACHE, {}) or {}
     cache.setdefault("lists", {})
     cache.setdefault("docs", {})
+    if cache.get("parser") != PARSER:      # 파서가 바뀌면 원문을 다시 받아 다시 읽는다
+        cache["docs"] = {}
+        cache["parser"] = PARSER
     cc = corp_codes(key)
     log(f"corp 코드 {len(cc)}개")
     if not cc:
