@@ -288,7 +288,7 @@ def main():
     ap.add_argument("--industry", default="all")
     ap.add_argument("--codes", default="")
     ap.add_argument("--max-docs", type=int, default=3000, help="한 번 실행에 받을 공시 원문 최대 건수(DART 하루 한도 보호)")
-    ap.add_argument("--orders", type=int, default=1, help="1이면 수주 공시 원문도 받음")
+    ap.add_argument("--orders", type=int, default=0, help="1이면 수주 공시 원문도 받음(기본 끔: 수주는 update-orders.yml 의 orders.json 이 정정 사슬까지 반영해 2016년부터 수집)")
     ap.add_argument("--biz", type=int, default=1, help="1이면 사업보고서 '매출·수주' 절도 받음(raw/causes/biz/<code>.json)")
     a = ap.parse_args()
     key = os.environ.get("DART_API_KEY", "").strip()

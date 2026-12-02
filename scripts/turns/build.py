@@ -917,6 +917,18 @@ def clean_news(U, ind, co, news):
 
 def load_year_inputs(data, ind):
     dart = ((jload(data / "dart_reasons.json", {}) or {}).get("companies")) or {}
+    # 수주: '수주공시 월별' 작업의 orders.json(정정 사슬 반영)을 우선 쓰고, 없으면 dart_reasons 의 예전 수집분
+    oj = ((jload(data / "orders.json", {}) or {}).get("cos")) or {}
+    for code, v in oj.items():
+        by = {}
+        for it in v.get("items") or []:
+            if it.get("k") != "c" or not it.get("d"):
+                continue
+            by.setdefault(it["d"][:4], []).append({"d": it["d"], "who": it.get("cp", ""), "what": it.get("w", ""), "amt": it.get("a"),
+                                                   "pct": it.get("pct"), "from": it.get("s", ""), "to": it.get("e", ""),
+                                                   "u": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={it['rn']}" if it.get("rn") else ""})
+        if by:
+            dart.setdefault(code, {})["orders"] = by
     research = jload(ROOT / "config/year_causes" / f"{ind}.json", {}) or {}
     return dart, research
 
