@@ -212,11 +212,13 @@ def parse(t, kind):
     r["cdate"] = _date(m) if m else None
     m = re.search(r"정정\s*관련\s*공시\s*서류\s*제출\s*일\s*:?\s*\|\s*" + DATE, t)
     r["orig_dt"] = _date(m) if m else None
-    m = re.search(r"(?:USD|미화|US\$|EUR|유로|JPY|엔화|CNY|위안)[^\n|]{0,40}", b)
-    r["fx"] = m.group(0).strip()[:60] if m else None
+    m = re.search(r"유보\s*기한\s*:?\s*\|\s*" + DATE, b)
+    r["hold"] = _date(m) if m else None
+    m = re.search(r"(USD|US\$|미화|EUR|유로|JPY|엔화|CNY|위안화?|GBP|AUD|CAD|SAR)\s*([\d,]{4,}(?:\.\d+)?)", b)
+    r["fx"] = f"{m.group(1)} {m.group(2)}" if m else None
     for k in ("what", "type", "cp", "sub"):
         if r.get(k):
-            r[k] = re.sub(r"\s+", " ", r[k])[:80]
+            r[k] = re.sub(r"\s+", " ", r[k]).strip(" -")[:80]
     return {k: v for k, v in r.items() if v not in (None, "")}
 
 
@@ -414,31 +416,74 @@ def resolve(items, texts):
         o = dict(items[rn], rn=rn)
         by.setdefault(o["code"], []).append(o)
     out = {}
+    first = window_months()[0]
     for code, lst in by.items():
-        origs = [o for o in lst if not is_corr(o["nm"])]
-        corrs = [o for o in lst if is_corr(o["nm"])]
-        for c in corrs:
+        byrn = {o["rn"]: o for o in lst}
+
+        def score(o, c):
+            p, q = o["p"], c["p"]
+            return sum(2 if k == "cdate" else 1 for k in ("cdate", "cp", "what", "amt", "start") if p.get(k) and p.get(k) == q.get(k))
+
+        def target(c):
+            """정정공시가 가리키는 바로 앞 공시(원공시 또는 앞선 정정). 정정관련 공시서류제출일로 찾는다."""
             od = c["p"].get("orig_dt")
-            cand = [o for o in origs if o["k"] == c["k"] and od and o["dt"] == od]
-            if len(cand) > 1:   # 같은 날 여러 건 → 계약상대·계약명이 같은 것
-                same = [o for o in cand if o["p"].get("cp") and o["p"].get("cp") == c["p"].get("cp")
-                        and (not o["p"].get("what") or o["p"].get("what") == c["p"].get("what"))]
-                cand = same or [o for o in cand if o["p"].get("cp") == c["p"].get("cp")] or []
-            if len(cand) == 1:
-                cand[0].setdefault("corrs", []).append(c)
-            else:
-                c["unlinked"] = True
+            if not od:
+                return None
+            cand = [o for o in lst if o["k"] == c["k"] and o["dt"] == od and o["rn"] < c["rn"]]
+            if len(cand) > 1:
+                sc = sorted(((score(o, c), o["rn"]) for o in cand), reverse=True)
+                if sc[0][0] == sc[1][0]:
+                    # 점수가 같아도 같은 원공시로 이어지면 괜찮다
+                    roots = {root(byrn[r]) for s_, r in sc if s_ == sc[0][0]}
+                    return byrn[sc[0][1]] if len(roots) == 1 and None not in roots else None
+                cand = [byrn[sc[0][1]]]
+            return cand[0] if cand else None
+
+        memo = {}
+
+        def root(o, depth=0):
+            if not is_corr(o["nm"]):
+                return o["rn"]
+            if o["rn"] in memo:
+                return memo[o["rn"]]
+            memo[o["rn"]] = None
+            t = target(o) if depth < 12 else None
+            memo[o["rn"]] = root(t, depth + 1) if t else None
+            return memo[o["rn"]]
+
+        origs = {o["rn"]: o for o in lst if not is_corr(o["nm"])}
+        unl = []
+        for c in lst:
+            if not is_corr(c["nm"]):
+                continue
+            r = root(c)
+            cd = c["p"].get("cdate")
+            if not r and cd and cd[:7] < first:
+                continue          # 3년 전에 맺은 계약의 정정(환율·기간 변경 등) → 뺀다
+            if not r and cd:      # 사슬이 끊겼으면 계약일자·상대방이 같은 원공시를 찾는다
+                cand = [o for o in origs.values() if o["k"] == c["k"] and o["p"].get("cdate") == cd
+                        and (not c["p"].get("cp") or o["p"].get("cp") == c["p"].get("cp"))]
+                r = cand[0]["rn"] if len(cand) == 1 else None
+            if r:
+                origs[r].setdefault("corrs", []).append(c)
+            elif (c["p"].get("orig_dt") or "9999")[:7] >= first and c["dt"][:7] >= first:
+                c["unlinked"] = True     # 원공시가 화면 기간 안인데 못 찾음 → 목록에만 표시
+                unl.append(c)
+            # 원공시가 3년 전이면 조용히 뺀다
         eff = []
-        for o in origs:
+        for o in origs.values():
             e = dict(o)
             if o.get("corrs"):
                 last = max(o["corrs"], key=lambda c: c["rn"])
-                if last["p"].get("amt") is not None:
+                cur = dict(o["p"])
+                for c in sorted(o["corrs"], key=lambda c: c["rn"]):   # 정정마다 바뀐 값을 차례로 덮어쓴다
+                    cur.update({k: v for k, v in c["p"].items() if k != "orig_dt"})
+                if cur.get("amt") != o["p"].get("amt"):
                     e["amt0"] = o["p"].get("amt")
-                    e["p"] = dict(o["p"], **{k: v for k, v in last["p"].items() if k != "orig_dt"})
+                e["p"] = cur
                 e["last_rn"] = last["rn"]
             eff.append(e)
-        out[code] = (eff, [c for c in corrs if c.get("unlinked")])
+        out[code] = (eff, unl)
     return out
 
 
@@ -481,7 +526,7 @@ def build(uni, items, texts):
                     it["a0"] = eok(e["amt0"])
                 if e.get("corrs"):
                     it["nc"] = len(e["corrs"])
-                for k_src, k_dst in (("what", "w"), ("cp", "cp"), ("start", "s"), ("end", "e"), ("pct", "pct"), ("sub", "sub"), ("type", "ty"), ("fx", "fx")):
+                for k_src, k_dst in (("what", "w"), ("cp", "cp"), ("start", "s"), ("end", "e"), ("pct", "pct"), ("sub", "sub"), ("type", "ty"), ("fx", "fx"), ("hold", "hold")):
                     if p.get(k_src) not in (None, ""):
                         it[k_dst] = p[k_src]
                 if p.get("sales"):
@@ -492,6 +537,8 @@ def build(uni, items, texts):
                     it["pending"] = 1
                 its.append(it)
             for u in unl:
+                if u["p"].get("amt") is None:
+                    continue
                 stats["unlinked"] += 1
                 its.append({"d": u["dt"], "rn": u["rn"], "k": u["k"], "a": eok(u["p"].get("amt")), "t": re.sub(r"^\s*(\[[^\]]+\])+", "", u["nm"]).strip(),
                             "unlinked": 1, **({"cp": u["p"]["cp"]} if u["p"].get("cp") else {})})

@@ -256,6 +256,7 @@ td.l,th.l{text-align:left}
 <script src="../shared/finchart.js"></script>
 <script src="../shared/ttmchart.js"></script>
 <script src="../shared/qmult.js"></script>
+<script src="../shared/orders.js"></script>
 <script src="../shared/marks.js"></script>
 <script src="../shared/context.js"></script>
 <script src="../shared/normcheck.js"></script>
@@ -683,6 +684,7 @@ function selectCo(code){
   draw('c-q2',{type:'bar',data:{labels:qs,datasets:[bar('영업이익',qs.map(k=>eok(Q(k).op)),s[1]),bar(NI,qs.map(k=>eok(Q(k).ni)),s[6])]},options:ao});
   $('#t-quarter').innerHTML=qs.length?finTable(qs,Q,prevQ):'<p class="sub">데이터 없음</p>';
   if(window.QMult&&qs.length)QMult.render($('#t-quarter'),qs,Q,{v:VAL(c.code),eok,niLabel:NI,price:D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code]});
+  if(window.Orders)Orders.render(c.code);
   if(window.TTMChart)TTMChart.render(document.getElementById('c-ttm'),c.quarterly,{niLabel:NI,subEl:$('#ttm-sub'),n:20,price:D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code]});
 }
 function renderCompanies(){
