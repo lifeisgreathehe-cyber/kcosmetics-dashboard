@@ -16,7 +16,7 @@ concurrency: {group: fill-gaps, cancel-in-progress: false}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,11 +33,11 @@ jobs:
           for i in $IND; do
             echo "---- $i ----"
             python -u scripts/update.py --industry "$i" --only dart --gaps || echo "$i 실패(다음 업종 계속)"
+            # 업종마다 바로 올린다(시간 초과로 끊겨도 끝난 업종은 남도록)
+            git config user.name "github-actions"; git config user.email "actions@github.com"
+            git add docs
+            if ! git diff --cached --quiet; then
+              git commit -qm "data: 실적 빈칸 채우기 $i $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+              for t in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((t*5)); done
+            fi
           done
-      - name: commit
-        run: |
-          git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add docs
-          git diff --cached --quiet && exit 0
-          git commit -qm "data: 실적 빈칸 채우기 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((i*5)); done
