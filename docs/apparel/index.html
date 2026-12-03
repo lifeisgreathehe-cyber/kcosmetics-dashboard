@@ -282,6 +282,7 @@ td.l,th.l{text-align:left}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../shared/finchart.js"></script>
+<script src="../shared/deepcheck.js"></script>
 <script src="../shared/ttmchart.js"></script>
 <script src="../shared/qmult.js"></script>
 <script src="../shared/orders.js"></script>
@@ -771,7 +772,8 @@ let FC=null;
 function renderSnap(c){
   if(FC&&FC.destroy)FC.destroy();
   const sh=D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code];
-  FC=window.FinChart?FinChart.render(document.getElementById('fc'),{price:sh,quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/'}):null;
+  FC=window.FinChart?FinChart.render(document.getElementById('fc'),{price:sh,quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/',mcap:VAL(c.code).mcap,priceNow:VAL(c.code).price}):null;
+  if(window.DeepCheck)DeepCheck.render(document.getElementById('fc').closest('.card'),c.code,'../report/data/c/');
 }
 function bindSnap(){}
 function selectCo(code){

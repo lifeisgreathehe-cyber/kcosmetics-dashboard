@@ -5,7 +5,8 @@
        quarterly: {"2025Q3": {rev, gp, op, ni}, ...},   // companies.json quarterly (백만원, 분기 단독)
        niLabel: "지배주주순이익",                        // 선택
        source: "네이버 금융 월봉(수정주가, 월말 종가)",    // 선택: 출처 표기
-       code: "090430", turnsUrl: "data/turns/"           // 선택: 변곡점 해설(scripts/turns/build.py 가 만든 <code>.json)
+       code: "090430", turnsUrl: "data/turns/",          // 선택: 변곡점 해설(scripts/turns/build.py 가 만든 <code>.json)
+       mcap: 1234567, priceNow: 70000                    // 선택: 현재 시가총액(백만원)·현재가 → 순이익 패널에 시가총액·PER 표시
      });  h.destroy() 로 정리.
      FinChart.annual(tableWrapEl, code, "data/turns/")   // 선택: 연간 실적표 아래에 '매출·이익이 크게 바뀐 해의 이유'
    변곡점 해설: 띠(엇갈린 분기)와 큰 고점·저점(번호 원)에 마우스를 올리면 요약, 클릭하면 차트 아래 목록에서 근거(이익×PER, 밸류에이션 위치,
@@ -74,7 +75,7 @@
 .fc-leg .sw{display:inline-block;width:16px;height:3px;border-radius:2px}
 .fc-pt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 0 2px;font-size:12.5px}
 .fc-pt .t{font-weight:600;color:var(--ink-2)}.fc-pt .t span{font-weight:400;color:var(--ink-3)}
-.fc-pt .v{font-family:var(--font-mono,ui-monospace,monospace);font-size:12.5px;color:var(--ink)}
+.fc-pt .v{font-family:var(--font-mono,ui-monospace,monospace);font-size:12.5px;color:var(--ink)}.fc-pt .v .fc-mc{color:var(--ink-2)}
 .fc-pt .v .up{color:var(--up)}.fc-pt .v .down{color:var(--down)}
 .fc-c{position:relative}
 .fc-body.tall{max-width:680px;margin:0 auto}
@@ -156,6 +157,7 @@
     const Q = o.quarterly || {};
     const NI = o.niLabel || '순이익';
     const P = o.price && o.price.months && o.price.months.length ? o.price : null;
+    const MC = o.mcap > 0 ? o.mcap / 100 : null, PN = o.priceNow > 0 ? o.priceNow : null;  // 현재 시가총액(백만원→억원)·현재가
 
     // ---- 데이터 정리 (실적은 억원)
     const qkeys = Object.keys(Q).filter(k => /^\d{4}Q[1-4]$/.test(k)).sort();
@@ -420,6 +422,10 @@
       else if (p.data.length) {
         const l = p.data[p.data.length - 1], n = axis[l.x], prev = ser(n - 4, p.k), y = chg(prev, l.y);
         right = `${labels[l.x]} ${eok(l.y)}${y != null ? ` <span class="${y >= 0 ? 'up' : 'down'}">전년 대비 ${pct(y)}</span>` : ''}`;
+        if (p.k === 'ni' && MC) {  // 순이익 옆에 현재 시가총액과 PER(최근 4분기 순이익 기준)
+          const e4 = ttm(axis[l.x], 'ni');
+          right += ` <span class="fc-mc">· 시가총액 ${eok(MC)} · PER ${e4 > 0 ? (MC / e4).toFixed(1) + '배' : '적자'}</span>`;
+        }
       }
       return `<div class="fc-pt"><span class="t">${names[p.k]} <span>· ${p.k === 'px' ? '월말 종가, 원' : unitTxt + ', 억원'}</span></span><span class="v">${right}</span></div>
         <div class="fc-c" style="height:${(p.k === 'px' ? H.px : H.f) + (i === panels.length - 1 ? 18 : 0)}px"><canvas data-i="${i}"${p.k === 'px' ? ' data-px="1"' : ''} aria-label="${names[p.k]} 추이"></canvas></div>`;
@@ -447,6 +453,10 @@
               label: it => {
                 if (isP) return ` ${fmt(it.parsed.y)}원`;
                 const i2 = Math.round(it.parsed.x), n = axis[i2], y = chg(ser(n - 4, p.k), it.parsed.y), q = Q[qk(n)] || {}, out = [` ${eok(it.parsed.y)}${y != null ? ` · 전년 대비 ${pct(y)}` : ''}`];
+                if (p.k === 'ni' && MC && PN && pq[n]) {  // 그 분기 말 시가총액(현재 주식 수 기준)과 그때 PER
+                  const mq = MC * pq[n].v / PN, e4 = ttm(n, 'ni');
+                  out.push(` 분기 말 시가총액 ${eok(mq)} · PER ${e4 > 0 ? (mq / e4).toFixed(1) + '배' : '적자'}`);
+                }
                 if (q.rev && p.k !== 'rev' && ST.mode === 'q') out.push(` 분기 ${p.k === 'op' ? '영업' : '순'}이익률 ${(q[p.k] / q.rev * 100).toFixed(1)}%`);
                 const s = sig[i2]; if (s && (s.t === 'opp' || s.t === 'warn')) out.push(s.t === 'opp' ? ' ▲ 실적↑ 주가↓ 분기' : ' ▼ 실적↓ 주가↑ 분기');
                 return out; },

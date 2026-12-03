@@ -227,7 +227,7 @@ def main():
             SRC[code] = synth_sources(deep.get(code), ctx.get(code), ira.get(code), revw.get(code))
     # 업종·그룹별 경쟁사 표 재료
     peers_pool = {}
-    for code, (ind, data, raw, c, q, v, *_r) in all_cos.items():
+    for code, (ind, data, raw, c, q, v, h, *_r) in all_cos.items():
         a = c.get("annual") or {}
         fy = max(a) if a else None
         rec = {"code": code, "name": c.get("name"), "group": c.get("group"),
@@ -235,6 +235,17 @@ def main():
         if fy:
             rec.update({k: a[fy].get(k) for k in ("rev", "op", "ni")})
         rec["equity"] = ((c.get("bs") or {}).get("equity"))
+        # 넥센 리포트식 '이익이 회복돼도 덜 오른 주가' 비교 재료: 연도별 순이익과 12월 말 종가
+        dec = {}
+        if isinstance(h, dict):
+            for m, cl in zip(h.get("months") or [], h.get("close") or []):
+                if m.endswith("-12") and cl:
+                    dec[m[:4]] = cl
+        rec["hist"] = {y: [a[y].get("ni"), dec.get(y)] for y in sorted(a)[-8:] if a[y].get("ni") is not None}
+        ex_div = ((jload(ROOT / "raw" / "report" / f"{code}.json") or {}).get("dividends") or {})
+        if ex_div:
+            ly = max(ex_div)
+            rec["payout"] = (ex_div[ly] or {}).get("payout")
         peers_pool.setdefault(ind, []).append(rec)
 
     for code, (ind, data, raw, c, q, v, h, nw, nh, ir) in all_cos.items():
@@ -243,6 +254,10 @@ def main():
         docs = jload(raw / "dart_docs" / f"{code}.json") or {}
         reps = docs.get("reports") or []
         biz_txt = next((r.get("business") for r in reps if (r.get("report_nm") or "").startswith("사업보고서")), None) or (reps[0].get("business") if reps else "")
+        if not biz_txt:   # 업종 파이프라인에 본문이 없으면 PC 수집한 사업보고서 'II. 사업의 내용'을 쓴다(넥센 리포트식 발췌)
+            biz_txt = ((extra.get("docs") or {}).get("business")) or ""
+            if biz_txt:
+                reps = [{"report_nm": (extra.get("docs") or {}).get("report_nm"), "url": (extra.get("docs") or {}).get("url")}]
         annual = {y: dict(d) for y, d in (c.get("annual") or {}).items()}
         for y, d in (extra.get("annual") or {}).items():   # PC 추가 수집(재작성 전기 금액 우선)이 있으면 덮어쓴다
             base = annual.setdefault(y, {})
@@ -263,7 +278,7 @@ def main():
             "annual": dict(sorted(annual.items())), "quarterly": c.get("quarterly") or {},
             "bs_latest": c.get("bs"), "latest": extra.get("latest"),
             "dividends": extra.get("dividends") or {}, "holders": extra.get("holders"), "major5": extra.get("major5") or [],
-            "dart_sections": (extra.get("docs") or {}),
+            "dart_sections": {k: v_ for k, v_ in (extra.get("docs") or {}).items() if k != "business"},
             "extra_fetched": extra.get("fetched"),
             "prices": h, "news": (nw or [])[:25] if isinstance(nw, list) else [],
             "news_months": news_months(nh),

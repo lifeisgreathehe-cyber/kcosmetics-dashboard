@@ -314,7 +314,11 @@ SECTIONS = {
     "shareholders": (r"VII\.\s*주주에\s*관한\s*사항", r"\n\s*VIII\.\s*임원"),
     "executives": (r"1\.\s*임원\s*및\s*직원\s*등의\s*현황", r"\n\s*2\.\s*임원의\s*보수"),
     "related": (r"X\.\s*대주주\s*등과의\s*거래내용", r"\n\s*XI\.\s*그\s*밖에"),
+    # 넥센 리포트식: 제품 가격변동(ASP)·원재료 매입 구성과 단가·생산능력·가동률·판매경로·수주잔고가 모두 이 장에 있다
+    "business": (r"II\.\s*사업의\s*내용", r"\n\s*III\.\s*재무에\s*관한\s*사항"),
 }
+SEC_CAP = {"business": 30000}
+DOCS_VER = 2   # 구간을 늘리면 올려서 다음 실행 때 본문을 한 번 다시 받는다
 
 
 def annual_doc(key, corp, code):
@@ -339,7 +343,7 @@ def annual_doc(key, corp, code):
     out = {"report_nm": ann["report_nm"].strip(), "rcept_no": ann["rcept_no"],
            "url": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={ann['rcept_no']}"}
     for k, (a, b) in SECTIONS.items():
-        s = _sec(t, a, b)
+        s = _sec(t, a, b, SEC_CAP.get(k, 12000))
         if s:
             out[k] = s
     return out
@@ -386,12 +390,13 @@ def collect(key, corp, c, cache):
         rec["holders"] = holders(key, corp, last_fy)
         rec["div_checked"] = str(last_fy)
     rec["major5"] = major5(key, corp)
-    if "--no-docs" not in ARGV and rec.get("docs_fy") != str(last_fy):
+    if "--no-docs" not in ARGV and (rec.get("docs_fy") != str(last_fy) or rec.get("docs_ver") != DOCS_VER):
         try:
             d = annual_doc(key, corp, c["code"])
             if d:
                 rec["docs"] = d
                 rec["docs_fy"] = str(last_fy)
+                rec["docs_ver"] = DOCS_VER
         except LimitExceeded:
             raise
         except Exception as e:  # noqa: BLE001
