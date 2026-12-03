@@ -187,6 +187,14 @@ def norm(s):
     return s
 
 
+LETTERS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "에이 비 씨 디 이 에프 지 에이치 아이 제이 케이 엘 엠 엔 오 피 큐 알 에스 티 유 브이 더블유 엑스 와이 제트".split()))
+
+
+def hangul_letters(name):
+    """영문 대문자 약자를 한글 읽기로: 'HK이노엔' → '에이치케이이노엔', 'SK하이닉스' → '에스케이하이닉스'."""
+    return re.sub(r"[A-Z]+", lambda m: "".join(LETTERS[ch] for ch in m.group(0)), str(name))
+
+
 # ---------- 계산 ----------
 UNITS = (1, 1e3, 1e6)
 QS = (1, 1e-3, 1e-6)
@@ -310,9 +318,14 @@ def evaluate(code, entry, mkt, name2code, mcap_won, unit_default, equity_won=Non
         st = r["stake"]
         if ni is not None and ni > 0 and st:
             est, how = st / 100 * ni * UNLISTED_PER, f"지분율 × 최근 순이익 × PER {UNLISTED_PER:.0f}배(비상장 할인)"
+            ta = r["ta"] * u if r["ta"] else None
+            if ta and est > st / 100 * ta:   # 일회성 이익으로 부풀지 않게 지분율 × 총자산을 넘지 않게
+                est, how = st / 100 * ta, "지분율 × 총자산(이익 기준 값이 총자산보다 커서 낮춤)"
         elif book:
-            est, how = book, ("적자라 장부가" if ni is not None and ni <= 0 else "이익 자료가 없어 장부가")
+            est, how = book, ("적자라 장부가" if ni is not None and ni < 0 else "이익 자료가 없어 장부가")
         else:
+            continue
+        if equity_won and book and book > 2 * equity_won:   # 회사 자본의 2배 넘는 장부가는 공시 단위 오류로 보고 뺀다
             continue
         big = max(est or 0, book or 0)
         if mcap_won and mcap_won > 1e9 and big >= MEANINGFUL * mcap_won:
@@ -421,6 +434,9 @@ def main():
     for c, q in mkt.items():
         if c.endswith("0"):              # 보통주 우선
             name2code[norm(q["name"])] = c
+            k = hangul_letters(q["name"])  # HK이노엔 ↔ 에이치케이이노엔처럼 영문 약자를 한글로 적은 공시명
+            if k != q["name"]:
+                name2code.setdefault(norm(k), c)
     manual = jload(ROOT / "config" / "holdings_names.json", {}) or {}
     for nm, c in (manual.get("aliases") or {}).items():
         name2code[norm(nm)] = c

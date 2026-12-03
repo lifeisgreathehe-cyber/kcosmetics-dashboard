@@ -1,9 +1,22 @@
 /* 보유 지분 가치(순현금 밖): 상장 자회사·투자회사 시가 + 시총 대비 의미 있는 비상장 지분 추정가치.
    데이터: data/holdings.json (scripts/holdings.py, DART 타법인 출자현황 + 네이버 현재가, 매일 갱신).
+   희석: data/dilution.json (scripts/dilution.py, 최근 정기보고서의 미상환 CB·BW·조건부자본증권·전환우선주·미행사 스톡옵션)
+         → 희석 반영 시가총액 = 시가총액 + 희석 가능 주식 수 × 현재가, 빨간 글씨.
    사용: 시가총액 타일 sub에 Holdings.sub(code), 타일 아래에 Holdings.block(code).
    데이터가 늦게 와도 자리표시(span·div)를 나중에 채운다. 적정가에는 더하지 않는다(연결 실적·지분법 이익과 중복). */
 (function(){
-  let H=null;
+  let H=null, DL=null;
+  const V=code=>{try{return typeof VAL==='function'?VAL(code):null}catch(e){return null}};
+  function dil(code){
+    const r=DL&&DL.companies&&DL.companies[code], v=V(code);
+    if(!r||!r.total||!v||!fin(v.price)||!fin(v.mcap)||v.price<=0)return null;
+    const add=r.total*v.price/1e6;              // 백만원
+    const shares=v.mcap*1e6/v.price;            // 현재 주식 수(보통주 환산, 자사주 포함)
+    const itm=(r.items||[]).filter(x=>fin(x.price)&&x.price>0&&x.price<=v.price).reduce((a,x)=>a+x.shares,0);
+    return {r,v,add,mcap:v.mcap+add,pct:r.total/shares*100,itm,itmPct:itm/shares*100};
+  }
+  const KN={CB:'CB',BW:'BW',CoCo:'조건부자본증권',EB:'EB',RCPS:'전환우선주',스톡옵션:'스톡옵션',전환증권:'전환증권'};
+  const RED='color:#d32f2f;font-weight:600';
   const fin=x=>x!=null&&isFinite(x);
   const f0=x=>fin(x)?Math.round(x).toLocaleString('ko-KR'):'–';
   const p1=x=>fin(x)?(Math.abs(x)<1?x.toFixed(2):(Math.round(x*10)/10).toLocaleString("ko-KR"))+"%":"–";
@@ -11,6 +24,11 @@
   const pct=(a,m)=>fin(a)&&fin(m)&&m>0?Math.round(a/m*100):null;
 
   function subHTML(code){
+    const d=dil(code);
+    const dl=d?`<br><span style="${RED}">희석 반영 시총 ${f0(d.mcap/100)}억 (+${d.pct.toFixed(1)}%, ${Object.entries(d.r.by_kind).map(([k,n])=>`${KN[k]||k} ${f0(n)}주`).join('·')})</span>`:'';
+    return holdSub(code)+dl;
+  }
+  function holdSub(code){
     const r=H&&H.companies&&H.companies[code];
     if(!r||r.none)return '';
     const parts=[];
@@ -19,7 +37,21 @@
     return parts.length?'<br>'+parts.join(' · '):'';
   }
 
-  function blockHTML(code){
+  function dilBlock(code){
+    const d=dil(code);const r0=DL&&DL.companies&&DL.companies[code];
+    if(!d)return r0&&r0.report?`<p class="src" style="margin:2px 0 10px">희석 가능 주식: DART ${esc(r0.report)}에 미상환 CB·BW·전환우선주·미행사 스톡옵션이 없어요(${esc(r0.checked)} 확인).</p>`:'';
+    const {r,v}=d;
+    const rows=(r.items||[]).slice().sort((a,b)=>b.shares-a.shares).map(x=>{const itm=fin(x.price)&&x.price>0?x.price<=v.price:null;
+      return `<tr><td class="l">${esc(KN[x.kind]||x.kind)}</td><td class="l" style="font-size:11.5px">${esc(x.name)}</td><td class="num">${f0(x.shares)}</td><td class="num">${fin(x.price)?f0(x.price):'–'}</td><td class="num">${f0(x.shares*v.price/1e8)}</td><td>${itm==null?'–':itm?'<span style="color:#d32f2f">전환 유리</span>':'현재가 아래'}</td></tr>`}).join('');
+    return `<h4 style="${RED}">희석 반영 시가총액 ${f0(d.mcap/100)}억원 (+${d.pct.toFixed(1)}%)</h4>
+     <p>아직 주식으로 바뀌지 않은 전환사채·신주인수권·전환우선주·스톡옵션이 모두 주식이 되면 ${f0(r.total)}주가 늘어나 지금 주식 수의 ${d.pct.toFixed(1)}%만큼 희석돼요. 현재가(${f0(v.price)}원)로 계산한 시가총액은 ${f0(v.mcap/100)}억 → <b style="color:#d32f2f">${f0(d.mcap/100)}억원</b>이에요.
+     ${d.itm>0?`이 중 전환·행사가격이 현재가보다 낮아 실제로 주식이 될 가능성이 큰 물량은 ${f0(d.itm)}주(${d.itmPct.toFixed(1)}%)예요.`:'전환·행사가격이 모두 현재가보다 높아서 지금 주가라면 당장 주식으로 바뀔 유인은 작아요(다만 리픽싱으로 가격이 내려갈 수 있어요).'} 주당 적정가는 현재 주식 수 기준이라, 희석이 크면 그만큼 낮춰서 보세요.</p>
+     <div class="tbl"><table><thead><tr><th class="l">종류</th><th class="l">내용</th><th>주식 수</th><th>전환·행사가(원)</th><th>현재가 환산(억)</th><th>현재가 대비</th></tr></thead><tbody>${rows}</tbody></table></div>
+     <p class="src">자료: DART ${esc(r.report)} 본문의 미상환 전환사채·신주인수권부사채·조건부자본증권 발행현황, 전환주식 현황, 주식매수선택권 부여 현황(미행사 수량), ${esc(r.checked)} 확인. 보고서 기준일 이후의 전환·상환·신규 발행은 다음 정기보고서에 반영돼요.</p>`;
+  }
+
+  function blockHTML(code){return holdBlock(code)+dilBlock(code)}
+  function holdBlock(code){
     const r=H&&H.companies&&H.companies[code];
     if(!r)return '';
     if(r.none)return `<p class="src" style="margin:6px 0 10px">보유 지분: 상장 자회사·투자회사가 없고, 시가총액의 ${H.threshold_pct}% 넘는 비상장 지분도 없어요(DART ${esc(r.report)} 타법인 출자현황, ${esc(r.fetched)} 확인).</p>`;
@@ -54,4 +86,5 @@
       if(box&&c&&c.code&&!box.querySelector('[data-hold-block]'))box.insertAdjacentHTML('beforeend',window.Holdings.block(c.code))}catch(e){}return r};
   });
   fetch('data/holdings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{H=j;fill()}).catch(()=>{});
+  fetch('data/dilution.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{DL=j;fill()}).catch(()=>{});
 })();

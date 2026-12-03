@@ -1,4 +1,4 @@
-name: 보유 지분 가치 갱신
+name: 보유 지분 가치·희석 주식 갱신
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
     - cron: "5 1-6 * * 1-5"    # 평일 10:05~15:05 KST 매시간: 상장 지분 시가만 다시 계산
   push:
     branches: [claude/project-thread-d1nxet]
-    paths: [scripts/holdings.py, .github/workflows/update-holdings.yml]
+    paths: [scripts/holdings.py, scripts/dilution.py, .github/workflows/update-holdings.yml]
   workflow_dispatch:
     inputs:
       codes:
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   holdings:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,12 +35,17 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           CODES: ${{ github.event.inputs.codes }}
         run: python scripts/holdings.py --max-age 7 --budget 2000 --codes "$CODES"
+      - name: 희석 가능 주식(CB·BW·전환우선주·스톡옵션) — 최근 정기보고서 본문
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          CODES: ${{ github.event.inputs.codes }}
+        run: python scripts/dilution.py --max-age 7 --budget 900 --codes "$CODES"
       - name: 반영
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add raw/holdings docs/data/holdings.json docs/*/data/holdings.json
+          git add raw/holdings raw/dilution docs/data/holdings.json docs/*/data/holdings.json docs/data/dilution.json docs/*/data/dilution.json
           if git diff --cached --quiet; then echo "변경 없음"; else
-            git commit -m "data: 보유 지분 가치 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            git commit -m "data: 보유 지분 가치·희석 주식 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
           fi
