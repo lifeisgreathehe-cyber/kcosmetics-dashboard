@@ -356,6 +356,8 @@ async function loadAll(){
   const names=['meta','refining_index','chem_index','export_price','crude_price','news_exports','customs_exports','customs_by_country','companies','valuation','reviews','quotes','deep','news','stock_hist','valuechain','ir_web','market_recent'];
   const res=await Promise.all(names.map(n=>J(n+'.json')));
   names.forEach((n,i)=>D[n]=res[i]);
+  const sh=async n=>{try{const r=await fetch('../shared/'+n+'.json?v='+Math.floor(Date.now()/6e5));return r.ok?await r.json():null}catch(e){return null}};
+  [D.commodities,D.cost_check]=await Promise.all([sh('commodities'),sh('cost_check')]);
   try{const r=await fetch('https://raw.githubusercontent.com/lifeisgreathehe-cyber/kcosmetics-dashboard/main/docs/chem/data/news.json?t='+Date.now());if(r.ok){const x=await r.json();if(!D.news||(x.fetched||'')>(D.news.fetched||''))D.news=x}}catch(e){}
 }
 
@@ -774,6 +776,8 @@ function goCo(code){location.hash='#companies';setTimeout(()=>{selectCo(code);co
 // 관세청 월별 단가($/kg) → 달러/톤
 function priceSeries(item,side){
   const cu=D.customs_exports, x=cu&&cu.extra&&cu.extra[item];
+  // 국제가격(FRED, docs/shared/commodities.json): 관세청 월 축에 맞춰 달러/톤 그대로
+  const cm=D.commodities; if(cm&&cm.series&&cm.series[item]){const ix={};cm.months.forEach((m,i)=>ix[m]=cm.series[item][i]);return cu.months.map(m=>ix[m]==null?null:ix[m])}
   if(!x)return null; const a=x[side+'_price']; if(!a||!a.some(v=>v!=null))return null;
   // 관세청 단가는 소량 거래 달에 튀는 값이 있어, 앞뒤 6개월 중앙값의 0.5~2배를 벗어나면 비워요
   return a.map((v,i)=>{if(v==null)return null;const w=a.slice(Math.max(0,i-6),i+7).filter(x=>x!=null).sort((x,y)=>x-y);const md=w[Math.floor(w.length/2)];return md&&v/md>0.5&&v/md<2?v*1000:null});
@@ -817,7 +821,11 @@ function renderChain(){
   const ss=$('#sp-sel'); ss.innerHTML=vc.spreads.map(sp=>`<option value="${sp.id}">${sp.name}</option>`).join('');
   ss.onchange=()=>drawSpread(ss.value); $('#sp-range').onchange=()=>drawSpread(ss.value);
   const ps=$('#pr-sel'); const pairs=[]; vc.spreads.forEach(sp=>(sp.companies||[]).forEach(c=>pairs.push([c,sp.id])));
-  ps.innerHTML=pairs.map(([c,id])=>`<option value="${c}|${id}">${nm[c]||c} · ${vc.spreads.find(x=>x.id===id).name}</option>`).join('');
+  // 같은 회사 안에서는 실제 영업이익률과 가장 잘 맞는(전년비 상관이 큰) 스프레드를 먼저(cost_check.json)
+  const fit=(c,id)=>{const k=D.cost_check&&D.cost_check.industries&&D.cost_check.industries.chem&&D.cost_check.industries.chem[c];const r=k&&k.rows.find(r=>r.key==='sp:'+id&&r.margin===k.margin);return r&&r.r_yoy!=null?r.r_yoy:-9};
+  const firstIdx={};pairs.forEach((p,i)=>{if(firstIdx[p[0]]==null)firstIdx[p[0]]=i});
+  pairs.sort((a,b)=>firstIdx[a[0]]-firstIdx[b[0]]||fit(b[0],b[1])-fit(a[0],a[1]));
+  ps.innerHTML=pairs.map(([c,id])=>{const f=fit(c,id);return `<option value="${c}|${id}">${nm[c]||c} · ${vc.spreads.find(x=>x.id===id).name}${f>-9?` (실제 이익과 상관 ${f.toFixed(2)})`:''}</option>`}).join('');
   ps.onchange=()=>drawProfit(...ps.value.split('|'));
   drawSpread(ss.value); if(pairs.length)drawProfit(...pairs[0]);
   renderSD(); selNode(vcSel||'ethylene',true);
@@ -885,6 +893,12 @@ function drawSpread(id){
 }
 function qAvg(months,vals){const q={};const lm=months[months.length-1],last=lm.slice(0,4)+'Q'+Math.ceil(+lm.slice(5,7)/3);months.forEach((m,i)=>{const v=vals[i];if(v==null)return;const k=m.slice(0,4)+'Q'+Math.ceil(+m.slice(5,7)/3);(q[k]=q[k]||[]).push(v)});const o={};Object.entries(q).forEach(([k,a])=>{if(a.length>=2||k===last)o[k]=a.reduce((x,y)=>x+y,0)/a.length});return o}
 function corr(a,b){const n=a.length;if(n<6)return null;const ma=a.reduce((x,y)=>x+y,0)/n,mb=b.reduce((x,y)=>x+y,0)/n;let sab=0,saa=0,sbb=0;for(let i=0;i<n;i++){sab+=(a[i]-ma)*(b[i]-mb);saa+=(a[i]-ma)**2;sbb+=(b[i]-mb)**2}return {r:sab/Math.sqrt(saa*sbb),slope:sab/saa,icpt:mb-sab/saa*ma,n}}
+function spCompare(code){
+  const k=D.cost_check&&D.cost_check.industries&&D.cost_check.industries.chem&&D.cost_check.industries.chem[code]; if(!k)return '';
+  const rs=k.rows.filter(r=>r.margin===k.margin&&r.key.startsWith('sp:')&&r.r_yoy!=null).sort((a,b)=>b.r_yoy-a.r_yoy);
+  if(rs.length<2)return '';
+  return `<p class="pr-read"><b>어느 스프레드가 실제 이익에 가장 가까운가</b> · 전년 같은 분기 대비 변화끼리 비교(0~3분기 시차 중 최적): ${rs.map((r,i)=>`${i===0?'<b>':''}${r.label} r ${r.r_yoy.toFixed(2)}(${r.lag?r.lag+'분기 선행':'같은 분기'}, 수준 상관 ${r.r_lvl==null?'–':r.r_lvl.toFixed(2)}, 방향 적중 ${r.hit==null?'–':Math.round(r.hit*100)+'%'})${i===0?'</b>':''}`).join(' · ')}. 목록 맨 위(굵게)를 기본으로 보여 줘요.</p>`;
+}
 function drawProfit(code,id){
   const vc=D.valuechain, sp=vc.spreads.find(x=>x.id===id), nm=CONAME(); resetCanvas('c-pr','#v-chain .card:nth-child(3)');
   const co=((D.companies&&D.companies.companies)||[]).find(c=>c.code===code); const S0=spreadSeries(sp);
@@ -925,7 +939,7 @@ function drawProfit(code,id){
   box.innerHTML=`<div class="kpi"><div class="l">상관계수 (같은 분기)</div><div class="v">${c0?c0.r.toFixed(2):'–'}</div><div class="s">${c0?c0.n:0}개 분기</div></div>
    <div class="kpi"><div class="l">상관계수 (스프레드 1분기 선행)</div><div class="v">${c1?c1.r.toFixed(2):'–'}</div><div class="s">원료 재고 시차(래깅) 반영</div></div>
    <div class="kpi"><div class="l">스프레드 100달러당 영업이익률</div><div class="v">${(best.slope*100>0?'+':'')+(best.slope*100).toFixed(1)}%p</div><div class="s">${best.lag?'1분기 선행':'같은 분기'} 기준 회귀 기울기</div></div>
-   <p class="pr-read">${nm[code]||code}의 영업이익률은 ${sp.name}와 ${st} 관계예요(r=${best.r.toFixed(2)}${best.lag?', 스프레드가 1분기 먼저 움직임':''}). 마지막 실적 분기(${qk[lastE]}) 스프레드는 ${fmt(spE)}달러/톤으로 기간 평균 ${fmt(avgSp)}달러/톤${spE>=avgSp?'보다 높았어요':'보다 낮았어요'}.${afterTxt} ${Math.abs(best.r)<0.4?'상관이 약한 건 이 회사 이익에 다른 사업(자회사·다른 제품)이 크게 섞여 있거나 환율·재고 손익 영향이 크다는 뜻이에요.':''}</p>`;
+   <p class="pr-read">${nm[code]||code}의 영업이익률은 ${sp.name}와 ${st} 관계예요(r=${best.r.toFixed(2)}${best.lag?', 스프레드가 1분기 먼저 움직임':''}). 마지막 실적 분기(${qk[lastE]}) 스프레드는 ${fmt(spE)}달러/톤으로 기간 평균 ${fmt(avgSp)}달러/톤${spE>=avgSp?'보다 높았어요':'보다 낮았어요'}.${afterTxt} ${Math.abs(best.r)<0.4?'상관이 약한 건 이 회사 이익에 다른 사업(자회사·다른 제품)이 크게 섞여 있거나 환율·재고 손익 영향이 크다는 뜻이에요.':''}</p>${spCompare(code)}`;
 }
 function renderSD(){
   const vc=D.valuechain, Y=['2026','2027','2028','2029'];
