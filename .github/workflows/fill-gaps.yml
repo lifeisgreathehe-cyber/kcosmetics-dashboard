@@ -26,7 +26,6 @@ jobs:
         run: |
           echo "::add-mask::$DART_API_KEY"
           IND="${{ inputs.industry }}"
-          if [ "${{ github.event_name }}" = "push" ]; then IND="food"; fi
           if [ -z "$IND" ]; then
             IND="cosmetics"
             for d in config/*/; do n=$(basename "$d"); [ -f "config/$n/companies.json" ] && IND="$IND $n"; done
