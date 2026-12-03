@@ -253,7 +253,7 @@ details.sd > div p{margin:0 0 6px}
       </div>
       <div class="card full">
         <h2>제품별 수급: 지금과 2026~2029년</h2><p class="sub">증설·폐쇄 계획을 감안한 연도별 판단이에요. 행을 누르면 현재 상황, 증설 계획, 읽는 법과 출처가 펼쳐져요.</p>
-        <div class="sd-legend"><span class="sdc g-과잉">과잉</span><span class="sdc g-완화">완화</span><span class="sdc g-균형">균형</span><span class="sdc g-타이트">타이트</span><span class="sdc g-na">자료 확인 중</span></div>
+        <div class="sd-legend"><span class="sdc g-과잉">과잉</span><span class="sdc g-완화">완화</span><span class="sdc g-균형">균형</span><span class="sdc g-타이트">타이트</span><span class="sdc g-na">전망 자료 없음</span></div>
         <div id="sd"></div>
       </div>
     </div>
@@ -848,7 +848,7 @@ function selNode(id,quiet){
    ${n.producers.length?`<h4>만드는 기업 (이 대시보드의 상장사)</h4><div class="chips">${n.producers.map(c=>coLink(c,nm)).join('')}</div>`:''}
    ${n.users.length?`<h4>사용하는 기업·산업</h4><div class="chips">${n.users.map(u=>`<span class="chip">${u}</span>`).join('')}</div>`:''}
    ${sps.length?`<h4>스프레드</h4><div class="chips">${sps.map(sp=>`<button type="button" class="seg" data-sp="${sp.id}">${sp.name} 차트 보기</button>`).join(' ')}</div>`:''}
-   ${sd?`<h4>수급 2026~2029</h4><div class="chips">${Object.entries(sd.years).map(([y,g])=>`<span class="sdc ${g?'g-'+g:'g-na'}">${y.slice(2)}년 ${g||'확인 중'}</span>`).join('')}</div><p style="margin-top:6px">${sd.read}</p>`:''}`;
+   ${sd?`<h4>수급 2026~2029</h4><div class="chips">${Object.entries(sd.years).map(([y,g])=>`<span class="sdc ${g?'g-'+g:'g-na'}">${y.slice(2)}년 ${g||'자료 없음'}</span>`).join('')}</div><p style="margin-top:6px">${sd.read}</p>`:''}`;
   $('#vc-detail').querySelectorAll('[data-co]').forEach(a=>a.onclick=e=>{e.preventDefault();goCo(a.dataset.co)});
   $('#vc-detail').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{$('#sp-sel').value=b.dataset.sp;drawSpread(b.dataset.sp);$('#c-sp').closest('.card').scrollIntoView({behavior:'smooth',block:'start'})});
 }
@@ -929,7 +929,7 @@ function drawProfit(code,id){
 }
 function renderSD(){
   const vc=D.valuechain, Y=['2026','2027','2028','2029'];
-  $('#sd').innerHTML=`<div class="sdhead"><span>제품</span>${Y.map(y=>`<span>${y}</span>`).join('')}</div>`+vc.supply_demand.map(r=>`<details class="sd"><summary><b>${r.name}</b>${Y.map(y=>{const g=r.years[y];return `<span class="sdc ${g?'g-'+g:'g-na'}">${g||'확인 중'}</span>`}).join('')}</summary>
+  $('#sd').innerHTML=`<div class="sdhead"><span>제품</span>${Y.map(y=>`<span>${y}</span>`).join('')}</div>`+vc.supply_demand.map(r=>`<details class="sd"><summary><b>${r.name}</b>${Y.map(y=>{const g=r.years[y];return `<span class="sdc ${g?'g-'+g:'g-na'}">${g||'자료 없음'}</span>`}).join('')}</summary>
    <div><p><b>지금</b> ${r.now}</p><p><b>증설·폐쇄</b> ${r.adds}</p><p><b>읽는 법</b> ${r.read}</p>${r.src.length?`<p class="sub">출처: ${r.src.map(s=>`<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(' · ')}</p>`:''}
    <p><button type="button" class="seg" data-node="${r.node}">밸류체인에서 보기</button></p></div></details>`).join('');
   $('#sd').querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>{selNode(b.dataset.node);$('#vc').closest('.card').scrollIntoView({behavior:'smooth',block:'start'})});
