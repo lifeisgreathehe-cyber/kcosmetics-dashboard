@@ -6,7 +6,7 @@
   let H=null;
   const fin=x=>x!=null&&isFinite(x);
   const f0=x=>fin(x)?Math.round(x).toLocaleString('ko-KR'):'–';
-  const p1=x=>fin(x)?(Math.round(x*10)/10).toLocaleString('ko-KR')+'%':'–';
+  const p1=x=>fin(x)?(Math.abs(x)<1?x.toFixed(2):(Math.round(x*10)/10).toLocaleString("ko-KR"))+"%":"–";
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   const pct=(a,m)=>fin(a)&&fin(m)&&m>0?Math.round(a/m*100):null;
 

@@ -139,7 +139,7 @@ def fetch_one(dart, corp, today):
         if j is None:
             return None
         st = j.get("status")
-        if st == "000" and j.get("list"):
+        if st == "000" and parse_rows(j.get("list") or []):   # 분기보고서는 '-' 한 줄만 있는 경우가 많아 다음 보고서로
             return {"bsns_year": yy, "reprt_code": rc, "rows": j["list"]}
         if st in ("010", "011", "012", "020", "901"):
             dart.stop = f"DART 응답 {st}: {j.get('message', '')}"
@@ -189,6 +189,24 @@ def norm(s):
 
 # ---------- 계산 ----------
 UNITS = (1, 1e3, 1e6)
+QS = (1, 1e-3, 1e-6)
+CACHE_V = 2   # 2: 분기보고서가 비어 있으면 반기·사업보고서까지 내려가 조회
+
+
+def match_code(name, name2code, mkt):
+    """피출자회사 이름 → (상장 종목코드, 우선주 여부). '(보통주)'·'(우선주)' 꼬리표 처리."""
+    nm = str(name)
+    pref = bool(re.search(r"우선주|\(우\)", nm))
+    base = re.sub(r"[(（]?\s*(보통주|우선주|의결권\s*있는\s*주식|의결권\s*없는\s*주식)\s*[)）]?", "", nm)
+    c = name2code.get(norm(base))
+    if not c or c not in mkt:
+        return None, False
+    if pref:
+        cands = [k for k, q in mkt.items() if k[:5] == c[:5] and k != c and norm(q["name"]).startswith(norm(mkt[c]["name"]))]
+        if cands:
+            return sorted(cands)[0], True
+        return None, False
+    return c, False
 
 
 def best_unit(pairs):
@@ -236,28 +254,56 @@ def parse_rows(rows):
     return out
 
 
-def evaluate(code, entry, mkt, name2code, mcap_won, unit_default):
+def evaluate(code, entry, mkt, name2code, mcap_won, unit_default, equity_won=None):
     rows = parse_rows(entry.get("rows") or [])
     if not rows:
         return None
-    listed, pairs = [], []
+    import math
+    lg = lambda x, y: abs(math.log(x / y)) if x and y and x > 0 and y > 0 else 9e9   # noqa: E731
+    # 1) 상장 여부 판정
+    hits = []
     for r in rows:
-        lc = name2code.get(norm(r["name"]))
-        if lc and lc != code and lc in mkt:
-            q = mkt[lc]
-            v = (r["qty"] or 0) * q["price"]
-            how = "주식 수 × 현재가"
-            if r["stake"] and q.get("mcap"):
-                alt = r["stake"] / 100 * q["mcap"]
-                if not v or v > alt * 3 or v < alt / 3:
-                    v, how = alt, "지분율 × 시가총액"
-            if v and v > 0:
-                listed.append({**r, "code": lc, "price": q["price"], "value_won": v, "how": how})
-                pairs.append((r["book"], v))
-    u = best_unit(pairs) or unit_default
+        lc, pref = match_code(r["name"], name2code, mkt)
+        if lc and lc != code:
+            hits.append((r, lc, pref))
+    # 2) 주식 수 단위: DART가 금액 단위(천·백만)를 주식 수 칸에도 곱해 내려주는 경우가 있어, 지분율 × 시총과 맞춰 고른다
+    votes = {}
+    for r, lc, _ in hits:
+        q = mkt[lc]
+        if r["stake"] and r["qty"] and q.get("mcap"):
+            T = r["stake"] / 100 * q["mcap"]
+            sb = min(QS, key=lambda s: lg(r["qty"] * s * q["price"], T))
+            if lg(r["qty"] * sb * q["price"], T) < math.log(2):
+                votes[sb] = votes.get(sb, 0) + 1
+    s_co = max(votes, key=votes.get) if votes else None
+    if s_co is None and hits:   # 지분율이 없으면 장부가와 맞춰 (주식 수 단위, 금액 단위) 쌍을 고르되 금액은 원 우선
+        best = None
+        for u in UNITS:
+            for sc in QS:
+                ds = [lg((r["qty"] or 0) * sc * mkt[lc]["price"], (r["book"] or 0) * u) for r, lc, _ in hits]
+                ds = [d for d in ds if d < 9e9]
+                if ds:
+                    d = statistics.median(ds)
+                    if best is None or d < best[0] - 0.7:
+                        best = (d, sc)
+        s_co = best[1] if best and best[0] < math.log(30) else 1
+    listed, pairs = [], []
+    for r, lc, pref in hits:
+        q = mkt[lc]
+        T = r["stake"] / 100 * q["mcap"] if r["stake"] and q.get("mcap") else None
+        qty = r["qty"] * s_co if r["qty"] else None
+        v, how = (qty * q["price"], "주식 수 × 현재가") if qty else (None, "")
+        if T and (not v or lg(v, T) > math.log(2)):
+            v, how, qty = T, "지분율 × 시가총액", (T / q["price"] if q["price"] else qty)
+        if v and v > 0:
+            st = r["stake"] if r["stake"] else (round(v / q["mcap"] * 100, 2) if q.get("mcap") else None)
+            listed.append({**r, "qty": qty, "stake": st, "code": lc, "price": q["price"], "value_won": v, "how": how,
+                           "pref": pref})
+            pairs.append((r["book"], v))
+    u = best_unit(pairs) or unit_default   # 상장 지분이 없으면 다수 단위(원). 틀려도 과소 표시 쪽이라 안전
     unl = []
     for r in rows:
-        if any(r is x or (x["name"] == r["name"]) for x in listed):
+        if any(x["name"] == r["name"] for x in listed):
             continue
         book = r["book"] * u if r["book"] is not None else None
         ni = r["ni"] * u if r["ni"] is not None else None
@@ -269,7 +315,7 @@ def evaluate(code, entry, mkt, name2code, mcap_won, unit_default):
         else:
             continue
         big = max(est or 0, book or 0)
-        if mcap_won and big >= MEANINGFUL * mcap_won:
+        if mcap_won and mcap_won > 1e9 and big >= MEANINGFUL * mcap_won:
             unl.append({**r, "book_won": book, "ni_won": ni, "value_won": est, "how": how})
     E = lambda w: None if w is None else round(w / 1e8, 1)   # noqa: E731  원 → 억원
     listed.sort(key=lambda x: -x["value_won"])
@@ -282,7 +328,7 @@ def evaluate(code, entry, mkt, name2code, mcap_won, unit_default):
         "unit": {1: "원", 1e3: "천원", 1e6: "백만원"}[u],
         "listed": [{"name": x["name"], "code": x["code"], "stake": x["stake"], "qty": x["qty"], "price": x["price"],
                     "value": E(x["value_won"]), "book": E((x["book"] or 0) * u) if x["book"] is not None else None,
-                    "kind": kind_of(x["stake"], x["purpose"]), "purpose": x["purpose"], "how": x["how"],
+                    "kind": kind_of(x["stake"], x["purpose"]) + (" · 우선주" if x.get("pref") else ""), "purpose": x["purpose"], "how": x["how"],
                     "pct_mcap": round(x["value_won"] / mcap_won * 100, 1) if mcap_won else None}
                    for x in listed[:LISTED_SHOW]],
         "listed_more": len(listed) - min(len(listed), LISTED_SHOW),
@@ -335,7 +381,7 @@ def main():
         force = {c.strip() for c in a.codes.split(",") if c.strip()}
         def age(c):
             f = (cache.get(c) or {}).get("fetched")
-            if not f:
+            if not f or (cache.get(c) or {}).get("v") != CACHE_V:
                 return 9e9
             return (now - dt.datetime.fromisoformat(f)).total_seconds() / 86400
         due = [c for c in codes if c in force or age(c) >= a.max_age]
@@ -353,6 +399,7 @@ def main():
             if e is None:
                 continue
             e["fetched"] = now.isoformat(timespec="seconds")
+            e["v"] = CACHE_V
             cache[c] = e
             if (i + 1) % 50 == 0:
                 print(f"  {i + 1}/{len(due)} (호출 {dart.calls})", flush=True)
@@ -400,7 +447,8 @@ def main():
             mc = (v.get("mcap") or 0) * 1e6 or None          # valuation.json은 백만원
             if c in mkt and mkt[c].get("mcap"):
                 mc = mc or mkt[c]["mcap"]
-            r = evaluate(c, e, mkt, name2code, mc, unit_default)
+            eq = (v.get("equity") or 0) * 1e6 or None
+            r = evaluate(c, e, mkt, name2code, mc, unit_default, eq)
             if r:
                 rec = r[0]
                 rec["fetched"] = (e.get("fetched") or "")[:10]
