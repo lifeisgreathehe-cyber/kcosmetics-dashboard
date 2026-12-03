@@ -34,12 +34,14 @@ jobs:
           timeout 8400 python scripts/turns/fetch.py --backfill "$BF" || true
       - name: 해설 만들기 (7개 산업 전체)
         run: python scripts/turns/build.py
+      - name: 국면별 실적 변동 원인(이익 브리지)
+        run: python scripts/bridge/build.py
       - name: main 반영
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in docs/shared/macro.json docs/data/turns docs/data/turns.json docs/data/news_hist.json docs/data/research_hist.json \
-                   docs/*/data/turns docs/*/data/turns.json docs/*/data/news_hist.json docs/*/data/research_hist.json; do
+                   docs/data/bridge docs/*/data/bridge docs/*/data/turns docs/*/data/turns.json docs/*/data/news_hist.json docs/*/data/research_hist.json; do
             [ -e "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then echo "변경 없음"; else
