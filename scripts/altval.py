@@ -158,6 +158,12 @@ def apply(cos, out, cfg, core_ttm, root):
         for k in ("p_note", "nav_note", "nopat_note", "h_note", "liq_note"):
             if ac.get(k):
                 res[k] = ac[k]
+        if not ys and not ac.get("p_note") and not ac.get("nopat_rec"):  # 연간 실적이 아직 없음(DART 수집 전 시드 회사)
+            res["p_note"] = ("아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 "
+                             "청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.")
+        if str(rec.get("equity_source") or "").startswith("스냅샷") and not ac.get("h_note"):
+            res["h_note"] = ("자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. "
+                             "채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.")
         if ac.get("nav_adj"):
             res["nav_adj"] = ac["nav_adj"] * 100
         if opts:
