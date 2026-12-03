@@ -1,4 +1,4 @@
-name: 보유 지분 가치·희석 주식 갱신
+name: 보유 지분·부동산·희석 주식 갱신
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
     - cron: "5 1-6 * * 1-5"    # 평일 10:05~15:05 KST 매시간: 상장 지분 시가만 다시 계산
   push:
     branches: [claude/project-thread-d1nxet]
-    paths: [scripts/holdings.py, scripts/dilution.py, .github/workflows/update-holdings.yml]
+    paths: [scripts/holdings.py, scripts/dilution.py, scripts/realestate.py, .github/workflows/update-holdings.yml]
   workflow_dispatch:
     inputs:
       codes:
@@ -40,12 +40,17 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           CODES: ${{ github.event.inputs.codes }}
         run: python scripts/dilution.py --max-age 7 --budget 900 --codes "$CODES"
+      - name: 보유 부동산(토지·건물·투자부동산) 장부가·시가 — 최근 사업보고서 주석
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          CODES: ${{ github.event.inputs.codes }}
+        run: python scripts/realestate.py --max-age 30 --minutes 40 --codes "$CODES"
       - name: 반영
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add raw/holdings raw/dilution docs/data/holdings.json docs/*/data/holdings.json docs/data/dilution.json docs/*/data/dilution.json
+          git add raw/holdings raw/dilution raw/realestate docs/data/holdings.json docs/data/realestate.json docs/*/data/realestate.json docs/*/data/holdings.json docs/data/dilution.json docs/*/data/dilution.json
           if git diff --cached --quiet; then echo "변경 없음"; else
-            git commit -m "data: 보유 지분 가치·희석 주식 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            git commit -m "data: 보유 지분·부동산·희석 주식 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
             for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
           fi

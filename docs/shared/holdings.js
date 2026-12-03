@@ -2,10 +2,11 @@
    데이터: data/holdings.json (scripts/holdings.py, DART 타법인 출자현황 + 네이버 현재가, 매일 갱신).
    희석: data/dilution.json (scripts/dilution.py, 최근 정기보고서의 미상환 CB·BW·조건부자본증권·전환우선주·미행사 스톡옵션)
          → 희석 반영 시가총액 = 시가총액 + 희석 가능 주식 수 × 현재가, 빨간 글씨.
+   부동산: data/realestate.json (scripts/realestate.py, 최근 사업보고서 주석의 토지·건물·투자부동산 장부가 + 투자부동산 공정가치·공시지가)
    사용: 시가총액 타일 sub에 Holdings.sub(code), 타일 아래에 Holdings.block(code).
    데이터가 늦게 와도 자리표시(span·div)를 나중에 채운다. 적정가에는 더하지 않는다(연결 실적·지분법 이익과 중복). */
 (function(){
-  let H=null, DL=null;
+  let H=null, DL=null, RE=null;
   const V=code=>{try{return typeof VAL==='function'?VAL(code):null}catch(e){return null}};
   function dil(code){
     const r=DL&&DL.companies&&DL.companies[code], v=V(code);
@@ -26,7 +27,9 @@
   function subHTML(code){
     const d=dil(code);
     const dl=d?`<br><span style="${RED}">희석 반영 시총 ${f0(d.mcap/100)}억 (+${d.pct.toFixed(1)}%, ${Object.entries(d.r.by_kind).map(([k,n])=>`${KN[k]||k} ${f0(n)}주`).join('·')})</span>`:'';
-    return holdSub(code)+dl;
+    const re=RE&&RE.companies&&RE.companies[code];
+    const rl=re&&!re.none&&fin(re.book)&&re.book>0?`<br>부동산 장부 ${f0(re.book)}억${re.has_mkt?` → 추정 시가 ${f0(re.mkt)}억`:' (시가 공시 없음)'}`:'';
+    return rl+holdSub(code)+dl;
   }
   function holdSub(code){
     const r=H&&H.companies&&H.companies[code];
@@ -50,7 +53,23 @@
      <p class="src">자료: DART ${esc(r.report)} 본문의 미상환 전환사채·신주인수권부사채·조건부자본증권 발행현황, 전환주식 현황, 주식매수선택권 부여 현황(미행사 수량), ${esc(r.checked)} 확인. 보고서 기준일 이후의 전환·상환·신규 발행은 다음 정기보고서에 반영돼요.</p>`;
   }
 
-  function blockHTML(code){return holdBlock(code)+dilBlock(code)}
+  function reBlock(code){
+    const r=RE&&RE.companies&&RE.companies[code], v=V(code);
+    if(!r)return '';
+    if(r.none)return `<p class="src" style="margin:2px 0 10px">보유 부동산: DART ${esc(r.report)||'사업보고서'} 주석에서 토지·투자부동산 금액을 찾지 못했어요(${esc(r.checked)} 확인).</p>`;
+    const mc=v&&fin(v.mcap)?v.mcap/100:null;
+    const row=(l,b,m,how)=>`<tr><td class="l">${l}</td><td class="num">${f0(b)}</td><td class="num">${fin(m)?f0(m):'–'}</td><td class="num">${fin(m)&&fin(b)?(m-b>=0?'+':'')+f0(m-b):'–'}</td><td class="l" style="font-size:11.5px">${how}</td></tr>`;
+    const rows=[
+      fin(r.land)?row('토지',r.land,fin(r.land_mkt)?r.land_mkt:null,esc(r.land_how)):'',
+      fin(r.bldg)&&r.bldg>0?row('건물·구축물',r.bldg,r.bldg,'감가상각 뒤 장부가를 시가 대용'):'',
+      fin(r.inv_book)||fin(r.inv_fv)?row('투자부동산',r.inv_book,r.inv_fv,fin(r.inv_fv)?'주석의 공정가치 공시':'공정가치 공시 없음'):'',
+    ].join('');
+    return `<h4>보유 부동산 (장부가 vs 시가 추정)</h4>
+     <p>토지·건물·투자부동산 장부가는 <b>${f0(r.book)}억원</b>${r.has_mkt?`, 시가로 다시 보면 약 <b>${f0(r.mkt)}억원</b>(${r.gain>=0?'+':''}${f0(r.gain)}억)이에요.${mc&&fin(r.gain)?` 장부가와의 차이는 시가총액의 ${pct(r.gain,mc)}%예요.`:''}`:`이에요. 공시지가·공정가치를 공시하지 않아 시가는 추정하지 못했어요(토지는 오래전에 산 값이라 실제 시가가 더 높은 경우가 많아요).`}</p>
+     <div class="tbl"><table><thead><tr><th class="l">구분</th><th>장부가(억)</th><th>시가 추정(억)</th><th>차이(억)</th><th class="l">근거</th></tr></thead><tbody>${rows}</tbody></table></div>
+     <p class="src">자료: DART ${esc(r.report)} 연결재무제표 주석(유형자산 변동표의 기말 토지·건물·구축물, 투자부동산 공정가치, 토지 공시지가), ${esc(r.checked)} 확인. 토지 시가 = 공시지가 ÷ ${((RE.real_ratio||0.655)*100).toFixed(1)}%(2026년 표준지 공시지가 현실화율). 공장·본사처럼 영업에 쓰는 부동산은 이익을 만드는 자산이라 적정가에 따로 더하지 않았어요. 투자부동산이나 팔 수 있는 유휴 토지의 차이(시가 − 장부가)가 시가총액에 비해 크면 숨은 자산가치의 단서예요.</p>`;
+  }
+  function blockHTML(code){return reBlock(code)+holdBlock(code)+dilBlock(code)}
   function holdBlock(code){
     const r=H&&H.companies&&H.companies[code];
     if(!r)return '';
@@ -86,5 +105,6 @@
       if(box&&c&&c.code&&!box.querySelector('[data-hold-block]'))box.insertAdjacentHTML('beforeend',window.Holdings.block(c.code))}catch(e){}return r};
   });
   fetch('data/holdings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{H=j;fill()}).catch(()=>{});
+  fetch('data/realestate.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{RE=j;fill()}).catch(()=>{});
   fetch('data/dilution.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{DL=j;fill()}).catch(()=>{});
 })();

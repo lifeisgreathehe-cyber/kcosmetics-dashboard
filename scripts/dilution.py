@@ -27,7 +27,7 @@ import holdings as H  # noqa: E402
 ROOT = H.ROOT
 RAW = ROOT / "raw" / "dilution"
 KST = H.KST
-CACHE_V = 1
+CACHE_V = 2   # 2: 재무제표 주석(종속회사 CB·파생상품) 제외
 
 
 def latest_report(dart, corp, today):
@@ -135,9 +135,21 @@ def find_col(labels, pats, avoid=None):
     return None
 
 
+def notes_span(x):
+    """III. 재무에 관한 사항(재무제표 주석) 구간. 주석에는 종속회사 CB·파생상품 표가 섞여 있어 희석 계산에선 뺀다."""
+    a = re.search(r"(?is)<TITLE[^>]*>\s*III\.\s*재무에\s*관한\s*사항", x)
+    b = re.search(r"(?is)<TITLE[^>]*>\s*IV\.\s*이사의\s*경영진단", x)
+    return (a.start(), b.start() if b and a and b.start() > a.start() else len(x)) if a else (0, 0)
+
+
 def parse_doc(x, debug=False):
     items, seen = [], set()
+    s0, s1 = notes_span(x)
+    if s1 > s0:
+        x = x[:s0] + x[s1:]
     for ctx, tb in tables(x):
+        if re.search(r"종속회사|종속기업|자회사|파생상품", ctx[-250:]):
+            continue
         rows, heads = grid(tb)
         if len(rows) < 2:
             continue
@@ -160,7 +172,10 @@ def parse_doc(x, debug=False):
             if qc is None:
                 continue
             pc = find_col(labels, [r"전환가액", r"행사가액", r"교환가액", r"(전환|행사|교환)가격"])
-            kind = next((k for k, p in KINDS if re.search(p, lab)), None) \
+            if not re.search(r"미상환|미행사|미전환", lab + ctx[-300:]):
+                continue
+            kind = ("CB" if "전환청구" in lab else "BW" if "신주인수권" in lab else "EB" if "교환청구" in lab else None) \
+                or next((k for k, p in KINDS if re.search(p, lab)), None) \
                 or next((k for k, p in KINDS if re.search(p, ctx[-120:])), None) or "전환증권"
         if qc is None:
             continue
