@@ -329,6 +329,80 @@
    "label": "닭고기 수입물가",
    "why": "수입 닭고기 가격으로 국내 닭고기 시세·가공육 원가에 영향을 줘요.",
    "sign": -1
+  },
+  "soyoil": {
+   "path": "shared/commodities.json",
+   "series": "대두유(국제)",
+   "label": "국제 대두유 가격(달러/톤)",
+   "why": "식용유(대두유) 원가의 직접 지표예요. 국내 식용유 회사는 원유(原油, 대두)나 대두유를 수입해 정제하므로 국제 대두유 가격과 환율이 원가를 정해요. 판가 인상은 보통 1~2분기 늦게 따라가요.",
+   "sign": -1
+  },
+  "palmoil": {
+   "path": "shared/commodities.json",
+   "series": "팜유(국제)",
+   "label": "국제 팜유 가격(달러/톤)",
+   "why": "라면 튀김유·과자·마가린에 쓰는 팜유 가격이에요. 말레이시아·인도네시아 작황과 바이오디젤 정책에 따라 움직여요.",
+   "sign": -1
+  },
+  "fishmeal": {
+   "path": "shared/commodities.json",
+   "series": "어분(국제)",
+   "label": "국제 어분 가격(달러/톤)",
+   "why": "페루 멸치 어획량에 따라 움직이는 수산 원료 가격 지표예요. 어묵 원료(연육)와 사료 원가 흐름을 같이 보여 줘요.",
+   "sign": -1
+  },
+  "c3_mb": {
+   "path": "shared/commodities.json",
+   "series": "프로판(북미 몽벨비우)",
+   "label": "북미 프로판 가격(몽벨비우, 달러/톤)",
+   "why": "미국 셰일가스에서 나오는 프로판 현물 가격이에요. PDH(프로판→프로필렌)와 LPG 수입사의 원료 가격 흐름을 보여 줘요.",
+   "sign": 0
+  },
+  "pork_p": {
+   "path": "food/data/import_price.json",
+   "series": "돼지고기",
+   "label": "돼지고기 시세(수입물가, 판가 대용)",
+   "why": "양돈·도축 회사에는 돼지고기 가격이 원가가 아니라 판매가격이에요. 수입 돼지고기 가격이 국내 지육 시세와 같이 움직여 판가 흐름을 대신 보여 줘요.",
+   "sign": 1
+  },
+  "chicken_p": {
+   "path": "food/data/import_price.json",
+   "series": "닭고기",
+   "label": "닭고기 시세(수입물가, 판가 대용)",
+   "why": "육계 회사에는 닭고기 가격이 판매가격이에요. 시세가 오르면 이익이 크게 늘어요.",
+   "sign": 1
+  },
+  "ppi_fishcake": {
+   "path": "food/data/food_ppi.json",
+   "series": "어묵",
+   "label": "어묵 생산자물가(판가)",
+   "why": "국내 어묵 공장 출고가격이에요. 업계가 가격을 올리는 시점을 보여 줘요.",
+   "sign": 1
+  },
+  "ppi_oil": {
+   "path": "food/data/food_ppi.json",
+   "series": "식용정제유",
+   "label": "식용유 생산자물가(판가)",
+   "why": "국내 식용유 공장 출고가격이에요. 대두유 원가가 오르면 1~2분기 늦게 따라 올라요.",
+   "sign": 1
+  },
+  "r_fishcake": {
+   "ratio": [
+    "ppi_fishcake",
+    "fish"
+   ],
+   "label": "어묵 판가 ÷ 냉동수산물 수입가(마진 지표)",
+   "why": "어묵·수산가공품 판가를 원료(냉동 수산물) 수입가격으로 나눈 값이에요. 판가를 올린 뒤 원료값이 내려가면 크게 오르고, 원료값이 먼저 오르면 내려가요. 사조대림 이익을 1~2분기 앞서 움직였어요.",
+   "sign": 1
+  },
+  "r_oil": {
+   "ratio": [
+    "ppi_oil",
+    "oil_ed"
+   ],
+   "label": "식용유 판가 ÷ 식용유 수입가(마진 지표)",
+   "why": "국내 식용유 출고가를 수입 식용유(대두유·팜유 등) 가격으로 나눈 값이에요. 오를수록 정제·판매 마진이 넓어요.",
+   "sign": 1
   }
  },
  "industries": {
@@ -462,6 +536,18 @@
      "fx"
     ],
     "비료·농화학": [
+     "crude",
+     "fx"
+    ]
+   },
+   "codes": {
+    "018670": [
+     "c3_mb",
+     "crude",
+     "fx"
+    ],
+    "017940": [
+     "c3_mb",
      "crude",
      "fx"
     ]
@@ -601,13 +687,18 @@
      "surimi",
      "fish",
      "pork",
-     "fx"
+     "fx",
+     "soyoil",
+     "palmoil",
+     "r_fishcake",
+     "r_oil"
     ],
     "라면": [
      "wheat",
      "oil_ed",
      "sugar",
-     "fx"
+     "fx",
+     "palmoil"
     ],
     "제과·빙과·제빵": [
      "wheat",
@@ -615,7 +706,8 @@
      "milk",
      "oil_ed",
      "coffee",
-     "fx"
+     "fx",
+     "palmoil"
     ],
     "유가공": [
      "milk",
@@ -640,7 +732,8 @@
      "wheat",
      "chicken",
      "pork",
-     "fx"
+     "fx",
+     "fishmeal"
     ],
     "식자재·급식": [
      "beef",
@@ -653,15 +746,64 @@
      "fish",
      "surimi",
      "fx",
-     "brent"
+     "brent",
+     "fishmeal",
+     "r_fishcake",
+     "r_oil"
     ]
    },
    "codes": {
     "003960": [
-     "surimi",
+     "r_fishcake",
      "fish",
-     "wheat",
+     "surimi",
+     "r_oil",
+     "soyoil",
+     "palmoil",
      "oil_ed",
+     "fishmeal",
+     "fx"
+    ],
+    "136480": [
+     "chicken_p",
+     "corn",
+     "soy",
+     "fx"
+    ],
+    "027740": [
+     "chicken_p",
+     "corn",
+     "soy",
+     "fx"
+    ],
+    "088910": [
+     "chicken_p",
+     "corn",
+     "soy",
+     "fx"
+    ],
+    "003380": [
+     "pork_p",
+     "chicken_p",
+     "corn",
+     "soy",
+     "fx"
+    ],
+    "027710": [
+     "pork_p",
+     "corn",
+     "soy",
+     "fx"
+    ],
+    "353810": [
+     "pork_p",
+     "corn",
+     "fishmeal",
+     "fx"
+    ],
+    "073560": [
+     "pork_p",
+     "corn",
      "soy",
      "fx"
     ]

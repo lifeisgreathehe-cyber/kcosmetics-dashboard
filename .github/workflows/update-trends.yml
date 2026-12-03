@@ -12,6 +12,7 @@ on:
     paths:
       - "scripts/trends/**"
       - "config/trends/**"
+      - "scripts/costcheck/**"
       - ".github/workflows/update-trends.yml"
   workflow_dispatch: {}
 
@@ -42,13 +43,19 @@ jobs:
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
         run: timeout 600 python scripts/trends/fetch.py --only kosis || true
+      - name: 국제 원자재 가격 (FRED: 북미 프로판·대두유·팜유·어분)
+        continue-on-error: true
+        run: timeout 300 python scripts/costcheck/fetch.py || true
       - name: 선행·동행 계산
         run: python scripts/trends/build.py --industry all
+      - name: 원가 지표 vs 실제 이익 검증
+        continue-on-error: true
+        run: python scripts/costcheck/build.py
       - name: 반영
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/shared/markets.json docs/shared/trend_kosis.json raw/trends 2>/dev/null || true
+          git add docs/shared/markets.json docs/shared/trend_kosis.json docs/shared/commodities.json docs/shared/cost_check.json raw/trends 2>/dev/null || true
           git add docs/data/trends.json docs/*/data/trends.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -q -m "data: 산업동향 선행·동행 지표 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"

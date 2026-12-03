@@ -18,7 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from formulas import FORMULAS, run_all  # noqa: E402
-from factors import to_arrays, at, fin_asof, trend_factors, flow_factors, earn_factors, pct_rank, clip  # noqa: E402
+from factors import to_arrays, at, fin_asof, trend_factors, flow_factors, earn_factors, pct_rank, clip, timing  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "picks" / "data"
@@ -26,7 +26,7 @@ HIST = ROOT / "raw" / "picks" / "history.json"
 CNS = ROOT / "raw" / "picks" / "consensus.json"
 IND_NAMES = {"cosmetics": "화장품", "semi": "반도체", "chem": "화학·정유", "battery": "2차전지", "food": "음식료",
              "apparel": "의류", "logistics": "물류·운송", "auto": "자동차", "steel": "철강", "travel": "여행",
-             "bio": "바이오·제약", "construction": "건설", "ship": "조선", "energy": "에너지"}
+             "bio": "바이오·제약", "construction": "건설", "ship": "조선", "energy": "에너지", "internet": "인터넷·게임"}
 DEFAULT_W = {"trend": 0.30, "earn": 0.25, "flow": 0.25, "value": 0.20}
 
 
@@ -89,7 +89,11 @@ def explain(r, cov):
     tf, ff, ef = r["tf"], r["ff"], r["ef"]
     w = {}
     al = {3: "완전 정배열(주가>20>60>120일선)", 2: "정배열 진행 중", 1: "역배열에서 반등 시도", 0: "역배열"}.get(tf.get("align"), "")
-    w["trend"] = f"52주 고가의 {tf['hi52'] * 100:.0f}% 위치 · 6개월 {pc(tf['r120'] and tf['r120'] * 100)} · {al}" if tf.get("hi52") else ""
+    mm = tf.get("mom12_1") if tf.get("mom12_1") is not None else tf.get("mom6_1")
+    w["trend"] = (f"52주 고가의 {tf['hi52'] * 100:.0f}% 위치 · 최근 1개월 제외 {'12' if tf.get('mom12_1') is not None else '6'}개월 {pc(mm and mm * 100)}"
+                  f" · 1개월 {pc(tf.get('r20') and tf['r20'] * 100)} · {al}") if tf.get("hi52") else ""
+    if r.get("no_earn_support"):
+        w["trend"] += " · 실적 뒷받침이 약한 상승이라 감점"
     e = []
     if ef.get("op_q_yoy") is not None:
         e.append(f"{qlabel(r['q_last'])} 영업이익 전년비 {pc(ef['op_q_yoy'])}")
@@ -138,7 +142,8 @@ def score_all(R, cov, W):
     """4축 점수(0~100). 모두 같은 날 전 종목 안에서의 백분위."""
     g = lambda key, src: [r[src].get(key) for r in R]  # noqa: E731
     p_hi = pct_rank(g("hi52", "tf"))
-    p_r120 = pct_rank(g("r120", "tf"))
+    p_mom = pct_rank([r["tf"]["mom12_1"] if r["tf"].get("mom12_1") is not None else r["tf"].get("mom6_1") for r in R])
+    p_vadj = pct_rank(g("vadj", "tf"))
     p_e_op = pct_rank([clip(r["ef"].get("op_q_yoy"), -100, 300) for r in R])
     p_e_eps = pct_rank([clip(r["ef"].get("eps_q_yoy"), -100, 300) for r in R])
     p_e_fwd = pct_rank([clip(r["ef"].get("eps_fwd_growth"), -100, 300) for r in R])
@@ -160,7 +165,7 @@ def score_all(R, cov, W):
         al = r["tf"].get("align")
         hits = min(len(r["hits"]), 3) / 3 * 100
         r["sc"] = {
-            "trend": mean(p_hi[i], p_r120[i], al / 3 * 100 if al is not None else None, hits, wts=[0.35, 0.25, 0.2, 0.2]),
+            "trend": mean(p_hi[i], p_mom[i], p_vadj[i], al / 3 * 100 if al is not None else None, hits, wts=[0.3, 0.15, 0.2, 0.15, 0.2]),
             "earn": mean(p_e_op[i], p_e_eps[i], p_e_fwd[i], p_e_rev[i], p_e_y[i], wts=[0.25, 0.15, 0.25, 0.15, 0.2]),
             "flow": mean(p_f20[i], p_f60[i], p_both[i], wts=[0.5, 0.3, 0.2]),
             "value": mean(p_ey[i], p_rp[i], p_cov[i], wts=[0.4, 0.3, 0.6 if p_cov[i] is not None else 0]),
@@ -172,6 +177,10 @@ def score_all(R, cov, W):
         d60 = r["tf"].get("disp60")
         if d60 and d60 > 150 and sc["trend"] is not None:
             sc["trend"] -= min(30, (d60 - 150) / 2)
+        # 실적이 뒷받침하지 않는 강한 상승은 감점(테마성 급등이 꺼질 위험)
+        r["no_earn_support"] = bool(sc["trend"] is not None and sc["trend"] >= 70 and sc["earn"] is not None and sc["earn"] < 40)
+        if r["no_earn_support"]:
+            sc["trend"] -= 10
     cover = {k: sum(1 for r in R if r["sc"][k] is not None) / max(len(R), 1) for k in W}
     for r in R:
         sc = r["sc"]
@@ -188,6 +197,56 @@ def total_score(sc, W, cover):
         return None
     miss = sum(1 for k in W if sc.get(k) is None and W[k] > 0 and cover.get(k, 0) >= 0.5)
     return round(sum(x * w for x, w in parts) / sum(w for _, w in parts) - 8 * miss, 1)
+
+
+def canslim_prep(R):
+    """상대강도 순위(RS 0~99)와 시장 방향(M: 60일선 위 종목 비율)."""
+    rs = pct_rank([r["tf"].get("rs_raw") for r in R])
+    for r, x in zip(R, rs):
+        r["rs"] = None if x is None else round(x * 0.99)
+    br = [r["tf"].get("above60") for r in R]
+    return round(100 * sum(br) / max(len(br), 1), 1)
+
+
+def canslim(r, breadth, need_m=True):
+    """윌리엄 오닐 CAN SLIM을 쓸 수 있는 자료로 옮긴 것. 통과 항목 목록을 돌려준다."""
+    tf, ff, ef = r["tf"], r["ff"], r["ef"]
+    y = ef.get("eps_y_yoy") if ef.get("eps_y_yoy") is not None else ef.get("op_y_yoy")
+    q = next((ef.get(k) for k in ("eps_q_yoy", "op_q_yoy") if ef.get(k) is not None), None)
+    if q is None:   # 과거 시점(백테스트)엔 분기 전년비 자료가 없어 전분기비, 그것도 없으면 연간으로 대체
+        q = ef.get("eps_q_qoq") if ef.get("eps_q_qoq") is not None else y
+    ok = {
+        "C": q is not None and q >= 25,                                          # 최근 분기 EPS 전년비 25%↑
+        "A": (y is not None and y >= 20) and (ef.get("roe") or 0) >= 15,         # 연간 EPS 20%↑ + ROE 15%↑
+        "N": (tf.get("hi52") or 0) >= 0.85,                                      # 52주 신고가 15% 이내
+        "S": (tf.get("udvr") or 0) >= 1.1,                                       # 상승일 거래량 > 하락일
+        "L": (r.get("rs") or 0) >= 80,                                           # 상대강도 상위 20%
+        "I": (ff.get("flow60_pct") or 0) > 0,                                    # 60일 외국인+기관 순매수
+        "M": breadth >= 50,                                                      # 60일선 위 종목 50%↑
+    }
+    keys = "CANSLI" + ("M" if need_m else "")
+    return all(ok[k] for k in keys), ok
+
+
+def core_portfolio(R, index, top=50, cap=0.30):
+    """코스피 이기기 포트폴리오(타임머신 실험 1등 방식): 시총 상위 50개를 시총 × (0.5 + 추세점수/100) 비중으로,
+    한 종목 최대 30%. 코스피가 200일 평균선 아래면 전부 현금. 한 달에 한 번 맞추는 것을 전제로 함."""
+    k = index.get("KOSPI") or {}
+    ds = sorted(k)
+    ma200 = float(np.mean([k[d] for d in ds[-200:]])) if len(ds) >= 200 else None
+    last = k[ds[-1]] if ds else None
+    ok = None if ma200 is None else bool(last >= ma200)
+    rs = sorted([r for r in R if r["sc"].get("trend") is not None], key=lambda r: -r["mcap"])[:top]
+    w = np.array([r["mcap"] * (0.5 + r["sc"]["trend"] / 100) for r in rs], dtype=float)
+    cw = np.array([r["mcap"] for r in rs], dtype=float)
+    w, cw = w / w.sum(), cw / cw.sum()
+    for _ in range(8):
+        w = np.minimum(w, cap)
+        w = w / w.sum()
+    hold = sorted([[r["code"], r["name"], round(float(x) * 100, 2), round(float(c) * 100, 2), round(r["sc"]["trend"], 1)]
+                   for r, x, c in zip(rs, w, cw)], key=lambda x: -x[2])
+    return {"regime_ok": ok, "kospi": last, "kospi_date": ds[-1] if ds else None, "ma200": None if ma200 is None else round(ma200, 2),
+            "gap": None if ma200 is None else round((last / ma200 - 1) * 100, 2), "holdings": hold}
 
 
 def gate(r):
@@ -232,24 +291,80 @@ def consensus_revision(raw_stocks, today):
     return rev, first
 
 
-def track(history, closes, today, best, hits_by):
-    """지난 추천 성과: 추천일 종가 → 오늘 종가."""
+MILESTONES = [(21, "1개월"), (63, "3개월"), (126, "6개월"), (250, "1년")]
+
+
+def track(history, closes, today, best, hits_by, names, markets, index):
+    """날짜별 최종 추천(최대 30종목)을 영구 보관하고 1·3·6·12개월 뒤 성과를 고정 기록.
+    추천일 종가 기준(실제로는 다음 날 사게 되므로 약간 차이), 같은 시장 지수(코스피·코스닥) 대비 초과수익."""
     history = history or {"days": {}}
     days = history.setdefault("days", {})
-    days[today] = {"best": [[c, closes.get(c)] for c in best[:20]],
-                   "formula": {k: [[c, closes.get(c)] for c in v[:30]] for k, v in hits_by.items()}}
-    keep = sorted(days)[-260:]
-    history["days"] = {d: days[d] for d in keep}
-    perf = []
-    for d in sorted(history["days"]):
-        if d == today:
+    idx_today = {m: (index.get(m) or {}).get(today) for m in ("KOSPI", "KOSDAQ")}
+    days[today] = {"best": [[c, closes.get(c), names.get(c), markets.get(c)] for c in best[:30]],
+                   "idx": idx_today,
+                   "formula": {k: [[c, closes.get(c)] for c in v[:30]] for k, v in hits_by.items()},
+                   "ms": (days.get(today) or {}).get("ms", {})}
+    # 거래일 달력: 기록된 추천일 + 지수 날짜
+    cal = sorted(set(days) | {d for m in index.values() for d in m})
+    pos = {d: i for i, d in enumerate(cal)}
+    for d, x in days.items():
+        # 예전 형식 기록([코드, 종가]만) 보완: 그날 지수·종목명·시장
+        if not x.get("idx") and any((index.get(m) or {}).get(d) for m in ("KOSPI", "KOSDAQ")):
+            x["idx"] = {m: (index.get(m) or {}).get(d) for m in ("KOSPI", "KOSDAQ")}
+        x["best"] = [r if len(r) >= 4 else [r[0], r[1], names.get(r[0]), markets.get(r[0])] for r in x.get("best", [])]
+        # 검색식 목록은 260일만 보관(용량), 최종 추천은 영구 보관
+        if d < sorted(days)[max(0, len(days) - 260)]:
+            x.pop("formula", None)
+        elapsed = len([c for c in cal if d < c <= today])
+        ms = x.setdefault("ms", {})
+        for h, _ in MILESTONES:
+            if str(h) not in ms and elapsed >= h:
+                ms[str(h)] = {"date": today, "px": {c: closes.get(c) for c, *_ in x["best"]}, "idx": idx_today}
+        x["elapsed"] = elapsed
+
+    def stats(x, px, idx):
+        rows, rs, ex = [], [], []
+        for c, p0, *meta in x["best"]:
+            p1 = px.get(c)
+            mk = (meta[1] if len(meta) > 1 else None) or markets.get(c) or "KOSPI"
+            i0, i1 = (x.get("idx") or {}).get(mk), (idx or {}).get(mk)
+            r = (p1 / p0 - 1) * 100 if p0 and p1 else None
+            b = (i1 / i0 - 1) * 100 if i0 and i1 else None
+            rows.append([c, (meta[0] if meta else None) or names.get(c), None if r is None else round(r, 2), None if (r is None or b is None) else round(r - b, 2)])
+            if r is not None:
+                rs.append(r)
+                if b is not None:
+                    ex.append(r - b)
+        return {"n": len(rs), "ret": round(float(np.mean(rs)), 2) if rs else None,
+                "ex": round(float(np.mean(ex)), 2) if ex else None,
+                "hit": round(100 * float(np.mean([e > 0 for e in ex])), 0) if ex else None,
+                "win": round(100 * float(np.mean([r > 0 for r in rs])), 0) if rs else None}, rows
+
+    cohorts = []
+    for d in sorted(days, reverse=True):
+        x = days[d]
+        if not x.get("best"):
             continue
-        x = history["days"][d]
-        rs = [closes[c] / p0 - 1 for c, p0 in x["best"] if p0 and closes.get(c)]
-        allr = [closes[c] / p0 - 1 for k in x.get("formula", {}).values() for c, p0 in k if p0 and closes.get(c)]
-        perf.append({"date": d, "n": len(rs), "best": round(float(np.mean(rs)) * 100, 2) if rs else None,
-                     "formula_avg": round(float(np.mean(allr)) * 100, 2) if allr else None})
-    return history, perf
+        now, rows = stats(x, closes, idx_today)
+        co = {"date": d, "n": len(x["best"]), "elapsed": x.get("elapsed", 0), "now": now if d != today else None, "ms": {}, "stocks": rows if d != today else
+              [[c, (m[0] if m else None) or names.get(c), None, None] for c, p0, *m in x["best"]]}
+        for h, _ in MILESTONES:
+            m = x["ms"].get(str(h))
+            if m:
+                co["ms"][str(h)], _r = stats(x, m["px"], m["idx"])
+                co["ms"][str(h)]["date"] = m["date"]
+        cohorts.append(co)
+    summ = {}
+    for h, lab in [(0, "현재까지")] + MILESTONES:
+        xs = [c["now"] if h == 0 else c["ms"].get(str(h)) for c in cohorts]
+        xs = [v for v in xs if v and v.get("ret") is not None]
+        summ[str(h)] = {"label": lab, "cohorts": len(xs),
+                        "ret": round(float(np.mean([v["ret"] for v in xs])), 2) if xs else None,
+                        "ex": round(float(np.mean([v["ex"] for v in xs if v["ex"] is not None])), 2) if any(v["ex"] is not None for v in xs) else None,
+                        "hit": round(float(np.mean([v["hit"] for v in xs if v["hit"] is not None])), 0) if any(v["hit"] is not None for v in xs) else None,
+                        "beat": round(100 * float(np.mean([v["ex"] > 0 for v in xs if v["ex"] is not None])), 0) if any(v["ex"] is not None for v in xs) else None}
+    perf = [{"date": c["date"], "n": c["now"]["n"], "best": c["now"]["ret"], "formula_avg": None} for c in cohorts if c["now"]]
+    return history, perf, {"updated": today, "milestones": [[h, l] for h, l in MILESTONES], "summary": summ, "cohorts": cohorts}
 
 
 def main():
@@ -284,6 +399,9 @@ def main():
     rev, cns_from = consensus_revision(raw["stocks"], today)
     for r in R:
         r["rev20"] = rev.get(r["code"])
+    breadth = canslim_prep(R)
+    for r in R:
+        r["cs_pass"], r["cs"] = canslim(r, breadth, need_m=False)
     score_all(R, cov, W)
     R.sort(key=lambda r: -(r["sc"]["total"] or -999))
     best = [r["code"] for r in R if gate(r) and r["sc"]["total"] is not None][:30]
@@ -293,6 +411,9 @@ def main():
         return [r["code"] for r in sorted([r for r in R if fn(r)], key=key)[:n]]
 
     strategies = [
+        {"key": "canslim", "name": "CAN SLIM (윌리엄 오닐)",
+         "desc": f"C 최근 분기 EPS 전년비 25%↑ · A 연간 EPS 20%↑+ROE 15%↑ · N 52주 고가 15% 이내 · S 50일 상승일 거래량이 하락일보다 많음 · L 상대강도 상위 20% · I 60일 외국인+기관 순매수 · M 시장 방향(지금 60일선 위 종목 {breadth}% → {'상승장, 매수 가능' if breadth >= 50 else '약세장 — 오닐은 신규 매수 보류를 권함'}). 종목 조건 6개를 모두 통과한 종목을 상대강도 순으로 보여 줍니다.",
+         "codes": top(lambda r: r["cs_pass"], lambda r: -(r.get("rs") or 0))},
         {"key": "hi52_earn", "name": "52주 신고가 근접 + 이익 개선",
          "desc": "52주 고가의 90% 이상에 있으면서 최근 분기 영업이익이 전년보다 늘고 컨센서스도 증가를 보는 종목. 52주 신고가 효과(George·Hwang 2004)와 실적 발표 후 추세(PEAD)를 합친 전략으로 한국 시장에서도 효과가 확인된 편입니다.",
          "codes": top(lambda r: (r["tf"].get("hi52") or 0) >= 0.9 and (r["ef"].get("op_q_yoy") or -1) > 0 and (r["ef"].get("eps_fwd_growth") or 0) > 0,
@@ -320,15 +441,28 @@ def main():
             "name": r["name"], "market": r["market"], "mcap": r["mcap"], "close": r["close"], "chg": r["chg"],
             "hits": r["hits"], "sc": r["sc"], "gate": r["code"] in best,
             "tf": r["tf"], "ff": r["ff"], "ef": r["ef"], "q": qlabel(r["q_last"]), "rev20": r.get("rev20"),
-            "why": explain(r, cv), "cov": cv, "summary": f.get("summary"), "spark": r["spark"],
+            "cs": r.get("cs"), "rs": r.get("rs"),
+            "why": explain(r, cv), "cov": cv, "timing": timing(r["tf"], r["close"]), "no_earn": r.get("no_earn_support"), "summary": f.get("summary"), "spark": r["spark"],
             "op_q": list(zip([qlabel(k) for k in f.get("q_keys") or []], f.get("op_q") or [])),
         }
     closes = {r["code"]: r["close"] for r in R}
-    history, perf = track(jload(HIST), closes, today, best, hits_by)
+    names = {r["code"]: r["name"] for r in R}
+    markets = {r["code"]: r["market"] for r in R}
+    for d in (jload(HIST, {}) or {}).get("days", {}).values():   # 대상에서 빠진 과거 추천 종목
+        for row in d.get("best", []):
+            if len(row) > 3:
+                names.setdefault(row[0], row[2])
+                markets.setdefault(row[0], row[3])
+    closes.update({c: v for c, v in (raw.get("extra_close") or {}).items() if c not in closes})
+    history, perf, tracker = track(jload(HIST), closes, today, best, hits_by, names, markets, raw.get("index") or {})
+    (OUT / "track.json").parent.mkdir(parents=True, exist_ok=True)
+    (OUT / "track.json").write_text(json.dumps(tracker, ensure_ascii=False, separators=(",", ":")), "utf-8")
     HIST.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    core = core_portfolio(R, raw.get("index") or {})
     out = {
+        "core": core,
         "asof": asof, "date": today, "n_universe": len(R), "excluded": raw.get("excluded"),
-        "weights": W, "weights_src": W_src, "best": best,
+        "weights": W, "weights_src": W_src, "best": best, "breadth": breadth,
         "formulas": [{"key": k, "name": n, "desc": d, "codes": hits_by[k]} for k, n, _, d in FORMULAS],
         "strategies": strategies, "stocks": stocks, "perf": perf,
         "notes": {"amt": "거래대금 = 종가×거래량(네이버 일봉에 거래대금이 없어 근사)",
