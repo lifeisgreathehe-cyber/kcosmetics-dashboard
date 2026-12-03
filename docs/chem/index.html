@@ -321,6 +321,7 @@ details.sd > div p{margin:0 0 6px}
 <script src="../shared/marks.js"></script>
 <script src="../shared/context.js"></script>
 <script src="../shared/normcheck.js"></script>
+<script src="../shared/altval.js"></script>
 <script src="../shared/checks.js"></script>
 <script src="../shared/lens.js"></script>
 <script src="../shared/trends.js"></script>
@@ -506,7 +507,7 @@ const prevQ=(q)=>{const {y,n}=qkey(q);return `${y-1}Q${n}`};
 const eok=v=>v==null?null:v/100; // 백만원 → 억원
 function latestQ(c){const ks=Object.keys(c.quarterly||{}).sort();return ks[ks.length-1]}
 let coSort=null;
-const VAL=code=>(D.valuation&&D.valuation.companies||{})[code]||{};
+const VAL=code=>((window.altNorm?altNorm(D.valuation):D.valuation)&&D.valuation.companies||{})[code]||{};
 const ratio=(v,d=1,suf='')=>v==null||!isFinite(v)?'–':v.toFixed(d)+suf;
 function sortRows(rows,key,getters){
   if(!key)return rows;const [k,dir]=key;const g=getters[k];
@@ -629,6 +630,7 @@ function quantBlock(v){
 }
 function renderValueReport(c){
   const v=VAL(c.code), d=v.dcf;
+  if(window.altReport&&v.alt&&(!d||d.pure_alt)){$('#co-value').innerHTML=altReport(v)+(typeof quantBlock==='function'?quantBlock(v):'');return}
   if(!d){$('#co-value').innerHTML=`<h2>내재가치 리포트</h2>`+(v.skip?`<h3><span class="tone neu">계산 보류</span>사이클 위치: ${v.cycle&&v.cycle.position||'–'}</h3><p>${v.skip}</p>${v.cycle&&v.cycle.note?`<h4>업황 사이클</h4><p>${v.cycle.note}</p>`:''}${v.hist?`<p class="sub">참고: ${v.hist.years}년 순이익률 범위 ${v.hist.margin_range[0]}%~${v.hist.margin_range[1]}%, PBR ${ratio(v.pbr,2,'배')}</p>`:''}`:`<p class="sub">${v.ttm?'밸류에이션 가정 준비 중이에요.':'최근 4개 분기 실적이 없어 내재가치를 계산하지 않았어요.'}</p>`);$('#co-value').insertAdjacentHTML('beforeend',quantBlock(v));return}
   const cy=d.cycle, h=v.hist;
   const S0=d.scenarios, [vt,vc]=VERD(S0.base.upside);
@@ -716,7 +718,7 @@ function renderCompanies(){
 
 let valSort=null, vgrp='전체';
 function renderValuation(){
-  const V=D.valuation; if(!V)return;
+  const V=window.altNorm?altNorm(D.valuation):D.valuation; if(!V)return;
   const all=Object.entries(V.companies).map(([code,v])=>({code,...v})).filter(v=>v.dcf);
   const dates=all.map(v=>v.price_date).filter(Boolean).sort();
   $('#val-note').innerHTML=D.quotes?`${quoteLine()}. 주가가 바뀔 때마다 시가총액, PER, PBR, 적정가 대비 괴리율, 역DCF 내재 성장률을 다시 계산해요.`:`주가 기준일 ${dates[0]}~${dates[dates.length-1]} (${[...new Set(all.map(v=>v.price_source))].join(', ')}). 실시간 시세가 수집되면 자동으로 최신 주가로 다시 계산돼요.`;
@@ -741,7 +743,7 @@ function renderValuation(){
   const th=(k,t)=>{const st=valSort||['up',-1];return `<th class="sort${k==='name'?' l':''}" data-k="${k}" ${k!=='name'?'data-num="1"':''} title="눌러서 정렬">${t}<span class="sarr">${st[0]===k?(st[1]>0?'▲':'▼'):'↕'}</span></th>`};
   $('#val-table').innerHTML=`<thead><tr>${th('name','회사')}${th('cyc','사이클')}${th('price','주가')}${th('mcap','시가총액')}${th('ni','순이익 TTM')}${th('per','PER')}${th('pbr','PBR')}${th('roe','ROE')}${th('fper','정상 PER')}${th('ig','내재 성장률')}${th('bg','기준 가정')}${th('bear','비관')}${th('base','기준 적정가')}${th('bull','낙관')}${th('up','기준 대비')}<th class="l">판단</th></tr></thead><tbody>${rows.map(v=>{const S0=v.dcf.scenarios,[vt,vc]=VERD(S0.base.upside);return `<tr data-code="${v.code}" tabindex="0" style="cursor:pointer">
     <td class="l">${v.name} <span class="pill">${v.group}</span></td><td class="l">${v.dcf.cycle?.position||'–'}</td><td class="num">${fmt(v.price)}</td><td class="num">${fmt(eok(v.mcap))}</td><td class="num">${fmt(eok(v.ttm&&v.ttm.ni))}</td>
-    <td class="num">${v.per!=null?v.per.toFixed(1):'적자'}</td><td class="num">${ratio(v.pbr,2)}</td><td class="num">${ratio(v.roe,1,'%')}</td><td class="num">${v.dcf.fwd_per.toFixed(1)}</td>
+    <td class="num">${v.per!=null?v.per.toFixed(1):'적자'}</td><td class="num">${ratio(v.pbr,2)}</td><td class="num">${ratio(v.roe,1,'%')}</td><td class="num">${(v.dcf.fwd_per!=null?v.dcf.fwd_per.toFixed(1):'–')}</td>
     <td class="num">${v.dcf.implied_g==null?'–':v.dcf.implied_g.toFixed(1)+'%'}</td><td class="num">${S0.base.g}%</td>
     <td class="num">${fmt(S0.bear.per_share)}</td><td class="num">${fmt(S0.base.per_share)}</td><td class="num">${fmt(S0.bull.per_share)}</td><td class="num ${cls(S0.base.upside)}">${pct(S0.base.upside)}</td><td class="l"><span class="tone ${vc}">${vt}</span></td></tr>`}).join('')}</tbody>`;
   bindSort($('#val-table'),()=>valSort||['up',-1],v=>{valSort=v;renderValuation()});
