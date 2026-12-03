@@ -595,7 +595,7 @@ function renderSnap(c){  // 공용 모듈 docs/shared/finchart.js
   if(!window.FinChart||!window.Chart)return;
   if(fcH)fcH.destroy();
   const sh=D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code];
-  fcH=FinChart.render($('#fc'),{price:sh,quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/',mcap:VAL(c.code).mcap,priceNow:VAL(c.code).price});
+  fcH=FinChart.render($('#fc'),{price:sh,quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/'});
   if(window.DeepCheck)DeepCheck.render(document.getElementById('fc').closest('.card'),c.code,'../report/data/c/');
   $('#fc-sub').textContent='주가와 실적이 같은 출발점에서 얼마나 움직였는지 비교해요'+(sh?'':' · 주가 이력은 자동 수집 후 표시돼요')+(Object.keys(c.quarterly||{}).length?'':' · 분기 실적은 DART 수집 후 표시돼요');
 }
@@ -726,6 +726,7 @@ loadAll().then(()=>{
 })();
 </script>
 <script src="../shared/codetail.js"></script>
+<script src="../shared/peergap.js"></script>
 <script src="../shared/bridge.js"></script>
 </body>
 </html>

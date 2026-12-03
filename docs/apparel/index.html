@@ -772,7 +772,7 @@ let FC=null;
 function renderSnap(c){
   if(FC&&FC.destroy)FC.destroy();
   const sh=D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code];
-  FC=window.FinChart?FinChart.render(document.getElementById('fc'),{price:sh,quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/',mcap:VAL(c.code).mcap,priceNow:VAL(c.code).price}):null;
+  FC=window.FinChart?FinChart.render(document.getElementById('fc'),{price:sh,quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/'}):null;
   if(window.DeepCheck)DeepCheck.render(document.getElementById('fc').closest('.card'),c.code,'../report/data/c/');
 }
 function bindSnap(){}
@@ -902,6 +902,7 @@ loadAll().then(()=>{
 })();
 </script>
 <script src="../shared/codetail.js"></script>
+<script src="../shared/peergap.js"></script>
 <script src="../shared/bridge.js"></script>
 </body>
 </html>

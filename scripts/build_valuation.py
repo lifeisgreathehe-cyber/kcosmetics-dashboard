@@ -493,6 +493,13 @@ def main(industry="cosmetics"):
         if not a:
             out["companies"][code] = rec
             continue
+        fin = None
+        if cfg.get("fin_mode") and equity and equity > 0:
+            # 금융업: 매출·순현금 대신 자기자본 × 정상 ROE (P/B-ROE·잔여이익), scripts/finval.py
+            import sys as _s
+            _s.path.insert(0, os.path.join(ROOT, "scripts"))
+            import finval
+            a, fin = finval.prepare(a, co, rec, equity)
         E1f = a["E1"] * 100  # 억원 → 백만원 (향후 12개월 전망 이익)
         cyc = a.get("cycle") or {}
         w = cyc.get("w_mid", 0) or 0
@@ -567,6 +574,9 @@ def main(industry="cosmetics"):
             v = max(v, 0)
             sc[k] = {"g": a["g"][k], "value": round(v), "per_share": round(v * 1e6 / shares),
                      "upside": round((v / mcap_eff - 1) * 100, 1)}
+        if fin:
+            sc = finval.scenarios(fin, a, gT, shares, mcap_eff, equity_value, xv_by)
+            rec["fin"] = fin
         rec["dcf"] = {"E1": E1, "r": a["r"], "c": a["c"], "note": a.get("note", ""),
                       "fwd_per": round(mcap_eff / E1f, 1) if E1f else None,
                       "norm_per": round(mcap_eff / E1, 1) if E1 > 0 else None, "scenarios": sc,
