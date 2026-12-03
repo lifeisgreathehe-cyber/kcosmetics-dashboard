@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 15:06",
+ "updated": "2026-12-03 15:22",
  "threshold_pct": 5.0,
  "unlisted_per": 8.0,
  "companies": {
@@ -37,12 +37,38 @@
    "unit": "원",
    "listed": [
     {
+     "name": "(주)아모레퍼시픽(보통주)",
+     "code": "090430",
+     "stake": 38.1,
+     "qty": 22250869.0,
+     "price": 141600.0,
+     "value": 31507.2,
+     "book": 12626.4,
+     "kind": "관계회사",
+     "purpose": "경영참여",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 138.2
+    },
+    {
+     "name": "(주)아모레퍼시픽(우선주)",
+     "code": "090435",
+     "stake": 14.3,
+     "qty": 1511030.0,
+     "price": 40900.0,
+     "value": 618.0,
+     "book": 304.8,
+     "kind": "투자 지분 · 우선주",
+     "purpose": "경영참여",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 2.7
+    },
+    {
      "name": "케어젠",
      "code": "214370",
      "stake": 0.6,
      "qty": 303101.0,
-     "price": 29000.0,
-     "value": 87.9,
+     "price": 29200.0,
+     "value": 88.5,
      "book": 123.8,
      "kind": "투자 지분",
      "purpose": "단순투자",
@@ -52,35 +78,11 @@
    ],
    "listed_more": 0,
    "listed_more_value": 0.0,
-   "listed_total": 87.9,
-   "listed_book": 123.8,
-   "listed_count": 1,
+   "listed_total": 32213.7,
+   "listed_book": 13055.0,
+   "listed_count": 3,
    "listed_parent": 0.0,
    "unlisted": [
-    {
-     "name": "(주)아모레퍼시픽(보통주)",
-     "stake": 38.1,
-     "value": 9690.2,
-     "book": 12626.4,
-     "ni": 3179.2,
-     "ta": 56252.4,
-     "kind": "관계회사",
-     "purpose": "경영참여",
-     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
-     "pct_mcap": 42.5
-    },
-    {
-     "name": "(주)아모레퍼시픽(우선주)",
-     "stake": 14.3,
-     "value": 3637.0,
-     "book": 304.8,
-     "ni": 3179.2,
-     "ta": 56252.4,
-     "kind": "투자 지분",
-     "purpose": "경영참여",
-     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
-     "pct_mcap": 15.9
-    },
     {
      "name": "(주)이니스프리",
      "stake": 90.4,
@@ -94,25 +96,121 @@
      "pct_mcap": 5.0
     }
    ],
-   "unlisted_total": 14474.0,
+   "unlisted_total": 1146.8,
    "mcap": 22806.2,
    "rows": 47,
    "fetched": "2026-12-03"
   },
   "051900": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "코카콜라음료(주)",
+     "stake": 90.0,
+     "value": 8473.1,
+     "book": 1875.3,
+     "ni": 1176.8,
+     "ta": 11425.7,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 22.2
+    },
+    {
+     "name": "해태에이치티비(주)",
+     "stake": 100.0,
+     "value": 2242.9,
+     "book": 2242.9,
+     "ni": -239.7,
+     "ta": 4005.5,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "적자라 장부가",
+     "pct_mcap": 5.9
+    },
+    {
+     "name": "Ginza Stefany Inc.",
+     "stake": 100.0,
+     "value": 2073.9,
+     "book": 2073.9,
+     "ni": -83.5,
+     "ta": 3062.8,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "적자라 장부가",
+     "pct_mcap": 5.4
+    },
+    {
+     "name": "LG H&H USA, Inc.",
+     "stake": 100.0,
+     "value": 944.7,
+     "book": 2096.4,
+     "ni": 118.1,
+     "ta": 3480.1,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 2.5
+    },
+    {
+     "name": "Everlife Co., Ltd.",
+     "stake": 100.0,
+     "value": 876.2,
+     "book": 2751.2,
+     "ni": 109.5,
+     "ta": 1109.9,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 2.3
+    }
+   ],
+   "unlisted_total": 14610.7,
+   "mcap": 38168.7,
+   "rows": 44,
+   "fetched": "2026-12-03"
   },
   "278470": {
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 121673.9,
+   "rows": 20,
    "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "fetched": "2026-12-03"
   },
   "018250": {
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 2694.2,
+   "rows": 7,
    "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "fetched": "2026-12-03"
   },
   "214420": {
    "report": "2026 3분기보고서",
@@ -168,9 +266,33 @@
    "fetched": "2026-12-03"
   },
   "237880": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "클리오(상해)화장품\n유한공사",
+     "stake": 100.0,
+     "value": 121.3,
+     "book": null,
+     "ni": 15.2,
+     "ta": 13.6,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 6.2
+    }
+   ],
+   "unlisted_total": 121.3,
+   "mcap": 1944.5,
+   "rows": 6,
+   "fetched": "2026-12-03"
   },
   "018290": {
    "report": "2026 3분기보고서",
@@ -236,14 +358,75 @@
    "fetched": "2026-12-03"
   },
   "192820": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [
+    {
+     "name": "(주)클리오",
+     "code": "237880",
+     "stake": 0.5,
+     "qty": 90000.0,
+     "price": 11160.0,
+     "value": 10.0,
+     "book": 8.6,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 0.0
+    }
+   ],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 10.0,
+   "listed_book": 8.6,
+   "listed_count": 1,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 37226.8,
+   "rows": 33,
+   "fetched": "2026-12-03"
   },
   "161890": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "에이치케이이노엔㈜",
+     "stake": 43.01,
+     "value": 2604.7,
+     "book": 4100.8,
+     "ni": 757.0,
+     "ta": 20956.4,
+     "kind": "관계회사",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 8.0
+    },
+    {
+     "name": "㈜연우",
+     "stake": 100.0,
+     "value": 549.1,
+     "book": 3351.8,
+     "ni": 68.6,
+     "ta": 2689.5,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 1.7
+    }
+   ],
+   "unlisted_total": 3153.8,
+   "mcap": 32598.2,
+   "rows": 20,
+   "fetched": "2026-12-03"
   },
   "241710": {
    "report": "2026 3분기보고서",
@@ -254,21 +437,21 @@
      "code": "950140",
      "stake": 66.7,
      "qty": 13245244.0,
-     "price": 7280.0,
-     "value": 964.3,
+     "price": 7340.0,
+     "value": 972.2,
      "book": 1284.4,
      "kind": "자회사(연결)",
      "purpose": "경영참여",
      "how": "주식 수 × 현재가",
-     "pct_mcap": 7.6
+     "pct_mcap": 7.7
     }
    ],
    "listed_more": 0,
    "listed_more_value": 0.0,
-   "listed_total": 964.3,
+   "listed_total": 972.2,
    "listed_book": 1284.4,
    "listed_count": 1,
-   "listed_parent": 964.3,
+   "listed_parent": 972.2,
    "unlisted": [],
    "unlisted_total": 0.0,
    "mcap": 12677.6,
@@ -276,9 +459,33 @@
    "fetched": "2026-12-03"
   },
   "352480": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "C&C SHANGHAI\nINTERNATIONAL CO., LTD",
+     "stake": 100.0,
+     "value": 218.1,
+     "book": 44.1,
+     "ni": 27.3,
+     "ta": 150.9,
+     "kind": "자회사(연결)",
+     "purpose": "해외진출",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 8.0
+    }
+   ],
+   "unlisted_total": 218.1,
+   "mcap": 2709.7,
+   "rows": 2,
+   "fetched": "2026-12-03"
   },
   "251970": {
    "report": "2026 3분기보고서",
@@ -391,9 +598,21 @@
    "fetched": "2026-12-03"
   },
   "214150": {
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 14971.4,
+   "rows": 8,
    "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "fetched": "2026-12-03"
   },
   "336570": {
    "report": "2026 3분기보고서",
@@ -449,22 +668,22 @@
      "name": "광동제약㈜",
      "code": "009290",
      "stake": 4.68,
-     "qty": 2329567000000.0,
+     "qty": 2329567.0,
      "price": 6140.0,
-     "value": 143.1,
+     "value": 143.0,
      "book": 149.6,
      "kind": "투자 지분",
      "purpose": "일반투자",
-     "how": "지분율 × 시가총액",
+     "how": "주식 수 × 현재가",
      "pct_mcap": 5.2
     },
     {
      "name": "(주)엘앤씨바이오",
      "code": "290650",
      "stake": 0.9,
-     "qty": 223213000000.0,
-     "price": 22950.0,
-     "value": 126.2,
+     "qty": 549964.5120000001,
+     "price": 23000.0,
+     "value": 126.5,
      "book": 115.6,
      "kind": "투자 지분",
      "purpose": "일반투자",
@@ -475,71 +694,71 @@
      "name": "(주)지투지바이오",
      "code": "456160",
      "stake": 1.23,
-     "qty": 213883000000.0,
-     "price": 50500.0,
-     "value": 103.5,
+     "qty": 213883.0,
+     "price": 50600.0,
+     "value": 108.2,
      "book": 75.8,
      "kind": "투자 지분",
      "purpose": "일반\n투자",
-     "how": "지분율 × 시가총액",
-     "pct_mcap": 3.8
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 4.0
     },
     {
      "name": "(주)디알텍",
      "code": "214680",
      "stake": 3.71,
-     "qty": 655737000000.0,
+     "qty": 655737.0,
      "price": 4150.0,
-     "value": 25.7,
+     "value": 27.2,
      "book": 24.5,
      "kind": "투자 지분",
      "purpose": "일반투자",
-     "how": "지분율 × 시가총액",
-     "pct_mcap": 0.9
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 1.0
     },
     {
      "name": "(주)코텍",
      "code": "052330",
      "stake": 0.59,
-     "qty": 104098000000.0,
-     "price": 9090.0,
-     "value": 9.5,
+     "qty": 104098.0,
+     "price": 9060.0,
+     "value": 9.4,
      "book": 10.9,
      "kind": "투자 지분",
      "purpose": "단순\n투자",
-     "how": "지분율 × 시가총액",
+     "how": "주식 수 × 현재가",
      "pct_mcap": 0.3
     },
     {
      "name": "㈜슈프리마에이치큐",
      "code": "094840",
      "stake": 0.43,
-     "qty": 42575000000.0,
-     "price": 11880.0,
-     "value": 5.0,
+     "qty": 42575.0,
+     "price": 12050.0,
+     "value": 5.1,
      "book": 5.5,
      "kind": "투자 지분",
      "purpose": "단순투자",
-     "how": "지분율 × 시가총액",
+     "how": "주식 수 × 현재가",
      "pct_mcap": 0.2
     },
     {
      "name": "(주)나노",
      "code": "187790",
      "stake": 0.24,
-     "qty": 75315000000.0,
-     "price": 1741.0,
+     "qty": 75315.0,
+     "price": 1752.0,
      "value": 1.3,
      "book": 2.9,
      "kind": "투자 지분",
      "purpose": "단순\n투자",
-     "how": "지분율 × 시가총액",
+     "how": "주식 수 × 현재가",
      "pct_mcap": 0.0
     }
    ],
    "listed_more": 0,
    "listed_more_value": 0.0,
-   "listed_total": 414.3,
+   "listed_total": 420.8,
    "listed_book": 384.7,
    "listed_count": 7,
    "listed_parent": 0.0,
@@ -613,9 +832,21 @@
    "fetched": "2026-12-03"
   },
   "483650": {
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 17515.9,
+   "rows": 6,
    "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "fetched": "2026-12-03"
   },
   "226320": {
    "report": "2026 3분기보고서",
@@ -639,8 +870,8 @@
      "code": "005930",
      "stake": 0.0,
      "qty": 42300.0,
-     "price": 199300.0,
-     "value": 84.3,
+     "price": 201000.0,
+     "value": 85.0,
      "book": 113.6,
      "kind": "투자 지분",
      "purpose": "단순 투자",
@@ -652,8 +883,8 @@
      "code": "090430",
      "stake": 0.02,
      "qty": 10000.0,
-     "price": 141000.0,
-     "value": 14.1,
+     "price": 141600.0,
+     "value": 14.2,
      "book": 13.8,
      "kind": "투자 지분",
      "purpose": "단순 투자",
@@ -665,7 +896,7 @@
      "code": "008770",
      "stake": 0.02,
      "qty": 7000.0,
-     "price": 36550.0,
+     "price": 36650.0,
      "value": 2.6,
      "book": 2.8,
      "kind": "투자 지분",
@@ -676,7 +907,7 @@
    ],
    "listed_more": 0,
    "listed_more_value": 0.0,
-   "listed_total": 1653.1,
+   "listed_total": 1653.9,
    "listed_book": 1817.6,
    "listed_count": 4,
    "listed_parent": 0.0,
@@ -702,7 +933,7 @@
   "123690": {
    "none": true,
    "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": ""
   },
   "027050": {
    "report": "2026 3분기보고서",
@@ -758,14 +989,50 @@
    "fetched": "2026-12-03"
   },
   "114840": {
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 1514.3,
+   "rows": 3,
    "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "fetched": "2026-12-03"
   },
   "078520": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "(주)미팩토리",
+     "stake": 100.0,
+     "value": 18.7,
+     "book": 188.6,
+     "ni": 2.3,
+     "ta": 93.5,
+     "kind": "자회사(연결)",
+     "purpose": "사업확장",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 0.8
+    }
+   ],
+   "unlisted_total": 18.7,
+   "mcap": 2254.5,
+   "rows": 6,
+   "fetched": "2026-12-03"
   },
   "086450": {
    "report": "2026 3분기보고서",
@@ -775,9 +1042,9 @@
      "name": "동국생명과학",
      "code": "303810",
      "stake": 45.34,
-     "qty": 631650.0,
-     "price": 1650.0,
-     "value": 239.3,
+     "qty": 14501609.076000001,
+     "price": 1654.0,
+     "value": 239.9,
      "book": 279.8,
      "kind": "관계회사",
      "purpose": "경영참여",
@@ -789,7 +1056,7 @@
      "code": "0007J0",
      "stake": 1.52,
      "qty": 119460.0,
-     "price": 9020.0,
+     "price": 9010.0,
      "value": 10.8,
      "book": 13.2,
      "kind": "투자 지분",
@@ -800,7 +1067,7 @@
    ],
    "listed_more": 0,
    "listed_more_value": 0.0,
-   "listed_total": 250.1,
+   "listed_total": 250.6,
    "listed_book": 293.0,
    "listed_count": 2,
    "listed_parent": 0.0,
@@ -811,14 +1078,153 @@
    "fetched": "2026-12-03"
   },
   "024720": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [
+    {
+     "name": "한국콜마(주)",
+     "code": "161890",
+     "stake": 26.31,
+     "qty": 6209889.0,
+     "price": 141500.0,
+     "value": 8787.0,
+     "book": 2654.4,
+     "kind": "관계회사",
+     "purpose": "경영참여",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 269.4
+    },
+    {
+     "name": "콜마비앤에이치(주)",
+     "code": "200130",
+     "stake": 44.63,
+     "qty": 13129267.0,
+     "price": 8050.0,
+     "value": 1056.9,
+     "book": 155.7,
+     "kind": "관계회사",
+     "purpose": "경영참여",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 32.4
+    }
+   ],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 9843.9,
+   "listed_book": 2810.1,
+   "listed_count": 2,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "(주)우정바이오(現 콜마바이오텍) CB(주1)",
+     "stake": null,
+     "value": 468.7,
+     "book": 468.7,
+     "ni": -55.5,
+     "ta": 868.0,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "적자라 장부가",
+     "pct_mcap": 14.4
+    },
+    {
+     "name": "(주)달바글로벌(주6)",
+     "stake": 0.76,
+     "value": 11.3,
+     "book": 220.0,
+     "ni": 186.4,
+     "ta": 1391.4,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 0.3
+    }
+   ],
+   "unlisted_total": 480.1,
+   "mcap": 3261.4,
+   "rows": 40,
+   "fetched": "2026-12-03"
   },
   "044820": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [
+    {
+     "name": "코스맥스㈜",
+     "code": "192820",
+     "stake": 27.23,
+     "qty": 3090301.0,
+     "price": 334500.0,
+     "value": 10337.1,
+     "book": 3086.6,
+     "kind": "관계회사",
+     "purpose": "경영참여",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 421.3
+    },
+    {
+     "name": "코스맥스엔비티\n주식회사",
+     "code": "222040",
+     "stake": 43.53,
+     "qty": 8979250.0,
+     "price": 4655.0,
+     "value": 418.0,
+     "book": 245.7,
+     "kind": "관계회사",
+     "purpose": "경영참여",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 17.0
+    },
+    {
+     "name": "㈜클리오",
+     "code": "237880",
+     "stake": 0.33,
+     "qty": 59040.0,
+     "price": 11160.0,
+     "value": 6.6,
+     "book": 5.7,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 0.3
+    }
+   ],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 10761.6,
+   "listed_book": 3338.0,
+   "listed_count": 3,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "코스맥스파마 \n주식회사",
+     "stake": 79.64,
+     "value": 235.5,
+     "book": 235.5,
+     "ni": -68.0,
+     "ta": 424.2,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "적자라 장부가",
+     "pct_mcap": 9.6
+    },
+    {
+     "name": "코스맥스바이오\n주식회사",
+     "stake": 68.37,
+     "value": 64.0,
+     "book": 169.6,
+     "ni": 11.7,
+     "ta": 1233.8,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 2.6
+    }
+   ],
+   "unlisted_total": 299.5,
+   "mcap": 2453.6,
+   "rows": 17,
+   "fetched": "2026-12-03"
   },
   "950140": {
    "report": "2026 3분기보고서",
@@ -850,19 +1256,200 @@
    "fetched": "2026-12-03"
   },
   "003350": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [
+    {
+     "name": "한국화장품(주)",
+     "code": "123690",
+     "stake": 20.0,
+     "qty": 3213600.0,
+     "price": 7420.0,
+     "value": 238.4,
+     "book": 68.1,
+     "kind": "관계회사",
+     "purpose": "계열회사",
+     "how": "지분율 × 시가총액",
+     "pct_mcap": 7.1
+    }
+   ],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 238.4,
+   "listed_book": 68.1,
+   "listed_count": 1,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 3364.7,
+   "rows": 2,
+   "fetched": "2026-12-03"
   },
   "260930": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "CTK USA Holdings Corporation",
+     "stake": 100.0,
+     "value": 708.6,
+     "book": 708.6,
+     "ni": -15.3,
+     "ta": 738.9,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "적자라 장부가",
+     "pct_mcap": 186.2
+    },
+    {
+     "name": "(주)콜로세움코퍼레이션",
+     "stake": 6.27,
+     "value": 60.1,
+     "book": 60.1,
+     "ni": -40.9,
+     "ta": 540.4,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "적자라 장부가",
+     "pct_mcap": 15.8
+    },
+    {
+     "name": "(주)컴플리톤",
+     "stake": 99.44,
+     "value": 38.8,
+     "book": 38.8,
+     "ni": -10.2,
+     "ta": 15.9,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "적자라 장부가",
+     "pct_mcap": 10.2
+    },
+    {
+     "name": "StratMinds Funds, LP - NC Fund",
+     "stake": 40.0,
+     "value": 36.9,
+     "book": 36.9,
+     "ni": 0.0,
+     "ta": 0.0,
+     "kind": "관계회사",
+     "purpose": "단순투자",
+     "how": "적자라 장부가",
+     "pct_mcap": 9.7
+    },
+    {
+     "name": "(주)넥스트플레이어",
+     "stake": 0.0,
+     "value": 35.6,
+     "book": 35.6,
+     "ni": 11.0,
+     "ta": 176.2,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "이익 자료가 없어 장부가",
+     "pct_mcap": 9.4
+    },
+    {
+     "name": "2022 SBI 혁신성장펀드",
+     "stake": 2.17,
+     "value": 28.1,
+     "book": 28.1,
+     "ni": -13.5,
+     "ta": 1328.1,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "적자라 장부가",
+     "pct_mcap": 7.4
+    },
+    {
+     "name": "ENDOWUS TECHNOLOGIES PTE. LTD",
+     "stake": 0.39,
+     "value": 24.9,
+     "book": 24.9,
+     "ni": -146.6,
+     "ta": 210.7,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "적자라 장부가",
+     "pct_mcap": 6.5
+    },
+    {
+     "name": "스마일게이트아프로디테\n 사모투자합자회사",
+     "stake": 60.0,
+     "value": 20.4,
+     "book": 16.7,
+     "ni": 4.2,
+     "ta": 73.2,
+     "kind": "자회사(연결)",
+     "purpose": "단순투자",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 5.4
+    },
+    {
+     "name": "프리미어 IBK KDB K-바이오 백신투자조합",
+     "stake": 1.92,
+     "value": 9.6,
+     "book": 21.5,
+     "ni": 62.6,
+     "ta": 1053.9,
+     "kind": "투자 지분",
+     "purpose": "단순투자",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 2.5
+    }
+   ],
+   "unlisted_total": 963.1,
+   "mcap": 380.7,
+   "rows": 39,
+   "fetched": "2026-12-03"
   },
   "086710": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "SUNJIN BEAUTY SCIENCE ITALY",
+     "stake": 51.0,
+     "value": 77.9,
+     "book": 0.1,
+     "ni": 19.1,
+     "ta": 64.3,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 10.4
+    },
+    {
+     "name": "천진선광화장품유한공사",
+     "stake": 51.0,
+     "value": 43.6,
+     "book": 3.6,
+     "ni": 10.7,
+     "ta": 88.2,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "지분율 × 최근 순이익 × PER 8배(비상장 할인)",
+     "pct_mcap": 5.8
+    }
+   ],
+   "unlisted_total": 121.4,
+   "mcap": 750.2,
+   "rows": 5,
+   "fetched": "2026-12-03"
   },
   "214370": {
    "report": "2026 3분기보고서",
@@ -882,24 +1469,99 @@
    "fetched": "2026-12-03"
   },
   "078140": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [
+    {
+     "name": "피엔케이피부임상연구센타(주)",
+     "code": "347740",
+     "stake": 55.91,
+     "qty": 16779844.0,
+     "price": 1859.0,
+     "value": 311.9,
+     "book": 18.7,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 39.7
+    },
+    {
+     "name": "티에스넥스젠",
+     "code": "043220",
+     "stake": 0.18,
+     "qty": 29674.8414,
+     "price": 1710.0,
+     "value": 0.5,
+     "book": 0.4,
+     "kind": "투자 지분",
+     "purpose": "일반투자",
+     "how": "지분율 × 시가총액",
+     "pct_mcap": 0.1
+    }
+   ],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 312.4,
+   "listed_book": 19.1,
+   "listed_count": 2,
+   "listed_parent": 311.9,
+   "unlisted": [
+    {
+     "name": "그린우드 케이뷰티 동반성장 바이아웃 1호 조합 주1)",
+     "stake": 31.33,
+     "value": 47.0,
+     "book": 47.0,
+     "ni": -5.6,
+     "ta": 187.8,
+     "kind": "관계회사",
+     "purpose": "일반투자",
+     "how": "적자라 장부가",
+     "pct_mcap": 6.0
+    }
+   ],
+   "unlisted_total": 47.0,
+   "mcap": 786.3,
+   "rows": 11,
+   "fetched": "2026-12-03"
   },
   "052260": {
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 1114.5,
+   "rows": 2,
    "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "fetched": "2026-12-03"
   },
   "265740": {
    "none": true,
    "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": ""
   },
   "251120": {
+   "report": "2025 사업보고서",
+   "unit": "원",
+   "listed": [],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 0.0,
+   "listed_book": 0.0,
+   "listed_count": 0,
+   "listed_parent": 0.0,
+   "unlisted": [],
+   "unlisted_total": 0.0,
+   "mcap": 685.4,
+   "rows": 1,
    "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "fetched": "2026-12-03"
   },
   "214260": {
    "report": "2026 3분기보고서",
@@ -926,9 +1588,9 @@
      "name": "주식회사 휴메딕스",
      "code": "200670",
      "stake": 3.14,
-     "qty": 352.0,
-     "price": 24100.0,
-     "value": 83.6,
+     "qty": 346842.20200000005,
+     "price": 24200.0,
+     "value": 83.9,
      "book": 87.7,
      "kind": "투자 지분",
      "purpose": "단순투자",
@@ -938,7 +1600,7 @@
    ],
    "listed_more": 0,
    "listed_more_value": 0.0,
-   "listed_total": 83.6,
+   "listed_total": 83.9,
    "listed_book": 87.7,
    "listed_count": 1,
    "listed_parent": 0.0,
@@ -1015,21 +1677,21 @@
      "code": "219750",
      "stake": 80.0,
      "qty": 10463653.0,
-     "price": 2640.0,
-     "value": 276.2,
+     "price": 2630.0,
+     "value": 275.2,
      "book": 259.2,
      "kind": "자회사(연결)",
      "purpose": "경영참여",
      "how": "주식 수 × 현재가",
-     "pct_mcap": 16.4
+     "pct_mcap": 16.3
     }
    ],
    "listed_more": 0,
    "listed_more_value": 0.0,
-   "listed_total": 276.2,
+   "listed_total": 275.2,
    "listed_book": 259.2,
    "listed_count": 1,
-   "listed_parent": 276.2,
+   "listed_parent": 275.2,
    "unlisted": [],
    "unlisted_total": 0.0,
    "mcap": 1688.9,
@@ -1037,9 +1699,85 @@
    "fetched": "2026-12-03"
   },
   "069620": {
-   "none": true,
-   "fetched": "2026-12-03",
-   "report": "2026 3분기보고서"
+   "report": "2026 반기보고서",
+   "unit": "원",
+   "listed": [
+    {
+     "name": "한올바이오파마(주)",
+     "code": "009420",
+     "stake": 31.7,
+     "qty": 16115745.0,
+     "price": 63800.0,
+     "value": 10281.8,
+     "book": 1161.1,
+     "kind": "관계회사",
+     "purpose": "경영참여",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 96.4
+    },
+    {
+     "name": "넥스아이",
+     "code": "493410",
+     "stake": 1.8,
+     "qty": 825214.3020000001,
+     "price": 4345.0,
+     "value": 35.9,
+     "book": 10.0,
+     "kind": "투자 지분",
+     "purpose": "공동연구추진",
+     "how": "지분율 × 시가총액",
+     "pct_mcap": 0.3
+    },
+    {
+     "name": "인벤티지랩",
+     "code": "389470",
+     "stake": 0.3,
+     "qty": 41663.0,
+     "price": 25000.0,
+     "value": 10.4,
+     "book": 16.5,
+     "kind": "투자 지분",
+     "purpose": "기술성투자",
+     "how": "주식 수 × 현재가",
+     "pct_mcap": 0.1
+    }
+   ],
+   "listed_more": 0,
+   "listed_more_value": 0.0,
+   "listed_total": 10328.1,
+   "listed_book": 1187.6,
+   "listed_count": 3,
+   "listed_parent": 0.0,
+   "unlisted": [
+    {
+     "name": "PT Selatox Bio Pharma",
+     "stake": 99.6,
+     "value": 778.6,
+     "book": 778.6,
+     "ni": -177.8,
+     "ta": 1247.8,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "적자라 장부가",
+     "pct_mcap": 7.3
+    },
+    {
+     "name": "PT DAEWOONG GROUP INDONESIA",
+     "stake": 100.0,
+     "value": 702.6,
+     "book": 702.6,
+     "ni": -4.6,
+     "ta": 693.5,
+     "kind": "자회사(연결)",
+     "purpose": "경영참여",
+     "how": "적자라 장부가",
+     "pct_mcap": 6.6
+    }
+   ],
+   "unlisted_total": 1481.3,
+   "mcap": 10671.0,
+   "rows": 81,
+   "fetched": "2026-12-03"
   }
  }
 }
