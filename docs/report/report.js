@@ -460,16 +460,20 @@ function render() {
   s4 += H3('s4-roic', 'ROIC로 본 경쟁력') + secText('roic', always(roicBlock(M, hy)));
   s4 += secText('moat_sum', autoP(moatSummary(d, M)));
 
-  // ---- 5. 재무 분석
+  // ---- 5. 재무 분석 (넥센 리포트식 점검은 docs/shared/deepcheck.js)
+  const DC = window.DeepCheck; if (DC) DC.style();
   let s5 = H2('s5', '재무 분석');
   s5 += H3('s5-capex', '설비 투자와 차입') + secText('capex', always(cfBlock(d, M, hy)));
   s5 += H3('s5-wc', '운전자본') + secText('wc', always(wcBlock(d, hy)));
   s5 += H3('s5-oneoff', '손상과 일회성 비용의 역사') + secText('oneoff', always(oneoffBlock(M, hy)));
   s5 += H3('s5-alloc', '자본 배분') + secText('alloc', always(allocBlock(d, M, hy)));
+  if (DC) { const t = DC.debt(d); if (t) s5 += H3('s5-rate', '빚과 금리(차입 구조)') + t; }
+  if (DC) { const t = DC.returns(d); if (t) s5 += H3('s5-return', '주주에게 돌아온 돈') + t; }
 
   // ---- 6. 실적 및 전망
   let s6 = H2('s6', '실적 및 전망');
   s6 += H3('s6-past', '과거 실적의 변화 요인') + secText('drivers_past', always(pastDrivers(M, hy)));
+  if (DC) { const t = DC.hyp(d); if (t) s6 += H3('s6-hyp', '이익은 왜 변했나: 가설별 확인') + t; }
   s6 += H3('s6-analog', '과거 유사 충격 사례') + secText('analog', always(analogBlock(d)));
   s6 += H3('s6-ytd', `${CY}년 실적`) + secText('ytd', always(autoP(`${ytdTxt} ${gpmLqTxt} ${M.cyNote ? `연간 추정: ${M.cyNote} → 매출 ${eok(cyRow && cyRow.rev)}억원, 영업이익 ${eok(cyRow && cyRow.op)}억원, 지배순이익 ${eok(cyRow && cyRow.ni)}억원.` : ''}`) + quarterChart(d)));
   s6 += H3('s6-future', '향후 변화 요인') + secText('drivers_future', always(driverTable(M)), '');
@@ -483,6 +487,7 @@ function render() {
   s7 += H3('s7-bear', '부정적인 시각') + secText('bear', nb.neg.length ? always(newsList(nb.neg, '부정 신호 기사')) : null, '');
   s7 += H3('s7-debate', '업황 논쟁') + secText('debate', null, '업황 정점·저점 논쟁과 이 회사에 중요한 변수(가격이냐 물량이냐)를 씁니다.');
   s7 += H3('s7-retail', '개인 투자자와 외국 주주') + secText('retail', always(attentionBlock(d)));
+  if (DC) { const t = DC.rerate(d); if (t) s7 += H3('s7-rerate', '이익이 회복될 때 주가는 따라왔나') + t; }
   s7 += H3('s7-disc', '경쟁사 대비 할인·할증 이유') + secText('discount', always(autoP(discountTxt(d, M))));
 
   // ---- 8. 투자포인트, 9. 리스크

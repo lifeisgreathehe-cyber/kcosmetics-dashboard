@@ -143,6 +143,13 @@
     const charts = [];
     el._fcO = o;
     build(el, o, charts);
+    if (o.code && !o._val) {   // 시가총액·PER (valuation.json, 순이익 칸 옆에 표시)
+      loadVal((o.turnsUrl || 'data/turns/').replace(/turns\/?$/, '') + 'valuation.json').then(d => {
+        const v = d && d.companies && d.companies[o.code];
+        if (!v || el._fcO !== o) return;
+        o._val = v; charts.forEach(c => c.destroy()); charts.length = 0; build(el, o, charts);
+      });
+    }
     if (o.code && o.turnsUrl && !o._turns) {
       loadTurns(o.turnsUrl + o.code + '.json').then(t => {
         if (!t || el._fcO !== o) return;
@@ -151,6 +158,9 @@
     }
     return { destroy() { charts.forEach(c => c.destroy()); charts.length = 0; } };
   }
+
+  const VALC = {};
+  function loadVal(u) { return VALC[u] || (VALC[u] = fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); }
 
   function build(el, o, charts) {
     const Q = o.quarterly || {};
@@ -162,10 +172,6 @@
     const val = (n, f) => { const r = Q[qk(n)]; return r && r[f] != null ? r[f] / 100 : null; };
     const ttm = (n, f) => { let s = 0; for (let i = 0; i < 4; i++) { const v = val(n - i, f); if (v == null) return null; s += v; } return s; };
     const ser = (n, f) => ST.mode === 'q' ? val(n, f) : ttm(n, f);
-    // 시가총액(억원): 현재는 o.v.mcap_eff(자사주 제외·우선주 포함, 백만원), 과거 분기 말은 유효 주식수 × 그 분기 말 수정종가(근사)
-    // 표시 시가총액은 네이버와 같은 기준(V.mcap, 자사주 포함), PER은 대시보드 표와 같은 평가 기준(V.mcap_eff, 자사주 제외)
-    const V = o.v || {}, MC0 = V.mcap_eff || V.mcap, MC = MC0 > 0 ? MC0 / 100 : null, MCD = V.mcap > 0 ? V.mcap / 100 : MC;
-    const SH = MC0 > 0 && V.price > 0 ? MC0 * 1e6 / V.price : null;
     const pq = {};   // 분기 → 그 분기 마지막 달 종가
     const PM = [];   // 월별 종가
     if (P) P.months.forEach((m, i) => { const v = P.close[i]; if (v > 0) { const n = qn(m2q(m)); pq[n] = { v, m }; PM.push({ n, mo: +m.slice(5, 7), v, m }); } });
@@ -424,9 +430,9 @@
       else if (p.data.length) {
         const l = p.data[p.data.length - 1], n = axis[l.x], prev = ser(n - 4, p.k), y = chg(prev, l.y);
         right = `${labels[l.x]} ${eok(l.y)}${y != null ? ` <span class="${y >= 0 ? 'up' : 'down'}">전년 대비 ${pct(y)}</span>` : ''}`;
-        if (p.k === 'ni' && MC) {  // 순이익 옆: 현재 시가총액과 PER(현재 시총 ÷ 최근 4분기 합 순이익)
-          const t4 = ttm(n, 'ni');
-          right += ` · 시가총액 ${eok(MCD)} · PER ${t4 > 0 ? (MC / t4).toFixed(1) + '배' : '적자'}`;
+        if (p.k === 'ni' && o._val && o._val.mcap > 0) {
+          const V = o._val, per = V.per != null ? `${(+V.per).toFixed(1)}배` : (ttm(end, 'ni') != null && ttm(end, 'ni') <= 0 ? '적자' : '–');
+          right += ` <span class="fc-mc" title="시가총액은 ${V.price_date || '최근'} 주가 기준, PER은 시가총액 ÷ 최근 4개 분기 ${NI} 합">· 시총 ${eok(V.mcap / 100)} · PER ${per}</span>`;
         }
       }
       return `<div class="fc-pt"><span class="t">${names[p.k]} <span>· ${p.k === 'px' ? '월말 종가, 원' : unitTxt + ', 억원'}</span></span><span class="v">${right}</span></div>
@@ -455,7 +461,10 @@
               label: it => {
                 if (isP) return ` ${fmt(it.parsed.y)}원`;
                 const i2 = Math.round(it.parsed.x), n = axis[i2], y = chg(ser(n - 4, p.k), it.parsed.y), q = Q[qk(n)] || {}, out = [` ${eok(it.parsed.y)}${y != null ? ` · 전년 대비 ${pct(y)}` : ''}`];
-                if (p.k === 'ni' && SH && pq[n]) { const mq = SH * pq[n].v / 1e8, t4 = ttm(n, 'ni'); out.push(` 분기 말 시가총액 ${eok(mq)} · PER ${t4 > 0 ? (mq / t4).toFixed(1) + '배' : '적자'}`); }
+                if (p.k === 'ni' && o._val && o._val.shares && pq[n]) {
+                  const mc = pq[n].v * o._val.shares / 1e8, t4 = ttm(n, 'ni');
+                  out.push(` 분기 말 시총 ${eok(mc)} · PER ${t4 > 0 ? (mc / t4).toFixed(1) + '배' : '적자'}`);
+                }
                 if (q.rev && p.k !== 'rev' && ST.mode === 'q') out.push(` 분기 ${p.k === 'op' ? '영업' : '순'}이익률 ${(q[p.k] / q.rev * 100).toFixed(1)}%`);
                 const s = sig[i2]; if (s && (s.t === 'opp' || s.t === 'warn')) out.push(s.t === 'opp' ? ' ▲ 실적↑ 주가↓ 분기' : ' ▼ 실적↓ 주가↑ 분기');
                 return out; },
