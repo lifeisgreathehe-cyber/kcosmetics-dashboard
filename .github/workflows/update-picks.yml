@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -q numpy
       - name: 전 종목 일봉·수급·실적 수집 (네이버 금융)
-        run: python scripts/picks/fetch.py --out /tmp/picks_raw.json
+        run: python scripts/picks/fetch.py --out /tmp/picks_raw.json --index-days 420
       - name: 검색식·대안 전략·종합 점수 계산
         run: python scripts/picks/build.py --raw /tmp/picks_raw.json
       - name: 반영

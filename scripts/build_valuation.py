@@ -624,6 +624,15 @@ def main(industry="cosmetics"):
     except Exception as e:  # noqa: BLE001
         import traceback; traceback.print_exc()
         print("lens 실패:", e)
+    try:
+        # 적자·계산 보류 회사의 대체 적정가(정상 이익 회복 가정 또는 자산가치). dcf가 있는 회사는 건드리지 않아요.
+        import sys as _s
+        _s.path.insert(0, os.path.join(ROOT, "scripts"))
+        import altval
+        altval.apply(cos, out, cfg, core_ttm, ROOT)
+    except Exception as e:  # noqa: BLE001
+        import traceback; traceback.print_exc()
+        print("altval 실패:", e)
     out["companies"] = {c["code"]: out["companies"][c["code"]] for c in cos.get("companies", [])
                         if c["code"] in out["companies"]}
     with open(P(*dd, "valuation.json"), "w", encoding="utf-8") as f:

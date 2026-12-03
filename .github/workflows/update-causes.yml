@@ -1,0 +1,47 @@
+name: 실적 변동 사유·수주 공시 수집 (DART)
+
+# 회사가 DART에 직접 쓴 '손익구조 30%(15%) 이상 변경' 사유, 단일판매·공급계약(수주) 공시,
+# 사업보고서 '매출·수주' 절을 모든 업종·회사에 대해 모은다(scripts/turns/dart_reasons.py).
+# 연도별 '왜 그랬나' 설명(update-turns.yml 17:30)과 매일 조사 작업이 이 자료를 쓴다.
+# 보안: DART 키는 비밀값으로만 넘기고, 스크립트는 URL·키·오류 원문을 로그에 찍지 않는다.
+
+on:
+  schedule:
+    - cron: "0 7 * * *"   # 매일 16:00 KST (새 공시만 받음, 하루 원문 3,000건 한도)
+  workflow_dispatch:
+    inputs:
+      industry: {description: "업종 (비우면 전체)", required: false, default: "all"}
+      codes: {description: "종목코드 쉼표 구분 (비우면 전체)", required: false, default: ""}
+      max_docs: {description: "공시 원문 최대 건수", required: false, default: "3000"}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-causes
+  cancel-in-progress: false
+
+jobs:
+  causes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: DART 공시 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          timeout 16000 python scripts/turns/dart_reasons.py --industry "${{ inputs.industry || 'all' }}" \
+            --codes "${{ inputs.codes || '' }}" --max-docs "${{ inputs.max_docs || '3000' }}" || true
+      - name: 저장소 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw/causes docs/data/dart_reasons.json docs/*/data/dart_reasons.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "data: DART 실적 변동 사유·수주 공시 $(TZ=Asia/Seoul date '+%Y-%m-%d')"
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+          fi
