@@ -1,0 +1,57 @@
+/* 보유 지분 가치(순현금 밖): 상장 자회사·투자회사 시가 + 시총 대비 의미 있는 비상장 지분 추정가치.
+   데이터: data/holdings.json (scripts/holdings.py, DART 타법인 출자현황 + 네이버 현재가, 매일 갱신).
+   사용: 시가총액 타일 sub에 Holdings.sub(code), 타일 아래에 Holdings.block(code).
+   데이터가 늦게 와도 자리표시(span·div)를 나중에 채운다. 적정가에는 더하지 않는다(연결 실적·지분법 이익과 중복). */
+(function(){
+  let H=null;
+  const fin=x=>x!=null&&isFinite(x);
+  const f0=x=>fin(x)?Math.round(x).toLocaleString('ko-KR'):'–';
+  const p1=x=>fin(x)?(Math.round(x*10)/10).toLocaleString('ko-KR')+'%':'–';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  const pct=(a,m)=>fin(a)&&fin(m)&&m>0?Math.round(a/m*100):null;
+
+  function subHTML(code){
+    const r=H&&H.companies&&H.companies[code];
+    if(!r||r.none)return '';
+    const parts=[];
+    if(r.listed_count){const q=pct(r.listed_total,r.mcap);parts.push(`상장 지분 시가 ${f0(r.listed_total)}억${q!=null?`(시총의 ${q}%)`:''}`)}
+    if((r.unlisted||[]).length)parts.push(`비상장 주요 지분 추정 ${f0(r.unlisted_total)}억`);
+    return parts.length?'<br>'+parts.join(' · '):'';
+  }
+
+  function blockHTML(code){
+    const r=H&&H.companies&&H.companies[code];
+    if(!r)return '';
+    if(r.none)return `<p class="src" style="margin:6px 0 10px">보유 지분: 상장 자회사·투자회사가 없고, 시가총액의 ${H.threshold_pct}% 넘는 비상장 지분도 없어요(DART ${esc(r.report)} 타법인 출자현황, ${esc(r.fetched)} 확인).</p>`;
+    const L=r.listed||[],U=r.unlisted||[];
+    const gain=fin(r.listed_total)&&fin(r.listed_book)&&r.listed_book>0?r.listed_total-r.listed_book:null;
+    const lrows=L.map(x=>`<tr><td class="l">${esc(x.name)} <span style="color:#888;font-size:11px">${esc(x.code)}</span></td><td>${esc(x.kind)}</td><td class="num">${p1(x.stake)}</td><td class="num">${f0(x.value)}</td><td class="num">${f0(x.book)}</td><td class="num">${p1(x.pct_mcap)}</td><td class="l" style="font-size:11.5px">${f0(x.qty)}주 × ${f0(x.price)}원${x.how!=='주식 수 × 현재가'?' (지분율 × 시총)':''}</td></tr>`).join('')
+      +(r.listed_more?`<tr><td class="l" colspan="3">그 밖의 상장 지분 ${r.listed_more}곳</td><td class="num">${f0(r.listed_more_value)}</td><td colspan="3"></td></tr>`:'');
+    const urows=U.map(x=>`<tr><td class="l">${esc(x.name)}</td><td>${esc(x.kind)}</td><td class="num">${p1(x.stake)}</td><td class="num">${f0(x.value)}</td><td class="num">${f0(x.book)}</td><td class="num">${p1(x.pct_mcap)}</td><td class="l" style="font-size:11.5px">${esc(x.how)}${fin(x.ni)?` · 피투자사 순이익 ${f0(x.ni)}억`:''}</td></tr>`).join('');
+    const head=`<thead><tr><th class="l">회사</th><th>구분</th><th>지분율</th><th>가치(억)</th><th>장부가(억)</th><th>시총 대비</th><th class="l">계산</th></tr></thead>`;
+    const parent=fin(r.listed_parent)&&r.listed_parent>0;
+    return `<h4>보유 지분 가치 (순현금 밖)</h4>
+     <p>${r.listed_count?`상장 자회사·투자회사 ${r.listed_count}곳의 지분 시가는 <b>${f0(r.listed_total)}억원</b>으로 시가총액(${f0(r.mcap)}억)의 ${pct(r.listed_total,r.mcap)}%예요.${fin(gain)?` 장부가(${f0(r.listed_book)}억) 대비 ${gain>=0?'+':''}${f0(gain)}억 차이가 나요.`:''}`:'상장 자회사·투자회사 지분은 없어요.'}
+     ${U.length?` 시가총액의 ${H.threshold_pct}% 이상인 비상장 지분은 ${U.length}곳, 추정가치 합계 <b>${f0(r.unlisted_total)}억원</b>이에요.`:` 시가총액의 ${H.threshold_pct}% 넘는 비상장 지분은 없어요.`}</p>
+     ${L.length?`<div class="tbl"><table>${head}<tbody>${lrows}</tbody></table></div>`:''}
+     ${U.length?`<div class="tbl"><table>${head}<tbody>${urows}</tbody></table></div>`:''}
+     <p class="src">자료: DART ${esc(r.report)} 타법인 출자현황(보유 주식 수·지분율·장부가, ${esc(r.fetched)} 조회) × 네이버 금융 현재가(${esc(H.updated)}). 비상장 지분은 피투자회사가 흑자면 지분율 × 최근 사업연도 순이익 × PER ${H.unlisted_per}배(상장사 평균 PER에서 비유동성 할인 약 30%), 적자거나 이익 자료가 없으면 장부가로 봤어요. 장부가나 추정가치가 시가총액의 ${H.threshold_pct}% 이상인 지분만 보여 줘요.
+     이 금액은 적정가에 <b>더하지 않았어요</b>: ${parent?'지분율 50% 넘는 연결 자회사는 이익과 현금이 이미 연결 실적·순현금에 들어 있고, ':''}관계회사(20~50%)는 지분법 이익이 순이익에 들어 있어 더하면 두 번 세게 돼요. 시가가 장부가보다 크게 높거나, 지분 가치가 시가총액에 가까우면(지주사 할인) 숨은 가치의 단서로 보세요. 주식 수는 보고서 기준일 이후 바뀌었을 수 있어요.</p>`;
+  }
+
+  function fill(){
+    document.querySelectorAll('[data-hold-sub]').forEach(e=>{e.innerHTML=subHTML(e.dataset.holdSub)});
+    document.querySelectorAll('[data-hold-block]').forEach(e=>{e.innerHTML=blockHTML(e.dataset.holdBlock)});
+  }
+  window.Holdings={
+    sub(code){return `<span data-hold-sub="${esc(code)}">${subHTML(code)}</span>`},
+    block(code){return `<div data-hold-block="${esc(code)}">${blockHTML(code)}</div>`},
+  };
+  /* 내재가치 계산을 못 한 회사(적자·보류) 화면처럼 자리표시가 없는 경우엔 리포트 끝에 붙인다 */
+  window.addEventListener('DOMContentLoaded',()=>{
+    const orig=window.renderValueReport;if(typeof orig!=='function')return;
+    window.renderValueReport=function(c){const r=orig.apply(this,arguments);try{const box=document.getElementById('co-value');
+      if(box&&c&&c.code&&!box.querySelector('[data-hold-block]'))box.insertAdjacentHTML('beforeend',window.Holdings.block(c.code))}catch(e){}return r};
+  });
+  fetch('data/holdings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{H=j;fill()}).catch(()=>{});
+})();

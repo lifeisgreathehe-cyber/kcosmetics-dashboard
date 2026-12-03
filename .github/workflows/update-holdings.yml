@@ -1,0 +1,46 @@
+name: 보유 지분 가치 갱신
+
+on:
+  schedule:
+    - cron: "20 22 * * *"      # 매일 07:20 KST: DART 타법인 출자현황(회사별 7일마다) + 현재가
+    - cron: "5 1-6 * * 1-5"    # 평일 10:05~15:05 KST 매시간: 상장 지분 시가만 다시 계산
+  push:
+    branches: [claude/project-thread-d1nxet]
+    paths: [scripts/holdings.py, .github/workflows/update-holdings.yml]
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "강제로 다시 조회할 종목코드(쉼표 구분, 비우면 7일 지난 회사만)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-holdings
+  cancel-in-progress: false
+
+jobs:
+  holdings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 타법인 출자현황 + 현재가로 지분 가치 계산
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          CODES: ${{ github.event.inputs.codes }}
+        run: python scripts/holdings.py --max-age 7 --budget 2000 --codes "$CODES"
+      - name: 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw/holdings docs/data/holdings.json docs/*/data/holdings.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "data: 보유 지분 가치 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+          fi
