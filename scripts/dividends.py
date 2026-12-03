@@ -36,7 +36,7 @@ NOW = dt.datetime.now(KST)
 TODAY = NOW.date()
 STALE_DAYS = 7
 ARGV = sys.argv[1:]
-KINDS, BADVAL = set(), set()  # 점검용 로그(공시 원문 표기만, 키 없음)
+KINDS, BADVAL, INCONS = set(), set(), set()  # 점검용 로그(공시 원문 표기만, 키 없음)
 
 
 def arg(name, default=None):
@@ -165,8 +165,13 @@ def alot(key, corp, year):
                 rank[(yy, fld)] = pr
     for (yy, fld), v in parts.items():
         d = out.setdefault(str(yy), {})
-        if fld not in d:
+        if fld not in d or (not d[fld] and v):  # 보통주 행이 '-'(0)인데 시기별 행에 금액이 있으면 그 합계
             d[fld] = round(v, 2) if isinstance(v, float) else v
+    # 배당금 총액은 있는데 주당배당금이 0이면 표기가 어긋난 것 → 0(무배당)으로 두지 않고 비워 두고 원문 표기를 로그로 남긴다
+    for yy, d in out.items():
+        if d.get("dps") == 0 and (d.get("total") or 0) > 0:
+            d["dps"] = None
+            INCONS.add(f"{corp}/{year}:" + "|".join(f"{_n(r.get('se'))}[{r.get('stock_knd')}]={r.get('thstrm')}" for r in j["list"] if "주당" in _n(r.get("se")))[:300])
     return {"years": out, "stlm": stlm}
 
 
@@ -245,6 +250,8 @@ def main():
         log("보통주로 본 종류 표기:", sorted(KINDS)[:20])
     if BADVAL:
         log("숫자로 못 읽은 값:", sorted(BADVAL)[:20])
+    for x in sorted(INCONS)[:30]:
+        log("총액>0인데 주당 0:", x)
 
     for ind, path, outdir in inds:
         cos = {}
