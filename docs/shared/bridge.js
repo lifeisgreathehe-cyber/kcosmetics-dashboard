@@ -144,7 +144,7 @@
   async function render(code){
     const r=await J(code); if(code!==cur) return;
     let box=$('#co-bridge');
-    const ttm=document.getElementById('c-ttm'); const anchor=ttm?ttm.closest('.card'):null;
+    const ttm=document.getElementById('c-ttm'); const fc=document.getElementById('fc'); const anchor=(fc&&fc.closest('.card'))||(ttm?ttm.closest('.card'):null);
     if(!r||!r.phases||!bigPhases(r).length){ if(box) box.hidden=true; window.__bridgeBands=null; return; }
     if(!box){ box=document.createElement('div'); box.className='card full'; box.id='co-bridge';
       if(anchor) anchor.after(box); else { const d=$('#co-detail'); if(!d) return; d.appendChild(box); } }
@@ -155,7 +155,7 @@
     const tc=ttm&&Chart.getChart&&Chart.getChart(ttm); if(tc) tc.update('none');
     const nm=($('#co-select')&&$('#co-select').selectedOptions[0]&&$('#co-select').selectedOptions[0].textContent)||code;
     box.innerHTML=`<h2>실적이 오르내린 이유 — 국면별 원인 분해</h2>
-      <p class="sub">최근 4개 분기 합 영업이익이 10% 넘게(또는 매출의 0.5% 넘게) 방향을 바꾼 지점으로 국면을 나눴어요. 초록(증가)·빨강(감소) 띠와 번호는 위 TTM 차트와 같아요. 차트의 띠나 아래 버튼을 누르면 그 국면의 원인이 열려요. 국면마다 영업이익 변화를 <b>물량 · 인수 · 판가·원가·구성 · 판관비</b>로 쪼개고, 같은 업종 회사들과 비교해 업황(사이클) 때문인지 회사 고유 요인인지 판정했어요. ✔ 표시는 사업보고서·IR·기사로 확인한 원인이에요.</p>
+      <p class="sub">최근 4개 분기 합 영업이익이 10% 넘게(또는 매출의 0.5% 넘게) 방향을 바꾼 지점으로 국면을 나눴어요. 차트의 띠나 아래 버튼을 누르면 그 국면의 원인이 열려요. 국면마다 영업이익 변화를 <b>물량 · 인수 · 판가·원가·구성 · 판관비</b>로 쪼개고, 같은 업종 회사들과 비교해 업황(사이클) 때문인지 회사 고유 요인인지 판정했어요. ✔ 표시는 사업보고서·IR·기사로 확인한 원인이에요.</p>
       ${summary(r)}
       <div class="chart" style="height:420px"><canvas id="c-bridge"></canvas></div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px">${big.map((p,i)=>`<button class="bp" data-i="${i}" style="border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:transparent;color:var(--ink);cursor:pointer;font-size:12.5px">${NUM[i]||''} ${p.q0}→${p.q1} <span style="${col(p.op1-p.op0)}">${sg(p.op1-p.op0)}</span>${p.ver&&p.ver.length?' ✔':''}</button>`).join('')}</div>
@@ -174,7 +174,7 @@
   function start(){
     const det=$('#co-detail'); if(!det) return;
     tick();
-    new MutationObserver(()=>setTimeout(tick,60)).observe(det,{childList:true});
+    new MutationObserver(()=>setTimeout(tick,60)).observe(det,{subtree:true,childList:true,characterData:true});
     const s=$('#co-select'); if(s) s.addEventListener('change',()=>setTimeout(tick,60));
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();

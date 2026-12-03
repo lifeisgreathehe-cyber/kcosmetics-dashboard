@@ -81,6 +81,8 @@
   }
 
   function render(canvas, quarterly, opt) {
+    // 2026-12-03: 위쪽 '실적 한눈에 보기'(finchart.js)에 같은 주가·매출·이익 패널이 있어 이 카드는 숨긴다(채진 요청).
+    if (!(opt && opt.show)) { const card = canvas && canvas.closest('.card'); if (card) card.hidden = true; const old = window.Chart && Chart.getChart && Chart.getChart(canvas); if (old) old.destroy(); return null; }
     opt = opt || {};
     const NI = opt.niLabel || '지배주주순이익';
     const rows = series(quarterly, opt.n || 20);
