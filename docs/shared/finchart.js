@@ -106,6 +106,11 @@
 .fc-tc li,.fc-yn li{font-size:12.8px;color:var(--ink-2);line-height:1.6;margin:0 0 5px}
 .fc-tag{display:inline-block;font-size:11px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);border-radius:99px;padding:0 7px;margin-right:6px;white-space:nowrap}
 .fc-tag.unc{color:var(--down);border-color:currentColor}
+.fc-fact{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0 8px;font-size:13.5px;line-height:1.65}
+.fc-fact.ok{border-left:3px solid var(--accent);background:var(--accent-soft)}
+.fc-fact .t{font-weight:600;margin-bottom:2px}.fc-fact .t small{font-weight:400;color:var(--ink-3)}
+.fc-fact p{margin:2px 0}.fc-fact ul{margin:2px 0 0 18px;padding:0;list-style:disc}.fc-fact li{display:list-item}.fc-fact .cyc{margin-top:6px}
+.fc-auto>summary{cursor:pointer;font-size:12.5px;color:var(--ink-3);margin:4px 0}
 .fc-tc .look,.fc-yn .look{font-size:12.5px;color:var(--ink);margin:4px 0 0;line-height:1.6}
 .fc-tc a,.fc-yn a{color:var(--ink-2)}
 .fc-tc .chips{grid-column:2;display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
@@ -548,6 +553,21 @@
     let h = m[1]; if (h.length === 3) h = h.split('').map(x => x + x).join('');
     return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
   }
+  // 연도별 1차 사실: 확인된 원인(조사) · 회사가 DART에 쓴 변동 사유 · 수주 공시
+  function factHtml(v, y) {
+    let h = '';
+    if (v.ver) {
+      h += `<div class="fc-fact ok"><div class="t">✔ 확인된 원인${v.ver.checked ? ` <small>(${esc(v.ver.checked)} 확인)</small>` : ''}</div>${v.ver.why ? `<p><b>${esc(v.ver.why)}</b></p>` : ''}<ul>${(v.ver.facts || []).map(f => `<li>${esc(f.t)}${f.u ? ` <a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.s || '출처')}</a>` : (f.s ? ` <small>(${esc(f.s)})</small>` : '')}</li>`).join('')}</ul>${v.ver.cyc ? `<p class="cyc"><b>사이클인가 경쟁력인가:</b> ${esc(v.ver.cyc)}</p>` : ''}</div>`;
+    }
+    if (v.dart) {
+      h += `<div class="fc-fact"><div class="t">회사가 공시한 변동 사유 <small>(${esc(v.dart.d)} 손익구조 변경 공시${v.dart.basis ? ', ' + esc(v.dart.basis) : ''})</small></div><p>“${esc(v.dart.why)}” ${v.dart.u ? `<a href="${esc(v.dart.u)}" target="_blank" rel="noopener">공시 원문</a>` : ''}</p></div>`;
+    }
+    if (v.orders && v.orders.top && v.orders.top.length) {
+      const o = v.orders, y0 = String(+y - 1);
+      h += `<div class="fc-fact"><div class="t">수주 공시 (단일판매·공급계약) <small>${y0}년 ${o.n[y0] || 0}건 ${fmt(o.amt[y0] || 0)}억 · ${y}년 ${o.n[y] || 0}건 ${fmt(o.amt[y] || 0)}억 — 수주는 보통 그다음 1~2년에 걸쳐 매출이 돼요</small></div><ul>${o.top.map(x => `<li>${esc(x.d)} ${esc(x.who || '')} ${x.what ? '· ' + esc(x.what) : ''} ${x.amt ? `<b>${fmt(x.amt)}억</b>` : (x.hold ? `<small>금액 유보(${esc(String(x.hold))}까지)</small>` : '')}${x.pct ? ` (매출 대비 ${x.pct}%)` : ''}${x.from ? ` <small>${esc(x.from)}~${esc(x.to || '')}</small>` : ''} ${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">공시</a>` : ''}</li>`).join('')}</ul></div>`;
+    }
+    return h;
+  }
   // ---- 연간 실적표: 매출·이익이 크게 바뀐 해마다 이유
   function annual(wrap, code, url) {
     if (!wrap || !code || !url) return;
@@ -560,8 +580,10 @@
       if (!ys.length) return;
       const prev = wrap.parentNode.querySelector('.fc-yn'); if (prev) prev.remove();
       const box = document.createElement('div'); box.className = 'fc-yn';
-      box.innerHTML = `<h4>매출·이익이 크게 바뀐 해, 왜 그랬나</h4><p class="lead">매출 ±15% 이상, 영업이익 ±40% 이상이거나 흑자·적자가 바뀐 해예요. 업종 같은 해 증가율, 분기 흐름(계단식 증가는 인수·대형 계약 신호), 이익률(가격·원가 vs 물량), 영업외 요인, 환율·유가, 사건 연표와 뉴스를 맞춰 자동으로 정리했어요. 표의 ? 를 눌러도 열려요.</p>` +
-        ys.map(y => { const v = Y[y]; return `<details data-y="${y}"><summary><span class="y">${y}년</span><span class="hd">${esc(v.head)}</span><span class="why"><b>왜?</b> ${esc(v.why)}</span></summary><div class="bd"><ul>${v.f.map(f => `<li><span class="fc-tag${f.tag === '불확실' ? ' unc' : ''}">${esc(f.tag)}</span>${esc(f.text)}${f.u ? ` <a href="${esc(f.u)}" target="_blank" rel="noopener">기사</a>` : ''}</li>`).join('')}</ul></div></details>`; }).join('');
+      box.innerHTML = `<h4>매출·이익이 크게 바뀐 해, 왜 그랬나</h4><p class="lead">매출 ±15% 이상, 영업이익 ±40% 이상이거나 흑자·적자가 바뀐 해예요. 맨 위에 사실관계(✔ 사업보고서 부문별 매출·고객사 투자·기사로 확인한 원인, 회사가 공시한 변동 사유, 수주 공시)를 먼저 보여 주고, 숫자로 본 자동 점검(업종 비교·분기 흐름·이익률·거시)은 그 아래에 접어 뒀어요. 표의 ? 를 눌러도 열려요.</p>` +
+        ys.map(y => { const v = Y[y]; const fact = v.ver || v.dart || v.orders;
+          const auto = `<ul>${v.f.map(f => `<li><span class="fc-tag${f.tag === '불확실' || f.tag === '확인 중' ? ' unc' : ''}">${esc(f.tag)}</span>${esc(f.text)}${f.u ? ` <a href="${esc(f.u)}" target="_blank" rel="noopener">기사</a>` : ''}</li>`).join('')}</ul>`;
+          return `<details data-y="${y}"><summary><span class="y">${y}년</span><span class="hd">${esc(v.head)}</span><span class="why"><b>왜?</b> ${esc(v.why)}</span></summary><div class="bd">${factHtml(v, y)}${fact ? `<details class="fc-auto"><summary>숫자로 본 자동 점검 (업종 비교·분기 흐름·이익률·거시)</summary>${auto}</details>` : auto}</div></details>`; }).join('');
       wrap.insertAdjacentElement('afterend', box);
       wrap.querySelectorAll('thead th').forEach(th => {
         const y = th.textContent.trim();
