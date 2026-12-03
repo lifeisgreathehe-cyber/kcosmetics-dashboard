@@ -27,7 +27,7 @@ import holdings as H  # noqa: E402
 ROOT = H.ROOT
 RAW = ROOT / "raw" / "dilution"
 KST = H.KST
-CACHE_V = 2   # 2: 재무제표 주석(종속회사 CB·파생상품) 제외
+CACHE_V = 3   # 3: 재무제표 주석 구간(종속회사 CB·파생상품)만 제외
 
 
 def latest_report(dart, corp, today):
@@ -135,18 +135,35 @@ def find_col(labels, pats, avoid=None):
     return None
 
 
-def notes_span(x):
-    """III. 재무에 관한 사항(재무제표 주석) 구간. 주석에는 종속회사 CB·파생상품 표가 섞여 있어 희석 계산에선 뺀다."""
-    a = re.search(r"(?is)<TITLE[^>]*>\s*III\.\s*재무에\s*관한\s*사항", x)
-    b = re.search(r"(?is)<TITLE[^>]*>\s*IV\.\s*이사의\s*경영진단", x)
-    return (a.start(), b.start() if b and a and b.start() > a.start() else len(x)) if a else (0, 0)
+def notes_spans(x):
+    """재무제표 주석 구간들('3. 연결재무제표 주석', '5. 재무제표 주석'). 주석에는 종속회사 CB·파생상품 표가 섞여 있다."""
+    ts = [(m.start(), DL_clean_title(m.group(1))) for m in re.finditer(r"(?is)<TITLE[^>]*>(.*?)</TITLE>", x)]
+    out = []
+    for i, (pos, t) in enumerate(ts):
+        if re.search(r"재무제표\s*주석", t):
+            end = ts[i + 1][0] if i + 1 < len(ts) else len(x)
+            out.append((pos, end))
+    return out
+
+
+def DL_clean_title(t):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t)).strip()
+
+
+def strip_notes(x):
+    for a, b in reversed(notes_spans(x)):
+        x = x[:a] + x[b:]
+    return x
+
+
+def only_notes(x):
+    sp = notes_spans(x)
+    return "".join(x[a:b] for a, b in sp) if sp else x
 
 
 def parse_doc(x, debug=False):
     items, seen = [], set()
-    s0, s1 = notes_span(x)
-    if s1 > s0:
-        x = x[:s0] + x[s1:]
+    x = strip_notes(x)
     for ctx, tb in tables(x):
         if re.search(r"종속회사|종속기업|자회사|파생상품", ctx[-250:]):
             continue

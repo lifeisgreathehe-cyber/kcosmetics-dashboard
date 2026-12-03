@@ -84,8 +84,7 @@ def val(r, i):
 
 
 def notes(x):
-    a, b = DL.notes_span(x)
-    return x[a:b] if b > a else x
+    return DL.only_notes(x)
 
 
 def parse_annual(x, debug=False):
@@ -176,18 +175,25 @@ def summarize(p, equity_won):
     land, bldg = p.get("land"), p.get("bldg")
     ib, ifv = p.get("inv_book"), p.get("inv_fv")
     lo = p.get("land_official")
+    if ib and ifv and not (0.05 <= ib / ifv <= 20):     # 장부가·공정가치 쌍이 말이 안 되면 표를 잘못 읽은 것
+        ib = ifv = None
+    partial = False
+    if lo and land and not p.get("land_official_book") and lo / REAL_RATIO < 0.8 * land:
+        partial, lo = True, None                          # 일부 필지의 공시지가만 밝힌 경우: 전체 토지 시가로 쓰지 않음
     if land is None and ib is None:
         return None
     land_mkt, land_how = None, "시가 공시 없음(장부가)"
-    if lo:
+    if p.get("land_reval") and land:
+        land_mkt, land_how = land, "재평가모형(장부가 = 감정평가 시가)"
+    elif lo:
         cover = p.get("land_official_book")
         land_mkt = lo / REAL_RATIO
         land_how = f"공시지가 {E(lo):,.0f}억 ÷ 현실화율 {REAL_RATIO*100:.1f}%"
         if cover and land and cover < land * 0.9:     # 공시지가가 일부 토지만 덮으면 나머지는 장부가
             land_mkt += land - cover
             land_how += f"(공시지가 공개분 장부 {E(cover):,.0f}억, 나머지는 장부가)"
-    elif p.get("land_reval") and land:
-        land_mkt, land_how = land, "재평가모형(장부가 = 감정평가 시가)"
+    elif partial:
+        land_how = "일부 필지 공시지가만 공시(전체 시가 추정 불가, 장부가)"
     book = (land or 0) + (bldg or 0) + (ib or 0)
     mkt = (land_mkt if land_mkt is not None else (land or 0)) + (bldg or 0) + (ifv if ifv is not None else (ib or 0))
     return {"land": E(land), "bldg": E(bldg), "inv_book": E(ib), "inv_fv": E(ifv), "land_official": E(lo),
