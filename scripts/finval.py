@@ -35,6 +35,11 @@ def _sc(v, base, bear_gap, bull_gap):
     return {"bear": round(b - bear_gap(b), 1), "base": round(b, 1), "bull": round(b + bull_gap(b), 1)}
 
 
+def g_cap(g, roe):
+    """장부가치는 이익을 남겨야만 자라요: 성장률은 ROE의 70%(최소 30% 환원)를 넘을 수 없고, ROE가 0 이하면 성장도 0."""
+    return round(min(g, 0.7 * roe), 2) if roe > 0 else 0.0
+
+
 def prepare(a, co, rec, equity):
     """정상 ROE로 E1(억원)·현금 전환율 c를 정해 a를 바꾸고, 금융 지표(rec['fin'])를 만든다."""
     rh = roe_hist(co)
@@ -45,7 +50,8 @@ def prepare(a, co, rec, equity):
     if a.get("roe") is None and auto is None:
         return a, None
     roe = _sc(a.get("roe"), auto, lambda b: max(1.5, 0.25 * b), lambda b: max(1.0, 0.15 * b))
-    g = a["g"]
+    g = {k: g_cap(v, roe[k]) for k, v in a["g"].items()}
+    a = dict(a, g=g)
     E1 = round(equity * roe["base"] / 100 / 100)  # 백만원 → 억원
     c = round(min(0.95, max(0.1, 1 - g["base"] / roe["base"])) if roe["base"] > 0 else 0.1, 3)
     a = dict(a, E1=E1, c=c, nc_adj=False)
@@ -61,7 +67,7 @@ def scenarios(fin, a, gT, shares, mcap_eff, equity_value, xv_by=None):
     eq, r = fin["equity"], a["r"]
     sc = {}
     for k in ("bear", "base", "bull"):
-        roe, g = fin["roe"][k], a["g"][k]
+        roe, g = fin["roe"][k], g_cap(a["g"][k], fin["roe"][k])
         E = eq * roe / 100
         c = min(0.95, max(0.1, 1 - g / roe)) if roe > 0 else 0.1
         cT = min(0.95, max(c, 1 - gT / roe)) if roe > gT else c

@@ -1,0 +1,1853 @@
+{
+ "note": "금융업 내재가치예요(P/B-ROE·잔여이익 모형). 은행·보험·증권은 예금·보험부채·고객 예탁금이 '빚'이 아니라 영업 재료라서 매출·영업이익률·순현금 대신 자기자본(장부가치)과 그 자본으로 버는 정상 ROE로 가치를 매겨요. ① 정상 ROE: 한 해 이익이 아니라 대손비용·투자손익·증시 거래대금이 평균적인 해의 ROE를 회사별로 정했어요(증권은 2026년 상반기 호황 이익, 보험은 3분기 투자손실, 증권 국고채 담합 과징금 같은 일회성은 걸렀어요). ② 가치 = 자기자본 + 앞으로 ROE가 자기자본비용을 넘는 만큼의 초과이익 현재가치. 공용 주주현금흐름 계산(이익 × 전환율 c, c = 1 − 성장률 ÷ ROE)과 수학적으로 같아요. ③ 시나리오마다 ROE와 장부가치 성장률을 함께 바꿔요(비관 = 대손 상승·거래대금 침체, 낙관 = 환원 확대·업황 호조). ④ 순현금은 더하지 않아요.",
+ "asof": "2026-12-03",
+ "terminal_growth": 2.0,
+ "fin_mode": true,
+ "default": {
+  "g": {
+   "bear": 1,
+   "base": 3,
+   "bull": 5
+  },
+  "r": 11.0,
+  "c": 0.6,
+  "nc_adj": false,
+  "note": "자동 가정: 정상 ROE = 최근 연간 ROE와 최근 4개 분기 ROE의 중앙값."
+ },
+ "industry_cycle": {
+  "대형 금융지주": "이익 고점권(대손 저점·환평가이익), 11/26 기준금리 인상으로 2027년 상반기 NIM 반등, 1년 뒤 연체 상승 가능. CET1 13%대로 환원 확대 국면.",
+  "지방 금융지주·은행": "지역 경기·PF 부담으로 ROE 6~8%(JB만 12%대). 금리 인상은 NIM에 +, 연체에 −.",
+  "인터넷은행": "구조적 성장(수신·플랫폼), 주담대 규제가 성장 상한.",
+  "증권": "하강기: 일평균 거래대금 2분기 118조 → 3분기 75조 → 10월 38조원. 국고채 담합 과징금 1.6조원(15개사) 4분기~2027년 1분기 반영.",
+  "생명보험": "보험손익 개선, 금리 상승으로 투자손익 둔화(사이클).",
+  "손해보험·재보험·보증": "장기보험 손익 개선, 투자손익 둔화. 자동차보험 손해율 회복 중.",
+  "카드·캐피탈·저축은행": "조달금리 상승기(마진 압박), 연체는 안정.",
+  "보험대리점(GA)": "판매 호황 지속, 2027년 수수료 분급제 규제 위험.",
+  "벤처캐피탈·투자": "상반기 IPO·코스닥 호황 뒤 하반기 조정.",
+  "부동산신탁": "PF 부실 바닥 통과 중.",
+  "결제·핀테크·신용정보": "거래액 구조적 성장, 스테이블코인 제도화 변수."
+ },
+ "companies": {
+  "105560": {
+   "cyc_pos": "상승기",
+   "cycle_note": "대손비용 저점·환평가이익이 섞인 이익 고점권, 금리 인상으로 NIM은 2027년 상반기 반등 예상.",
+   "roe": {
+    "bear": 8.3,
+    "base": 10.3,
+    "bull": 11.5
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 10.5,
+   "note": "정상 ROE 10.3%: 최근 4개 분기 ROE(약 10.8%)에서 환평가이익·낮은 대손비용(평년 0.4% 대비 0.3%대)을 덜어낸 값이에요. 비관은 2027년 자영업·PF 대손비용이 0.6%로 오르는 경우(ROE 8.3%).",
+   "snapshot": {
+    "price": 145300,
+    "price_date": "2026-11-27",
+    "shares": 355176187,
+    "equity": 59048210,
+    "net_cash": null,
+    "dividend_yield": 2.52
+   }
+  },
+  "055550": {
+   "cyc_pos": "상승기",
+   "cycle_note": "대손 안정·매각익이 섞인 이익 고점권.",
+   "roe": {
+    "bear": 7.5,
+    "base": 9.3,
+    "bull": 10.5
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 10.5,
+   "note": "정상 ROE 9.3%: 최근 4개 분기 ROE 9.6%에서 부동산 매각익(약 2,500억원)을 뺀 값이에요.",
+   "snapshot": {
+    "price": 84000,
+    "price_date": "2026-11-27",
+    "shares": 462911905,
+    "equity": 57959270,
+    "net_cash": null,
+    "dividend_yield": 3.33
+   }
+  },
+  "086790": {
+   "cyc_pos": "상승기",
+   "cycle_note": "NIM",
+   "roe": {
+    "bear": 7.4,
+    "base": 9.2,
+    "bull": 10.2
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 10.5,
+   "note": "정상 ROE 9.2%: 최근 4개 분기 ROE 9.4%에서 환평가이익을 일부 뺀 값.",
+   "snapshot": {
+    "price": 118400,
+    "price_date": "2026-11-27",
+    "shares": 269084459,
+    "equity": 44579960,
+    "net_cash": null,
+    "dividend_yield": 3.93
+   }
+  },
+  "316140": {
+   "cyc_pos": "중립",
+   "cycle_note": "기업대출 연체",
+   "roe": {
+    "bear": 6.8,
+    "base": 8.5,
+    "bull": 9.6
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 10.8,
+   "note": "정상 ROE 8.5%: 최근 4개 분기 8.3%에 보험 편입 효과를 약간 더함. 통합 위험으로 자기자본비용 10.8%.",
+   "snapshot": {
+    "price": 31000,
+    "price_date": "2026-11-27",
+    "shares": 739106452,
+    "equity": 36017340,
+    "net_cash": null,
+    "dividend_yield": 4.05
+   }
+  },
+  "024110": {
+   "cyc_pos": "중립",
+   "cycle_note": "중소기업 연체",
+   "roe": {
+    "bear": 6.0,
+    "base": 7.2,
+    "bull": 8.0
+   },
+   "g": {
+    "bear": 1.5,
+    "base": 3,
+    "bull": 4.5
+   },
+   "r": 10.5,
+   "note": "정상 ROE 7.2%: 2025년 7.4%, 최근 4개 분기 7.3%. 정책금융 부담으로 구조적으로 낮아요.",
+   "snapshot": {
+    "price": 18620,
+    "price_date": "2026-11-27",
+    "shares": 798711063,
+    "equity": 36454730,
+    "net_cash": null,
+    "dividend_yield": 5.72
+   }
+  },
+  "138040": {
+   "cyc_pos": "중립",
+   "cycle_note": "투자손익",
+   "roe": {
+    "bear": 15.0,
+    "base": 19.0,
+    "bull": 21.0
+   },
+   "g": {
+    "bear": 4,
+    "base": 7,
+    "bull": 10
+   },
+   "r": 11.0,
+   "note": "정상 ROE 19%: 2025년 22.3%, 최근 4개 분기 약 21%에서 투자손익 변동을 덜어낸 값. PF 노출로 자기자본비용 11%.",
+   "snapshot": {
+    "price": 125600,
+    "price_date": "2026-11-27",
+    "shares": 167613854,
+    "equity": 10322630,
+    "net_cash": null,
+    "dividend_yield": 1.15
+   }
+  },
+  "175330": {
+   "cyc_pos": "중립",
+   "cycle_note": "지역 경기",
+   "roe": {
+    "bear": 9.5,
+    "base": 12.0,
+    "bull": 13.3
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 11.0,
+   "note": "정상 ROE 12%: 2025년 12.0%, 최근 4개 분기 12.3%.",
+   "snapshot": {
+    "price": 24150,
+    "price_date": "2026-11-27",
+    "shares": 186906832,
+    "equity": 5914620,
+    "net_cash": null,
+    "dividend_yield": 4.87
+   }
+  },
+  "138930": {
+   "cyc_pos": "중립",
+   "cycle_note": "동남권 경기",
+   "roe": {
+    "bear": 5.0,
+    "base": 6.8,
+    "bull": 7.8
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 4.5
+   },
+   "r": 11.0,
+   "note": "정상 ROE 6.8%: 2025년 7.6%(매각익 포함), 최근 4개 분기 6.2%.",
+   "snapshot": {
+    "price": 12520,
+    "price_date": "2026-11-27",
+    "shares": 307084665,
+    "equity": 10793080,
+    "net_cash": null,
+    "dividend_yield": 6.66
+   }
+  },
+  "139130": {
+   "cyc_pos": "회복기",
+   "cycle_note": "대구·경북 경기",
+   "roe": {
+    "bear": 5.0,
+    "base": 7.0,
+    "bull": 8.2
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 4.5
+   },
+   "r": 11.0,
+   "note": "정상 ROE 7%: 최근 4개 분기 6.9%, 2025년 7.1%.",
+   "snapshot": {
+    "price": 15310,
+    "price_date": "2026-11-27",
+    "shares": 158465056,
+    "equity": 6220130,
+    "net_cash": null,
+    "dividend_yield": 3.58
+   }
+  },
+  "006220": {
+   "cyc_pos": "중립",
+   "cycle_note": "제주 관광·부동산",
+   "roe": {
+    "bear": 1.5,
+    "base": 3.0,
+    "bull": 4.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 1.5,
+    "bull": 3
+   },
+   "r": 11.0,
+   "note": "정상 ROE 3%: 2025년 2.2%, 최근 4개 분기 2.5%.",
+   "snapshot": {
+    "price": 8840,
+    "price_date": "2026-11-27",
+    "shares": 37884615,
+    "equity": 647270,
+    "net_cash": null,
+    "dividend_yield": 2.69
+   }
+  },
+  "323410": {
+   "cyc_pos": "상승기",
+   "cycle_note": "NIM",
+   "roe": {
+    "bear": 7.0,
+    "base": 9.0,
+    "bull": 11.5
+   },
+   "g": {
+    "bear": 4,
+    "base": 7,
+    "bull": 10
+   },
+   "r": 10.5,
+   "note": "정상 ROE 9%: 최근 4개 분기 8.5%, NIM 반등 반영.",
+   "snapshot": {
+    "price": 22400,
+    "price_date": "2026-11-27",
+    "shares": 477120536,
+    "equity": 6749870,
+    "net_cash": null,
+    "dividend_yield": 1.6
+   }
+  },
+  "279570": {
+   "cyc_pos": "중립",
+   "cycle_note": "가상자산 시장",
+   "roe": {
+    "bear": 4.0,
+    "base": 6.0,
+    "bull": 8.0
+   },
+   "g": {
+    "bear": 4,
+    "base": 7,
+    "bull": 10
+   },
+   "r": 11.0,
+   "note": "정상 ROE 6%: 최근 4개 분기 5.1%에 성장 반영.",
+   "snapshot": {
+    "price": 5200,
+    "price_date": "2026-11-27",
+    "shares": 407250000,
+    "equity": 2171770,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "006800": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 6.5,
+    "base": 9.5,
+    "bull": 12.0
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 11.0,
+   "note": "정상 ROE 9.5%: 2025년 11.8%(호황 일부 포함)와 2023~2024년 평균을 섞고 PI 평가손익을 뺀 값이에요. 2026년 상반기의 20%대 ROE는 1~2년만 이어진다고 봤어요.",
+   "snapshot": {
+    "price": 23450,
+    "price_date": "2026-11-27",
+    "shares": 540703625,
+    "equity": 13303610,
+    "net_cash": null,
+    "dividend_yield": 1.17
+   }
+  },
+  "005940": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 8.5,
+    "base": 11.0,
+    "bull": 13.0
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 11.0,
+   "note": "정상 ROE 11%: 2025년 10.9%, 호황 이익은 1~2년만 지속.",
+   "snapshot": {
+    "price": 24100,
+    "price_date": "2026-11-27",
+    "shares": 370738589,
+    "equity": 9433340,
+    "net_cash": null,
+    "dividend_yield": 3.67
+   }
+  },
+  "071050": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 10.5,
+    "base": 14.0,
+    "bull": 16.0
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 11.5,
+   "note": "정상 ROE 14%: 2025년 16.8%와 2023~2024년 평균. 지주 구조·낮은 배당으로 자기자본비용 11.5%.",
+   "snapshot": {
+    "price": 143600,
+    "price_date": "2026-11-27",
+    "shares": 55880919,
+    "equity": 12010270,
+    "net_cash": null,
+    "dividend_yield": 2.97
+   }
+  },
+  "016360": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 9.5,
+    "base": 12.5,
+    "bull": 14.0
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 10.8,
+   "note": "정상 ROE 12.5%: 2025년 12.5%.",
+   "snapshot": {
+    "price": 75300,
+    "price_date": "2026-11-27",
+    "shares": 89418327,
+    "equity": 8068060,
+    "net_cash": null,
+    "dividend_yield": 4.64
+   }
+  },
+  "039490": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 11.0,
+    "base": 15.0,
+    "bull": 18.0
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 11.5,
+   "note": "정상 ROE 15%: 2025년 16.6%, 2023~2024년 평균 약 14%.",
+   "snapshot": {
+    "price": 237500,
+    "price_date": "2026-11-27",
+    "shares": 26338947,
+    "equity": 6704410,
+    "net_cash": null,
+    "dividend_yield": 3.29
+   }
+  },
+  "003540": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 4.0,
+    "base": 6.0,
+    "bull": 7.5
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 11.5,
+   "note": "정상 ROE 6%: 2025년 4.6%, 호황 반영 후 평균.",
+   "snapshot": {
+    "price": 21750,
+    "price_date": "2026-11-27",
+    "shares": 46220690,
+    "equity": 4054120,
+    "net_cash": null,
+    "dividend_yield": 10.33
+   }
+  },
+  "003530": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 3.0,
+    "base": 4.5,
+    "bull": 6.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 4.5%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 3670,
+    "price_date": "2026-11-27",
+    "shares": 264904632,
+    "equity": 2068200,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "030610": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 4.5,
+    "base": 6.5,
+    "bull": 8.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 6.5%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 7770,
+    "price_date": "2026-11-27",
+    "shares": 114105534,
+    "equity": 2118940,
+    "net_cash": null,
+    "dividend_yield": 0.92
+   }
+  },
+  "003470": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 4.5,
+    "base": 6.5,
+    "bull": 8.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 6.5%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 3890,
+    "price_date": "2026-11-27",
+    "shares": 192185090,
+    "equity": 1905930,
+    "net_cash": null,
+    "dividend_yield": 5.58
+   }
+  },
+  "001500": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 3.0,
+    "base": 4.5,
+    "bull": 6.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 4.5%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 7120,
+    "price_date": "2026-11-27",
+    "shares": 62092697,
+    "equity": 1443330,
+    "net_cash": null,
+    "dividend_yield": 3.18
+   }
+  },
+  "001270": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 4.0,
+    "base": 5.5,
+    "bull": 7.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 5.5%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 41850,
+    "price_date": "2026-11-27",
+    "shares": 10382318,
+    "equity": 833180,
+    "net_cash": null,
+    "dividend_yield": 3.11
+   }
+  },
+  "001510": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 2.5,
+    "base": 4.5,
+    "bull": 6.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 4.5%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 1737,
+    "price_date": "2026-11-27",
+    "shares": 233045481,
+    "equity": 602390,
+    "net_cash": null,
+    "dividend_yield": 0.11
+   }
+  },
+  "016610": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 4.0,
+    "base": 6.0,
+    "bull": 7.5
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 6.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 8440,
+    "price_date": "2026-11-27",
+    "shares": 42642180,
+    "equity": 1100970,
+    "net_cash": null,
+    "dividend_yield": 4.51
+   }
+  },
+  "001200": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 4.0,
+    "base": 6.0,
+    "bull": 8.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 6.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 3585,
+    "price_date": "2026-11-27",
+    "shares": 96736402,
+    "equity": 1132470,
+    "net_cash": null,
+    "dividend_yield": 2.65
+   }
+  },
+  "078020": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 2.5,
+    "base": 4.5,
+    "bull": 6.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 4.5%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 5800,
+    "price_date": "2026-11-27",
+    "shares": 55482759,
+    "equity": 878750,
+    "net_cash": null,
+    "dividend_yield": 4.57
+   }
+  },
+  "001750": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 5.5,
+    "base": 8.0,
+    "bull": 10.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 8.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 18590,
+    "price_date": "2026-11-27",
+    "shares": 15110274,
+    "equity": 581810,
+    "net_cash": null,
+    "dividend_yield": 4.47
+   }
+  },
+  "030210": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 3.0,
+    "base": 5.0,
+    "bull": 6.5
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 5.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 3825,
+    "price_date": "2026-11-27",
+    "shares": 61385621,
+    "equity": 625980,
+    "net_cash": null,
+    "dividend_yield": 4.84
+   }
+  },
+  "003460": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 2.0,
+    "base": 3.0,
+    "bull": 4.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 3.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 2865,
+    "price_date": "2026-11-27",
+    "shares": 57207679,
+    "equity": 537900,
+    "net_cash": null,
+    "dividend_yield": 6.01
+   }
+  },
+  "001290": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 거래대금 사상 최대(2분기 일평균 118조원) 뒤 3분기 75조원·10월 38조원으로 급감한 하강기.",
+   "roe": {
+    "bear": 1.5,
+    "base": 4.0,
+    "bull": 6.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 4.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 호황 이익을 덜어낸 값.",
+   "snapshot": {
+    "price": 4150,
+    "price_date": "2026-11-27",
+    "shares": 21903614,
+    "equity": 195400,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "032830": {
+   "cyc_pos": "중립",
+   "cycle_note": "금리(투자손익)",
+   "roe": 5.0,
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 10.0,
+   "note": "",
+   "skip": "삼성전자 지분 가치가 시가총액보다 커서 ROE 모형 대신 합산가치(SOTP)로 판단해요(리뷰 참고).",
+   "snapshot": {
+    "price": 234500,
+    "price_date": "2026-11-27",
+    "shares": 200852878,
+    "equity": 62724300,
+    "net_cash": null,
+    "dividend_yield": 1.86
+   }
+  },
+  "088350": {
+   "cyc_pos": "중립",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": 3.0,
+    "base": 5.0,
+    "bull": 6.5
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 11.0,
+   "note": "정상 ROE 5%: 2025년 4.6%, 최근 4개 분기 5.0%.",
+   "snapshot": {
+    "price": 3630,
+    "price_date": "2026-11-27",
+    "shares": 870909091,
+    "equity": 13875230,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "085620": {
+   "cyc_pos": "하강기",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": 2.5,
+    "base": 4.5,
+    "bull": 6.0
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 11.0,
+   "note": "정상 ROE 4.5%: 2025년 5.3%, 최근 4개 분기 1.8%.",
+   "snapshot": {
+    "price": 17610,
+    "price_date": "2026-11-27",
+    "shares": 135792164,
+    "equity": 2448100,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "000810": {
+   "cyc_pos": "중립",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": 8.0,
+    "base": 10.0,
+    "bull": 11.5
+   },
+   "g": {
+    "bear": 1.5,
+    "base": 3.5,
+    "bull": 5
+   },
+   "r": 10.0,
+   "note": "정상 ROE 10%: 2025년 9.5%, 최근 4개 분기 9.9%.",
+   "snapshot": {
+    "price": 522000,
+    "price_date": "2026-11-27",
+    "shares": 44818582,
+    "equity": 21257790,
+    "net_cash": null,
+    "dividend_yield": 3.46
+   }
+  },
+  "005830": {
+   "cyc_pos": "중립",
+   "cycle_note": "투자손익",
+   "roe": {
+    "bear": 12.0,
+    "base": 15.0,
+    "bull": 17.0
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 10.5,
+   "note": "정상 ROE 15%: 2025년 16.4%, 최근 4개 분기 17.8%.",
+   "snapshot": {
+    "price": 160400,
+    "price_date": "2026-11-27",
+    "shares": 65827307,
+    "equity": 10880840,
+    "net_cash": null,
+    "dividend_yield": 3.87
+   }
+  },
+  "001450": {
+   "cyc_pos": "회복기",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": 8.0,
+    "base": 12.0,
+    "bull": 14.0
+   },
+   "g": {
+    "bear": 1.5,
+    "base": 3.5,
+    "bull": 5
+   },
+   "r": 11.0,
+   "note": "정상 ROE 12%: 2025년 19.8%(가정 변경 효과 포함), 최근 4개 분기 14.6%.",
+   "snapshot": {
+    "price": 34250,
+    "price_date": "2026-11-27",
+    "shares": 85124088,
+    "equity": 5157510,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "031210": {
+   "cyc_pos": "중립",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": 4.5,
+    "base": 6.0,
+    "bull": 7.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 3
+   },
+   "r": 10.0,
+   "note": "정상 ROE 6.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 일회성(가정 변경·평가손익)을 덜어낸 값.",
+   "snapshot": {
+    "price": 37800,
+    "price_date": "2026-11-27",
+    "shares": 69452381,
+    "equity": 5189910,
+    "net_cash": null,
+    "dividend_yield": 7.62
+   }
+  },
+  "003690": {
+   "cyc_pos": "중립",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": 7.5,
+    "base": 9.5,
+    "bull": 11.0
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 10.5,
+   "note": "정상 ROE 9.5%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 일회성(가정 변경·평가손익)을 덜어낸 값.",
+   "snapshot": {
+    "price": 11740,
+    "price_date": "2026-11-27",
+    "shares": 177325383,
+    "equity": 3683420,
+    "net_cash": null,
+    "dividend_yield": 4.37
+   }
+  },
+  "000400": {
+   "cyc_pos": "중립",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": -5.0,
+    "base": 4.0,
+    "bull": 8.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 13.0,
+   "note": "정상 ROE 4.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 일회성(가정 변경·평가손익)을 덜어낸 값.",
+   "snapshot": {
+    "price": 2540,
+    "price_date": "2026-11-27",
+    "shares": 310354331,
+    "equity": 613500,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "000370": {
+   "cyc_pos": "중립",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": 7.0,
+    "base": 10.0,
+    "bull": 12.0
+   },
+   "g": {
+    "bear": 1.5,
+    "base": 3.5,
+    "bull": 5
+   },
+   "r": 12.0,
+   "note": "정상 ROE 10.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 일회성(가정 변경·평가손익)을 덜어낸 값.",
+   "snapshot": {
+    "price": 6050,
+    "price_date": "2026-11-27",
+    "shares": 117322314,
+    "equity": 2669560,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "000540": {
+   "cyc_pos": "중립",
+   "cycle_note": "금리 상승·국내 증시 하락에 따른 투자손익 감소(2026년 3분기)는 금리가 안정되면 되돌아오는 사이클 요인.",
+   "roe": {
+    "bear": -2.0,
+    "base": 5.0,
+    "bull": 8.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 13.0,
+   "note": "정상 ROE 5.0%: 최근 3년 연간 ROE와 최근 4개 분기 ROE를 함께 보고 일회성(가정 변경·평가손익)을 덜어낸 값.",
+   "snapshot": {
+    "price": 2955,
+    "price_date": "2026-11-27",
+    "shares": 65008460,
+    "equity": 836870,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "029780": {
+   "cyc_pos": "하강기",
+   "cycle_note": "조달금리 상승기.",
+   "roe": {
+    "bear": 5.5,
+    "base": 6.8,
+    "bull": 7.8
+   },
+   "g": {
+    "bear": 1,
+    "base": 2.5,
+    "bull": 4
+   },
+   "r": 9.5,
+   "note": "정상 ROE 6.8%: 2025년 7.3%, 최근 4개 분기 6.8%. 변동성이 낮아 자기자본비용 9.5%.",
+   "snapshot": {
+    "price": 41600,
+    "price_date": "2026-11-27",
+    "shares": 116555288,
+    "equity": 8863280,
+    "net_cash": null,
+    "dividend_yield": 6.16
+   }
+  },
+  "023760": {
+   "cyc_pos": "하강기",
+   "cycle_note": "여전채 금리",
+   "roe": {
+    "bear": 8.0,
+    "base": 11.0,
+    "bull": 13.0
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 12.0,
+   "note": "정상 ROE 11%: 2025년 13.3%, 금리 상승기 반영.",
+   "snapshot": {
+    "price": 1423,
+    "price_date": "2026-11-27",
+    "shares": 157835559,
+    "equity": 754150,
+    "net_cash": null,
+    "dividend_yield": 4.18
+   }
+  },
+  "007330": {
+   "cyc_pos": "회복기",
+   "cycle_note": "PF",
+   "roe": {
+    "bear": 1.0,
+    "base": 3.0,
+    "bull": 5.0
+   },
+   "g": {
+    "bear": 0,
+    "base": 1.5,
+    "bull": 3
+   },
+   "r": 12.0,
+   "note": "정상 ROE 3%: 이력이 부족해 보수적으로 잡았어요.",
+   "snapshot": {
+    "price": 9960,
+    "price_date": "2026-11-27",
+    "shares": 15080321,
+    "equity": 300400,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "211050": {
+   "cyc_pos": "상승기",
+   "cycle_note": "보험사 판매 경쟁",
+   "roe": {
+    "bear": 15.0,
+    "base": 25.0,
+    "bull": 30.0
+   },
+   "g": {
+    "bear": 5,
+    "base": 10,
+    "bull": 15
+   },
+   "r": 12.0,
+   "note": "정상 ROE 25%: 2025년 33%, 수수료 분급제 영향으로 낮춤.",
+   "snapshot": {
+    "price": 10500,
+    "price_date": "2026-11-27",
+    "shares": 49266667,
+    "equity": 216280,
+    "net_cash": null,
+    "dividend_yield": 0.94
+   }
+  },
+  "244920": {
+   "cyc_pos": "상승기",
+   "cycle_note": "보험사 판매 경쟁",
+   "roe": {
+    "bear": 9.0,
+    "base": 14.0,
+    "bull": 18.0
+   },
+   "g": {
+    "bear": 3,
+    "base": 7,
+    "bull": 10
+   },
+   "r": 12.0,
+   "note": "정상 ROE 14%: 2025년 13%, 최근 4개 분기 20%.",
+   "snapshot": {
+    "price": 13000,
+    "price_date": "2026-11-27",
+    "shares": 23046154,
+    "equity": 169690,
+    "net_cash": null,
+    "dividend_yield": 1.8
+   }
+  },
+  "100790": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 3,
+    "base": 8,
+    "bull": 12
+   },
+   "g": {
+    "bear": 3,
+    "base": 6,
+    "bull": 9
+   },
+   "r": 12.0,
+   "note": "정상 ROE 8%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 19750,
+    "price_date": "2026-11-27",
+    "shares": 53093671,
+    "equity": 378330,
+    "net_cash": null,
+    "dividend_yield": 0.43
+   }
+  },
+  "041190": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 2,
+    "base": 6,
+    "bull": 12
+   },
+   "g": {
+    "bear": 2,
+    "base": 5,
+    "bull": 8
+   },
+   "r": 13.0,
+   "note": "정상 ROE 6%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 4575,
+    "price_date": "2026-11-27",
+    "shares": 80327869,
+    "equity": 776450,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "027360": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 2,
+    "base": 6,
+    "bull": 10
+   },
+   "g": {
+    "bear": 2,
+    "base": 5,
+    "bull": 8
+   },
+   "r": 12.5,
+   "note": "정상 ROE 6%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 2875,
+    "price_date": "2026-11-27",
+    "shares": 121773913,
+    "equity": 266870,
+    "net_cash": null,
+    "dividend_yield": 1.69
+   }
+  },
+  "026890": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 4,
+    "base": 7,
+    "bull": 10
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 11.5,
+   "note": "정상 ROE 7%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 6840,
+    "price_date": "2026-11-27",
+    "shares": 38538012,
+    "equity": 254180,
+    "net_cash": null,
+    "dividend_yield": 3.42
+   }
+  },
+  "241520": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 6,
+    "base": 11,
+    "bull": 15
+   },
+   "g": {
+    "bear": 3,
+    "base": 6,
+    "bull": 9
+   },
+   "r": 12.0,
+   "note": "정상 ROE 11%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 6350,
+    "price_date": "2026-11-27",
+    "shares": 26598425,
+    "equity": 125750,
+    "net_cash": null,
+    "dividend_yield": 0.61
+   }
+  },
+  "293580": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 2,
+    "base": 5,
+    "bull": 8
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 12.5,
+   "note": "정상 ROE 5%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 1020,
+    "price_date": "2026-11-27",
+    "shares": 94901961,
+    "equity": 107556,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "309960": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 2,
+    "base": 5,
+    "bull": 8
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 12.5,
+   "note": "정상 ROE 5%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 3730,
+    "price_date": "2026-11-27",
+    "shares": 23163539,
+    "equity": 123429,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "330730": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 3,
+    "base": 7,
+    "bull": 11
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 12.5,
+   "note": "정상 ROE 7%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 4345,
+    "price_date": "2026-11-27",
+    "shares": 18365938,
+    "equity": 114000,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "021080": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 2,
+    "base": 6,
+    "bull": 10
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 12.5,
+   "note": "정상 ROE 6%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 1634,
+    "price_date": "2026-11-27",
+    "shares": 48470012,
+    "equity": 198000,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "307930": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 3,
+    "base": 6,
+    "bull": 9
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 12.5,
+   "note": "정상 ROE 6%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 4780,
+    "price_date": "2026-11-27",
+    "shares": 15732218,
+    "equity": 83556,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "440290": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 2,
+    "base": 5,
+    "bull": 8
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 12.5,
+   "note": "정상 ROE 5%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 1518,
+    "price_date": "2026-11-27",
+    "shares": 27470356,
+    "equity": 83400,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "019550": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 1,
+    "base": 4,
+    "bull": 7
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 12.5,
+   "note": "정상 ROE 4%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 481,
+    "price_date": "2026-11-27",
+    "shares": 80665281,
+    "equity": 129333,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "246690": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 1,
+    "base": 4,
+    "bull": 7
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 12.5,
+   "note": "정상 ROE 4%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 1565,
+    "price_date": "2026-11-27",
+    "shares": 23897764,
+    "equity": 93500,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "027830": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 1,
+    "base": 4,
+    "bull": 7
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 12.5,
+   "note": "정상 ROE 4%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 2960,
+    "price_date": "2026-11-27",
+    "shares": 10810811,
+    "equity": 106667,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "452300": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 1,
+    "base": 4,
+    "bull": 7
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 12.5,
+   "note": "정상 ROE 4%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 2020,
+    "price_date": "2026-11-27",
+    "shares": 14207921,
+    "equity": 35875,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "277070": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 0,
+    "base": 3,
+    "bull": 6
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 12.5,
+   "note": "정상 ROE 3%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 2030,
+    "price_date": "2026-11-27",
+    "shares": 13546798,
+    "equity": 55000,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "016600": {
+   "cyc_pos": "하강기",
+   "cycle_note": "2026년 상반기 코스닥·IPO 호황으로 성과보수·평가이익이 컸다가 하반기 증시 조정으로 3분기 평가손실이 나온 하강기.",
+   "roe": {
+    "bear": 1,
+    "base": 4,
+    "bull": 7
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 12.5,
+   "note": "정상 ROE 4%: VC는 한 해 이익이 아니라 여러 해 평균 ROE로 봐요.",
+   "snapshot": {
+    "price": 1748,
+    "price_date": "2026-11-27",
+    "shares": 13958810,
+    "equity": 122000,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "123890": {
+   "cyc_pos": "바닥권",
+   "cycle_note": "2023~2025년 PF 부실 바닥 통과 중.",
+   "roe": {
+    "bear": 1,
+    "base": 4.5,
+    "bull": 7
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 4.5%: PF 이전 평년 ROE(10%대)는 당분간 어렵다고 보고 낮춰 잡았어요.",
+   "snapshot": {
+    "price": 2145,
+    "price_date": "2026-11-27",
+    "shares": 122657343,
+    "equity": 1083330,
+    "net_cash": null,
+    "dividend_yield": 4.65
+   }
+  },
+  "034830": {
+   "cyc_pos": "바닥권",
+   "cycle_note": "2023~2025년 PF 부실 바닥 통과 중.",
+   "roe": {
+    "bear": 1,
+    "base": 4.0,
+    "bull": 6
+   },
+   "g": {
+    "bear": 0,
+    "base": 2,
+    "bull": 4
+   },
+   "r": 12.0,
+   "note": "정상 ROE 4.0%: PF 이전 평년 ROE(10%대)는 당분간 어렵다고 보고 낮춰 잡았어요.",
+   "snapshot": {
+    "price": 984,
+    "price_date": "2026-11-27",
+    "shares": 252743902,
+    "equity": 1038250,
+    "net_cash": null,
+    "dividend_yield": 6.06
+   }
+  },
+  "377300": {
+   "cyc_pos": "상승기",
+   "cycle_note": "주식 거래대금",
+   "roe": {
+    "bear": 4.0,
+    "base": 8.0,
+    "bull": 14.0
+   },
+   "g": {
+    "bear": 5,
+    "base": 10,
+    "bull": 15
+   },
+   "r": 11.0,
+   "note": "정상 ROE 8%: 영업이익률 10% 안착을 가정한 성장 단계 ROE.",
+   "snapshot": {
+    "price": 34100,
+    "price_date": "2026-11-27",
+    "shares": 135730205,
+    "equity": 1900420,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "060250": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": 11,
+    "base": 15,
+    "bull": 18
+   },
+   "g": {
+    "bear": 2,
+    "base": 5,
+    "bull": 8
+   },
+   "r": 11.0,
+   "note": "정상 ROE 15%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 12070,
+    "price_date": "2026-11-27",
+    "shares": 40157415,
+    "equity": 294570,
+    "net_cash": null,
+    "dividend_yield": 0.8
+   }
+  },
+  "234340": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": 4,
+    "base": 8,
+    "bull": 12
+   },
+   "g": {
+    "bear": 3,
+    "base": 7,
+    "bull": 10
+   },
+   "r": 11.5,
+   "note": "정상 ROE 8%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 19510,
+    "price_date": "2026-11-27",
+    "shares": 14008201,
+    "equity": 171150,
+    "net_cash": null,
+    "dividend_yield": 1.06
+   }
+  },
+  "064260": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": -5,
+    "base": 3,
+    "bull": 8
+   },
+   "g": {
+    "bear": 0,
+    "base": 3,
+    "bull": 6
+   },
+   "r": 13.0,
+   "note": "정상 ROE 3%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 3730,
+    "price_date": "2026-11-27",
+    "shares": 75737265,
+    "equity": 302780,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "094480": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": 4,
+    "base": 7,
+    "bull": 10
+   },
+   "g": {
+    "bear": 2,
+    "base": 5,
+    "bull": 8
+   },
+   "r": 11.5,
+   "note": "정상 ROE 7%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 4370,
+    "price_date": "2026-11-27",
+    "shares": 39221968,
+    "equity": 119080,
+    "net_cash": null,
+    "dividend_yield": 1.03
+   }
+  },
+  "046440": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": 4,
+    "base": 6.5,
+    "bull": 8
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 11.0,
+   "note": "정상 ROE 6.5%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 3830,
+    "price_date": "2026-11-27",
+    "shares": 36344648,
+    "equity": 355390,
+    "net_cash": null,
+    "dividend_yield": 5.77
+   }
+  },
+  "030190": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": 13,
+    "base": 16,
+    "bull": 18
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 10.0,
+   "note": "정상 ROE 16%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 17320,
+    "price_date": "2026-11-27",
+    "shares": 58371824,
+    "equity": 463850,
+    "net_cash": null,
+    "dividend_yield": 2.67
+   }
+  },
+  "036800": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": 7,
+    "base": 10,
+    "bull": 12
+   },
+   "g": {
+    "bear": 1,
+    "base": 3,
+    "bull": 5
+   },
+   "r": 10.5,
+   "note": "정상 ROE 10%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 7600,
+    "price_date": "2026-11-27",
+    "shares": 45855263,
+    "equity": 435625,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "049720": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": 12,
+    "base": 16,
+    "bull": 20
+   },
+   "g": {
+    "bear": 2,
+    "base": 4,
+    "bull": 6
+   },
+   "r": 11.0,
+   "note": "정상 ROE 16%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 8440,
+    "price_date": "2026-11-27",
+    "shares": 14265403,
+    "equity": 66889,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  },
+  "408470": {
+   "cyc_pos": "중립",
+   "cycle_note": "소비·결제 거래액",
+   "roe": {
+    "bear": -3,
+    "base": 3,
+    "bull": 8
+   },
+   "g": {
+    "bear": 3,
+    "base": 8,
+    "bull": 12
+   },
+   "r": 13.0,
+   "note": "정상 ROE 3%: 최근 실적과 업종 평균을 함께 본 값.",
+   "snapshot": {
+    "price": 3360,
+    "price_date": "2026-11-27",
+    "shares": 10625000,
+    "equity": 59500,
+    "net_cash": null,
+    "dividend_yield": null
+   }
+  }
+ }
+}
