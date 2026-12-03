@@ -771,7 +771,7 @@ let FC=null;
 function renderSnap(c){
   if(FC&&FC.destroy)FC.destroy();
   const sh=D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code];
-  FC=window.FinChart?FinChart.render(document.getElementById('fc'),{price:sh,quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/'}):null;
+  FC=window.FinChart?FinChart.render(document.getElementById('fc'),{price:sh,v:VAL(c.code),quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/'}):null;
 }
 function bindSnap(){}
 function selectCo(code){

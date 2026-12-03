@@ -29,15 +29,15 @@
     const last=ys[ys.length-1], L=Y(last);
     const price=o.price>0?o.price:null;
     const cur=price&&L.dps!=null?L.dps/price*100:null;
-    const paid=ys.filter(y=>Y(y).dps>0);
+    const paid=ys.filter(y=>Y(y).dps>0||(Y(y).dps==null&&Y(y).total>0));
     const first=ys.find(y=>Y(y).dps>0);
     const n=first?(+last-+first):0;
     const cagr=n>0&&L.dps>0?(Math.pow(L.dps/Y(first).dps,1/n)-1)*100:null;
     const kp=(l,v,s)=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
     const kpis=`<div class="kpis" style="margin:8px 0 14px">${
-      kp(`${last}년 배당수익률 (공시)`,f1(L.yield),L.dps>0?`주당 ${f0(L.dps)}원 · 회사가 사업보고서에 적은 값`:'이 해에는 현금배당이 없었어요')}${
+      kp(`${last}년 배당수익률 (공시)`,f1(L.yield),L.dps>0?`주당 ${f0(L.dps)}원 · 회사가 사업보고서에 적은 값`:L.dps==null?(L.total>0?`배당금 총액 ${f0(L.total)}백만원 · 주당 금액은 아직 못 받았어요`:'공시 값을 못 받았어요'):'이 해에는 현금배당이 없었어요')}${
       kp('현재가 기준 배당수익률',cur==null?'–':f1(cur),price?`${last}년 주당배당금 ÷ 현재가 ${f0(price)}원`:'현재가를 불러오지 못했어요')}${
-      kp('5년간 배당',`${paid.length}/${ys.length}년`,cagr!=null?`${first}→${last} 주당배당금 연평균 ${cagr>=0?'+':''}${cagr.toFixed(1)}%`:(paid.length?'증감률을 계산할 수 없어요':'최근 5년 현금배당 없음'))}</div>`;
+      kp('5년간 배당',`${paid.length}/${ys.length}년`,cagr!=null?`${first}→${last} 주당배당금 연평균 ${cagr>=0?'+':''}${cagr.toFixed(1)}%`:(paid.length?'증감률을 계산할 수 없어요':ys.every(y=>Y(y).dps==null)?'주당배당금 공시 값을 못 받았어요':'최근 5년 현금배당 없음'))}</div>`;
     // 막대: 주당배당금
     const mx=Math.max(...ys.map(y=>Y(y).dps||0),1);
     const bars=`<div style="display:flex;gap:10px;align-items:flex-end;height:180px;padding:6px 2px 0;border-bottom:1px solid var(--line)">${ys.map(y=>{

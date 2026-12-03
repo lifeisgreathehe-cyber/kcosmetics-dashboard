@@ -19,6 +19,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -35,6 +36,7 @@ NOW = dt.datetime.now(KST)
 TODAY = NOW.date()
 STALE_DAYS = 7
 ARGV = sys.argv[1:]
+KINDS, BADVAL = set(), set()  # 점검용 로그(공시 원문 표기만, 키 없음)
 
 
 def arg(name, default=None):
@@ -75,12 +77,13 @@ def num(s):
     if s is None:
         return None
     s = str(s).replace(",", "").strip()
-    if s in ("", "-"):
+    if s in ("", "-", "−", "–"):
         return 0  # 보고서에 행은 있는데 '-' → 그 해 배당 없음
-    try:
-        return float(s) if "." in s else int(s)
-    except ValueError:
+    m = re.match(r"^\(?(-?\d+(?:\.\d+)?)", s)  # '700원', '700(주1)' 같은 표기도 숫자만
+    if not m:
         return None
+    t = m.group(1)
+    return float(t) if "." in t else int(t)
 
 
 def _n(s):
@@ -124,22 +127,32 @@ def alot(key, corp, year):
     if not j or j.get("status") != "000" or not j.get("list"):
         return None
     out, stlm = {}, None
+    # 보통주 행 우선순위: '보통…'(2) > 종류 표시가 없거나 '-'(1). 우선주·종류주는 주당배당금·수익률에서 뺀다.
+    # 12/3 수정: 종류 칸이 '-'·'1주'처럼 적힌 회사(한섬 등 54개사)가 전부 빠지던 문제.
+    rank = {}
     for r in j["list"]:
         se, kind = _n(r.get("se")), _n(r.get("stock_knd"))
-        common = not kind or kind.startswith("보통")
-        fld = ("dps" if "주당현금배당금" in se and common else
-               "yield" if "현금배당수익률" in se and common else
+        pr = 2 if kind.startswith("보통") else 0 if any(w in kind for w in ("우선", "종류", "우")) else 1
+        fld = ("dps" if "주당현금배당금" in se else
+               "yield" if "현금배당수익률" in se else
                "payout" if "현금배당성향" in se else
                "total" if "현금배당금총액" in se else None)
         stlm = stlm or (r.get("stlm_dt") or "").strip() or None
-        if not fld:
+        if not fld or (fld in ("dps", "yield") and pr == 0):
             continue
+        if fld in ("dps", "yield") and pr == 1:
+            KINDS.add(r.get("stock_knd") or "")
         for col, yy in (("thstrm", year), ("frmtrm", year - 1), ("lwfr", year - 2)):
             if col not in r:
                 continue
             v = num(r.get(col))
-            if v is not None:
-                out.setdefault(str(yy), {}).setdefault(fld, v)
+            if v is None:
+                BADVAL.add(f"{se}={r.get(col)}")
+                continue
+            d = out.setdefault(str(yy), {})
+            if fld not in d or pr > rank.get((yy, fld), 0):
+                d[fld] = v
+                rank[(yy, fld)] = pr
     return {"years": out, "stlm": stlm}
 
 
@@ -214,6 +227,10 @@ def main():
         STORE.parent.mkdir(parents=True, exist_ok=True)
         STORE.write_text(json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True), "utf-8")
     log(f"받음 {done}, 보고서 없음/실패 {fail}")
+    if KINDS:
+        log("보통주로 본 종류 표기:", sorted(KINDS)[:20])
+    if BADVAL:
+        log("숫자로 못 읽은 값:", sorted(BADVAL)[:20])
 
     for ind, path, outdir in inds:
         cos = {}
