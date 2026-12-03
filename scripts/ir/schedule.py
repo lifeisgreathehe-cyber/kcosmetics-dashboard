@@ -108,7 +108,7 @@ def jload(p, d):
 # ---------------------------------------------------------------- 회사 이름·코드·업종
 INDUSTRY_NAMES = {"": "화장품", "semi": "반도체", "chem": "화학·정유", "battery": "2차전지", "food": "음식료", "apparel": "의류",
                   "logistics": "물류·운송", "auto": "자동차", "steel": "철강", "bio": "바이오·제약", "construction": "건설·건자재",
-                  "ship": "조선", "energy": "에너지·전력", "travel": "여행"}
+                  "ship": "조선", "energy": "에너지·전력", "travel": "여행", "finance": "금융"}
 COVER = {}   # 종목코드 → 업종 키 ('' = 화장품)
 NAME2CODE = {}
 for p in [ROOT / "config" / "companies.json"] + sorted((ROOT / "config").glob("*/companies.json")):
