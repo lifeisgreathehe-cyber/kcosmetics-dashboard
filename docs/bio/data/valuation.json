@@ -35988,14 +35988,14 @@
      {
       "name": "OLX75016(릴리)",
       "ind": "MASH·심혈관",
-      "phase": "1상",
-      "pos": 0.1,
+      "phase": "2상",
+      "pos": 0.22,
       "peak": 50000,
       "share": 0.06,
-      "launch": 2032,
+      "launch": 2031,
       "ms": null,
-      "note": "로열티·마일스톤 회사 몫 6%.",
-      "value": 58104
+      "note": "로열티·마일스톤 회사 몫 6%. 2026년 하반기 릴리 주도 MASH 2상 진입(미래에셋 12/1 리포트)으로 단계 상향.",
+      "value": 141890
      },
      {
       "name": "OLX104C",
@@ -36018,22 +36018,22 @@
     "note": "적자 바이오텍이라 rNPV로 평가했어요.",
     "scenarios": {
      "bear": {
-      "pipeline": 242043,
-      "value": 255669,
-      "per_share": 11177,
-      "upside": -90.2
+      "pipeline": 277234,
+      "value": 290859,
+      "per_share": 12715,
+      "upside": -88.9
      },
      "base": {
-      "pipeline": 500103,
-      "value": 513729,
-      "per_share": 22458,
-      "upside": -80.3
+      "pipeline": 583889,
+      "value": 597515,
+      "per_share": 26121,
+      "upside": -77.1
      },
      "bull": {
-      "pipeline": 769175,
-      "value": 782800,
-      "per_share": 34221,
-      "upside": -70.0
+      "pipeline": 910773,
+      "value": 924399,
+      "per_share": 40411,
+      "upside": -64.6
      }
     },
     "net_cash": 160714,
@@ -50012,13 +50012,11 @@
    },
    "equity": 2170110,
    "equity_source": "DART 2026Q3",
-   "net_cash": -30600,
-   "net_cash_note": "2026-12-02 래피젠 실용신안 소송 990억원 배상 판결 반영(직전 재무제표 순현금 684억원 − 990억원)",
+   "net_cash": 68421,
    "dividend_yield": null,
    "per": null,
    "roe": -38.3,
    "pbr": 0.37,
-   "net_debt_levered": -30600,
    "ttm_news": {
     "period": "최근 4개 분기 영업손실 460억원의 세후 값에 3분기 흑자 전환을 반영(메리디안 손상 제외)",
     "ni": -15000
@@ -50027,33 +50025,33 @@
     "E1": 60000,
     "r": 9.5,
     "c": 0.6,
-    "note": "정상 이익 600억원: 비코로나 매출 7,600억원 × 이익률 8% 가정. 코로나 시기·손상 제외. · 12/2 래피젠 소송 990억원 배상 판결로 순현금을 -306억원으로 낮춤(충당부채 22억원뿐).",
+    "note": "정상 이익 600억원: 비코로나 매출 7,600억원 × 이익률 8% 가정. 코로나 시기·손상 제외.",
     "fwd_per": 13.5,
     "norm_per": 13.5,
     "scenarios": {
      "bear": {
       "g": 0,
-      "value": 387684,
-      "per_share": 3241,
-      "upside": -52.0
+      "value": 446116,
+      "per_share": 3729,
+      "upside": -44.8
      },
      "base": {
       "g": 5,
-      "value": 510591,
-      "per_share": 4268,
-      "upside": -36.8
+      "value": 566454,
+      "per_share": 4735,
+      "upside": -29.8
      },
      "bull": {
       "g": 9,
-      "value": 648420,
-      "per_share": 5421,
-      "upside": -19.7
+      "value": 701771,
+      "per_share": 5867,
+      "upside": -13.1
      }
     },
     "c_T": 0.6,
     "roe_norm": 2.8,
-    "implied_g": 14.5,
-    "implied_E1": 92348,
+    "implied_g": 13.1,
+    "implied_E1": 86261,
     "cycle": {
      "position": "바닥권",
      "note": "바닥 통과.",
@@ -50084,7 +50082,7 @@
       ]
      }
     },
-    "net_cash_added": 0
+    "net_cash_added": 68421
    },
    "quant": {
     "pos": "회복기",
@@ -50103,9 +50101,9 @@
      "base": 0.45,
      "bull": 0.35
     },
-    "weighted": 534250,
-    "weighted_ps": 4466,
-    "weighted_upside": -33.8,
+    "weighted": 589747,
+    "weighted_ps": 4930,
+    "weighted_upside": -27.0,
     "stress": {
      "E": -384494,
      "margin": -72.1,
@@ -50116,7 +50114,7 @@
     },
     "down_ps": 0,
     "max_loss": 100.0,
-    "up_bull": -19.7,
+    "up_bull": -13.1,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
@@ -50130,9 +50128,9 @@
      }
     },
     "mos": 40,
-    "buy_ps": 2680,
-    "buy_gap": -60.3,
-    "implied_margin": 17.3,
+    "buy_ps": 2958,
+    "buy_gap": -56.2,
+    "implied_margin": 16.2,
     "base_margin": 11.2,
     "hist_margin": [
      -72.1,
@@ -50141,7 +50139,7 @@
     ],
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가가 맞으려면 이익이 연 5%씩 늘면서 순이익률 17.3%가 이어져야 해요(과거 -72.1%~36.3%, 평균 -18.0%, 이 리포트의 정상 이익 가정 11.2%). 평균보다 좋은 수익성이 이어진다는 낙관이 들어 있어요. 그 근거(신제품·점유율·가격 결정력)가 확인되는지가 관건이에요. 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 100% 손실, 낙관 시나리오면 -20%로 손익 구조는 '불리'예요."
+    "note": "지금 주가가 맞으려면 이익이 연 5%씩 늘면서 순이익률 16.2%가 이어져야 해요(과거 -72.1%~36.3%, 평균 -18.0%, 이 리포트의 정상 이익 가정 11.2%). 평균보다 좋은 수익성이 이어진다는 낙관이 들어 있어요. 그 근거(신제품·점유율·가격 결정력)가 확인되는지가 관건이에요. 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 100% 손실, 낙관 시나리오면 -13%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": "2026Q3",
@@ -50211,8 +50209,8 @@
      },
      {
       "name": "순현금 보유",
-      "ok": false,
-      "val": "-306억",
+      "ok": true,
+      "val": "684억",
       "note": ""
      },
      {
@@ -50262,14 +50260,14 @@
        "per": 13.0,
        "g": 0.0,
        "excess": -58500,
-       "nc": 0,
+       "nc": 68421,
        "stress": false,
-       "value": 721500,
+       "value": 789921,
        "div": 119622,
-       "value_ps": 6031,
+       "value_ps": 6603,
        "E1": 60000,
        "div_ps": 1000,
-       "ret": 0.8,
+       "ret": 2.4,
        "how": ""
       },
       "base": {
@@ -50277,14 +50275,14 @@
        "per": 18.5,
        "g": 5.0,
        "excess": -45000,
-       "nc": 0,
+       "nc": 68421,
        "stress": false,
-       "value": 1304212,
+       "value": 1372633,
        "div": 132512,
-       "value_ps": 10903,
+       "value_ps": 11475,
        "E1": 60000,
        "div_ps": 1108,
-       "ret": 12.2,
+       "ret": 13.3,
        "how": ""
       },
       "bull": {
@@ -50292,18 +50290,18 @@
        "per": 22.0,
        "g": 9.0,
        "excess": -13500,
-       "nc": 0,
+       "nc": 68421,
        "stress": false,
-       "value": 1849788,
+       "value": 1918209,
        "div": 144240,
-       "value_ps": 15464,
+       "value_ps": 16036,
        "E1": 60000,
        "div_ps": 1206,
-       "ret": 19.8,
+       "ret": 20.6,
        "how": ""
       }
      },
-     "weighted": 12.6,
+     "weighted": 13.7,
      "weights": {
       "bear": 0.2,
       "base": 0.45,
@@ -50312,9 +50310,9 @@
      "r": 9.5
     },
     "plan": {
-     "start_ps": 7629,
-     "add_ps": 2680,
-     "trim_ps": 11035,
+     "start_ps": 7993,
+     "add_ps": 2958,
+     "trim_ps": 11607,
      "trim_per": 22.0,
      "price": 6750,
      "zone": "나눠 사기 구간"
@@ -57509,7 +57507,7 @@
  "marks_meta": {
   "temperature": {
    "n": 65,
-   "median_upside": -30.2,
+   "median_upside": -29.8,
    "share_above": 63,
    "label": "과열(낙관 쪽)",
    "shift": 1
@@ -57590,7 +57588,7 @@
    {
     "industry": "bio",
     "n": 65,
-    "median_upside": -30.2,
+    "median_upside": -29.8,
     "share_above": 63,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -57598,7 +57596,7 @@
    {
     "industry": "construction",
     "n": 64,
-    "median_upside": -4.2,
+    "median_upside": -3.5,
     "share_above": 52,
     "label": "중간",
     "shift": 0
@@ -57614,8 +57612,16 @@
    {
     "industry": "internet",
     "n": 69,
-    "median_upside": -28.5,
+    "median_upside": -28.4,
     "share_above": 72,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "finance",
+    "n": 75,
+    "median_upside": -17.1,
+    "share_above": 59,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
