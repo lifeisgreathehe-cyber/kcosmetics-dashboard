@@ -131,7 +131,7 @@ def alot(key, corp, year):
     #  - 보통주 행 우선순위: '보통…'·'의결권 있는…'(2) > 종류 표시가 없거나 '-' 등(1)
     #  - 우선주·종류주·상환전환주·기타주식·'의결권 없는 주식'은 주당배당금·수익률에서 뺀다
     #  - '기말배당금'·'중간, 분기배당금'처럼 시기별로 나눠 적은 회사는 둘을 더해 연간 합계로 본다
-    rank, parts = {}, {}
+    rank, parts, pref_paid = {}, {}, set()
     for r in j["list"]:
         se, kind = _n(r.get("se")), _n(r.get("stock_knd"))
         fld = ("dps" if "주당현금배당금" in se else
@@ -145,6 +145,10 @@ def alot(key, corp, year):
         part = per_share and any(w in kind for w in ("기말", "중간", "분기"))
         excluded = per_share and not part and (any(w in kind for w in ("우선", "종류", "기타", "상환", "없는")) or kind == "우")
         if excluded:
+            if fld == "dps":  # 우선주·상환전환주에만 준 해는 보통주 0이 맞다(총액>0 검사에서 빼려고 기록)
+                for col, yy in (("thstrm", year), ("frmtrm", year - 1), ("lwfr", year - 2)):
+                    if (num(r.get(col)) or 0) > 0:
+                        pref_paid.add(str(yy))
             continue
         pr = 2 if (kind.startswith("보통") or kind.startswith("의결권있") or kind.startswith("의결권이있")) else 1
         if per_share and pr == 1 and not part and kind not in ("", "-"):
@@ -169,7 +173,7 @@ def alot(key, corp, year):
             d[fld] = round(v, 2) if isinstance(v, float) else v
     # 배당금 총액은 있는데 주당배당금이 0이면 표기가 어긋난 것 → 0(무배당)으로 두지 않고 비워 두고 원문 표기를 로그로 남긴다
     for yy, d in out.items():
-        if d.get("dps") == 0 and (d.get("total") or 0) > 0:
+        if d.get("dps") == 0 and (d.get("total") or 0) > 0 and yy not in pref_paid:
             d["dps"] = None
             INCONS.add(f"{corp}/{year}:" + "|".join(f"{_n(r.get('se'))}[{r.get('stock_knd')}]={r.get('thstrm')}" for r in j["list"] if "주당" in _n(r.get("se")))[:300])
     return {"years": out, "stlm": stlm}
