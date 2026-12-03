@@ -13993,7 +13993,7 @@
     "bear": 8187,
     "bull": 11547,
     "upside": -38.1,
-    "pct": 62,
+    "pct": 64,
     "tier": "가운데 ⅓",
     "exp_ex": 0.9,
     "conflict": false
@@ -42772,11 +42772,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -42817,7 +42817,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -43358,11 +43358,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -43403,7 +43403,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -43412,10 +43412,10 @@
    "name": "KT나스미디어",
    "group": "광고·마케팅",
    "ttm": {
-    "rev": 95270,
-    "op": 17690,
-    "ni": -6550,
-    "period": "2024Q2~2025Q1"
+    "rev": 142940,
+    "op": 21400,
+    "ni": 18080,
+    "period": "2023Q4~2024Q3"
    },
    "hist": {
     "years": "2016~2025",
@@ -43425,10 +43425,10 @@
      5.7,
      21.1
     ],
-    "trend_rev": 117939,
-    "ttm_rev": 79830,
-    "norm_ni": 19895,
-    "trend_g": 1.3,
+    "trend_rev": 117768,
+    "ttm_rev": 79450,
+    "norm_ni": 19867,
+    "trend_g": 1.2,
     "margins": {
      "2016": 16.89,
      "2017": 20.42,
@@ -43467,13 +43467,9 @@
    "equity_source": "DART 2026Q3",
    "net_cash": 33790,
    "dividend_yield": null,
-   "per": null,
-   "roe": -3.2,
+   "per": 8.3,
+   "roe": 9.0,
    "pbr": 0.74,
-   "ttm_news": {
-    "period": "2024Q2~2025Q1 일회성 손익 제외(영업이익 기준)",
-    "ni": 13477
-   },
    "dcf": {
     "E1": 13000,
     "r": 11.0,
@@ -43509,7 +43505,7 @@
      "position": "중립",
      "note": "광고 경기",
      "path": [],
-     "excess": 477,
+     "excess": 5080,
      "excess_value": 0,
      "excess_by": {
       "bear": 0,
@@ -43528,18 +43524,18 @@
    "quant": {
     "pos": "중립",
     "period": "2024Q4~2026Q3",
-    "core": 10624,
-    "norm": 18849,
-    "ttm_ni": -9990,
-    "oneoff": true,
-    "E": 14736,
-    "per_share": 8150,
-    "bear": 6577,
-    "bull": 9276,
-    "upside": -37.6,
-    "pct": 64,
+    "core": 10256,
+    "norm": 18821,
+    "ttm_ni": 11620,
+    "oneoff": false,
+    "E": 14539,
+    "per_share": 8041,
+    "bear": 6489,
+    "bull": 9152,
+    "upside": -38.5,
+    "pct": 62,
     "tier": "가운데 ⅓",
-    "exp_ex": 1.0,
+    "exp_ex": 0.9,
     "conflict": false
    },
    "marks": {
@@ -43593,11 +43589,11 @@
    },
    "metrics": {
     "q": "2026Q3",
-    "ttm_period": "2024Q2~2025Q1",
+    "ttm_period": "2023Q4~2024Q3",
     "per_q": 7.4,
     "ni_q": 5050,
-    "por_ttm": 8.4,
-    "op_ttm": 17690,
+    "por_ttm": 7.0,
+    "op_ttm": 21400,
     "por_q": 6.6,
     "op_q": 5660,
     "cns_per": 7.3,
@@ -43622,7 +43618,7 @@
      {
       "name": "최근 4분기 ROE 15% 이상",
       "ok": false,
-      "val": "-3.2%",
+      "val": "9.0%",
       "note": ""
      },
      {
@@ -43652,9 +43648,15 @@
     ],
     "lynch": [
      {
-      "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
+      "name": "PEG 1 이하 (PER ÷ 이익 성장률)",
       "ok": null,
       "val": "–",
+      "note": "성장률 = 최근 5년 순이익 연평균 -21.7%(상한 50%)"
+     },
+     {
+      "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
+      "ok": false,
+      "val": "-1.9",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -43739,7 +43741,7 @@
      ],
      "per_mean": 15.0,
      "per_src": "과거 연말 PER",
-     "payout": 61.5,
+     "payout": 44.2,
      "sc": {
       "bear": {
        "E_T": 11991,
@@ -43749,11 +43751,11 @@
        "nc": 33790,
        "stress": false,
        "value": 141707,
-       "div": 38416,
+       "div": 27622,
        "value_ps": 12409,
        "E1": 13000,
-       "div_ps": 3364,
-       "ret": 3.8,
+       "div_ps": 2419,
+       "ret": 2.6,
        "how": ""
       },
       "base": {
@@ -43764,11 +43766,11 @@
        "nc": 33790,
        "stress": false,
        "value": 216721,
-       "div": 41615,
+       "div": 39967,
        "value_ps": 18979,
        "E1": 13000,
-       "div_ps": 3644,
-       "ret": 11.6,
+       "div_ps": 3500,
+       "ret": 11.5,
        "how": ""
       },
       "bull": {
@@ -43779,15 +43781,15 @@
        "nc": 33790,
        "stress": false,
        "value": 278715,
-       "div": 44274,
+       "div": 39967,
        "value_ps": 24407,
        "E1": 13000,
-       "div_ps": 3877,
-       "ret": 16.7,
+       "div_ps": 3500,
+       "ret": 16.4,
        "how": ""
       }
      },
-     "weighted": 10.3,
+     "weighted": 9.8,
      "weights": {
       "bear": 0.3,
       "base": 0.5,
@@ -43796,7 +43798,7 @@
      "r": 11.0
     },
     "plan": {
-     "start_ps": 13426,
+     "start_ps": 13340,
      "add_ps": 9271,
      "trim_ps": 20605,
      "trim_per": 15.5,
@@ -43836,9 +43838,9 @@
        "trough": "2024Q1",
        "trough_m": 6.9,
        "drop": 20.1,
-       "recovered": "2024Q4",
-       "quarters": 10,
-       "ongoing": false,
+       "recovered": null,
+       "quarters": null,
+       "ongoing": true,
        "path": [
         [
          "2022Q2",
@@ -43881,26 +43883,6 @@
          18.1
         ],
         [
-         "2024Q4",
-         584.2
-        ]
-       ]
-      },
-      {
-       "start": "2024Q4",
-       "start_m": 18.3,
-       "trough": "2025Q1",
-       "trough_m": 10.3,
-       "drop": 8.0,
-       "recovered": "2026Q3",
-       "quarters": 3,
-       "ongoing": false,
-       "path": [
-        [
-         "2024Q4",
-         584.2
-        ],
-        [
          "2025Q1",
          10.3
         ],
@@ -43915,13 +43897,8 @@
        ]
       }
      ],
-     "q_median": 3,
-     "now": {
-      "q": "2026Q3",
-      "m": 19.2,
-      "peak": 584.2,
-      "gap": 565.0
-     }
+     "q_median": 2,
+     "now": null
     },
     "bridge": [
      {
@@ -43978,10 +43955,10 @@
     "sens": {
      "kind": "opm",
      "gs": [
-      -8.7,
-      -3.7,
-      1.3,
-      6.3
+      -8.8,
+      -3.8,
+      1.2,
+      6.2
      ],
      "ms": [
       12.8,
@@ -43990,27 +43967,27 @@
      ],
      "grid": [
       [
-       11092,
-       11962,
-       12832
+       16624,
+       17928,
+       19231
       ],
       [
-       11700,
-       12617,
-       13535
+       17536,
+       18911,
+       20286
       ],
       [
-       12307,
-       13272,
-       14237
+       18447,
+       19894,
+       21340
       ],
       [
-       12915,
-       13927,
-       14940
+       19358,
+       20876,
+       22394
       ]
      ],
-     "base_rev": 95270
+     "base_rev": 142940
     },
     "peers": {
      "group": "광고·마케팅",
@@ -44057,11 +44034,11 @@
        "name": "KT나스미디어",
        "self": true,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -44102,7 +44079,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -44749,11 +44726,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -44794,7 +44771,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -45452,11 +45429,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -45497,7 +45474,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -45695,61 +45672,61 @@
      "years": 5,
      "per": {
       "bear": 4,
-      "base": 5,
-      "bull": 6.0
+      "base": 5.5,
+      "bull": 6.5
      },
      "per_hist": [],
-     "per_mean": 6.1,
+     "per_mean": 6.7,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 4800,
-       "per": 4,
+       "per": 4.5,
        "g": 0.0,
        "excess": 0,
        "nc": 30250,
        "stress": true,
-       "value": 49450,
+       "value": 51850,
        "div": 0,
-       "value_ps": 2632,
+       "value_ps": 2760,
        "E1": 8000,
        "div_ps": 0,
-       "ret": -24.3,
+       "ret": -23.5,
        "how": "불황 실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
       },
       "base": {
        "E_T": 10100,
-       "per": 5,
+       "per": 5.5,
        "g": 6.0,
        "excess": 0,
        "nc": 30250,
        "stress": false,
-       "value": 80749,
+       "value": 85799,
        "div": 0,
-       "value_ps": 4298,
+       "value_ps": 4567,
        "E1": 8000,
        "div_ps": 0,
-       "ret": -16.5,
+       "ret": -15.4,
        "how": ""
       },
       "bull": {
        "E_T": 12588,
-       "per": 6.0,
+       "per": 6.5,
        "g": 12.0,
        "excess": 0,
        "nc": 30250,
        "stress": false,
-       "value": 105779,
+       "value": 112073,
        "div": 0,
-       "value_ps": 5630,
+       "value_ps": 5965,
        "E1": 8000,
        "div_ps": 0,
-       "ret": -11.8,
+       "ret": -10.8,
        "how": ""
       }
      },
-     "weighted": -17.9,
+     "weighted": -16.9,
      "weights": {
       "bear": 0.3,
       "base": 0.5,
@@ -45758,10 +45735,10 @@
      "r": 12.0
     },
     "plan": {
-     "start_ps": 2439,
+     "start_ps": 2591,
      "add_ps": 3891,
-     "trim_ps": 4165,
-     "trim_per": 6.0,
+     "trim_ps": 4378,
+     "trim_per": 6.5,
      "price": 10560,
      "zone": "비중 축소 구간"
     },
@@ -45810,11 +45787,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -45855,7 +45832,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -46045,61 +46022,61 @@
      "years": 5,
      "per": {
       "bear": 4,
-      "base": 5,
-      "bull": 6.0
+      "base": 5.5,
+      "bull": 6.5
      },
      "per_hist": [],
-     "per_mean": 6.1,
+     "per_mean": 6.7,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "payout": 40.4,
      "sc": {
       "bear": {
        "E_T": 4800,
-       "per": 4,
+       "per": 4.5,
        "g": -2.0,
        "excess": 0,
        "nc": 0,
        "stress": true,
-       "value": 19200,
+       "value": 21600,
        "div": 12923,
-       "value_ps": 1605,
+       "value_ps": 1805,
        "E1": 8000,
        "div_ps": 1080,
-       "ret": -10.9,
+       "ret": -9.6,
        "how": "불황 실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
       },
       "base": {
        "E_T": 8325,
-       "per": 5,
+       "per": 5.5,
        "g": 1.0,
        "excess": 0,
        "nc": 0,
        "stress": false,
-       "value": 41624,
+       "value": 45787,
        "div": 16482,
-       "value_ps": 3479,
+       "value_ps": 3826,
        "E1": 8000,
        "div_ps": 1377,
-       "ret": 0.4,
+       "ret": 1.8,
        "how": ""
       },
       "bull": {
        "E_T": 9359,
-       "per": 6.0,
+       "per": 6.5,
        "g": 4.0,
        "excess": 0,
        "nc": 0,
        "stress": false,
-       "value": 56153,
+       "value": 60833,
        "div": 17526,
-       "value_ps": 4693,
+       "value_ps": 5084,
        "E1": 8000,
        "div_ps": 1465,
-       "ret": 5.2,
+       "ret": 6.5,
        "how": ""
       }
      },
-     "weighted": -2.0,
+     "weighted": -0.7,
      "weights": {
       "bear": 0.3,
       "base": 0.5,
@@ -46108,10 +46085,10 @@
      "r": 11.0
     },
     "plan": {
-     "start_ps": 2882,
+     "start_ps": 3088,
      "add_ps": 4229,
-     "trim_ps": 4011,
-     "trim_per": 6.0,
+     "trim_ps": 4346,
+     "trim_per": 6.5,
      "price": 4770,
      "zone": "비중 축소 구간"
     },
@@ -46160,11 +46137,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -46205,7 +46182,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -46395,61 +46372,61 @@
      "years": 5,
      "per": {
       "bear": 4,
-      "base": 5,
-      "bull": 6.0
+      "base": 5.5,
+      "bull": 6.5
      },
      "per_hist": [],
-     "per_mean": 6.1,
+     "per_mean": 6.7,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 3000,
-       "per": 4,
+       "per": 4.5,
        "g": 0.0,
        "excess": 0,
        "nc": 0,
        "stress": true,
-       "value": 12000,
+       "value": 13500,
        "div": 0,
-       "value_ps": 1112,
+       "value_ps": 1250,
        "E1": 5000,
        "div_ps": 0,
-       "ret": -26.0,
+       "ret": -24.2,
        "how": "불황 실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
       },
       "base": {
        "E_T": 6078,
-       "per": 5,
+       "per": 5.5,
        "g": 5.0,
        "excess": 0,
        "nc": 0,
        "stress": false,
-       "value": 30388,
+       "value": 33426,
        "div": 0,
-       "value_ps": 2815,
+       "value_ps": 3096,
        "E1": 5000,
        "div_ps": 0,
-       "ret": -10.9,
+       "ret": -9.2,
        "how": ""
       },
       "bull": {
        "E_T": 7321,
-       "per": 6.0,
+       "per": 6.5,
        "g": 10.0,
        "excess": 0,
        "nc": 0,
        "stress": false,
-       "value": 43923,
+       "value": 47583,
        "div": 0,
-       "value_ps": 4068,
+       "value_ps": 4407,
        "E1": 5000,
        "div_ps": 0,
-       "ret": -4.1,
+       "ret": -2.5,
        "how": ""
       }
      },
-     "weighted": -14.1,
+     "weighted": -12.4,
      "weights": {
       "bear": 0.3,
       "base": 0.5,
@@ -46458,10 +46435,10 @@
      "r": 12.0
     },
     "plan": {
-     "start_ps": 1597,
+     "start_ps": 1757,
      "add_ps": 2924,
-     "trim_ps": 2779,
-     "trim_per": 6.0,
+     "trim_ps": 3010,
+     "trim_per": 6.5,
      "price": 5010,
      "zone": "비중 축소 구간"
     },
@@ -46510,11 +46487,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -46555,7 +46532,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -46989,11 +46966,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -47034,7 +47011,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    },
@@ -47398,8 +47375,8 @@
      "years": 5,
      "per": {
       "bear": 4,
-      "base": 5,
-      "bull": 6.0
+      "base": 5.5,
+      "bull": 6.5
      },
      "per_hist": [
       [
@@ -47411,7 +47388,7 @@
        23.1
       ]
      ],
-     "per_mean": 6.1,
+     "per_mean": 6.7,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "payout": 0.0,
      "sc": {
@@ -47432,36 +47409,36 @@
       },
       "base": {
        "E_T": 7293,
-       "per": 5,
+       "per": 5.5,
        "g": 5.0,
        "excess": 2160,
        "nc": 0,
        "stress": false,
-       "value": 38625,
+       "value": 42272,
        "div": 0,
-       "value_ps": 3933,
+       "value_ps": 4304,
        "E1": 6000,
        "div_ps": 0,
-       "ret": -6.8,
+       "ret": -5.1,
        "how": ""
       },
       "bull": {
        "E_T": 8785,
-       "per": 6.0,
+       "per": 6.5,
        "g": 10.0,
        "excess": 3240,
        "nc": 0,
        "stress": false,
-       "value": 55948,
+       "value": 60340,
        "div": 0,
-       "value_ps": 5697,
+       "value_ps": 6144,
        "E1": 6000,
        "div_ps": 0,
-       "ret": 0.4,
+       "ret": 1.9,
        "how": ""
       }
      },
-     "weighted": -10.4,
+     "weighted": -9.4,
      "weights": {
       "bear": 0.4,
       "base": 0.45,
@@ -47470,10 +47447,10 @@
      "r": 12.0
     },
     "plan": {
-     "start_ps": 2232,
+     "start_ps": 2442,
      "add_ps": 2903,
-     "trim_ps": 3666,
-     "trim_per": 6.0,
+     "trim_ps": 3971,
+     "trim_per": 6.5,
      "price": 5590,
      "zone": "비중 축소 구간"
     },
@@ -47597,11 +47574,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -47642,7 +47619,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -47832,61 +47809,61 @@
      "years": 5,
      "per": {
       "bear": 4,
-      "base": 5,
-      "bull": 6.0
+      "base": 5.5,
+      "bull": 6.5
      },
      "per_hist": [],
-     "per_mean": 6.1,
+     "per_mean": 6.7,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "payout": 87.8,
      "sc": {
       "bear": {
        "E_T": 900,
-       "per": 4,
+       "per": 4.5,
        "g": -3.0,
        "excess": 0,
        "nc": 0,
        "stress": true,
-       "value": 3600,
+       "value": 4050,
        "div": 5271,
-       "value_ps": 164,
+       "value_ps": 184,
        "E1": 1500,
        "div_ps": 240,
-       "ret": -22.9,
+       "ret": -22.2,
        "how": "불황 실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
       },
       "base": {
        "E_T": 1561,
-       "per": 5,
+       "per": 5.5,
        "g": 1.0,
        "excess": 0,
        "nc": 0,
        "stress": false,
-       "value": 7805,
+       "value": 8585,
        "div": 6722,
-       "value_ps": 355,
+       "value_ps": 391,
        "E1": 1500,
        "div_ps": 306,
-       "ret": -14.9,
+       "ret": -14.0,
        "how": ""
       },
       "bull": {
        "E_T": 1755,
-       "per": 6.0,
+       "per": 6.5,
        "g": 4.0,
        "excess": 0,
        "nc": 0,
        "stress": false,
-       "value": 10529,
+       "value": 11406,
        "div": 7148,
-       "value_ps": 479,
+       "value_ps": 519,
        "E1": 1500,
        "div_ps": 325,
-       "ret": -11.5,
+       "ret": -10.7,
        "how": ""
       }
      },
-     "weighted": -16.6,
+     "weighted": -15.8,
      "weights": {
       "bear": 0.3,
       "base": 0.5,
@@ -47895,10 +47872,10 @@
      "r": 12.0
     },
     "plan": {
-     "start_ps": 375,
+     "start_ps": 396,
      "add_ps": 337,
-     "trim_ps": 410,
-     "trim_per": 6.0,
+     "trim_ps": 444,
+     "trim_per": 6.5,
      "price": 1485,
      "zone": "비중 축소 구간"
     },
@@ -47947,11 +47924,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -47992,7 +47969,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -48282,8 +48259,8 @@
      "years": 5,
      "per": {
       "bear": 4,
-      "base": 5,
-      "bull": 6.0
+      "base": 5.5,
+      "bull": 6.5
      },
      "per_hist": [
       [
@@ -48299,7 +48276,7 @@
        10.1
       ]
      ],
-     "per_mean": 6.1,
+     "per_mean": 6.7,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "payout": 53.0,
      "sc": {
@@ -48320,36 +48297,36 @@
       },
       "base": {
        "E_T": 4871,
-       "per": 5,
+       "per": 5.5,
        "g": 2.0,
        "excess": 88,
        "nc": 62040,
        "stress": false,
-       "value": 86483,
+       "value": 88918,
        "div": 12427,
-       "value_ps": 6719,
+       "value_ps": 6908,
        "E1": 4500,
        "div_ps": 966,
-       "ret": 26.4,
+       "ret": 27.0,
        "how": ""
       },
       "bull": {
        "E_T": 5470,
-       "per": 6.0,
+       "per": 6.5,
        "g": 5.0,
        "excess": 150,
        "nc": 62040,
        "stress": false,
-       "value": 95008,
+       "value": 97743,
        "div": 13222,
-       "value_ps": 7382,
+       "value_ps": 7594,
        "E1": 4500,
        "div_ps": 1027,
-       "ret": 28.7,
+       "ret": 29.3,
        "how": ""
       }
      },
-     "weighted": 26.6,
+     "weighted": 27.1,
      "weights": {
       "bear": 0.2,
       "base": 0.45,
@@ -48358,10 +48335,10 @@
      "r": 11.0
     },
     "plan": {
-     "start_ps": 4561,
+     "start_ps": 4673,
      "add_ps": 5673,
-     "trim_ps": 6918,
-     "trim_per": 6.0,
+     "trim_ps": 7093,
+     "trim_per": 6.5,
      "price": 2385,
      "zone": "매수 구간(안전마진 확보)"
     },
@@ -48547,11 +48524,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -48592,7 +48569,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -48782,61 +48759,61 @@
      "years": 5,
      "per": {
       "bear": 4,
-      "base": 5,
-      "bull": 6.0
+      "base": 5.5,
+      "bull": 6.5
      },
      "per_hist": [],
-     "per_mean": 6.1,
+     "per_mean": 6.7,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 1200,
-       "per": 4,
+       "per": 4.5,
        "g": -2.0,
        "excess": 0,
        "nc": 0,
        "stress": true,
-       "value": 4800,
+       "value": 5400,
        "div": 0,
-       "value_ps": 283,
+       "value_ps": 318,
        "E1": 2000,
        "div_ps": 0,
-       "ret": -30.4,
+       "ret": -28.8,
        "how": "불황 실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
       },
       "base": {
        "E_T": 2251,
-       "per": 5,
+       "per": 5.5,
        "g": 3.0,
        "excess": 0,
        "nc": 0,
        "stress": false,
-       "value": 11255,
+       "value": 12381,
        "div": 0,
-       "value_ps": 663,
+       "value_ps": 730,
        "E1": 2000,
        "div_ps": 0,
-       "ret": -17.5,
+       "ret": -15.9,
        "how": ""
       },
       "bull": {
        "E_T": 2622,
-       "per": 6.0,
+       "per": 6.5,
        "g": 7.0,
        "excess": 0,
        "nc": 0,
        "stress": false,
-       "value": 15730,
+       "value": 17040,
        "div": 0,
-       "value_ps": 927,
+       "value_ps": 1004,
        "E1": 2000,
        "div_ps": 0,
-       "ret": -11.8,
+       "ret": -10.4,
        "how": ""
       }
      },
-     "weighted": -20.2,
+     "weighted": -18.7,
      "weights": {
       "bear": 0.3,
       "base": 0.5,
@@ -48845,10 +48822,10 @@
      "r": 12.0
     },
     "plan": {
-     "start_ps": 376,
+     "start_ps": 414,
      "add_ps": 671,
-     "trim_ps": 707,
-     "trim_per": 6.0,
+     "trim_ps": 766,
+     "trim_per": 6.5,
      "price": 1738,
      "zone": "비중 축소 구간"
     },
@@ -48897,11 +48874,11 @@
        "name": "KT나스미디어",
        "self": false,
        "mcap": 149250,
-       "rev": 95270,
-       "opm": 18.6,
-       "ni": -6550,
-       "roe": -3.2,
-       "per": null,
+       "rev": 142940,
+       "opm": 15.0,
+       "ni": 18080,
+       "roe": 9.0,
+       "per": 8.3,
        "pbr": 0.74
       },
       {
@@ -48942,7 +48919,7 @@
       }
      ],
      "med_roe": 10.2,
-     "med_per": 6.1,
+     "med_per": 6.7,
      "med_opm": 9.4
     }
    }
@@ -49016,10 +48993,10 @@
    {
     "industry": "apparel",
     "n": 32,
-    "median_upside": 12.1,
-    "share_above": 41,
-    "label": "다소 차가움",
-    "shift": 0
+    "median_upside": 26.5,
+    "share_above": 38,
+    "label": "냉각(비관 쪽)",
+    "shift": -1
    },
    {
     "industry": "food",
@@ -49056,7 +49033,7 @@
    {
     "industry": "bio",
     "n": 65,
-    "median_upside": -30.2,
+    "median_upside": -29.8,
     "share_above": 63,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -49082,6 +49059,14 @@
     "n": 69,
     "median_upside": -28.4,
     "share_above": 72,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "finance",
+    "n": 75,
+    "median_upside": -17.1,
+    "share_above": 59,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },

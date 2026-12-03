@@ -127,20 +127,27 @@ def alot(key, corp, year):
     if not j or j.get("status") != "000" or not j.get("list"):
         return None
     out, stlm = {}, None
-    # 보통주 행 우선순위: '보통…'(2) > 종류 표시가 없거나 '-'(1). 우선주·종류주는 주당배당금·수익률에서 뺀다.
-    # 12/3 수정: 종류 칸이 '-'·'1주'처럼 적힌 회사(한섬 등 54개사)가 전부 빠지던 문제.
-    rank = {}
+    # 종류 칸 해석 (12/3 실제 표기 점검 결과 반영)
+    #  - 보통주 행 우선순위: '보통…'·'의결권 있는…'(2) > 종류 표시가 없거나 '-' 등(1)
+    #  - 우선주·종류주·상환전환주·기타주식·'의결권 없는 주식'은 주당배당금·수익률에서 뺀다
+    #  - '기말배당금'·'중간, 분기배당금'처럼 시기별로 나눠 적은 회사는 둘을 더해 연간 합계로 본다
+    rank, parts = {}, {}
     for r in j["list"]:
         se, kind = _n(r.get("se")), _n(r.get("stock_knd"))
-        pr = 2 if kind.startswith("보통") else 0 if any(w in kind for w in ("우선", "종류", "우")) else 1
         fld = ("dps" if "주당현금배당금" in se else
                "yield" if "현금배당수익률" in se else
                "payout" if "현금배당성향" in se else
                "total" if "현금배당금총액" in se else None)
         stlm = stlm or (r.get("stlm_dt") or "").strip() or None
-        if not fld or (fld in ("dps", "yield") and pr == 0):
+        if not fld:
             continue
-        if fld in ("dps", "yield") and pr == 1:
+        per_share = fld in ("dps", "yield")
+        part = per_share and any(w in kind for w in ("기말", "중간", "분기"))
+        excluded = per_share and not part and (any(w in kind for w in ("우선", "종류", "기타", "상환", "없는")) or kind == "우")
+        if excluded:
+            continue
+        pr = 2 if (kind.startswith("보통") or kind.startswith("의결권있") or kind.startswith("의결권이있")) else 1
+        if per_share and pr == 1 and not part and kind not in ("", "-"):
             KINDS.add(r.get("stock_knd") or "")
         for col, yy in (("thstrm", year), ("frmtrm", year - 1), ("lwfr", year - 2)):
             if col not in r:
@@ -149,10 +156,17 @@ def alot(key, corp, year):
             if v is None:
                 BADVAL.add(f"{se}={r.get(col)}")
                 continue
+            if part:
+                parts[(yy, fld)] = parts.get((yy, fld), 0) + v
+                continue
             d = out.setdefault(str(yy), {})
             if fld not in d or pr > rank.get((yy, fld), 0):
                 d[fld] = v
                 rank[(yy, fld)] = pr
+    for (yy, fld), v in parts.items():
+        d = out.setdefault(str(yy), {})
+        if fld not in d:
+            d[fld] = round(v, 2) if isinstance(v, float) else v
     return {"years": out, "stlm": stlm}
 
 
