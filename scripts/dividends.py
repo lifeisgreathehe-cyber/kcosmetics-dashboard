@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""모든 업종 대시보드의 회사별 배당 — 최근 5개 사업연도 주당배당금(보통주)·배당수익률·배당성향.
+"""모든 업종 대시보드의 회사별 배당 — 최근 10개 사업연도 주당배당금(보통주)·배당수익률·배당성향.
 
 정보원: OpenDART '배당에 관한 사항'(alotMatter, 사업보고서 reprt_code=11011).
-  보고서 한 건에 당기·전기·전전기 3년치가 있으므로 최신 사업연도(FY)와 FY-2 보고서 2건으로 5년을 채운다.
+  보고서 한 건에 당기·전기·전전기 3년치가 있으므로 최신 사업연도(FY)·FY-3·FY-6·FY-9 보고서 4건으로 10년을 채운다
+  (상장 전이라 옛 보고서가 없으면 있는 만큼만).
   배당수익률은 회사가 공시한 '현금배당수익률(보통주)'(기준일 전 일정 기간 평균주가 기준)이고,
   현재가 기준 배당수익률은 화면(docs/shared/dividend.js)에서 최신 주당배당금 ÷ 실시간 주가로 따로 계산한다.
 
@@ -34,6 +35,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime.now(KST)
 TODAY = NOW.date()
 STALE_DAYS = 7
+SPAN = 10  # 보여 줄 사업연도 수. 저장본의 span 이 이보다 작으면 다시 받는다.
 ARGV = sys.argv[1:]
 
 
@@ -144,7 +146,7 @@ def alot(key, corp, year):
 
 
 def fetch_company(key, corp):
-    """최신 사업연도를 찾아(작년 → 재작년) 그 보고서와 2년 전 보고서로 5개년."""
+    """최신 사업연도를 찾아(작년 → 재작년) 그 보고서부터 3년 간격으로 거슬러 올라가 10개년."""
     latest, rep = None, None
     for y in (TODAY.year - 1, TODAY.year - 2):
         rep = alot(key, corp, y)
@@ -154,13 +156,15 @@ def fetch_company(key, corp):
     if not rep:
         return None
     years = dict(rep["years"])
-    old = alot(key, corp, latest - 2)
-    if old:
+    for back in range(3, SPAN, 3):  # FY-3, FY-6, FY-9
+        old = alot(key, corp, latest - back)
+        if not old:
+            break  # 그 전 보고서가 없으면(상장 전 등) 더 오래된 것도 없다
         for yy, d in old["years"].items():
             for k, v in d.items():
                 years.setdefault(yy, {}).setdefault(k, v)  # 최신 보고서 값(재작성 포함) 우선
-    keep = [str(y) for y in range(latest - 4, latest + 1)]
-    return {"fy": latest, "stlm": rep["stlm"], "years": {y: years[y] for y in keep if y in years}}
+    keep = [str(y) for y in range(latest - SPAN + 1, latest + 1)]
+    return {"fy": latest, "span": SPAN, "stlm": rep["stlm"], "years": {y: years[y] for y in keep if y in years}}
 
 
 def main():
@@ -180,11 +184,12 @@ def main():
                 continue
             s = store.get(c["code"]) or {}
             age = (TODAY - dt.date.fromisoformat(s["fetched"])).days if s.get("fetched") else 999
-            if force or age >= STALE_DAYS:
+            short = s.get("years") is not None and (s.get("span") or 5) < SPAN  # 5년치로 받은 회사 → 10년치로 다시
+            if force or short or age >= STALE_DAYS:
                 if c["code"] not in seen:
                     seen.add(c["code"])
                     todo.append(c)
-    todo.sort(key=lambda c: (store.get(c["code"]) or {}).get("fetched") or "")  # 오래된 것부터
+    todo.sort(key=lambda c: ((store.get(c["code"]) or {}).get("span") or 0, (store.get(c["code"]) or {}).get("fetched") or ""))  # 오래된 것부터
     if budget:
         todo = todo[:budget]
 
@@ -220,7 +225,7 @@ def main():
         for c in load_companies(path):
             s = store.get(c["code"])
             if s and s.get("years"):
-                cos[c["code"]] = {k: s.get(k) for k in ("fy", "stlm", "fetched", "years")}
+                cos[c["code"]] = {k: s.get(k) for k in ("fy", "span", "stlm", "fetched", "years")}
         if not outdir.is_dir():
             continue
         out = {"updated": NOW.strftime("%Y-%m-%d %H:%M"),
