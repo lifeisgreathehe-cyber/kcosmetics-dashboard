@@ -1,0 +1,385 @@
+{
+ "title": "인터넷·게임·엔터·미디어",
+ "index_name": "인터넷·게임·엔터 업종 시총가중",
+ "groups": [
+  "수요·물량",
+  "공급·재고",
+  "해외 동종·선행 시장",
+  "거시·금융"
+ ],
+ "intro": "이 업종은 하위 업종마다 움직이는 지표가 달라요. 게임은 신작 흥행과 해외 동종사(넥슨·텐센트·Take-Two), 엔터는 음반 수출과 글로벌 공연·음악 주식, 포털·광고는 광고 경기와 미국 빅테크, 드라마·극장은 넷플릭스와 관객 수예요. 아래 지표를 업종 주가와 시차를 두고 맞춰 본 결과예요.",
+ "series": [
+  {
+   "id": "album_exp",
+   "name": "음반 수출액(합계)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "total"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적(HS 852349·852380)",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "K-팝 앨범의 해외 판매를 실적 발표보다 1~2개월 먼저 보여줘요. 하이브·에스엠·JYP·YG 앨범 매출의 해외 몫이에요.",
+   "read": "3개월 평균 전년비가 꺾이면 엔터주가 먼저 쉬는 경우가 많아요. 대형 컴백이 몰린 달에는 크게 튀어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "svc_game",
+   "name": "게임 소프트웨어 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service.json",
+    "path": "series.게임"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(경상지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "크래프톤·엔씨·넷마블 등 게임사 국내 매출 합계와 같은 방향이에요.",
+   "read": "신작 흥행 달에 튀고, 12개월 평균이 내려가면 신작 공백기예요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "svc_portal",
+   "name": "포털·인터넷 플랫폼 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service.json",
+    "path": "series.포털·인터넷 플랫폼"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(경상지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "네이버·카카오 광고·커머스 매출의 국내 경기예요.",
+   "read": "두 자릿수 성장이 이어지면 플랫폼 이익 증가 국면이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "svc_info",
+   "name": "정보서비스업 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service.json",
+    "path": "series.정보서비스"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(경상지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "포털·데이터센터·클라우드를 합친 정보서비스업 전체예요.",
+   "read": "데이터센터(케이아이엔엑스·가비아) 수요도 반영돼요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "svc_drama",
+   "name": "드라마·영화 제작·배급 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service.json",
+    "path": "series.드라마·영화 제작·배급"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(경상지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "CJ ENM·스튜디오드래곤·제작사 매출 경기예요.",
+   "read": "편성 축소기에는 마이너스, OTT 발주가 늘면 플러스로 돌아요.",
+   "sign": 1,
+   "ma": 6
+  },
+  {
+   "id": "svc_cinema",
+   "name": "극장(영화 상영) 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service.json",
+    "path": "series.극장(영화 상영)"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(경상지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "CJ CGV·메가박스(콘텐트리중앙) 관객·매출과 거의 같아요.",
+   "read": "흥행작 몇 편에 크게 출렁여 6개월 평균으로 봐요.",
+   "sign": 1,
+   "ma": 6
+  },
+  {
+   "id": "svc_tv",
+   "name": "지상파 방송 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service.json",
+    "path": "series.지상파 방송"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(경상지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "SBS·지역 방송의 광고·콘텐츠 매출이에요.",
+   "read": "스포츠 이벤트 해에만 반짝 늘고 추세는 내려가요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "svc_ad",
+   "name": "광고업 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service.json",
+    "path": "series.광고"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(경상지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "제일기획·이노션·나스미디어 등 광고 대행 경기예요. 광고비는 기업이 가장 먼저 줄이고 먼저 늘리는 비용이에요.",
+   "read": "광고 지수가 반등하면 방송·포털 광고 매출도 뒤따라요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "real_game",
+   "name": "게임 이용량(불변지수)",
+   "group": "공급·재고",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service_real.json",
+    "path": "series.게임"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(불변지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "가격 효과를 뺀 게임 이용량이에요.",
+   "read": "경상지수와 차이가 벌어지면 단가(과금) 변화가 원인이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "real_cinema",
+   "name": "극장 관객 물량(불변지수)",
+   "group": "공급·재고",
+   "unit": "2020=100",
+   "src": {
+    "file": "content_service_real.json",
+    "path": "series.극장(영화 상영)"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(불변지수, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "관람료 인상 효과를 뺀 관객 규모예요.",
+   "read": "코로나 이전 수준 회복 여부를 봐요.",
+   "sign": 1,
+   "ma": 6
+  },
+  {
+   "id": "nexon",
+   "name": "넥슨 주가(일본 상장)",
+   "group": "해외 동종·선행 시장",
+   "unit": "엔",
+   "src": {
+    "market": "yahoo:3659.T"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/3659.T",
+   "why": "한국 게임 업종의 대표 해외 상장 동종사예요.",
+   "read": "넥슨 주가가 먼저 오르면 국내 게임주가 뒤따르는지 봐요.",
+   "sign": 1
+  },
+  {
+   "id": "ea",
+   "name": "Electronic Arts 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:EA"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/EA",
+   "why": "글로벌 게임 업황의 기준 주식이에요.",
+   "read": "글로벌 게임 밸류에이션 방향이에요.",
+   "sign": 1
+  },
+  {
+   "id": "ttwo",
+   "name": "Take-Two 주가(GTA6)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:TTWO"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/TTWO",
+   "why": "콘솔·PC 대작 사이클(GTA6 출시)의 기준이에요.",
+   "read": "대작 출시 기대가 패키지 게임사(펄어비스·크래프톤) 평가에 영향을 줘요.",
+   "sign": 1
+  },
+  {
+   "id": "tencent",
+   "name": "텐센트 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "홍콩달러",
+   "src": {
+    "market": "yahoo:0700.HK"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/0700.HK",
+   "why": "크래프톤·시프트업의 퍼블리싱 파트너이자 중국 게임 규제의 바로미터예요.",
+   "read": "중국 판호·규제 완화 국면에 먼저 반응해요.",
+   "sign": 1
+  },
+  {
+   "id": "spot",
+   "name": "Spotify 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:SPOT"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/SPOT",
+   "why": "글로벌 음악 스트리밍 업황이에요.",
+   "read": "음원 단가·구독 성장의 방향이에요.",
+   "sign": 1
+  },
+  {
+   "id": "umg",
+   "name": "Universal Music Group 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "유로",
+   "src": {
+    "market": "yahoo:UMG.AS"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/UMG.AS",
+   "why": "세계 1위 음반사로 음악 IP 가치 평가의 기준이에요.",
+   "read": "K-팝 기획사 밸류에이션과 같은 방향인지 봐요.",
+   "sign": 1
+  },
+  {
+   "id": "live",
+   "name": "Live Nation 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:LYV"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/LYV",
+   "why": "글로벌 공연 수요(투어 티켓 가격·관객)예요.",
+   "read": "월드투어 매출 비중이 큰 하이브·JYP와 연결돼요.",
+   "sign": 1
+  },
+  {
+   "id": "nflx",
+   "name": "Netflix 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:NFLX"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/NFLX",
+   "why": "한국 드라마의 최대 구매자예요.",
+   "read": "넷플릭스 투자 확대 국면에 제작사 주가가 따라가요.",
+   "sign": 1
+  },
+  {
+   "id": "meta",
+   "name": "Meta 주가(디지털 광고)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:META"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/META",
+   "why": "글로벌 디지털 광고 경기의 대표 주식이에요.",
+   "read": "디지털 광고 대행사·포털 광고와 같은 방향이에요.",
+   "sign": 1
+  },
+  {
+   "id": "goog",
+   "name": "Alphabet 주가(검색·AI)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:GOOGL"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/GOOGL",
+   "why": "검색 광고와 AI 검색 경쟁의 기준이에요.",
+   "read": "네이버 검색 경쟁력 평가에 영향을 줘요.",
+   "sign": 1
+  },
+  {
+   "id": "sea",
+   "name": "Sea Ltd 주가(동남아 게임·커머스)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:SE"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/SE",
+   "why": "동남아 게임(가레나)·커머스(쇼피) 경기예요.",
+   "read": "동남아 매출 비중이 큰 게임·플랫폼과 연결돼요.",
+   "sign": 1
+  },
+  {
+   "id": "jpyusd",
+   "name": "엔/달러 환율",
+   "group": "해외 동종·선행 시장",
+   "unit": "엔",
+   "src": {
+    "market": "yahoo:JPY=X"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/JPY=X",
+   "why": "일본 매출 비중이 큰 엔터(일본 공연·음반)·애니 유통사의 원화 환산 매출에 영향을 줘요.",
+   "read": "엔화 약세(숫자 상승)는 일본 매출의 원화 가치를 낮춰요.",
+   "sign": -1
+  }
+ ]
+}
