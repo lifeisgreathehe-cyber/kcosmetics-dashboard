@@ -408,14 +408,18 @@ def update_dart_gaps(key):
         def val(y, code, cum=False):
             """그 해 보고서 값, 없으면 다음 해 보고서의 전기 값. 반환 {field: (a,)}"""
             r = rep(y, code)
-            if has_is(r):
+            full = lambda x: has_is(x) and not str(x.get("_fs", "")).endswith("주요계정")
+            if full(r):
                 return {f: ((r[f][1] if cum else r[f][0]),) for f in ("rev", "gp", "op", "ni") if f in r}
+            # 주요계정은 매출총이익이 없고 순이익이 지배주주 몫이 아니라서, 다음 해 전체 재무제표의 전기 열을 먼저 쓴다
             r2 = rep(y + 1, code)
             if has_is(r2) and r2.get("_prev"):
                 p = r2["_prev"]
                 v = {f: ((p[f][1] if cum else p[f][0]),) for f in ("rev", "gp", "op", "ni") if f in p}
                 if any(x[0] is not None for x in v.values()):
                     return v
+            if has_is(r):
+                return {f: ((r[f][1] if cum else r[f][0]),) for f in ("rev", "gp", "op", "ni") if f in r}
             return None
 
         ann = dict(rec.get("annual") or {})

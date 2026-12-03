@@ -7,7 +7,7 @@ on:
     - cron: "10 22 * * *"   # 매일 07:10 KST
   push:
     branches: [claude/project-thread-qe43mr]
-    paths: [.github/workflows/fill-gaps.yml]
+    paths: [.github/workflows/fill-gaps.yml, scripts/update.py]
   workflow_dispatch:
     inputs:
       industry: {description: "업종만 (food, internet … 비우면 전체)", required: false, default: ""}
