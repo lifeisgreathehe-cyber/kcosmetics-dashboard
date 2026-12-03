@@ -1,0 +1,190 @@
+{
+ "title": "금융",
+ "index_name": "금융 업종 시총가중",
+ "groups": [
+  "수요·물량",
+  "가격·마진",
+  "공급·재고",
+  "원가",
+  "해외 동종·선행 시장",
+  "거시·금융"
+ ],
+ "intro": "금융 업종은 하위 업종마다 보는 지표가 달라요. 은행은 '대출금리 − 예금금리(예대금리차) → NIM → 이익', 증권은 '증시 거래대금 → 브로커리지 이익', 보험은 '금리·증시 → 투자손익'이 먼저 움직여요. 아래 지표를 업종 주가와 시차를 두고 맞춰 본 결과예요.",
+ "series": [
+  {
+   "id": "loan_avg",
+   "name": "예금은행 대출금리(평균)",
+   "group": "가격·마진",
+   "unit": "연%",
+   "src": {
+    "file": "loan_rate.json",
+    "path": "series.대출평균"
+   },
+   "tf": "diff12",
+   "pub_lag": 1,
+   "source": "한국은행 통화금융통계(신규취급액)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_121Y006",
+   "why": "은행이 새로 빌려주는 대출의 평균 금리예요. 은행 이자수익의 '판매 가격'이에요.",
+   "read": "1년 전보다 금리가 올랐으면(%p) NIM이 1~2분기 뒤 좋아지는 경우가 많아요. 다만 너무 빨리 오르면 연체가 늘어요.",
+   "sign": 1
+  },
+  {
+   "id": "loan_house",
+   "name": "주택담보대출 금리",
+   "group": "가격·마진",
+   "unit": "연%",
+   "src": {
+    "file": "loan_rate.json",
+    "path": "series.주택담보대출"
+   },
+   "tf": "diff12",
+   "pub_lag": 1,
+   "source": "한국은행 통화금융통계(신규취급액)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_121Y006",
+   "why": "가계대출의 대부분인 주담대 금리예요. 정부 가계대출 규제가 강하면 은행이 금리를 올려 물량을 조절해요.",
+   "read": "주담대 금리 상승은 은행 마진에는 +, 인터넷은행 대출 성장에는 −로 작용해요.",
+   "sign": 1
+  },
+  {
+   "id": "loan_credit",
+   "name": "일반신용대출 금리",
+   "group": "가격·마진",
+   "unit": "연%",
+   "src": {
+    "file": "loan_rate.json",
+    "path": "series.일반신용대출"
+   },
+   "tf": "diff12",
+   "pub_lag": 1,
+   "source": "한국은행 통화금융통계(신규취급액)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_121Y006",
+   "why": "신용대출 금리예요. 카드론·저축은행 금리와 경쟁 관계예요.",
+   "read": "오르면 은행·인터넷은행 마진에 +, 차주 부담이 커져 카드·저축은행 연체에는 −예요.",
+   "sign": 1
+  },
+  {
+   "id": "dep_term",
+   "name": "정기예금 금리",
+   "group": "원가",
+   "unit": "연%",
+   "src": {
+    "file": "deposit_rate.json",
+    "path": "series.정기예금"
+   },
+   "tf": "diff12",
+   "pub_lag": 1,
+   "source": "한국은행 통화금융통계(신규취급액)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_121Y002",
+   "why": "은행의 조달 원가예요. 예금 금리가 대출 금리보다 빨리 오르면 마진이 줄어요.",
+   "read": "대출금리와 함께 봐야 해요. 예금 금리만 오르면 은행에 불리해요.",
+   "sign": -1
+  },
+  {
+   "id": "cd91",
+   "name": "CD(91일) 금리",
+   "group": "원가",
+   "unit": "연%",
+   "src": {
+    "file": "deposit_rate.json",
+    "path": "series.CD(91일)"
+   },
+   "tf": "diff12",
+   "pub_lag": 1,
+   "source": "한국은행 통화금융통계",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_121Y002",
+   "why": "변동금리 대출의 기준금리이자 증권사·카드사 단기 조달 금리예요.",
+   "read": "CD 금리가 오르면 변동금리 대출 이자가 바로 따라 올라 은행 NIM에 빨리 반영돼요.",
+   "sign": 1
+  },
+  {
+   "id": "nim_proxy",
+   "name": "예대금리차(대출평균 − 저축성수신)",
+   "group": "가격·마진",
+   "unit": "%p",
+   "src": {
+    "calc": "diff",
+    "a": {
+     "file": "loan_rate.json",
+     "path": "series.대출평균"
+    },
+    "b": {
+     "file": "deposit_rate.json",
+     "path": "series.저축성수신"
+    }
+   },
+   "tf": "level",
+   "pub_lag": 1,
+   "source": "한국은행 통화금융통계로 계산(신규취급액)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_121Y006",
+   "why": "새로 취급한 대출과 예금의 금리 차이예요. 은행 순이자마진(NIM)의 방향을 가장 빨리 보여주는 지표예요.",
+   "read": "차이가 넓어지면 1~2분기 뒤 은행 이익이 늘고, 좁아지면 줄어요.",
+   "sign": 1
+  },
+  {
+   "id": "krx_daily",
+   "name": "유가증권시장 일평균 거래대금",
+   "group": "수요·물량",
+   "unit": "백만원",
+   "src": {
+    "file": "krx_value.json",
+    "path": "series.일평균"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "한국거래소 증권·파생상품시장통계",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=343&tblId=DT_343_2010_S0040",
+   "why": "증권사 브로커리지 수수료와 신용융자 이자의 원천이에요(코스닥·NXT는 빠져 있어요).",
+   "read": "거래대금이 늘면 같은 분기 증권사 이익이 늘어요. 증권주 주가는 거래대금보다 먼저 꺾이고 먼저 반등해요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "kospi",
+   "name": "코스피 지수",
+   "group": "해외 동종·선행 시장",
+   "unit": "포인트",
+   "src": {
+    "market": "yahoo:^KS11"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance(^KS11) 월말 종가",
+   "url": "https://finance.yahoo.com/quote/%5EKS11/",
+   "why": "증시가 오르면 거래대금·IPO·보험사 주식 평가이익·VC 회수가 함께 늘어요.",
+   "read": "증권·VC 주가와 거의 동시에 움직여요.",
+   "sign": 1
+  },
+  {
+   "id": "kbe",
+   "name": "미국 은행 ETF(KBE)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:KBE"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance(KBE) 월말 종가",
+   "url": "https://finance.yahoo.com/quote/KBE/",
+   "why": "미국 은행주 지수예요. 세계 금리·신용 사이클 기대를 담아요.",
+   "read": "미국 은행주가 먼저 꺾이면 신용 위험이 커진다는 신호일 수 있어요.",
+   "sign": 1
+  },
+  {
+   "id": "kie",
+   "name": "미국 보험 ETF(KIE)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:KIE"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance(KIE) 월말 종가",
+   "url": "https://finance.yahoo.com/quote/KIE/",
+   "why": "미국 보험주 지수예요. 금리·손해율 사이클을 국내보다 먼저 반영하는지 봐요.",
+   "read": "국내 손보주와 방향이 어긋나면 국내만의 이유(규제·K-ICS)가 있다는 뜻이에요.",
+   "sign": 1
+  }
+ ]
+}
