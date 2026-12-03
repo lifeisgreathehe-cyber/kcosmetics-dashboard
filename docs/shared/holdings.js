@@ -98,11 +98,12 @@
     sub(code){return `<span data-hold-sub="${esc(code)}">${subHTML(code)}</span>`},
     block(code){return `<div data-hold-block="${esc(code)}">${blockHTML(code)}</div>`},
   };
-  /* 내재가치 계산을 못 한 회사(적자·보류) 화면처럼 자리표시가 없는 경우엔 리포트 끝에 붙인다 */
+  /* 내재가치 계산을 못 한 회사(적자·보류) 화면처럼 자리표시가 없으면 리포트 끝에 붙인다.
+     화면 스크립트가 함수 안에 있어 renderValueReport를 감쌀 수 없으므로 #co-value 변화를 지켜본다. */
   window.addEventListener('DOMContentLoaded',()=>{
-    const orig=window.renderValueReport;if(typeof orig!=='function')return;
-    window.renderValueReport=function(c){const r=orig.apply(this,arguments);try{const box=document.getElementById('co-value');
-      if(box&&c&&c.code&&!box.querySelector('[data-hold-block]'))box.insertAdjacentHTML('beforeend',window.Holdings.block(c.code))}catch(e){}return r};
+    const box=document.getElementById('co-value');if(!box||!window.MutationObserver)return;
+    new MutationObserver(()=>{if(box.querySelector('[data-hold-block]')||!box.innerHTML)return;
+      const sel=document.getElementById('co-select');const code=sel&&sel.value;if(code)box.insertAdjacentHTML('beforeend',window.Holdings.block(code))}).observe(box,{childList:true});
   });
   fetch('data/holdings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{H=j;fill()}).catch(()=>{});
   fetch('data/realestate.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{RE=j;fill()}).catch(()=>{});

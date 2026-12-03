@@ -27,7 +27,7 @@ import holdings as H  # noqa: E402
 ROOT = H.ROOT
 RAW = ROOT / "raw" / "dilution"
 KST = H.KST
-CACHE_V = 3   # 3: 재무제표 주석 구간(종속회사 CB·파생상품)만 제외
+CACHE_V = 4   # 4: 대상 주식이 다른 회사 주식인 표(모회사·종속회사 CB, EB) 제외
 
 
 def latest_report(dart, corp, today):
@@ -161,7 +161,7 @@ def only_notes(x):
     return "".join(x[a:b] for a, b in sp) if sp else x
 
 
-def parse_doc(x, debug=False):
+def parse_doc(x, debug=False, own=""):
     items, seen = [], set()
     x = strip_notes(x)
     for ctx, tb in tables(x):
@@ -183,12 +183,13 @@ def parse_doc(x, debug=False):
         if re.search("미행사", lab) and not re.search("사채|신주인수권|증권", lab) and re.search("주식매수선택권|스톡옵션|부여", ctx + lab):
             qc = find_col(labels, [r"미행사수량", r"미행사"], avoid=r"권면|사채")
             pc = find_col(labels, [r"행사가격", r"행사가"])
-            kind, name_pat = "스톡옵션", None
+            kind, name_pat, tc = "스톡옵션", None, None
         else:
             qc = find_col(labels, [r"(전환|행사|교환)가능주식수", r"(전환|행사|교환)대상주식수", r"미상환.*주식수", r"가능주식수"])
             if qc is None:
                 continue
             pc = find_col(labels, [r"전환가액", r"행사가액", r"교환가액", r"(전환|행사|교환)가격"])
+            tc = find_col(labels, [r"대상주식"])
             if not re.search(r"미상환|미행사|미전환", lab + ctx[-300:]):
                 continue
             kind = ("CB" if "전환청구" in lab else "BW" if "신주인수권" in lab else "EB" if "교환청구" in lab else None) \
@@ -213,7 +214,13 @@ def parse_doc(x, debug=False):
                 continue
             seen.add(key)
             nm = " ".join(dict.fromkeys(c for c in r[:3] if c and not num(c)))[:60]
-            items.append({"kind": kind, "name": nm, "shares": q, "price": p})
+            tgt = r[tc] if tc is not None and tc < len(r) else ""
+            # 대상 주식이 다른 회사 주식이면(모회사·종속회사 CB, 교환사채) 이 회사의 희석이 아님
+            if re.search(r"\(주\)|㈜|주식회사", tgt) and not (own and own in tgt.replace(" ", "")):
+                if debug:
+                    print(f"    [제외] 대상 주식 '{tgt[:30]}'", flush=True)
+                continue
+            items.append({"kind": kind, "name": nm, "shares": q, "price": p, **({"target": tgt[:30]} if tgt else {})})
     # 같은 표가 보고서에 두 번 나오는 경우(요약·본문) 이름·주식 수가 같으면 한 번만
     uniq, keys = [], set()
     for it in items:
@@ -238,6 +245,7 @@ def main():
     boards = H.dashboards()
     codes = sorted({c for _, cos in boards for c in cos})
     cache = H.jload(RAW / "cache.json", {}) or {}
+    names = {c: re.sub(r"\s|\(주\)|㈜", "", v.get("name", "")) for _, cos in boards for c, v in cos.items()}
     key = os.environ.get("DART_API_KEY", "")
     force = {c.strip() for c in a.codes.split(",") if c.strip()}
     if key:
@@ -275,7 +283,7 @@ def main():
                 if dbg:
                     print(f"  {c} {rep['report_nm'].strip()}", flush=True)
                 e = {"rcept_no": rep["rcept_no"], "report": rep["report_nm"].strip(), "rcept_dt": rep["rcept_dt"],
-                     "items": parse_doc(x, debug=dbg)}
+                     "items": parse_doc(x, debug=dbg, own=names.get(c, ""))}
                 time.sleep(0.3)
             elif not rep:
                 e = {"rcept_no": None, "report": "", "items": []}
