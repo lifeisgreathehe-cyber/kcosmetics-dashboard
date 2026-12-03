@@ -277,6 +277,7 @@ td.l,th.l{text-align:left}
 <script src="../shared/marks.js"></script>
 <script src="../shared/context.js"></script>
 <script src="../shared/normcheck.js"></script>
+<script src="../shared/altval.js"></script>
 <script src="../shared/checks.js"></script>
 <script src="../shared/lens.js"></script>
 <script src="../shared/ercols.js"></script>
@@ -466,7 +467,7 @@ const prevQ=(q)=>{const {y,n}=qkey(q);return `${y-1}Q${n}`};
 const eok=v=>v==null?null:v/100; // 백만원 → 억원
 function latestQ(c){const ks=Object.keys(c.quarterly||{}).sort();return ks[ks.length-1]}
 let coSort=null;
-const VAL=code=>(D.valuation&&D.valuation.companies||{})[code]||{};
+const VAL=code=>((window.altNorm?altNorm(D.valuation):D.valuation)&&D.valuation.companies||{})[code]||{};
 const ratio=(v,d=1,suf='')=>v==null||!isFinite(v)?'–':v.toFixed(d)+suf;
 function sortRows(rows,key,getters){
   if(!key)return rows;const [k,dir]=key;const g=getters[k];
@@ -632,6 +633,7 @@ function quantBlock(v){
 }
 function renderValueReport(c){
   const v=VAL(c.code), d=v.dcf;
+  if(window.altReport&&v.alt&&(!d||d.pure_alt)){$('#co-value').innerHTML=altReport(v)+(typeof quantBlock==='function'?quantBlock(v):'');return}
   if(!d){$('#co-value').innerHTML=`<h2>내재가치 리포트</h2><p class="sub">${v.ttm?'밸류에이션 가정 준비 중이에요.':'최근 4개 분기 실적이 없어 내재가치를 계산하지 않았어요.'}</p>`;$('#co-value').insertAdjacentHTML('beforeend',quantBlock(v));return}
   const S0=d.scenarios, [vt,vc]=VERD(S0.base.upside);
   const kp=(l,val,sub='')=>`<div class="kpi"><div class="l">${l}</div><div class="v">${val}</div><div class="s">${sub}</div></div>`;
@@ -716,7 +718,7 @@ function renderCompanies(){
 
 let valSort=null, vgrp='전체';
 function renderValuation(){
-  const V=D.valuation; if(!V)return;
+  const V=window.altNorm?altNorm(D.valuation):D.valuation; if(!V)return;
   const all=Object.entries(V.companies).map(([code,v])=>({code,...v})).filter(v=>v.dcf);
   const dates=all.map(v=>v.price_date).filter(Boolean).sort();
   $('#val-note').innerHTML=D.quotes?`${quoteLine()}. 주가가 바뀔 때마다 시가총액, PER, PBR, 적정가 대비 괴리율, 역DCF 내재 성장률을 다시 계산해요.`:`주가 기준일 ${dates[0]}~${dates[dates.length-1]} (${[...new Set(all.map(v=>v.price_source))].join(', ')}). 실시간 시세가 수집되면 자동으로 최신 주가로 다시 계산돼요.`;
