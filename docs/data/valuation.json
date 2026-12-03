@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "method": "내재가치 가정. E1=향후 12개월 정상화 지배순이익(억원), g=1~5년차 연평균 성장률 시나리오(%), 6~10년차 2%로 선형 수렴, r=자기자본비용(%), c=이익 대비 주주잉여현금흐름 전환율. 스냅샷은 StockAnalysis 집계(가격일 표기), 금융위 시세 API·DART 재무상태표 수집 시 자동 대체. 순현금(순차입)은 주주가치에 더하고(빼고) 그 이자 효과(세후 2%)는 이익에서 제외. 비지배지분이 큰 아모레퍼시픽홀딩스·한국콜마는 조정 제외. 사이클 조정: 연간 순이익률의 여러 해 평균(5년 이상이면 최고·최저 해를 뺀 평균)에 최근 4분기 매출을 곱해 '사이클 평균 이익'을 구하고, 회사별 비중(w_mid)만큼 E1과 섞어 정상화 이익을 정해요.",
  "terminal_growth": 2.0,
  "asof": "2026-11-28",
@@ -19004,13 +19004,14 @@
     "rev_base": 73677,
     "m_rec": 1.86,
     "nopat_rec": 1067,
-    "v_rec": 13004,
+    "v_rec": 15082,
     "v_fail": 44592,
-    "start_ni": -7776,
+    "start_ni": -3183,
+    "start_raw": -7776,
     "loss_path": [
-     -3888
+     -1592
     ],
-    "loss_pv": -3519,
+    "loss_pv": -1440,
     "opm": {
      "2016": 3.2,
      "2017": 1.9,
@@ -19026,14 +19027,14 @@
     "note": "2025년부터 영업적자이고 방문판매 축소라는 구조적 요인이라 이익을 할인하는 방식은 의미가 없어요. 자산가치와 채널 전환 성과로 판단해야 해요.",
     "scenarios": {
      "bear": {
-      "value": 37293,
-      "per_share": 1158,
-      "upside": -9.4
+      "value": 20984,
+      "per_share": 652,
+      "upside": -49.0
      },
      "base": {
-      "value": 44592,
-      "per_share": 1385,
-      "upside": 8.4
+      "value": 20984,
+      "per_share": 652,
+      "upside": -49.0
      },
      "bull": {
       "value": 59190,
@@ -19041,7 +19042,9 @@
       "upside": 43.8
      }
     },
-    "pbr_fair": 0.55
+    "pbr_fair": 0.26,
+    "ni_required": 4002,
+    "margin_required": 5.4
    }
   },
   "114840": {
@@ -24281,13 +24284,14 @@
     "rev_base": 89230,
     "m_rec": 3.24,
     "nopat_rec": 2254,
-    "v_rec": 4653,
+    "v_rec": 7251,
     "v_fail": 55189,
-    "start_ni": -11776,
+    "start_ni": -6036,
+    "start_raw": -11776,
     "loss_path": [
-     -5888
+     -3018
     ],
-    "loss_pv": -5329,
+    "loss_pv": -2731,
     "opm": {
      "2017": 21.6,
      "2018": 4.7,
@@ -24302,14 +24306,14 @@
     "note": "2022년 이후 적자와 흑자를 오가 정상 이익을 추정할 수 없어요. 흑자가 2~3개 분기 이어지는지 먼저 확인해야 해요.",
     "scenarios": {
      "bear": {
-      "value": 38531,
-      "per_share": 2045,
-      "upside": 3.9
+      "value": 23230,
+      "per_share": 1233,
+      "upside": -37.4
      },
      "base": {
-      "value": 55189,
-      "per_share": 2928,
-      "upside": 48.8
+      "value": 23230,
+      "per_share": 1233,
+      "upside": -37.4
      },
      "bull": {
       "value": 88505,
@@ -24317,7 +24321,9 @@
       "upside": 138.6
      }
     },
-    "pbr_fair": 0.4
+    "pbr_fair": 0.17,
+    "ni_required": 4620,
+    "margin_required": 5.2
    }
   },
   "086710": {
@@ -28754,11 +28760,12 @@
     "nopat_rec": 0,
     "v_rec": 0,
     "v_fail": 11044,
-    "start_ni": -7478,
+    "start_ni": -3598,
+    "start_raw": -7478,
     "loss_path": [
-     -3739
+     -1799
     ],
-    "loss_pv": -3384,
+    "loss_pv": -1628,
     "opm": {
      "2019": -2.4,
      "2020": -23.9,
@@ -28786,7 +28793,9 @@
       "upside": -73.5
      }
     },
-    "pbr_fair": 0.5
+    "pbr_fair": 0.5,
+    "ni_required": 6973,
+    "margin_required": 24.9
    }
   },
   "290650": {
@@ -30619,13 +30628,14 @@
     "rev_base": 29026,
     "m_rec": 13.04,
     "nopat_rec": 2953,
-    "v_rec": 27321,
+    "v_rec": 27858,
     "v_fail": 16944,
-    "start_ni": -7254,
+    "start_ni": -6066,
+    "start_raw": -7254,
     "loss_path": [
-     -3627
+     -3033
     ],
-    "loss_pv": -3282,
+    "loss_pv": -2745,
     "opm": {
      "2023": 13.0,
      "2024": -0.6,
@@ -30639,18 +30649,20 @@
       "upside": -70.2
      },
      "base": {
-      "value": 20403,
-      "per_share": 1374,
-      "upside": -58.6
+      "value": 20582,
+      "per_share": 1386,
+      "upside": -58.2
      },
      "bull": {
-      "value": 27321,
-      "per_share": 1840,
-      "upside": -44.6
+      "value": 27858,
+      "per_share": 1876,
+      "upside": -43.5
      }
     },
-    "pbr_fair": 0.72,
-    "p_implied": 3.12
+    "pbr_fair": 0.73,
+    "ni_required": 5378,
+    "margin_required": 18.5,
+    "p_implied": 2.96
    }
   },
   "256840": {
@@ -31137,13 +31149,14 @@
     "rev_base": 95899,
     "m_rec": 7.46,
     "nopat_rec": 5584,
-    "v_rec": 108070,
+    "v_rec": 109623,
     "v_fail": 147661,
-    "start_ni": -4183,
+    "start_ni": -753,
+    "start_raw": -4183,
     "loss_path": [
-     -2092
+     -376
     ],
-    "loss_pv": -1893,
+    "loss_pv": -341,
     "opm": {
      "2019": 13.2,
      "2020": 4.9,
@@ -31156,14 +31169,14 @@
     "note": "2025년 이후 영업이익이 손익분기 아래로 내려와 정상 이익을 추정할 수 없어요. 주가는 비만 신약 후보 기대에 좌우돼 이익 기반 가치와 거리가 멀어요.",
     "scenarios": {
      "bear": {
-      "value": 131795,
-      "per_share": 1927,
-      "upside": -22.0
+      "value": 120491,
+      "per_share": 1762,
+      "upside": -28.7
      },
      "base": {
-      "value": 147661,
-      "per_share": 2160,
-      "upside": -12.6
+      "value": 120491,
+      "per_share": 1762,
+      "upside": -28.7
      },
      "bull": {
       "value": 179392,
@@ -31171,7 +31184,9 @@
       "upside": 6.2
      }
     },
-    "pbr_fair": 0.65
+    "pbr_fair": 0.53,
+    "ni_required": 11707,
+    "margin_required": 12.2
    }
   },
   "069620": {
@@ -31857,7 +31872,7 @@
    {
     "industry": "chem",
     "n": 54,
-    "median_upside": 2.4,
+    "median_upside": 4.3,
     "share_above": 44,
     "label": "중간",
     "shift": 0

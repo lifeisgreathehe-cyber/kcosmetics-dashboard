@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "method": "사이클을 반영한 내재가치예요. ① 정상 이익(E1): 최근 1년 순이익이 아니라, 지난 10년 순이익률(가장 좋은 해와 나쁜 해를 뺀 평균)과 추세 매출로 계산한 '사이클 평균 이익'에서 출발해, 사업 구조가 바뀐 회사는 그 이유를 적고 조정했어요. ② 사이클 초과(부족) 이익: 최근 4개 분기 순이익이 정상 이익보다 높거나 낮은 부분은 지금이 사이클의 어디쯤인지(호황 정점권·상승기·중립·회복기·바닥권)에 따라 앞으로 1~3년만 이어진다고 보고 그 현재가치만 더하거나 뺐어요. 시나리오마다 이 기간을 다르게 봐요(강세: 호황 1년 더, 약세: 1년 뒤 불황 2년). ③ 성장률(g)은 사이클이 아닌 구조적 성장만 반영해요. ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인하고, 6~10년차 성장률은 2%로 수렴, 순현금은 더해요(차입은 빼요).",
  "terminal_growth": 2.0,
  "asof": "2026-11-05",
@@ -7765,12 +7765,13 @@
     "nopat_rec": 0,
     "v_rec": 0,
     "v_fail": 5950,
-    "start_ni": -3807,
+    "start_ni": -3063,
+    "start_raw": -3807,
     "loss_path": [
-     -2538,
-     -1269
+     -2042,
+     -1021
     ],
-    "loss_pv": -3336,
+    "loss_pv": -2684,
     "opm": {
      "2022": -212.9,
      "2023": -139.4,
@@ -7795,7 +7796,9 @@
       "upside": -82.2
      }
     },
-    "pbr_fair": 0.44
+    "pbr_fair": 0.44,
+    "ni_required": 6780,
+    "margin_required": 17.1
    }
   },
   "087600": {
@@ -8270,6 +8273,7 @@
     "v_rec": 11580,
     "v_fail": 43570,
     "start_ni": -3473,
+    "start_raw": -3473,
     "loss_path": [
      -2315,
      -1158
@@ -8290,14 +8294,14 @@
     "note": "10년 평균 순이익률이 적자예요. 이익을 낸 해가 드물어 정상 이익을 추정할 수 없어요.",
     "scenarios": {
      "bear": {
-      "value": 35907,
-      "per_share": 5503,
-      "upside": 52.9
+      "value": 30774,
+      "per_share": 4717,
+      "upside": 31.0
      },
      "base": {
-      "value": 43570,
-      "per_share": 6678,
-      "upside": 85.5
+      "value": 30774,
+      "per_share": 4717,
+      "upside": 31.0
      },
      "bull": {
       "value": 58896,
@@ -8305,7 +8309,9 @@
       "upside": 150.7
      }
     },
-    "pbr_fair": 0.53
+    "pbr_fair": 0.38,
+    "ni_required": 2728,
+    "margin_required": 5.7
    }
   },
   "038880": {
@@ -8819,6 +8825,7 @@
     "v_rec": 4142,
     "v_fail": 5938,
     "start_ni": 535,
+    "start_raw": 535,
     "loss_path": [
      357,
      178
@@ -8844,9 +8851,9 @@
       "upside": -100.0
      },
      "base": {
-      "value": 5938,
-      "per_share": 814,
-      "upside": -69.3
+      "value": 5219,
+      "per_share": 716,
+      "upside": -73.0
      },
      "bull": {
       "value": 26129,
@@ -8854,7 +8861,9 @@
       "upside": 35.2
      }
     },
-    "pbr_fair": 0.11
+    "pbr_fair": 0.09,
+    "ni_required": 2478,
+    "margin_required": 4.9
    }
   },
   "094170": {
@@ -9957,12 +9966,13 @@
     "nopat_rec": 0,
     "v_rec": 0,
     "v_fail": 8130,
-    "start_ni": -33899,
+    "start_ni": -24136,
+    "start_raw": -33899,
     "loss_path": [
-     -22599,
-     -11300
+     -16091,
+     -8045
     ],
-    "loss_pv": -29706,
+    "loss_pv": -21151,
     "opm": {
      "2022": -252.3,
      "2023": -81.0,
@@ -9987,7 +9997,9 @@
       "upside": -94.6
      }
     },
-    "pbr_fair": 0.65
+    "pbr_fair": 0.65,
+    "ni_required": 25637,
+    "margin_required": 167.3
    }
   },
   "432720": {
@@ -10399,12 +10411,13 @@
     "nopat_rec": 0,
     "v_rec": 0,
     "v_fail": 3000,
-    "start_ni": -19665,
+    "start_ni": -14841,
+    "start_raw": -19665,
     "loss_path": [
-     -13110,
-     -6555
+     -9894,
+     -4947
     ],
-    "loss_pv": -17233,
+    "loss_pv": -13005,
     "opm": {
      "2023": -103.8,
      "2024": -373.6,
@@ -10428,7 +10441,9 @@
       "upside": -90.6
      }
     },
-    "pbr_fair": 0.12
+    "pbr_fair": 0.12,
+    "ni_required": 17873,
+    "margin_required": 294.2
    }
   },
   "303030": {
@@ -10915,14 +10930,15 @@
     "rev_base": 36380,
     "m_rec": 3.99,
     "nopat_rec": 1133,
-    "v_rec": 546,
+    "v_rec": 2247,
     "v_fail": 4430,
-    "start_ni": -8255,
+    "start_ni": -6314,
+    "start_raw": -8255,
     "loss_path": [
-     -5503,
-     -2752
+     -4210,
+     -2105
     ],
-    "loss_pv": -7234,
+    "loss_pv": -5533,
     "opm": {
      "2019": 9.9,
      "2020": 3.8,
@@ -10940,9 +10956,9 @@
       "upside": -66.8
      },
      "base": {
-      "value": 4430,
-      "per_share": 484,
-      "upside": -48.4
+      "value": 3182,
+      "per_share": 348,
+      "upside": -62.9
      },
      "bull": {
       "value": 7595,
@@ -10950,7 +10966,9 @@
       "upside": -11.5
      }
     },
-    "pbr_fair": 0.36
+    "pbr_fair": 0.26,
+    "ni_required": 1810,
+    "margin_required": 5.0
    }
   },
   "418420": {
@@ -11406,12 +11424,13 @@
     "nopat_rec": 201,
     "v_rec": 0,
     "v_fail": 1526,
-    "start_ni": -11567,
+    "start_ni": -8033,
+    "start_raw": -11567,
     "loss_path": [
-     -7711,
-     -3856
+     -5356,
+     -2678
     ],
-    "loss_pv": -10136,
+    "loss_pv": -7040,
     "opm": {
      "2022": 2.9,
      "2023": -20.0,
@@ -11426,9 +11445,9 @@
       "upside": -99.8
      },
      "base": {
-      "value": 1526,
-      "per_share": 50,
-      "upside": -98.4
+      "value": 1144,
+      "per_share": 37,
+      "upside": -98.8
      },
      "bull": {
       "value": 4250,
@@ -11436,7 +11455,9 @@
       "upside": -95.5
      }
     },
-    "pbr_fair": 0.18
+    "pbr_fair": 0.14,
+    "ni_required": 13107,
+    "margin_required": 149.9
    }
   },
   "045970": {
@@ -11892,6 +11913,7 @@
     "v_rec": 89834,
     "v_fail": 45754,
     "start_ni": -6628,
+    "start_raw": -6628,
     "loss_path": [
      -4419,
      -2209
@@ -11928,6 +11950,8 @@
      }
     },
     "pbr_fair": 0.82,
+    "ni_required": 10461,
+    "margin_required": 2.8,
     "p_implied": 1.0
    }
   },
@@ -13309,14 +13333,15 @@
     "rev_base": 243170,
     "m_rec": 2.77,
     "nopat_rec": 5260,
-    "v_rec": 88209,
+    "v_rec": 93379,
     "v_fail": 194191,
-    "start_ni": -16855,
+    "start_ni": -10955,
+    "start_raw": -16855,
     "loss_path": [
-     -11237,
-     -5618
+     -7303,
+     -3652
     ],
-    "loss_pv": -14770,
+    "loss_pv": -9600,
     "opm": {
      "2016": 1.8,
      "2017": 2.8,
@@ -13332,14 +13357,14 @@
     "note": "최근 4년 중 3년이 적자라 정상 이익을 추정할 수 없어요. 전력반도체 신제품 성과를 먼저 봐야 해요.",
     "scenarios": {
      "bear": {
-      "value": 170482,
-      "per_share": 4246,
-      "upside": 81.1
+      "value": 143785,
+      "per_share": 3581,
+      "upside": 52.7
      },
      "base": {
-      "value": 194191,
-      "per_share": 4836,
-      "upside": 106.2
+      "value": 143785,
+      "per_share": 3581,
+      "upside": 52.7
      },
      "bull": {
       "value": 241608,
@@ -13347,7 +13372,9 @@
       "upside": 156.6
      }
     },
-    "pbr_fair": 0.62
+    "pbr_fair": 0.46,
+    "ni_required": 3604,
+    "margin_required": 1.5
    }
   },
   "429270": {
@@ -13784,12 +13811,13 @@
     "nopat_rec": 0,
     "v_rec": 0,
     "v_fail": 5770,
-    "start_ni": -5096,
+    "start_ni": -4431,
+    "start_raw": -5096,
     "loss_path": [
-     -3397,
-     -1699
+     -2954,
+     -1477
     ],
-    "loss_pv": -4466,
+    "loss_pv": -3883,
     "opm": {
      "2023": -43.5,
      "2024": -51.6,
@@ -13813,7 +13841,9 @@
       "upside": -45.6
      }
     },
-    "pbr_fair": 0.33
+    "pbr_fair": 0.33,
+    "ni_required": 2981,
+    "margin_required": 24.5
    }
   },
   "240810": {
@@ -36820,6 +36850,7 @@
     "v_rec": 42607,
     "v_fail": 52398,
     "start_ni": 23898,
+    "start_raw": 23898,
     "loss_path": [
      11949
     ],
@@ -36844,9 +36875,9 @@
       "upside": -80.5
      },
      "base": {
-      "value": 52398,
-      "per_share": 1887,
-      "upside": -67.6
+      "value": 47502,
+      "per_share": 1711,
+      "upside": -70.7
      },
      "bull": {
       "value": 93978,
@@ -36854,7 +36885,9 @@
       "upside": -41.9
      }
     },
-    "pbr_fair": 0.34
+    "pbr_fair": 0.3,
+    "ni_required": 18781,
+    "margin_required": 37.0
    }
   },
   "086390": {
@@ -40085,14 +40118,15 @@
     "rev_base": 29574,
     "m_rec": 3.07,
     "nopat_rec": 708,
-    "v_rec": 0,
+    "v_rec": 241,
     "v_fail": 9853,
-    "start_ni": -7208,
+    "start_ni": -5603,
+    "start_raw": -7208,
     "loss_path": [
-     -4805,
-     -2403
+     -3735,
+     -1868
     ],
-    "loss_pv": -6316,
+    "loss_pv": -4910,
     "opm": {
      "2019": -3.4,
      "2020": -15.3,
@@ -40105,14 +40139,14 @@
     "note": "7년 중 흑자 해가 2번뿐이라 정상 이익을 추정할 수 없어요.",
     "scenarios": {
      "bear": {
-      "value": 7640,
-      "per_share": 1245,
-      "upside": -65.7
+      "value": 7107,
+      "per_share": 1159,
+      "upside": -68.1
      },
      "base": {
-      "value": 9853,
-      "per_share": 1606,
-      "upside": -55.8
+      "value": 7107,
+      "per_share": 1159,
+      "upside": -68.1
      },
      "bull": {
       "value": 14279,
@@ -40120,7 +40154,9 @@
       "upside": -35.9
      }
     },
-    "pbr_fair": 0.47
+    "pbr_fair": 0.34,
+    "ni_required": 3484,
+    "margin_required": 11.8
    }
   },
   "081180": {
@@ -40458,12 +40494,13 @@
     "nopat_rec": 0,
     "v_rec": 0,
     "v_fail": 2869,
-    "start_ni": -9829,
+    "start_ni": -7480,
+    "start_raw": -9829,
     "loss_path": [
-     -6553,
-     -3276
+     -4986,
+     -2493
     ],
-    "loss_pv": -8613,
+    "loss_pv": -6555,
     "opm": {
      "2025": -5.2
     },
@@ -40485,7 +40522,9 @@
       "upside": -73.2
      }
     },
-    "pbr_fair": 0.12
+    "pbr_fair": 0.12,
+    "ni_required": 6362,
+    "margin_required": 11.0
    }
   },
   "412350": {
@@ -40965,12 +41004,13 @@
     "nopat_rec": 0,
     "v_rec": 0,
     "v_fail": 7210,
-    "start_ni": -13692,
+    "start_ni": -6227,
+    "start_raw": -13692,
     "loss_path": [
-     -9128,
-     -4564
+     -4151,
+     -2076
     ],
-    "loss_pv": -11998,
+    "loss_pv": -5456,
     "opm": {
      "2022": -83.4,
      "2023": -95.9,
@@ -40995,7 +41035,9 @@
       "upside": -76.7
      }
     },
-    "pbr_fair": 0.29
+    "pbr_fair": 0.29,
+    "ni_required": 8507,
+    "margin_required": 181.6
    }
   },
   "451220": {
@@ -47266,14 +47308,15 @@
     "rev_base": 25288,
     "m_rec": 12.32,
     "nopat_rec": 2430,
-    "v_rec": 8146,
+    "v_rec": 11379,
     "v_fail": 20898,
-    "start_ni": -10785,
+    "start_ni": -7095,
+    "start_raw": -10785,
     "loss_path": [
-     -7190,
-     -3595
+     -4730,
+     -2365
     ],
-    "loss_pv": -9451,
+    "loss_pv": -6218,
     "opm": {
      "2016": 12.1,
      "2017": 12.6,
@@ -47294,9 +47337,9 @@
       "upside": -68.3
      },
      "base": {
-      "value": 20898,
-      "per_share": 1045,
-      "upside": -58.1
+      "value": 17090,
+      "per_share": 855,
+      "upside": -65.8
      },
      "bull": {
       "value": 31038,
@@ -47304,7 +47347,9 @@
       "upside": -37.8
      }
     },
-    "pbr_fair": 0.45
+    "pbr_fair": 0.37,
+    "ni_required": 7195,
+    "margin_required": 28.5
    }
   },
   "172670": {
@@ -48436,6 +48481,7 @@
     "v_rec": 0,
     "v_fail": 6974,
     "start_ni": -9385,
+    "start_raw": -9385,
     "loss_path": [
      -6257,
      -3128
@@ -48461,9 +48507,9 @@
       "upside": -96.7
      },
      "base": {
-      "value": 6974,
-      "per_share": 821,
-      "upside": -85.9
+      "value": 5579,
+      "per_share": 657,
+      "upside": -88.7
      },
      "bull": {
       "value": 17658,
@@ -48471,7 +48517,9 @@
       "upside": -64.3
      }
     },
-    "pbr_fair": 0.21
+    "pbr_fair": 0.17,
+    "ni_required": 7393,
+    "margin_required": 17.7
    }
   },
   "357780": {
@@ -57606,14 +57654,15 @@
     "rev_base": 112079,
     "m_rec": 18.74,
     "nopat_rec": 16383,
-    "v_rec": 0,
+    "v_rec": 6176,
     "v_fail": 0,
-    "start_ni": -86424,
+    "start_ni": -43389,
+    "start_raw": -86424,
     "loss_path": [
-     -57616,
-     -28808
+     -28926,
+     -14463
     ],
-    "loss_pv": -75734,
+    "loss_pv": -38022,
     "opm": {
      "2019": 21.7,
      "2020": 17.9,
@@ -57631,17 +57680,20 @@
       "upside": -100.0
      },
      "base": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
+      "value": 3529,
+      "per_share": 173,
+      "upside": -98.1
      },
      "bull": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
+      "value": 6176,
+      "per_share": 302,
+      "upside": -96.7
      }
     },
-    "pbr_fair": 0.0
+    "pbr_fair": 0.05,
+    "ni_required": 28576,
+    "margin_required": 25.5,
+    "p_implied": 29.93
    }
   },
   "077360": {
@@ -62170,14 +62222,15 @@
     "rev_base": 44501,
     "m_rec": 7.86,
     "nopat_rec": 2730,
-    "v_rec": 0,
+    "v_rec": 2492,
     "v_fail": 0,
-    "start_ni": -8140,
+    "start_ni": -2414,
+    "start_raw": -8140,
     "loss_path": [
-     -5427,
-     -2713
+     -1610,
+     -805
     ],
-    "loss_pv": -7133,
+    "loss_pv": -2116,
     "opm": {
      "2016": -8.8,
      "2017": 4.9,
@@ -62198,9 +62251,9 @@
       "upside": -100.0
      },
      "base": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
+      "value": 1495,
+      "per_share": 105,
+      "upside": -95.0
      },
      "bull": {
       "value": 10848,
@@ -62208,7 +62261,10 @@
       "upside": -63.4
      }
     },
-    "pbr_fair": 0.0
+    "pbr_fair": 0.04,
+    "ni_required": 4070,
+    "margin_required": 9.1,
+    "p_implied": 11.89
    }
   },
   "089010": {
@@ -70496,6 +70552,7 @@
     "v_rec": 133157,
     "v_fail": 0,
     "start_ni": 16873,
+    "start_raw": 16873,
     "loss_path": [
      11249,
      5624
@@ -70532,6 +70589,8 @@
      }
     },
     "pbr_fair": 0.59,
+    "ni_required": 57709,
+    "margin_required": 11.1,
     "p_implied": 3.38
    }
   },
@@ -72351,14 +72410,15 @@
     "rev_base": 75548,
     "m_rec": 4.23,
     "nopat_rec": 2492,
-    "v_rec": 0,
+    "v_rec": 189,
     "v_fail": 5484,
-    "start_ni": -6821,
+    "start_ni": -5042,
+    "start_raw": -6821,
     "loss_path": [
-     -4547,
-     -2274
+     -3361,
+     -1681
     ],
-    "loss_pv": -5977,
+    "loss_pv": -4418,
     "opm": {
      "2016": -27.6,
      "2017": -7.7,
@@ -72379,9 +72439,9 @@
       "upside": -100.0
      },
      "base": {
-      "value": 5484,
-      "per_share": 201,
-      "upside": -89.6
+      "value": 3366,
+      "per_share": 123,
+      "upside": -93.6
      },
      "bull": {
       "value": 27181,
@@ -72389,7 +72449,9 @@
       "upside": -48.6
      }
     },
-    "pbr_fair": 0.09
+    "pbr_fair": 0.06,
+    "ni_required": 7344,
+    "margin_required": 9.7
    }
   },
   "353200": {
@@ -81612,7 +81674,7 @@
    {
     "industry": "chem",
     "n": 54,
-    "median_upside": 2.4,
+    "median_upside": 4.3,
     "share_above": 44,
     "label": "중간",
     "shift": 0

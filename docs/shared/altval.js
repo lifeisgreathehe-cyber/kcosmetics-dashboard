@@ -36,7 +36,7 @@
    <div class="tbl"><table><thead><tr><th class="l">시나리오</th><th class="l">무엇을 가정했나</th><th>주주가치(억원)</th><th>주당 적정가(원)</th><th>현재가 대비</th></tr></thead><tbody>
    <tr><td class="l">비관</td><td class="l">회복 실패, 자산을 장부가의 ${P(Math.max(0,a.h-0.1))}에 정리${opt.bear?`, 신사업 비관 ${fmt(eok(opt.bear))}억`:''}</td><td class="num">${fmt(eok(S.bear.value))}</td><td class="num">${fmt(S.bear.per_share)}</td><td class="num">${pct(S.bear.upside)}</td></tr>
    <tr><td class="l">기준</td><td class="l">회복 확률 ${P(a.p)} × 회복 가치 + ${P(1-a.p)} × 청산가치${opt.base?` + 신사업 ${fmt(eok(opt.base))}억`:''}</td><td class="num">${fmt(eok(S.base.value))}</td><td class="num">${fmt(S.base.per_share)}</td><td class="num">${pct(S.base.upside)}</td></tr>
-   <tr><td class="l">낙관</td><td class="l">${a.years-1>0?a.years-1:1}~${a.years}년 안에 정상 이익률 회복(또는 자산을 장부가의 ${P(Math.min(1,a.h+0.2))}에 정리 중 큰 쪽)${opt.bull?`, 신사업 낙관 ${fmt(eok(opt.bull))}억`:''}</td><td class="num">${fmt(eok(S.bull.value))}</td><td class="num">${fmt(S.bull.per_share)}</td><td class="num">${pct(S.bull.upside)}</td></tr>
+   <tr><td class="l">낙관</td><td class="l">${a.years>1?(a.years-1)+'~'+a.years:a.years}년 안에 정상 이익률 회복(또는 자산을 장부가의 ${P(Math.min(1,a.h+0.2))}에 정리 중 큰 쪽)${opt.bull?`, 신사업 낙관 ${fmt(eok(opt.bull))}억`:''}</td><td class="num">${fmt(eok(S.bull.value))}</td><td class="num">${fmt(S.bull.per_share)}</td><td class="num">${pct(S.bull.upside)}</td></tr>
    </tbody></table></div>
    <h4>① 회복하면: ${fmt(eok(a.v_rec))}억원</h4>
    <p>${a.nopat_note?a.nopat_note+' ':''}${a.m_rec!=null?`지난 ${a.n_years}년 중 영업 흑자였던 ${a.prof_years}개 해의 영업이익률 중앙값은 ${a.m_rec.toFixed(1)}%예요. 지금 매출 ${fmt(eok(a.rev_base))}억원에 이 이익률을 적용하고 법인세(22%)를 빼면 세후 영업이익 ${fmt(eok(a.nopat_rec))}억원이에요.`:`회복 후 세후 영업이익을 ${fmt(eok(a.nopat_rec))}억원으로 가정했어요.`}

@@ -45,10 +45,22 @@ def apply(cos, out, cfg, core_ttm, root):
     dft = cfg.get("default") or {}
     ccfg = cfg.get("companies") or {}
     by = {c["code"]: c for c in cos.get("companies", [])}
+    # 같은 회사가 여러 대시보드에 있으면(예: 대성산업 = 화학·에너지) 어느 업종 설정에 적은 alt 판단이든 함께 써요
+    import glob, json
+    shared = {}
+    for f in sorted(glob.glob(os.path.join(root, "config", "*", "valuation.json"))) + [os.path.join(root, "config", "valuation.json")]:
+        try:
+            for k, v in ((json.load(open(f, encoding="utf-8")) or {}).get("companies") or {}).items():
+                if (v or {}).get("alt") and k not in shared:
+                    shared[k] = v
+        except (OSError, ValueError):
+            pass
     for code, rec in out["companies"].items():
         if rec.get("dcf") or ((rec.get("rnpv") or {}).get("mode") == "pure"):
             continue
         a = ccfg.get(code) or {}
+        if not a.get("alt") and code in shared:
+            a = dict(a, alt=shared[code]["alt"], cyc_pos=a.get("cyc_pos") or shared[code].get("cyc_pos"))
         ac = a.get("alt") or {}
         co = by.get(code) or {}
         if ac.get("method") in ("merged", "none"):
@@ -64,7 +76,9 @@ def apply(cos, out, cfg, core_ttm, root):
         why = ("시세나 주식수가 없어 계산할 수 없어요(상장폐지·합병 여부 확인 필요)." if not (price and shares and mcap) else
                f"마지막 시세가 {str(rec.get('price_date'))[:10]}로 오래돼(거래정지·상장폐지) 괴리율이 의미 없어 계산하지 않았어요." if stale else
                "자기자본 자료가 없어 계산할 수 없어요." if equity is None else
-               "자본잠식(자기자본 0 이하)이라 청산해도 주주 몫이 남지 않고, 정상 이익도 확인되지 않아 적정가를 0 이상으로 낼 근거가 없어요." if equity <= 0 else None)
+               "자본잠식(자기자본 0 이하)이라 청산해도 주주 몫이 남지 않고, 정상 이익도 확인되지 않아 적정가를 0 이상으로 낼 근거가 없어요." if equity <= 0 else
+               f"시가총액({mcap / 100:,.0f}억원)이 장부 자기자본의 {mcap / equity * 100:.0f}%밖에 안 돼요. 정리매매·거래정지·감자 같은 특수 상황일 가능성이 커서 "
+               "장부가 기준 적정가는 의미가 없어 계산하지 않았어요." if mcap < 0.05 * equity else None)
         if why:
             rec["alt"] = {"method": "none", "note": (ac.get("note") + " " if ac.get("note") else "") + why}
             continue
@@ -128,7 +142,7 @@ def apply(cos, out, cfg, core_ttm, root):
                 opts.append(dict(o, value=round(vv["base"])))
         # 회복 실패 = 지금처럼 이익을 못 내는 상태. 지배주주가 실제로 청산하는 일은 드물어 청산가치를 '하한'이 아니라 한 갈래로만 써요.
         base = p * v_rec + (1 - p) * v_fail
-        vals = {"bear": min(liq_k["bear"], v_rec, base) + opt_v["bear"], "base": base + opt_v["base"],
+        vals = {"bear": min(liq_k["bear"], base) + opt_v["bear"], "base": base + opt_v["base"],
                 "bull": max(v_rec, liq_k["bull"]) + opt_v["bull"]}
         res = {"method": "prob", "p": round(p, 2), "p_emp": round(p_emp, 2), "prof_years": len(prof), "n_years": len(ys),
                "years": n, "position": pos, "rd": rd, "r": r, "h": h,
