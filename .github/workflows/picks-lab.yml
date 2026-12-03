@@ -1,0 +1,53 @@
+name: 종목 추천 개선 실험 (코스피 대비)
+# 타임머신과 같은 '그날 정보만' 규칙으로 여러 선별·비중 방식을 실제 포트폴리오처럼 굴려 비교 → docs/picks/data/tm_lab.json
+
+on:
+  push:
+    branches: [claude/project-thread-eo7hbq]
+    paths: [scripts/picks/tm_lab.py, .github/workflows/picks-lab.yml]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: picks-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - id: w
+        run: echo "week=$(TZ=Asia/Seoul date +%G%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4   # 타임머신이 받아 둔 수집본(최근 것) 재사용
+        with: {path: /tmp/tm_raw.json, key: "picks-tm-raw-${{ steps.w.outputs.week }}", restore-keys: "picks-tm-raw-"}
+      - uses: actions/cache/restore@v4
+        with: {path: /tmp/dart_hist.json, key: "picks-tm-dart-${{ steps.w.outputs.week }}", restore-keys: "picks-tm-dart-"}
+      - name: 수집본이 없으면 새로 수집
+        run: |
+          [ -s /tmp/tm_raw.json ] && echo "수집본 재사용" || python scripts/picks/fetch.py --out /tmp/tm_raw.json --days 2900 --flow-days 1900 --min-mcap 300 --no-fin --index-days 2900
+      - name: DART (없을 때만)
+        timeout-minutes: 100
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          [ -s /tmp/dart_hist.json ] && echo "수집본 재사용" || python scripts/picks/dart_hist.py --codes-from /tmp/tm_raw.json --out /tmp/dart_hist.json --from-year 2019 --workers 12 --budget 85
+      - name: 실험
+        run: python scripts/picks/tm_lab.py --raw /tmp/tm_raw.json --dart /tmp/dart_hist.json
+      - name: 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/picks/data/tm_lab.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "data: 종목 추천 개선 실험 $(TZ=Asia/Seoul date '+%Y-%m-%d')"
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+          fi
