@@ -5224,11 +5224,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 37714,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.7,
    "dcf": {
     "E1": 1500,
     "r": 13.0,
@@ -5239,27 +5239,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 7897,
-      "per_share": 818,
-      "upside": -70.1
+      "value": 6668,
+      "per_share": 691,
+      "upside": -74.7
      },
      "base": {
       "g": 3,
-      "value": 10280,
-      "per_share": 1065,
-      "upside": -61.1
+      "value": 8526,
+      "per_share": 883,
+      "upside": -67.7
      },
      "bull": {
       "g": 8,
-      "value": 12817,
-      "per_share": 1328,
-      "upside": -51.5
+      "value": 10490,
+      "per_share": 1087,
+      "upside": -60.3
      }
     },
-    "c_T": 0.846,
-    "roe_norm": null,
-    "implied_g": 24.6,
-    "implied_E1": 3852,
+    "c_T": 0.6,
+    "roe_norm": 4.0,
+    "implied_g": 30.4,
+    "implied_E1": 4644,
     "net_cash_added": 0
    },
    "marks": {
@@ -5271,41 +5271,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 10072,
-    "weighted_ps": 1043,
-    "weighted_upside": -61.9,
+    "weighted": 8361,
+    "weighted_ps": 866,
+    "weighted_upside": -68.3,
     "stress": {
      "E": 900,
      "margin": null,
      "g": -3,
-     "value": 7047,
-     "per_share": 730,
+     "value": 5818,
+     "per_share": 603,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 730,
-    "max_loss": 73.3,
-    "up_bull": -51.4,
+    "down_ps": 603,
+    "max_loss": 78.0,
+    "up_bull": -60.3,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 43,
-     "grade": "보통",
+     "score": 19,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 18
+      "차입 부담": 0,
+      "하방 거리": 19
      }
     },
-    "mos": 35,
-    "buy_ps": 678,
-    "buy_gap": -75.2,
+    "mos": 25,
+    "buy_ps": 650,
+    "buy_gap": -76.2,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 24.6%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 73% 손실, 낙관 시나리오면 -51%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 30.4%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 78% 손실, 낙관 시나리오면 -60%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -5331,8 +5331,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "4.0%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -5384,7 +5384,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -5456,7 +5456,7 @@
     },
     "plan": {
      "start_ps": 1519,
-     "add_ps": 678,
+     "add_ps": 650,
      "trim_ps": 2953,
      "trim_per": 19.0,
      "price": 2735,
@@ -5548,7 +5548,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       }
      ],
      "med_roe": 12.4,
@@ -6244,11 +6244,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 30250,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.8,
    "dcf": {
     "E1": 2000,
     "r": 13.0,
@@ -6259,27 +6259,27 @@
     "scenarios": {
      "bear": {
       "g": -4,
-      "value": 10875,
-      "per_share": 762,
-      "upside": -55.1
+      "value": 9960,
+      "per_share": 698,
+      "upside": -58.8
      },
      "base": {
       "g": 0,
-      "value": 12887,
-      "per_share": 903,
-      "upside": -46.7
+      "value": 11723,
+      "per_share": 821,
+      "upside": -51.6
      },
      "bull": {
       "g": 4,
-      "value": 15293,
-      "per_share": 1071,
-      "upside": -36.8
+      "value": 13823,
+      "per_share": 968,
+      "upside": -42.9
      }
     },
-    "c_T": 0.846,
-    "roe_norm": null,
-    "implied_g": 14.7,
-    "implied_E1": 3756,
+    "c_T": 0.7,
+    "roe_norm": 6.6,
+    "implied_g": 17.5,
+    "implied_E1": 4129,
     "net_cash_added": 0
    },
    "marks": {
@@ -6291,41 +6291,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 12765,
-    "weighted_ps": 894,
-    "weighted_upside": -47.3,
+    "weighted": 11614,
+    "weighted_ps": 813,
+    "weighted_upside": -52.0,
     "stress": {
      "E": 1200,
      "margin": null,
      "g": -4,
-     "value": 9553,
-     "per_share": 669,
+     "value": 8638,
+     "per_share": 605,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 669,
-    "max_loss": 60.5,
-    "up_bull": -36.8,
+    "down_ps": 605,
+    "max_loss": 64.3,
+    "up_bull": -42.9,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 40,
-     "grade": "보통",
+     "score": 16,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 15
+      "차입 부담": 0,
+      "하방 거리": 16
      }
     },
-    "mos": 35,
-    "buy_ps": 581,
-    "buy_gap": -65.7,
+    "mos": 25,
+    "buy_ps": 610,
+    "buy_gap": -64.0,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 14.7%씩 늘어난다고 가정하는 셈이에요(기준 가정 0%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 61% 손실, 낙관 시나리오면 -37%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 17.5%씩 늘어난다고 가정하는 셈이에요(기준 가정 0%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 64% 손실, 낙관 시나리오면 -43%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -6351,8 +6351,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "6.6%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -6404,7 +6404,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -6476,7 +6476,7 @@
     },
     "plan": {
      "start_ps": 1216,
-     "add_ps": 581,
+     "add_ps": 610,
      "trim_ps": 2662,
      "trim_per": 19.0,
      "price": 1695,
@@ -6568,7 +6568,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       }
      ],
      "med_roe": 12.4,
@@ -6594,11 +6594,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 58857,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.4,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "하강기",
@@ -6771,7 +6771,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       }
      ],
      "med_roe": 12.4,
@@ -6780,8 +6780,63 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 3,
+    "position": "하강기",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 23543,
+     "base": 29428,
+     "bull": 41200
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 58857,
+    "nav": 58857,
+    "noa": 58857,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 29428,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 23543,
+      "per_share": 2003,
+      "upside": -71.4
+     },
+     "base": {
+      "value": 29428,
+      "per_share": 2504,
+      "upside": -64.3
+     },
+     "bull": {
+      "value": 41200,
+      "per_share": 3505,
+      "upside": -50.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 13136
    }
   },
   "418470": {
@@ -6801,11 +6856,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 89375,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.8,
    "dcf": {
     "E1": 11000,
     "r": 11.0,
@@ -6834,7 +6889,7 @@
      }
     },
     "c_T": 0.818,
-    "roe_norm": null,
+    "roe_norm": 12.3,
     "implied_g": -4.7,
     "implied_E1": 7148,
     "net_cash_added": 0
@@ -6865,23 +6920,23 @@
     "asym_ratio": null,
     "asym": "매우 유리",
     "risk": {
-     "score": 25,
-     "grade": "보통",
+     "score": 0,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 0
      }
     },
-    "mos": 35,
-    "buy_ps": 8139,
-    "buy_gap": -2.1,
+    "mos": 25,
+    "buy_ps": 9391,
+    "buy_gap": 13.0,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
-    "verdict": "가치 이하·안전마진 부족",
-    "tone": "neu",
+    "verdict": "안전마진 확보",
+    "tone": "pos",
     "note": "지금 주가는 1~5년 이익이 연 -4.7%씩 늘어난다고 가정하는 셈이에요(기준 가정 5%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어진다고 가정한 하방 가치도 현재가보다 높고, 낙관 시나리오면 +84%라 손익 구조는 '매우 유리'예요."
    },
    "metrics": {
@@ -6908,8 +6963,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "12.3%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -6961,7 +7016,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -7033,11 +7088,11 @@
     },
     "plan": {
      "start_ps": 14755,
-     "add_ps": 8139,
+     "add_ps": 9391,
      "trim_ps": 24291,
      "trim_per": 19.0,
      "price": 8310,
-     "zone": "나눠 사기 구간"
+     "zone": "매수 구간(안전마진 확보)"
     },
     "peers": {
      "group": "포털·플랫폼",
@@ -7125,7 +7180,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       }
      ],
      "med_roe": 12.4,
@@ -15959,11 +16014,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 700000,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.2,
    "dcf": {
     "E1": 10000,
     "r": 12.0,
@@ -15992,7 +16047,7 @@
      }
     },
     "c_T": 0.5,
-    "roe_norm": null,
+    "roe_norm": 1.4,
     "implied_g": 26.3,
     "implied_E1": 25718,
     "net_cash_added": 0
@@ -16023,18 +16078,18 @@
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 43,
-     "grade": "보통",
+     "score": 18,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 18
      }
     },
-    "mos": 35,
-    "buy_ps": 4313,
-    "buy_gap": -75.0,
+    "mos": 25,
+    "buy_ps": 4976,
+    "buy_gap": -71.1,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
@@ -16066,8 +16121,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "1.4%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -16119,7 +16174,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -16191,7 +16246,7 @@
     },
     "plan": {
      "start_ps": 6944,
-     "add_ps": 4313,
+     "add_ps": 4976,
      "trim_ps": 12307,
      "trim_per": 10.0,
      "price": 17230,
@@ -16211,7 +16266,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -16235,7 +16290,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -16259,7 +16314,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -16271,7 +16326,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "063080",
@@ -16680,7 +16735,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -16704,7 +16759,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -16728,7 +16783,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -16740,7 +16795,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "063080",
@@ -16846,11 +16901,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 324000,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.3,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "중립",
@@ -16951,7 +17006,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -16975,7 +17030,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -16999,7 +17054,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -17011,7 +17066,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "063080",
@@ -17032,8 +17087,61 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 1,
+    "position": "중립",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 129600,
+     "base": 162000,
+     "bull": 226800
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 324000,
+    "nav": 324000,
+    "noa": 324000,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 162000,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 129600,
+      "per_share": 2833,
+      "upside": 33.3
+     },
+     "base": {
+      "value": 162000,
+      "per_share": 3542,
+      "upside": 66.7
+     },
+     "bull": {
+      "value": 226800,
+      "per_share": 4958,
+      "upside": 133.3
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 12463
    }
   },
   "201490": {
@@ -17626,7 +17734,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -17650,7 +17758,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -17674,7 +17782,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -17686,7 +17794,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "063080",
@@ -17724,11 +17832,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 131333,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.6,
    "dcf": {
     "E1": 10000,
     "r": 12.0,
@@ -17739,27 +17847,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 61855,
-      "per_share": 3297,
-      "upside": -21.5
+      "value": 58118,
+      "per_share": 3098,
+      "upside": -26.2
      },
      "base": {
       "g": 2,
-      "value": 76971,
-      "per_share": 4103,
-      "upside": -2.3
+      "value": 71939,
+      "per_share": 3834,
+      "upside": -8.7
      },
      "bull": {
       "g": 6,
-      "value": 91753,
-      "per_share": 4890,
-      "upside": 16.4
+      "value": 85426,
+      "per_share": 4553,
+      "upside": 8.4
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 2.5,
-    "implied_E1": 10238,
+    "c_T": 0.737,
+    "roe_norm": 7.6,
+    "implied_g": 4.1,
+    "implied_E1": 10954,
     "net_cash_added": 0
    },
    "marks": {
@@ -17771,41 +17879,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 75393,
-    "weighted_ps": 4018,
-    "weighted_upside": -4.3,
+    "weighted": 70490,
+    "weighted_ps": 3757,
+    "weighted_upside": -10.5,
     "stress": {
      "E": 6000,
      "margin": null,
      "g": -3,
-     "value": 55130,
-     "per_share": 2938,
+     "value": 51393,
+     "per_share": 2739,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 2938,
-    "max_loss": 30.0,
-    "up_bull": 16.4,
-    "asym_ratio": 0.5,
+    "down_ps": 2739,
+    "max_loss": 34.8,
+    "up_bull": 8.4,
+    "asym_ratio": 0.2,
     "asym": "불리",
     "risk": {
-     "score": 33,
-     "grade": "보통",
+     "score": 9,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 8
+      "차입 부담": 0,
+      "하방 거리": 9
      }
     },
-    "mos": 35,
-    "buy_ps": 2612,
-    "buy_gap": -37.8,
+    "mos": 25,
+    "buy_ps": 2818,
+    "buy_gap": -32.9,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "기대 선반영",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 2.5%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 30% 손실, 낙관 시나리오면 +16%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 4.1%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 35% 손실, 낙관 시나리오면 +8%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -17831,8 +17939,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "7.6%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -17884,7 +17992,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -17956,7 +18064,7 @@
     },
     "plan": {
      "start_ps": 2783,
-     "add_ps": 2612,
+     "add_ps": 2818,
      "trim_ps": 5330,
      "trim_per": 10.0,
      "price": 4200,
@@ -17976,7 +18084,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -18000,7 +18108,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -18024,7 +18132,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -18036,7 +18144,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "063080",
@@ -18074,11 +18182,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 79444,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.9,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -18179,7 +18287,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -18203,7 +18311,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -18227,7 +18335,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -18239,7 +18347,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "063080",
@@ -18260,8 +18368,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 31778,
+     "base": 39722,
+     "bull": 55611
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 79444,
+    "nav": 79444,
+    "noa": 79444,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 39722,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 31778,
+      "per_share": 455,
+      "upside": -55.6
+     },
+     "base": {
+      "value": 39722,
+      "per_share": 568,
+      "upside": -44.4
+     },
+     "bull": {
+      "value": 55611,
+      "per_share": 796,
+      "upside": -22.2
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 10222
    }
   },
   "063080": {
@@ -18853,7 +19015,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -18877,7 +19039,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -18901,7 +19063,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -18913,7 +19075,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "063080",
@@ -18951,11 +19113,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 283500,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.2,
    "dcf": {
     "E1": 20000,
     "r": 13.0,
@@ -18966,27 +19128,27 @@
     "scenarios": {
      "bear": {
       "g": -5,
-      "value": 104269,
-      "per_share": 9544,
-      "upside": 83.9
+      "value": 96606,
+      "per_share": 8843,
+      "upside": 70.4
      },
      "base": {
       "g": 0,
-      "value": 128873,
-      "per_share": 11796,
-      "upside": 127.3
+      "value": 118502,
+      "per_share": 10847,
+      "upside": 109.0
      },
      "bull": {
       "g": 4,
-      "value": 152932,
-      "per_share": 13999,
-      "upside": 169.7
+      "value": 139843,
+      "per_share": 12800,
+      "upside": 146.6
      }
     },
-    "c_T": 0.846,
-    "roe_norm": null,
-    "implied_g": -20.2,
-    "implied_E1": 8799,
+    "c_T": 0.716,
+    "roe_norm": 7.1,
+    "implied_g": -18.8,
+    "implied_E1": 9569,
     "net_cash_added": 0
    },
    "marks": {
@@ -18998,41 +19160,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 126304,
-    "weighted_ps": 11561,
-    "weighted_upside": 122.8,
+    "weighted": 116201,
+    "weighted_ps": 10636,
+    "weighted_upside": 104.9,
     "stress": {
      "E": 12000,
      "margin": null,
      "g": -5,
-     "value": 91047,
-     "per_share": 8334,
+     "value": 83384,
+     "per_share": 7632,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 8334,
+    "down_ps": 7632,
     "max_loss": 0.0,
-    "up_bull": 169.7,
+    "up_bull": 146.6,
     "asym_ratio": null,
     "asym": "매우 유리",
     "risk": {
-     "score": 25,
-     "grade": "보통",
+     "score": 0,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 0
      }
     },
-    "mos": 35,
-    "buy_ps": 7515,
-    "buy_gap": 44.8,
+    "mos": 25,
+    "buy_ps": 7977,
+    "buy_gap": 53.7,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "안전마진 확보",
     "tone": "pos",
-    "note": "지금 주가는 1~5년 이익이 연 -20.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 0%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어진다고 가정한 하방 가치도 현재가보다 높고, 낙관 시나리오면 +170%라 손익 구조는 '매우 유리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 -18.8%씩 늘어난다고 가정하는 셈이에요(기준 가정 0%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어진다고 가정한 하방 가치도 현재가보다 높고, 낙관 시나리오면 +147%라 손익 구조는 '매우 유리'예요."
    },
    "metrics": {
     "q": null,
@@ -19058,8 +19220,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "7.1%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -19111,7 +19273,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -19183,7 +19345,7 @@
     },
     "plan": {
      "start_ps": 8446,
-     "add_ps": 7515,
+     "add_ps": 7977,
      "trim_ps": 18307,
      "trim_per": 10.0,
      "price": 5190,
@@ -19203,7 +19365,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -19227,7 +19389,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -19251,7 +19413,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -19263,7 +19425,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "052790",
@@ -19275,7 +19437,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       }
      ],
      "med_roe": 1.9,
@@ -19860,7 +20022,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -19884,7 +20046,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -19908,7 +20070,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -19920,7 +20082,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "123420",
@@ -19958,11 +20120,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 46778,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.9,
    "dcf": {
     "E1": 2000,
     "r": 13.0,
@@ -19973,27 +20135,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 11345,
-      "per_share": 1180,
-      "upside": -73.1
+      "value": 10372,
+      "per_share": 1079,
+      "upside": -75.4
      },
      "base": {
       "g": 2,
-      "value": 14037,
-      "per_share": 1460,
-      "upside": -66.7
+      "value": 12727,
+      "per_share": 1324,
+      "upside": -69.8
      },
      "bull": {
       "g": 5,
-      "value": 15964,
-      "per_share": 1661,
-      "upside": -62.1
+      "value": 14408,
+      "per_share": 1499,
+      "upside": -65.8
      }
     },
-    "c_T": 0.846,
-    "roe_norm": null,
-    "implied_g": 27.8,
-    "implied_E1": 5998,
+    "c_T": 0.7,
+    "roe_norm": 4.3,
+    "implied_g": 31.0,
+    "implied_E1": 6616,
     "net_cash_added": 0
    },
    "marks": {
@@ -20005,41 +20167,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 13615,
-    "weighted_ps": 1416,
-    "weighted_upside": -67.7,
+    "weighted": 12357,
+    "weighted_ps": 1286,
+    "weighted_upside": -70.6,
     "stress": {
      "E": 1200,
      "margin": null,
      "g": -3,
-     "value": 10023,
-     "per_share": 1043,
+     "value": 9050,
+     "per_share": 942,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 1043,
-    "max_loss": 76.2,
-    "up_bull": -62.1,
+    "down_ps": 942,
+    "max_loss": 78.5,
+    "up_bull": -65.8,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 44,
-     "grade": "보통",
+     "score": 20,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 19
+      "차입 부담": 0,
+      "하방 거리": 20
      }
     },
-    "mos": 35,
-    "buy_ps": 920,
-    "buy_gap": -79.0,
+    "mos": 25,
+    "buy_ps": 964,
+    "buy_gap": -78.0,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 27.8%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 76% 손실, 낙관 시나리오면 -62%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 31.0%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 78% 손실, 낙관 시나리오면 -66%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": "2026Q3",
@@ -20065,8 +20227,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "4.3%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -20118,7 +20280,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -20190,7 +20352,7 @@
     },
     "plan": {
      "start_ps": 1039,
-     "add_ps": 920,
+     "add_ps": 964,
      "trim_ps": 2081,
      "trim_per": 10.0,
      "price": 4380,
@@ -20210,7 +20372,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -20234,7 +20396,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -20258,7 +20420,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -20270,7 +20432,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "348030",
@@ -20282,7 +20444,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       }
      ],
      "med_roe": 1.9,
@@ -20308,11 +20470,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 9138,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 2.9,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -20413,7 +20575,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -20437,7 +20599,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -20461,7 +20623,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -20473,7 +20635,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "208640",
@@ -20485,7 +20647,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 2.9
       }
      ],
      "med_roe": 1.9,
@@ -20494,8 +20656,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 3655,
+     "base": 4569,
+     "bull": 6397
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 9138,
+    "nav": 9138,
+    "noa": 9138,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 4569,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 3655,
+      "per_share": 263,
+      "upside": -86.2
+     },
+     "base": {
+      "value": 4569,
+      "per_share": 328,
+      "upside": -82.8
+     },
+     "bull": {
+      "value": 6397,
+      "per_share": 460,
+      "upside": -75.9
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 3789
    }
   },
   "047080": {
@@ -20515,11 +20731,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 23900,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.0,
    "dcf": {
     "E1": 2500,
     "r": 13.0,
@@ -20530,27 +20746,27 @@
     "scenarios": {
      "bear": {
       "g": -4,
-      "value": 12599,
-      "per_share": 504,
-      "upside": -47.3
+      "value": 12309,
+      "per_share": 493,
+      "upside": -48.5
      },
      "base": {
       "g": 0,
-      "value": 15013,
-      "per_share": 601,
-      "upside": -37.2
+      "value": 14644,
+      "per_share": 586,
+      "upside": -38.7
      },
      "bull": {
       "g": 4,
-      "value": 17907,
-      "per_share": 717,
-      "upside": -25.1
+      "value": 17441,
+      "per_share": 698,
+      "upside": -27.0
      }
     },
-    "c_T": 0.846,
-    "roe_norm": null,
-    "implied_g": 10.6,
-    "implied_E1": 3980,
+    "c_T": 0.809,
+    "roe_norm": 10.5,
+    "implied_g": 11.2,
+    "implied_E1": 4080,
     "net_cash_added": 0
    },
    "marks": {
@@ -20562,41 +20778,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 14868,
-    "weighted_ps": 595,
-    "weighted_upside": -37.8,
+    "weighted": 14503,
+    "weighted_ps": 581,
+    "weighted_upside": -39.3,
     "stress": {
      "E": 1500,
      "margin": null,
      "g": -4,
-     "value": 11182,
-     "per_share": 448,
+     "value": 10892,
+     "per_share": 436,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 448,
-    "max_loss": 53.2,
-    "up_bull": -25.1,
+    "down_ps": 436,
+    "max_loss": 54.4,
+    "up_bull": -27.1,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 38,
-     "grade": "보통",
+     "score": 14,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 13
+      "차입 부담": 0,
+      "하방 거리": 14
      }
     },
-    "mos": 35,
-    "buy_ps": 387,
-    "buy_gap": -59.6,
+    "mos": 25,
+    "buy_ps": 436,
+    "buy_gap": -54.4,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 10.6%씩 늘어난다고 가정하는 셈이에요(기준 가정 0%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 53% 손실, 낙관 시나리오면 -25%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 11.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 0%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 54% 손실, 낙관 시나리오면 -27%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -20622,8 +20838,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "10.5%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -20675,7 +20891,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -20747,7 +20963,7 @@
     },
     "plan": {
      "start_ps": 462,
-     "add_ps": 387,
+     "add_ps": 436,
      "trim_ps": 1001,
      "trim_per": 10.0,
      "price": 957,
@@ -20767,7 +20983,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -20791,7 +21007,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -20815,7 +21031,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -20827,7 +21043,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "047080",
@@ -20839,7 +21055,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.0
       }
      ],
      "med_roe": 1.9,
@@ -20865,11 +21081,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 16000,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.0,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -20970,7 +21186,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -20994,7 +21210,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -21018,7 +21234,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -21030,7 +21246,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "023770",
@@ -21042,7 +21258,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.0
       }
      ],
      "med_roe": 1.9,
@@ -21051,8 +21267,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 6400,
+     "base": 8000,
+     "bull": 11200
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 16000,
+    "nav": 16000,
+    "noa": 16000,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 8000,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 6400,
+      "per_share": 704,
+      "upside": -60.0
+     },
+     "base": {
+      "value": 8000,
+      "per_share": 880,
+      "upside": -50.0
+     },
+     "bull": {
+      "value": 11200,
+      "per_share": 1232,
+      "upside": -30.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 2288
    }
   },
   "030350": {
@@ -21072,11 +21342,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 3535,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 4.3,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -21177,7 +21447,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -21201,7 +21471,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -21225,7 +21495,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -21237,7 +21507,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "030350",
@@ -21249,7 +21519,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 4.3
       }
      ],
      "med_roe": 1.9,
@@ -21258,8 +21528,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 1414,
+     "base": 1768,
+     "bull": 2474
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 3535,
+    "nav": 3535,
+    "noa": 3535,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 1768,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 1414,
+      "per_share": 91,
+      "upside": -90.7
+     },
+     "base": {
+      "value": 1768,
+      "per_share": 113,
+      "upside": -88.4
+     },
+     "bull": {
+      "value": 2474,
+      "per_share": 158,
+      "upside": -83.7
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 2173
    }
   },
   "331520": {
@@ -21279,11 +21603,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 42750,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.4,
    "dcf": {
     "E1": 2500,
     "r": 13.0,
@@ -21294,27 +21618,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 13162,
-      "per_share": 1318,
-      "upside": -23.0
+      "value": 11596,
+      "per_share": 1162,
+      "upside": -32.2
      },
      "base": {
       "g": 3,
-      "value": 17134,
-      "per_share": 1716,
-      "upside": 0.2
+      "value": 14900,
+      "per_share": 1493,
+      "upside": -12.9
      },
      "bull": {
       "g": 8,
-      "value": 21362,
-      "per_share": 2140,
-      "upside": 24.9
+      "value": 18398,
+      "per_share": 1843,
+      "upside": 7.6
      }
     },
-    "c_T": 0.846,
-    "roe_norm": null,
-    "implied_g": 3.0,
-    "implied_E1": 2495,
+    "c_T": 0.658,
+    "roe_norm": 5.8,
+    "implied_g": 6.3,
+    "implied_E1": 2869,
     "net_cash_added": 0
    },
    "marks": {
@@ -21326,41 +21650,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 16788,
-    "weighted_ps": 1682,
-    "weighted_upside": -1.8,
+    "weighted": 14608,
+    "weighted_ps": 1463,
+    "weighted_upside": -14.6,
     "stress": {
      "E": 1500,
      "margin": null,
      "g": -3,
-     "value": 11745,
-     "per_share": 1177,
+     "value": 10179,
+     "per_share": 1020,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 1177,
-    "max_loss": 31.3,
-    "up_bull": 24.9,
-    "asym_ratio": 0.8,
+    "down_ps": 1020,
+    "max_loss": 40.5,
+    "up_bull": 7.6,
+    "asym_ratio": 0.2,
     "asym": "불리",
     "risk": {
-     "score": 33,
-     "grade": "보통",
+     "score": 10,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 8
+      "차입 부담": 0,
+      "하방 거리": 10
      }
     },
-    "mos": 35,
-    "buy_ps": 1093,
-    "buy_gap": -36.2,
+    "mos": 25,
+    "buy_ps": 1097,
+    "buy_gap": -36.0,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "기대 선반영",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 3.0%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 31% 손실, 낙관 시나리오면 +25%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 6.3%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 40% 손실, 낙관 시나리오면 +8%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -21386,8 +21710,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "5.8%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -21439,7 +21763,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -21511,7 +21835,7 @@
     },
     "plan": {
      "start_ps": 1300,
-     "add_ps": 1093,
+     "add_ps": 1097,
      "trim_ps": 2504,
      "trim_per": 10.0,
      "price": 1713,
@@ -21531,7 +21855,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "205500",
@@ -21555,7 +21879,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       },
       {
        "code": "201490",
@@ -21579,7 +21903,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "067000",
@@ -21591,7 +21915,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       },
       {
        "code": "331520",
@@ -21603,7 +21927,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       }
      ],
      "med_roe": 1.9,
@@ -22247,7 +22571,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.1
       }
      ],
      "med_roe": 5.6,
@@ -22874,7 +23198,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.1
       }
      ],
      "med_roe": 5.6,
@@ -23528,7 +23852,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.1
       }
      ],
      "med_roe": 5.6,
@@ -24217,7 +24541,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.1
       }
      ],
      "med_roe": 5.6,
@@ -24759,7 +25083,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.1
       }
      ],
      "med_roe": 5.6,
@@ -24785,11 +25109,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 169143,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.7,
    "dcf": {
     "E1": 3000,
     "r": 12.0,
@@ -24800,27 +25124,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 17295,
-      "per_share": 1115,
-      "upside": -85.4
+      "value": 14574,
+      "per_share": 939,
+      "upside": -87.7
      },
      "base": {
       "g": 3,
-      "value": 22664,
-      "per_share": 1461,
-      "upside": -80.9
+      "value": 18781,
+      "per_share": 1210,
+      "upside": -84.1
      },
      "bull": {
       "g": 8,
-      "value": 28391,
-      "per_share": 1830,
-      "upside": -76.0
+      "value": 23239,
+      "per_share": 1498,
+      "upside": -80.4
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 41.2,
-    "implied_E1": 15673,
+    "c_T": 0.6,
+    "roe_norm": 1.8,
+    "implied_g": 47.7,
+    "implied_E1": 18913,
     "net_cash_added": 0
    },
    "marks": {
@@ -24832,41 +25156,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 22199,
-    "weighted_ps": 1431,
-    "weighted_upside": -81.2,
+    "weighted": 18410,
+    "weighted_ps": 1186,
+    "weighted_upside": -84.5,
     "stress": {
      "E": 1800,
      "margin": null,
      "g": -3,
-     "value": 15566,
-     "per_share": 1003,
+     "value": 12845,
+     "per_share": 828,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 1003,
-    "max_loss": 86.9,
-    "up_bull": -76.0,
+    "down_ps": 828,
+    "max_loss": 89.1,
+    "up_bull": -80.4,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 45,
-     "grade": "보통",
+     "score": 20,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 20
      }
     },
-    "mos": 35,
-    "buy_ps": 930,
-    "buy_gap": -87.8,
+    "mos": 25,
+    "buy_ps": 890,
+    "buy_gap": -88.3,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 41.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 87% 손실, 낙관 시나리오면 -76%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 47.7%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 89% 손실, 낙관 시나리오면 -80%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -24892,8 +25216,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "1.8%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -24945,7 +25269,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -25017,7 +25341,7 @@
     },
     "plan": {
      "start_ps": 2469,
-     "add_ps": 930,
+     "add_ps": 890,
      "trim_ps": 4640,
      "trim_per": 24.0,
      "price": 7630,
@@ -25109,7 +25433,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       }
      ],
      "med_roe": 5.6,
@@ -25771,7 +26095,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.1
       }
      ],
      "med_roe": 5.6,
@@ -25797,11 +26121,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 123182,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.1,
    "dcf": {
     "E1": 8000,
     "r": 12.0,
@@ -25812,27 +26136,27 @@
     "scenarios": {
      "bear": {
       "g": 2,
-      "value": 57770,
-      "per_share": 5304,
-      "upside": -57.4
+      "value": 51858,
+      "per_share": 4761,
+      "upside": -61.7
      },
      "base": {
       "g": 8,
-      "value": 75709,
-      "per_share": 6951,
-      "upside": -44.1
+      "value": 67395,
+      "per_share": 6187,
+      "upside": -50.3
      },
      "bull": {
       "g": 14,
-      "value": 99025,
-      "per_share": 9091,
-      "upside": -26.9
+      "value": 87520,
+      "per_share": 8035,
+      "upside": -35.4
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 21.1,
-    "implied_E1": 14318,
+    "c_T": 0.692,
+    "roe_norm": 6.5,
+    "implied_g": 24.2,
+    "implied_E1": 16084,
     "net_cash_added": 0
    },
    "marks": {
@@ -25844,41 +26168,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 74990,
-    "weighted_ps": 6885,
-    "weighted_upside": -44.7,
+    "weighted": 66759,
+    "weighted_ps": 6129,
+    "weighted_upside": -50.7,
     "stress": {
      "E": 4800,
      "margin": null,
      "g": 2,
-     "value": 53158,
-     "per_share": 4880,
+     "value": 47246,
+     "per_share": 4338,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 4880,
-    "max_loss": 60.8,
-    "up_bull": -26.9,
+    "down_ps": 4338,
+    "max_loss": 65.1,
+    "up_bull": -35.4,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 40,
-     "grade": "보통",
+     "score": 16,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 15
+      "차입 부담": 0,
+      "하방 거리": 16
      }
     },
-    "mos": 35,
-    "buy_ps": 4475,
-    "buy_gap": -64.0,
+    "mos": 25,
+    "buy_ps": 4597,
+    "buy_gap": -63.0,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 21.1%씩 늘어난다고 가정하는 셈이에요(기준 가정 8%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 61% 손실, 낙관 시나리오면 -27%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 24.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 8%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 65% 손실, 낙관 시나리오면 -35%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -25904,8 +26228,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "6.5%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -25957,7 +26281,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -26029,7 +26353,7 @@
     },
     "plan": {
      "start_ps": 11340,
-     "add_ps": 4475,
+     "add_ps": 4597,
      "trim_ps": 17627,
      "trim_per": 24.0,
      "price": 12440,
@@ -26121,7 +26445,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.1
       }
      ],
      "med_roe": 5.6,
@@ -26147,11 +26471,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 12407,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 2.7,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -26324,7 +26648,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 2.7
       }
      ],
      "med_roe": 5.6,
@@ -26333,8 +26657,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 4963,
+     "base": 6204,
+     "bull": 8685
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 12407,
+    "nav": 12407,
+    "noa": 12407,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 6204,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 4963,
+      "per_share": 322,
+      "upside": -85.2
+     },
+     "base": {
+      "value": 6204,
+      "per_share": 403,
+      "upside": -81.5
+     },
+     "bull": {
+      "value": 8685,
+      "per_share": 564,
+      "upside": -74.1
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 4790
    }
   },
   "321820": {
@@ -26354,11 +26732,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 36200,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.5,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -26531,7 +26909,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.5
       }
      ],
      "med_roe": 5.6,
@@ -26540,8 +26918,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 14480,
+     "base": 18100,
+     "bull": 25340
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 36200,
+    "nav": 36200,
+    "noa": 36200,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 18100,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 14480,
+      "per_share": 925,
+      "upside": -73.3
+     },
+     "base": {
+      "value": 18100,
+      "per_share": 1157,
+      "upside": -66.7
+     },
+     "bull": {
+      "value": 25340,
+      "per_share": 1619,
+      "upside": -53.3
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 7763
    }
   },
   "032800": {
@@ -26561,11 +26993,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 40200,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.5,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -26738,7 +27170,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       }
      ],
      "med_roe": 5.6,
@@ -26747,8 +27179,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 16080,
+     "base": 20100,
+     "bull": 28140
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 40200,
+    "nav": 40200,
+    "noa": 40200,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 20100,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 16080,
+      "per_share": 1063,
+      "upside": -20.0
+     },
+     "base": {
+      "value": 20100,
+      "per_share": 1329,
+      "upside": 0.0
+     },
+     "bull": {
+      "value": 28140,
+      "per_share": 1861,
+      "upside": 40.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 2874
    }
   },
   "361570": {
@@ -26768,11 +27254,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 78400,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.5,
    "dcf": {
     "E1": 3500,
     "r": 13.0,
@@ -26783,27 +27269,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 18426,
-      "per_share": 642,
-      "upside": -53.0
+      "value": 15558,
+      "per_share": 542,
+      "upside": -60.3
      },
      "base": {
       "g": 2,
-      "value": 22953,
-      "per_share": 799,
-      "upside": -41.4
+      "value": 19091,
+      "per_share": 665,
+      "upside": -51.3
      },
      "bull": {
       "g": 6,
-      "value": 27382,
-      "per_share": 953,
-      "upside": -30.1
+      "value": 22527,
+      "per_share": 784,
+      "upside": -42.5
      }
     },
-    "c_T": 0.846,
-    "roe_norm": null,
-    "implied_g": 14.2,
-    "implied_E1": 5977,
+    "c_T": 0.6,
+    "roe_norm": 4.5,
+    "implied_g": 19.3,
+    "implied_E1": 7187,
     "net_cash_added": 0
    },
    "marks": {
@@ -26815,41 +27301,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 22481,
-    "weighted_ps": 783,
-    "weighted_upside": -42.6,
+    "weighted": 18718,
+    "weighted_ps": 652,
+    "weighted_upside": -52.2,
     "stress": {
      "E": 2100,
      "margin": null,
      "g": -3,
-     "value": 16443,
-     "per_share": 573,
+     "value": 13575,
+     "per_share": 473,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 573,
-    "max_loss": 58.0,
-    "up_bull": -30.2,
+    "down_ps": 473,
+    "max_loss": 65.3,
+    "up_bull": -42.6,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 40,
-     "grade": "보통",
+     "score": 16,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 15
+      "차입 부담": 0,
+      "하방 거리": 16
      }
     },
-    "mos": 35,
-    "buy_ps": 509,
-    "buy_gap": -62.7,
+    "mos": 25,
+    "buy_ps": 489,
+    "buy_gap": -64.2,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 14.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 58% 손실, 낙관 시나리오면 -30%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 19.3%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 65% 손실, 낙관 시나리오면 -43%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -26875,8 +27361,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "4.5%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -26928,7 +27414,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -27000,7 +27486,7 @@
     },
     "plan": {
      "start_ps": 1432,
-     "add_ps": 509,
+     "add_ps": 489,
      "trim_ps": 2925,
      "trim_per": 24.0,
      "price": 1365,
@@ -27092,7 +27578,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       }
      ],
      "med_roe": 5.6,
@@ -28304,11 +28790,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 20571,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.4,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -28481,7 +28967,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       }
      ],
      "med_roe": 5.6,
@@ -28490,8 +28976,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 8228,
+     "base": 10286,
+     "bull": 14400
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 20571,
+    "nav": 20571,
+    "noa": 20571,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 10286,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 8228,
+      "per_share": 829,
+      "upside": -71.4
+     },
+     "base": {
+      "value": 10286,
+      "per_share": 1036,
+      "upside": -64.3
+     },
+     "bull": {
+      "value": 14400,
+      "per_share": 1450,
+      "upside": -50.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 4118
    }
   },
   "035760": {
@@ -29115,7 +29655,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -29127,7 +29667,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -29139,7 +29679,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "054780",
@@ -29797,7 +30337,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -29809,7 +30349,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -29821,7 +30361,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "054780",
@@ -30404,7 +30944,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -30416,7 +30956,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -30428,7 +30968,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "054780",
@@ -30466,11 +31006,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 133000,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.7,
    "dcf": {
     "E1": 8000,
     "r": 12.0,
@@ -30481,27 +31021,27 @@
     "scenarios": {
      "bear": {
       "g": -4,
-      "value": 47379,
-      "per_share": 754,
-      "upside": -49.1
+      "value": 43483,
+      "per_share": 692,
+      "upside": -53.3
      },
      "base": {
       "g": 1,
-      "value": 58935,
-      "per_share": 938,
-      "upside": -36.7
+      "value": 53675,
+      "per_share": 854,
+      "upside": -42.3
      },
      "bull": {
       "g": 5,
-      "value": 70248,
-      "per_share": 1118,
-      "upside": -24.5
+      "value": 63620,
+      "per_share": 1013,
+      "upside": -31.7
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 11.4,
-    "implied_E1": 12638,
+    "c_T": 0.7,
+    "roe_norm": 6.0,
+    "implied_g": 13.9,
+    "implied_E1": 13876,
     "net_cash_added": 0
    },
    "marks": {
@@ -30513,41 +31053,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 57731,
-    "weighted_ps": 919,
-    "weighted_upside": -38.0,
+    "weighted": 52606,
+    "weighted_ps": 837,
+    "weighted_upside": -43.5,
     "stress": {
      "E": 4800,
      "margin": null,
      "g": -4,
-     "value": 41999,
-     "per_share": 669,
+     "value": 38103,
+     "per_share": 607,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 669,
-    "max_loss": 54.9,
-    "up_bull": -24.6,
+    "down_ps": 607,
+    "max_loss": 59.0,
+    "up_bull": -31.6,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 39,
-     "grade": "보통",
+     "score": 15,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 14
+      "차입 부담": 0,
+      "하방 거리": 15
      }
     },
-    "mos": 35,
-    "buy_ps": 597,
-    "buy_gap": -59.7,
+    "mos": 25,
+    "buy_ps": 628,
+    "buy_gap": -57.6,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 11.4%씩 늘어난다고 가정하는 셈이에요(기준 가정 1%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 55% 손실, 낙관 시나리오면 -25%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 13.9%씩 늘어난다고 가정하는 셈이에요(기준 가정 1%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 59% 손실, 낙관 시나리오면 -32%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -30573,8 +31113,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "6.0%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -30626,7 +31166,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -30698,7 +31238,7 @@
     },
     "plan": {
      "start_ps": 1880,
-     "add_ps": 597,
+     "add_ps": 628,
      "trim_ps": 3820,
      "trim_per": 30,
      "price": 1482,
@@ -30754,7 +31294,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -30766,7 +31306,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -30778,7 +31318,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "054780",
@@ -30816,11 +31356,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 99667,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.3,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -30957,7 +31497,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -30969,7 +31509,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -30981,7 +31521,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "160550",
@@ -30993,7 +31533,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       }
      ],
      "med_roe": -2.6,
@@ -31002,8 +31542,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 39867,
+     "base": 49834,
+     "bull": 69767
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 99667,
+    "nav": 99667,
+    "noa": 99667,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 49834,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 39867,
+      "per_share": 1417,
+      "upside": 33.3
+     },
+     "base": {
+      "value": 49834,
+      "per_share": 1772,
+      "upside": 66.7
+     },
+     "bull": {
+      "value": 69767,
+      "per_share": 2480,
+      "upside": 133.3
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 4275
    }
   },
   "036420": {
@@ -31023,11 +31617,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 14700,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 2.0,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -31164,7 +31758,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -31176,7 +31770,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -31188,7 +31782,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "036420",
@@ -31200,7 +31794,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 2.0
       }
      ],
      "med_roe": -2.6,
@@ -31209,8 +31803,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 5880,
+     "base": 7350,
+     "bull": 10290
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 14700,
+    "nav": 14700,
+    "noa": 14700,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 7350,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 5880,
+      "per_share": 306,
+      "upside": -80.0
+     },
+     "base": {
+      "value": 7350,
+      "per_share": 382,
+      "upside": -75.0
+     },
+     "bull": {
+      "value": 10290,
+      "per_share": 535,
+      "upside": -65.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 4203
    }
   },
   "241840": {
@@ -31230,11 +31878,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 40000,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.5,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -31371,7 +32019,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -31383,7 +32031,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -31395,7 +32043,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "241840",
@@ -31407,7 +32055,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       }
      ],
      "med_roe": -2.6,
@@ -31416,8 +32064,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 16000,
+     "base": 20000,
+     "bull": 28000
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 40000,
+    "nav": 40000,
+    "noa": 40000,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 20000,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 16000,
+      "per_share": 1680,
+      "upside": -20.0
+     },
+     "base": {
+      "value": 20000,
+      "per_share": 2100,
+      "upside": 0.0
+     },
+     "bull": {
+      "value": 28000,
+      "per_share": 2940,
+      "upside": 40.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 2859
    }
   },
   "046390": {
@@ -31437,11 +32139,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 52333,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.6,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -31578,7 +32280,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -31590,7 +32292,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -31602,7 +32304,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "046390",
@@ -31614,7 +32316,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       }
      ],
      "med_roe": -2.6,
@@ -31623,8 +32325,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 20933,
+     "base": 26166,
+     "bull": 36633
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 52333,
+    "nav": 52333,
+    "noa": 52333,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 26166,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 20933,
+      "per_share": 1213,
+      "upside": -33.3
+     },
+     "base": {
+      "value": 26166,
+      "per_share": 1516,
+      "upside": -16.7
+     },
+     "bull": {
+      "value": 36633,
+      "per_share": 2122,
+      "upside": 16.7
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 4489
    }
   },
   "047820": {
@@ -31644,11 +32400,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 315500,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.2,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -31785,7 +32541,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -31797,7 +32553,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -31809,7 +32565,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "054780",
@@ -31830,8 +32586,63 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 126200,
+     "base": 157750,
+     "bull": 220850
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 315500,
+    "nav": 315500,
+    "noa": 315500,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 157750,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 126200,
+      "per_share": 5180,
+      "upside": 100.0
+     },
+     "base": {
+      "value": 157750,
+      "per_share": 6475,
+      "upside": 150.0
+     },
+     "bull": {
+      "value": 220850,
+      "per_share": 9065,
+      "upside": 250.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 9021,
+    "check": "청산가치가 시가총액보다 훨씬 커요. 장부상 자산이 실제로 그 값에 팔릴 수 있는지(담보·소송·회생 절차·거래정지 여부)를 먼저 확인해야 하는 값이에요."
    }
   },
   "200350": {
@@ -31851,11 +32662,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 56800,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.5,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -31992,7 +32803,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -32004,7 +32815,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -32016,7 +32827,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "200350",
@@ -32028,7 +32839,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       }
      ],
      "med_roe": -2.6,
@@ -32037,8 +32848,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 22720,
+     "base": 28400,
+     "bull": 39760
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 56800,
+    "nav": 56800,
+    "noa": 56800,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 28400,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 22720,
+      "per_share": 1960,
+      "upside": -20.0
+     },
+     "base": {
+      "value": 28400,
+      "per_share": 2450,
+      "upside": 0.0
+     },
+     "bull": {
+      "value": 39760,
+      "per_share": 3430,
+      "upside": 40.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 4060
    }
   },
   "068050": {
@@ -32058,11 +32923,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 55800,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.5,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -32199,7 +33064,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -32211,7 +33076,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -32223,7 +33088,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "068050",
@@ -32235,7 +33100,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       }
      ],
      "med_roe": -2.6,
@@ -32244,8 +33109,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 22320,
+     "base": 27900,
+     "bull": 39060
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 55800,
+    "nav": 55800,
+    "noa": 55800,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 27900,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 22320,
+      "per_share": 807,
+      "upside": -20.0
+     },
+     "base": {
+      "value": 27900,
+      "per_share": 1009,
+      "upside": 0.0
+     },
+     "bull": {
+      "value": 39060,
+      "per_share": 1413,
+      "upside": 40.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 3989
    }
   },
   "054780": {
@@ -32673,7 +33592,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -32685,7 +33604,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -32697,7 +33616,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "054780",
@@ -32804,11 +33723,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 78000,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.1,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -32945,7 +33864,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -32957,7 +33876,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -32969,7 +33888,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "035620",
@@ -32981,7 +33900,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.1
       }
      ],
      "med_roe": -2.6,
@@ -32990,8 +33909,63 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 31200,
+     "base": 39000,
+     "bull": 54600
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 78000,
+    "nav": 78000,
+    "noa": 78000,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 39000,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 31200,
+      "per_share": 1672,
+      "upside": 300.0
+     },
+     "base": {
+      "value": 39000,
+      "per_share": 2090,
+      "upside": 400.0
+     },
+     "bull": {
+      "value": 54600,
+      "per_share": 2926,
+      "upside": 600.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 1115,
+    "check": "청산가치가 시가총액보다 훨씬 커요. 장부상 자산이 실제로 그 값에 팔릴 수 있는지(담보·소송·회생 절차·거래정지 여부)를 먼저 확인해야 하는 값이에요."
    }
   },
   "206560": {
@@ -33011,11 +33985,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 40800,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.5,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -33152,7 +34126,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -33164,7 +34138,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -33176,7 +34150,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "206560",
@@ -33188,7 +34162,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       }
      ],
      "med_roe": -2.6,
@@ -33197,8 +34171,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 16320,
+     "base": 20400,
+     "bull": 28560
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 40800,
+    "nav": 40800,
+    "noa": 40800,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 20400,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 16320,
+      "per_share": 641,
+      "upside": -20.0
+     },
+     "base": {
+      "value": 20400,
+      "per_share": 801,
+      "upside": 0.0
+     },
+     "bull": {
+      "value": 28560,
+      "per_share": 1121,
+      "upside": 40.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 2917
    }
   },
   "289220": {
@@ -33218,11 +34246,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 45167,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.6,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -33359,7 +34387,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -33371,7 +34399,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -33383,7 +34411,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "289220",
@@ -33395,7 +34423,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       }
      ],
      "med_roe": -2.6,
@@ -33404,8 +34432,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 18067,
+     "base": 22584,
+     "bull": 31617
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 45167,
+    "nav": 45167,
+    "noa": 45167,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 22584,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 18067,
+      "per_share": 811,
+      "upside": -33.3
+     },
+     "base": {
+      "value": 22584,
+      "per_share": 1013,
+      "upside": -16.7
+     },
+     "bull": {
+      "value": 31617,
+      "per_share": 1419,
+      "upside": 16.7
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 3875
    }
   },
   "078860": {
@@ -33425,11 +34507,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 59667,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.3,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -33566,7 +34648,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -33578,7 +34660,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -33590,7 +34672,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "078860",
@@ -33602,7 +34684,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       }
      ],
      "med_roe": -2.6,
@@ -33611,8 +34693,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 23867,
+     "base": 29834,
+     "bull": 41767
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 59667,
+    "nav": 59667,
+    "noa": 59667,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 29834,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 23867,
+      "per_share": 3853,
+      "upside": 33.3
+     },
+     "base": {
+      "value": 29834,
+      "per_share": 4817,
+      "upside": 66.7
+     },
+     "bull": {
+      "value": 41767,
+      "per_share": 6743,
+      "upside": 133.3
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 2559
    }
   },
   "389140": {
@@ -33632,11 +34768,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 35071,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.4,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -33773,7 +34909,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "047820",
@@ -33785,7 +34921,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       },
       {
        "code": "389140",
@@ -33797,7 +34933,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.4
       },
       {
        "code": "054780",
@@ -33818,8 +34954,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 14028,
+     "base": 17536,
+     "bull": 24550
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 35071,
+    "nav": 35071,
+    "noa": 35071,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 17536,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 14028,
+      "per_share": 990,
+      "upside": -71.4
+     },
+     "base": {
+      "value": 17536,
+      "per_share": 1237,
+      "upside": -64.3
+     },
+     "bull": {
+      "value": 24550,
+      "per_share": 1732,
+      "upside": -50.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 7020
    }
   },
   "419530": {
@@ -33839,11 +35029,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 85167,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.8,
    "dcf": {
     "E1": 12000,
     "r": 12.0,
@@ -33872,7 +35062,7 @@
      }
     },
     "c_T": 0.833,
-    "roe_norm": null,
+    "roe_norm": 14.1,
     "implied_g": 14.7,
     "implied_E1": 19397,
     "net_cash_added": 0
@@ -33903,18 +35093,18 @@
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 40,
-     "grade": "보통",
+     "score": 15,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 15
      }
     },
-    "mos": 35,
-    "buy_ps": 5928,
-    "buy_gap": -60.6,
+    "mos": 25,
+    "buy_ps": 6840,
+    "buy_gap": -54.5,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
@@ -33946,8 +35136,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "14.1%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -33999,7 +35189,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -34071,7 +35261,7 @@
     },
     "plan": {
      "start_ps": 12105,
-     "add_ps": 5928,
+     "add_ps": 6840,
      "trim_ps": 21766,
      "trim_per": 18.5,
      "price": 15030,
@@ -34091,7 +35281,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -34103,7 +35293,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -34127,7 +35317,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -34139,7 +35329,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -34151,7 +35341,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "207760",
@@ -34189,11 +35379,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 186250,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.8,
    "dcf": {
     "E1": 20000,
     "r": 11.0,
@@ -34204,27 +35394,27 @@
     "scenarios": {
      "bear": {
       "g": 0,
-      "value": 155532,
-      "per_share": 11127,
-      "upside": 4.4
+      "value": 155092,
+      "per_share": 11096,
+      "upside": 4.1
      },
      "base": {
       "g": 5,
-      "value": 194752,
-      "per_share": 13933,
-      "upside": 30.7
+      "value": 194163,
+      "per_share": 13891,
+      "upside": 30.3
      },
      "bull": {
       "g": 10,
-      "value": 243719,
-      "per_share": 17437,
-      "upside": 63.6
+      "value": 242942,
+      "per_share": 17381,
+      "upside": 63.0
      }
     },
-    "c_T": 0.818,
-    "roe_norm": null,
-    "implied_g": -1.0,
-    "implied_E1": 15302,
+    "c_T": 0.814,
+    "roe_norm": 10.7,
+    "implied_g": -0.9,
+    "implied_E1": 15348,
     "net_cash_added": 0
    },
    "marks": {
@@ -34236,41 +35426,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 192779,
-    "weighted_ps": 13792,
-    "weighted_upside": 29.4,
+    "weighted": 192198,
+    "weighted_ps": 13751,
+    "weighted_upside": 29.0,
     "stress": {
      "E": 12000,
      "margin": null,
      "g": 0,
-     "value": 141847,
-     "per_share": 10148,
+     "value": 141407,
+     "per_share": 10117,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 10148,
-    "max_loss": 4.8,
-    "up_bull": 63.6,
-    "asym_ratio": 13.2,
+    "down_ps": 10117,
+    "max_loss": 5.1,
+    "up_bull": 63.0,
+    "asym_ratio": 12.4,
     "asym": "유리",
     "risk": {
-     "score": 26,
-     "grade": "보통",
+     "score": 1,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 1
      }
     },
-    "mos": 35,
-    "buy_ps": 8965,
-    "buy_gap": -15.9,
+    "mos": 25,
+    "buy_ps": 10313,
+    "buy_gap": -3.3,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "가치 이하·안전마진 부족",
     "tone": "neu",
-    "note": "지금 주가는 1~5년 이익이 연 -1.0%씩 늘어난다고 가정하는 셈이에요(기준 가정 5%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 5% 손실, 낙관 시나리오면 +64%로 손익 구조는 '유리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 -0.9%씩 늘어난다고 가정하는 셈이에요(기준 가정 5%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 5% 손실, 낙관 시나리오면 +63%로 손익 구조는 '유리'예요."
    },
    "metrics": {
     "q": null,
@@ -34296,8 +35486,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "10.7%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -34349,7 +35539,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -34421,7 +35611,7 @@
     },
     "plan": {
      "start_ps": 15998,
-     "add_ps": 8965,
+     "add_ps": 10313,
      "trim_ps": 26471,
      "trim_per": 18.5,
      "price": 10660,
@@ -34441,7 +35631,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -34453,7 +35643,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -34477,7 +35667,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -34489,7 +35679,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -34501,7 +35691,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "207760",
@@ -34539,11 +35729,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 90167,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.2,
    "dcf": {
     "E1": 4000,
     "r": 12.0,
@@ -34554,27 +35744,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 23060,
-      "per_share": 441,
-      "upside": -78.7
+      "value": 19432,
+      "per_share": 372,
+      "upside": -82.0
      },
      "base": {
       "g": 3,
-      "value": 30218,
-      "per_share": 578,
-      "upside": -72.1
+      "value": 25041,
+      "per_share": 479,
+      "upside": -76.9
      },
      "bull": {
       "g": 7,
-      "value": 36189,
-      "per_share": 692,
-      "upside": -66.6
+      "value": 29692,
+      "per_share": 568,
+      "upside": -72.6
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 32.0,
-    "implied_E1": 14322,
+    "c_T": 0.6,
+    "roe_norm": 4.4,
+    "implied_g": 38.1,
+    "implied_E1": 17283,
     "net_cash_added": 0
    },
    "marks": {
@@ -34586,41 +35776,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 29265,
-    "weighted_ps": 560,
-    "weighted_upside": -72.9,
+    "weighted": 24288,
+    "weighted_ps": 465,
+    "weighted_upside": -77.5,
     "stress": {
      "E": 2400,
      "margin": null,
      "g": -3,
-     "value": 20754,
-     "per_share": 397,
+     "value": 17126,
+     "per_share": 328,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 397,
-    "max_loss": 80.8,
-    "up_bull": -66.6,
+    "down_ps": 328,
+    "max_loss": 84.2,
+    "up_bull": -72.6,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 45,
-     "grade": "보통",
+     "score": 20,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 20
      }
     },
-    "mos": 35,
-    "buy_ps": 364,
-    "buy_gap": -82.4,
+    "mos": 25,
+    "buy_ps": 349,
+    "buy_gap": -83.1,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 32.0%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 81% 손실, 낙관 시나리오면 -67%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 38.1%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 84% 손실, 낙관 시나리오면 -73%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -34646,8 +35836,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "4.4%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -34699,7 +35889,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -34771,7 +35961,7 @@
     },
     "plan": {
      "start_ps": 758,
-     "add_ps": 364,
+     "add_ps": 349,
      "trim_ps": 1416,
      "trim_per": 18.5,
      "price": 2070,
@@ -34791,7 +35981,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -34803,7 +35993,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -34827,7 +36017,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -34839,7 +36029,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -34851,7 +36041,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "207760",
@@ -34889,11 +36079,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 140857,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.7,
    "dcf": {
     "E1": 11000,
     "r": 12.0,
@@ -34904,27 +36094,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 63416,
-      "per_share": 5036,
-      "upside": -35.7
+      "value": 59605,
+      "per_share": 4733,
+      "upside": -39.5
      },
      "base": {
       "g": 2,
-      "value": 79434,
-      "per_share": 6308,
-      "upside": -19.4
+      "value": 74303,
+      "per_share": 5901,
+      "upside": -24.6
      },
      "bull": {
       "g": 6,
-      "value": 95138,
-      "per_share": 7555,
-      "upside": -3.5
+      "value": 88686,
+      "per_share": 7043,
+      "upside": -10.1
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 6.8,
-    "implied_E1": 13654,
+    "c_T": 0.744,
+    "roe_norm": 7.8,
+    "implied_g": 8.4,
+    "implied_E1": 14597,
     "net_cash_added": 0
    },
    "marks": {
@@ -34936,41 +36126,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 77769,
-    "weighted_ps": 6176,
-    "weighted_upside": -21.1,
+    "weighted": 72770,
+    "weighted_ps": 5779,
+    "weighted_upside": -26.2,
     "stress": {
      "E": 6600,
      "margin": null,
      "g": -3,
-     "value": 57075,
-     "per_share": 4532,
+     "value": 53264,
+     "per_share": 4230,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 4532,
-    "max_loss": 42.1,
-    "up_bull": -3.5,
+    "down_ps": 4230,
+    "max_loss": 46.0,
+    "up_bull": -10.1,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 36,
-     "grade": "보통",
+     "score": 11,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 11
      }
     },
-    "mos": 35,
-    "buy_ps": 4014,
-    "buy_gap": -48.7,
+    "mos": 25,
+    "buy_ps": 4334,
+    "buy_gap": -44.6,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 6.8%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 42% 손실, 낙관 시나리오면 -4%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 8.4%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 46% 손실, 낙관 시나리오면 -10%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -34996,8 +36186,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "7.8%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -35049,7 +36239,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -35121,7 +36311,7 @@
     },
     "plan": {
      "start_ps": 8316,
-     "add_ps": 4014,
+     "add_ps": 4334,
      "trim_ps": 16160,
      "trim_per": 18.5,
      "price": 7830,
@@ -35141,7 +36331,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -35153,7 +36343,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -35177,7 +36367,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -35189,7 +36379,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -35201,7 +36391,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "207760",
@@ -35819,7 +37009,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -35831,7 +37021,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -35855,7 +37045,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -35867,7 +37057,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -35879,7 +37069,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "207760",
@@ -35917,11 +37107,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 102286,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.7,
    "dcf": {
     "E1": 6000,
     "r": 12.0,
@@ -35932,27 +37122,27 @@
     "scenarios": {
      "bear": {
       "g": -2,
-      "value": 36181,
-      "per_share": 2961,
-      "upside": -49.5
+      "value": 31863,
+      "per_share": 2608,
+      "upside": -55.5
      },
      "base": {
       "g": 3,
-      "value": 45327,
-      "per_share": 3710,
-      "upside": -36.7
+      "value": 39528,
+      "per_share": 3235,
+      "upside": -44.8
      },
      "bull": {
       "g": 7,
-      "value": 54284,
-      "per_share": 4443,
-      "upside": -24.2
+      "value": 47006,
+      "per_share": 3847,
+      "upside": -34.3
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 13.2,
-    "implied_E1": 9478,
+    "c_T": 0.659,
+    "roe_norm": 5.9,
+    "implied_g": 16.7,
+    "implied_E1": 10868,
     "net_cash_added": 0
    },
    "marks": {
@@ -35964,41 +37154,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 44375,
-    "weighted_ps": 3632,
-    "weighted_upside": -38.0,
+    "weighted": 38724,
+    "weighted_ps": 3169,
+    "weighted_upside": -45.9,
     "stress": {
      "E": 3600,
      "margin": null,
      "g": -2,
-     "value": 32722,
-     "per_share": 2678,
+     "value": 28404,
+     "per_share": 2325,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 2678,
-    "max_loss": 54.3,
-    "up_bull": -24.2,
+    "down_ps": 2325,
+    "max_loss": 60.3,
+    "up_bull": -34.4,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 39,
-     "grade": "보통",
+     "score": 15,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 14
+      "차입 부담": 0,
+      "하방 거리": 15
      }
     },
-    "mos": 35,
-    "buy_ps": 2361,
-    "buy_gap": -59.7,
+    "mos": 25,
+    "buy_ps": 2377,
+    "buy_gap": -59.4,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 13.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 54% 손실, 낙관 시나리오면 -24%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 16.7%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 60% 손실, 낙관 시나리오면 -34%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -36024,8 +37214,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "5.9%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -36077,7 +37267,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -36149,7 +37339,7 @@
     },
     "plan": {
      "start_ps": 4861,
-     "add_ps": 2361,
+     "add_ps": 2377,
      "trim_ps": 9085,
      "trim_per": 18.5,
      "price": 5860,
@@ -36169,7 +37359,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -36181,7 +37371,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -36205,7 +37395,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -36217,7 +37407,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -36229,7 +37419,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "207760",
@@ -36657,7 +37847,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -36669,7 +37859,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -36693,7 +37883,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -36705,7 +37895,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -36717,7 +37907,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "207760",
@@ -36823,11 +38013,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 26778,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.9,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -36928,7 +38118,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -36940,7 +38130,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -36964,7 +38154,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -36976,7 +38166,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -36988,7 +38178,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "432430",
@@ -37000,7 +38190,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.9
       }
      ],
      "med_roe": -16.4,
@@ -37009,8 +38199,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 10711,
+     "base": 13389,
+     "bull": 18745
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 26778,
+    "nav": 26778,
+    "noa": 26778,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 13389,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 10711,
+      "per_share": 656,
+      "upside": -55.6
+     },
+     "base": {
+      "value": 13389,
+      "per_share": 821,
+      "upside": -44.4
+     },
+     "bull": {
+      "value": 18745,
+      "per_share": 1149,
+      "upside": -22.2
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 3446
    }
   },
   "408900": {
@@ -37030,11 +38274,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 38429,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.7,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -37135,7 +38379,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.8
       },
       {
        "code": "403850",
@@ -37147,7 +38391,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.8
       },
       {
        "code": "020120",
@@ -37171,7 +38415,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       },
       {
        "code": "048910",
@@ -37183,7 +38427,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "263720",
@@ -37195,7 +38439,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "408900",
@@ -37207,7 +38451,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       }
      ],
      "med_roe": -16.4,
@@ -37216,8 +38460,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 15372,
+     "base": 19214,
+     "bull": 26900
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 38429,
+    "nav": 38429,
+    "noa": 38429,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 19214,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 15372,
+      "per_share": 467,
+      "upside": -42.9
+     },
+     "base": {
+      "value": 19214,
+      "per_share": 584,
+      "upside": -28.6
+     },
+     "bull": {
+      "value": 26900,
+      "per_share": 818,
+      "upside": 0.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 3846
    }
   },
   "034120": {
@@ -37827,7 +39125,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "040300",
@@ -37839,7 +39137,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       },
       {
        "code": "058400",
@@ -37863,7 +39161,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "127710",
@@ -37875,7 +39173,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       },
       {
        "code": "033830",
@@ -37887,7 +39185,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       }
      ],
      "med_roe": 6.6,
@@ -37913,11 +39211,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 243250,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.4,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "바닥권",
@@ -38030,7 +39328,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "040300",
@@ -38042,7 +39340,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       },
       {
        "code": "058400",
@@ -38066,7 +39364,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "127710",
@@ -38078,7 +39376,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       },
       {
        "code": "033830",
@@ -38090,7 +39388,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       }
      ],
      "med_roe": 6.6,
@@ -38099,8 +39397,62 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 2,
+    "position": "바닥권",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 97300,
+     "base": 121625,
+     "bull": 170275
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 243250,
+    "nav": 243250,
+    "noa": 243250,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 121625,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0,
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 97300,
+      "per_share": 2040,
+      "upside": 0.0
+     },
+     "base": {
+      "value": 121625,
+      "per_share": 2550,
+      "upside": 25.0
+     },
+     "bull": {
+      "value": 170275,
+      "per_share": 3570,
+      "upside": 75.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 13911
    }
   },
   "039340": {
@@ -38120,11 +39472,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 142286,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.7,
    "dcf": {
     "E1": 6000,
     "r": 11.0,
@@ -38135,27 +39487,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 43387,
-      "per_share": 1995,
-      "upside": -56.4
+      "value": 42891,
+      "per_share": 1972,
+      "upside": -56.9
      },
      "base": {
       "g": 2,
-      "value": 54002,
-      "per_share": 2483,
-      "upside": -45.8
+      "value": 53333,
+      "per_share": 2452,
+      "upside": -46.5
      },
      "bull": {
       "g": 6,
-      "value": 64381,
-      "per_share": 2961,
-      "upside": -35.4
+      "value": 63540,
+      "per_share": 2922,
+      "upside": -36.2
      }
     },
-    "c_T": 0.818,
-    "roe_norm": null,
-    "implied_g": 16.0,
-    "implied_E1": 11066,
+    "c_T": 0.8,
+    "roe_norm": 4.2,
+    "implied_g": 16.3,
+    "implied_E1": 11205,
     "net_cash_added": 0
    },
    "marks": {
@@ -38167,41 +39519,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 52893,
-    "weighted_ps": 2432,
-    "weighted_upside": -46.9,
+    "weighted": 52242,
+    "weighted_ps": 2402,
+    "weighted_upside": -47.6,
     "stress": {
      "E": 3600,
      "margin": null,
      "g": -3,
-     "value": 38695,
-     "per_share": 1779,
+     "value": 38199,
+     "per_share": 1757,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 1779,
-    "max_loss": 61.2,
-    "up_bull": -35.3,
+    "down_ps": 1757,
+    "max_loss": 61.6,
+    "up_bull": -36.2,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 40,
-     "grade": "보통",
+     "score": 15,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 15
      }
     },
-    "mos": 35,
-    "buy_ps": 1581,
-    "buy_gap": -65.5,
+    "mos": 25,
+    "buy_ps": 1802,
+    "buy_gap": -60.7,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 16.0%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 61% 손실, 낙관 시나리오면 -35%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 16.3%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 62% 손실, 낙관 시나리오면 -36%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -38227,8 +39579,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "4.2%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -38280,7 +39632,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -38352,7 +39704,7 @@
     },
     "plan": {
      "start_ps": 886,
-     "add_ps": 1581,
+     "add_ps": 1802,
      "trim_ps": 1655,
      "trim_per": 6.0,
      "price": 4580,
@@ -38384,7 +39736,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "040300",
@@ -38396,7 +39748,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       },
       {
        "code": "058400",
@@ -38420,7 +39772,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "127710",
@@ -38432,7 +39784,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       },
       {
        "code": "033830",
@@ -38444,7 +39796,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       }
      ],
      "med_roe": 6.6,
@@ -39061,7 +40413,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "040300",
@@ -39073,7 +40425,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       },
       {
        "code": "058400",
@@ -39097,7 +40449,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "127710",
@@ -39109,7 +40461,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       },
       {
        "code": "033830",
@@ -39121,7 +40473,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       }
      ],
      "med_roe": 6.6,
@@ -39147,11 +40499,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 159500,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.2,
    "dcf": {
     "E1": 1500,
     "r": 11.0,
@@ -39162,27 +40514,27 @@
     "scenarios": {
      "bear": {
       "g": -4,
-      "value": 9750,
-      "per_share": 515,
-      "upside": -69.4
+      "value": 8985,
+      "per_share": 475,
+      "upside": -71.8
      },
      "base": {
       "g": 0,
-      "value": 11665,
-      "per_share": 616,
-      "upside": -63.4
+      "value": 10691,
+      "per_share": 565,
+      "upside": -66.5
      },
      "bull": {
       "g": 2,
-      "value": 12763,
-      "per_share": 674,
-      "upside": -60.0
+      "value": 11667,
+      "per_share": 616,
+      "upside": -63.4
      }
     },
-    "c_T": 0.818,
-    "roe_norm": null,
-    "implied_g": 22.6,
-    "implied_E1": 4102,
+    "c_T": 0.7,
+    "roe_norm": 0.9,
+    "implied_g": 25.2,
+    "implied_E1": 4476,
     "net_cash_added": 0
    },
    "marks": {
@@ -39194,41 +40546,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 11310,
-    "weighted_ps": 597,
-    "weighted_upside": -64.6,
+    "weighted": 10374,
+    "weighted_ps": 548,
+    "weighted_upside": -67.5,
     "stress": {
      "E": 900,
      "margin": null,
      "g": -4,
-     "value": 8724,
-     "per_share": 461,
+     "value": 7959,
+     "per_share": 420,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 461,
-    "max_loss": 72.6,
-    "up_bull": -60.0,
+    "down_ps": 420,
+    "max_loss": 75.1,
+    "up_bull": -63.4,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 43,
-     "grade": "보통",
+     "score": 19,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 18
+      "차입 부담": 0,
+      "하방 거리": 19
      }
     },
-    "mos": 35,
-    "buy_ps": 388,
-    "buy_gap": -77.0,
+    "mos": 25,
+    "buy_ps": 411,
+    "buy_gap": -75.6,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 22.6%씩 늘어난다고 가정하는 셈이에요(기준 가정 0%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 73% 손실, 낙관 시나리오면 -60%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 25.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 0%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 75% 손실, 낙관 시나리오면 -63%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -39254,8 +40606,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "0.9%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -39307,7 +40659,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -39379,7 +40731,7 @@
     },
     "plan": {
      "start_ps": 235,
-     "add_ps": 388,
+     "add_ps": 411,
      "trim_ps": 475,
      "trim_per": 6.0,
      "price": 1685,
@@ -39411,7 +40763,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "040300",
@@ -39423,7 +40775,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       },
       {
        "code": "058400",
@@ -39447,7 +40799,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "127710",
@@ -39459,7 +40811,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       },
       {
        "code": "033830",
@@ -39471,7 +40823,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       }
      ],
      "med_roe": 6.6,
@@ -39497,11 +40849,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 96333,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.6,
    "dcf": {
     "E1": 8000,
     "r": 11.0,
@@ -39512,27 +40864,27 @@
     "scenarios": {
      "bear": {
       "g": -2,
-      "value": 60429,
-      "per_share": 1627,
-      "upside": 4.5
+      "value": 59726,
+      "per_share": 1608,
+      "upside": 3.3
      },
      "base": {
       "g": 2,
-      "value": 72003,
-      "per_share": 1938,
-      "upside": 24.6
+      "value": 71111,
+      "per_share": 1914,
+      "upside": 23.0
      },
      "bull": {
       "g": 5,
-      "value": 82150,
-      "per_share": 2212,
-      "upside": 42.1
+      "value": 81090,
+      "per_share": 2183,
+      "upside": 40.3
      }
     },
-    "c_T": 0.818,
-    "roe_norm": null,
-    "implied_g": -3.0,
-    "implied_E1": 6422,
+    "c_T": 0.8,
+    "roe_norm": 8.3,
+    "implied_g": -2.8,
+    "implied_E1": 6503,
     "net_cash_added": 0
    },
    "marks": {
@@ -39544,41 +40896,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 70560,
-    "weighted_ps": 1900,
-    "weighted_upside": 22.1,
+    "weighted": 69691,
+    "weighted_ps": 1876,
+    "weighted_upside": 20.6,
     "stress": {
      "E": 4800,
      "margin": null,
      "g": -2,
-     "value": 54173,
-     "per_share": 1458,
+     "value": 53470,
+     "per_share": 1439,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 1458,
-    "max_loss": 6.3,
-    "up_bull": 42.2,
-    "asym_ratio": 6.7,
+    "down_ps": 1439,
+    "max_loss": 7.5,
+    "up_bull": 40.3,
+    "asym_ratio": 5.4,
     "asym": "유리",
     "risk": {
-     "score": 27,
-     "grade": "보통",
+     "score": 2,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 2
      }
     },
-    "mos": 35,
-    "buy_ps": 1235,
-    "buy_gap": -20.6,
+    "mos": 25,
+    "buy_ps": 1407,
+    "buy_gap": -9.6,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "가치 이하·안전마진 부족",
     "tone": "neu",
-    "note": "지금 주가는 1~5년 이익이 연 -3.0%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 6% 손실, 낙관 시나리오면 +42%로 손익 구조는 '유리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 -2.8%씩 늘어난다고 가정하는 셈이에요(기준 가정 2%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 8% 손실, 낙관 시나리오면 +40%로 손익 구조는 '유리'예요."
    },
    "metrics": {
     "q": null,
@@ -39604,8 +40956,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "8.3%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -39657,7 +41009,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -39729,7 +41081,7 @@
     },
     "plan": {
      "start_ps": 692,
-     "add_ps": 1235,
+     "add_ps": 1407,
      "trim_ps": 1292,
      "trim_per": 6.0,
      "price": 1556,
@@ -39761,7 +41113,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "040300",
@@ -39773,7 +41125,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       },
       {
        "code": "058400",
@@ -39797,7 +41149,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "127710",
@@ -39809,7 +41161,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       },
       {
        "code": "033830",
@@ -39821,7 +41173,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       }
      ],
      "med_roe": 6.6,
@@ -39847,11 +41199,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 103200,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.5,
    "skip": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
    "cycle": {
     "position": "중립",
@@ -39964,7 +41316,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.7
       },
       {
        "code": "040300",
@@ -39976,7 +41328,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       },
       {
        "code": "058400",
@@ -40000,7 +41352,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.6
       },
       {
        "code": "127710",
@@ -40012,7 +41364,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.5
       },
       {
        "code": "033830",
@@ -40024,7 +41376,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.2
       }
      ],
      "med_roe": 6.6,
@@ -40033,8 +41385,61 @@
     }
    },
    "alt": {
-    "method": "none",
-    "note": "자기자본 자료가 없어 계산할 수 없어요."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 1,
+    "position": "중립",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 41280,
+     "base": 51600,
+     "bull": 72240
+    },
+    "int_cost": 0,
+    "ni_rec": 0,
+    "equity": 103200,
+    "nav": 103200,
+    "noa": 103200,
+    "net_cash": 0,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 51600,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "적자가 이어져 '정상 이익'을 아직 잡을 수 없어요. 흑자 전환이 2개 분기 이상 확인되면 적정가를 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 41280,
+      "per_share": 939,
+      "upside": -20.0
+     },
+     "base": {
+      "value": 51600,
+      "per_share": 1174,
+      "upside": 0.0
+     },
+     "bull": {
+      "value": 72240,
+      "per_share": 1644,
+      "upside": 40.0
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "h_note": "자기자본은 DART 재무상태표가 들어오기 전까지 시가총액÷PBR로 임시 추정한 값이라 오차가 커요. 채권·재고는 70~80%, 공장·설비는 40~60% 정도만 회수되는 게 보통이라 평균 50%로 뒀어요.",
+    "pbr_fair": 0.5,
+    "ni_required": 6616
    }
   },
   "030000": {
@@ -40529,7 +41934,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -40577,7 +41982,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       }
      ],
      "med_roe": 10.2,
@@ -41078,7 +42483,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -41126,7 +42531,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       }
      ],
      "med_roe": 10.2,
@@ -41744,7 +43149,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -41792,7 +43197,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       }
      ],
      "med_roe": 10.2,
@@ -42399,7 +43804,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -42447,7 +43852,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       }
      ],
      "med_roe": 10.2,
@@ -43065,7 +44470,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -43113,7 +44518,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       }
      ],
      "med_roe": 10.2,
@@ -43139,11 +44544,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 54484,
    "equity_source": "스냅샷(PBR 역산)",
-   "net_cash": null,
+   "net_cash": 30250,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 3.1,
    "dcf": {
     "E1": 8000,
     "r": 12.0,
@@ -43154,28 +44559,28 @@
     "scenarios": {
      "bear": {
       "g": 0,
-      "value": 56409,
-      "per_share": 3002,
-      "upside": -66.6
+      "value": 82393,
+      "per_share": 4386,
+      "upside": -51.2
      },
      "base": {
       "g": 6,
-      "value": 73403,
-      "per_share": 3907,
-      "upside": -56.5
+      "value": 98102,
+      "per_share": 5222,
+      "upside": -41.9
      },
      "bull": {
       "g": 12,
-      "value": 95492,
-      "per_share": 5083,
-      "upside": -43.5
+      "value": 118520,
+      "per_share": 6308,
+      "upside": -29.8
      }
     },
     "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 25.2,
-    "implied_E1": 18408,
-    "net_cash_added": 0
+    "roe_norm": 14.7,
+    "implied_g": 22.4,
+    "implied_E1": 15716,
+    "net_cash_added": 30250
    },
    "quant": {
     "pos": "중립",
@@ -43194,41 +44599,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 72723,
-    "weighted_ps": 3871,
-    "weighted_upside": -56.9,
+    "weighted": 97473,
+    "weighted_ps": 5188,
+    "weighted_upside": -42.3,
     "stress": {
      "E": 4800,
      "margin": null,
      "g": 0,
-     "value": 51029,
-     "per_share": 2716,
+     "value": 77013,
+     "per_share": 4099,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 2716,
-    "max_loss": 69.8,
-    "up_bull": -43.5,
+    "down_ps": 4099,
+    "max_loss": 54.4,
+    "up_bull": -29.8,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 42,
-     "grade": "보통",
+     "score": 14,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
-      "하방 거리": 17
+      "차입 부담": 0,
+      "하방 거리": 14
      }
     },
-    "mos": 35,
-    "buy_ps": 2516,
-    "buy_gap": -72.0,
+    "mos": 25,
+    "buy_ps": 3891,
+    "buy_gap": -56.7,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 25.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 6%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 70% 손실, 낙관 시나리오면 -43%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 22.4%씩 늘어난다고 가정하는 셈이에요(기준 가정 6%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 54% 손실, 낙관 시나리오면 -30%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": "2026Q3",
@@ -43254,8 +44659,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "14.7%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -43292,8 +44697,8 @@
      },
      {
       "name": "순현금 보유",
-      "ok": null,
-      "val": "–",
+      "ok": true,
+      "val": "302억",
       "note": ""
      }
     ],
@@ -43307,7 +44712,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -43328,14 +44733,14 @@
        "per": 4,
        "g": 0.0,
        "excess": 0,
-       "nc": 0,
+       "nc": 30250,
        "stress": true,
-       "value": 19200,
+       "value": 49450,
        "div": 0,
-       "value_ps": 1022,
+       "value_ps": 2632,
        "E1": 8000,
        "div_ps": 0,
-       "ret": -35.3,
+       "ret": -21.8,
        "how": "불황 실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
       },
       "base": {
@@ -43343,14 +44748,14 @@
        "per": 5,
        "g": 6.0,
        "excess": 0,
-       "nc": 0,
+       "nc": 30250,
        "stress": false,
-       "value": 50499,
+       "value": 80749,
        "div": 0,
-       "value_ps": 2688,
+       "value_ps": 4298,
        "E1": 8000,
        "div_ps": 0,
-       "ret": -21.5,
+       "ret": -13.7,
        "how": ""
       },
       "bull": {
@@ -43358,18 +44763,18 @@
        "per": 6.0,
        "g": 12.0,
        "excess": 0,
-       "nc": 0,
+       "nc": 30250,
        "stress": false,
-       "value": 75529,
+       "value": 105779,
        "div": 0,
-       "value_ps": 4020,
+       "value_ps": 5630,
        "E1": 8000,
        "div_ps": 0,
-       "ret": -14.9,
+       "ret": -8.9,
        "how": ""
       }
      },
-     "weighted": -24.3,
+     "weighted": -15.2,
      "weights": {
       "bear": 0.3,
       "base": 0.5,
@@ -43378,9 +44783,9 @@
      "r": 12.0
     },
     "plan": {
-     "start_ps": 1525,
-     "add_ps": 2516,
-     "trim_ps": 2555,
+     "start_ps": 2439,
+     "add_ps": 3891,
+     "trim_ps": 4165,
      "trim_per": 6.0,
      "price": 8990,
      "zone": "비중 축소 구간"
@@ -43423,7 +44828,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -43471,7 +44876,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       }
      ],
      "med_roe": 10.2,
@@ -43497,11 +44902,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 140000,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.4,
    "dcf": {
     "E1": 8000,
     "r": 11.0,
@@ -43512,27 +44917,27 @@
     "scenarios": {
      "bear": {
       "g": -2,
-      "value": 60429,
-      "per_share": 5050,
-      "upside": 7.9
+      "value": 59726,
+      "per_share": 4991,
+      "upside": 6.7
      },
      "base": {
       "g": 1,
-      "value": 68911,
-      "per_share": 5759,
-      "upside": 23.1
+      "value": 68070,
+      "per_share": 5689,
+      "upside": 21.6
      },
      "bull": {
       "g": 4,
-      "value": 78617,
-      "per_share": 6570,
-      "upside": 40.4
+      "value": 77616,
+      "per_share": 6486,
+      "upside": 38.6
      }
     },
-    "c_T": 0.818,
-    "roe_norm": null,
-    "implied_g": -3.7,
-    "implied_E1": 6501,
+    "c_T": 0.8,
+    "roe_norm": 5.7,
+    "implied_g": -3.5,
+    "implied_E1": 6581,
     "net_cash_added": 0
    },
    "marks": {
@@ -43544,41 +44949,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 68308,
-    "weighted_ps": 5709,
-    "weighted_upside": 22.0,
+    "weighted": 67476,
+    "weighted_ps": 5639,
+    "weighted_upside": 20.5,
     "stress": {
      "E": 4800,
      "margin": null,
      "g": -2,
-     "value": 54173,
-     "per_share": 4527,
+     "value": 53470,
+     "per_share": 4469,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 4527,
-    "max_loss": 3.3,
-    "up_bull": 40.4,
-    "asym_ratio": 12.4,
+    "down_ps": 4469,
+    "max_loss": 4.5,
+    "up_bull": 38.6,
+    "asym_ratio": 8.6,
     "asym": "유리",
     "risk": {
-     "score": 26,
-     "grade": "보통",
+     "score": 1,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 1
      }
     },
-    "mos": 35,
-    "buy_ps": 3711,
-    "buy_gap": -20.7,
+    "mos": 25,
+    "buy_ps": 4229,
+    "buy_gap": -9.6,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "가치 이하·안전마진 부족",
     "tone": "neu",
-    "note": "지금 주가는 1~5년 이익이 연 -3.7%씩 늘어난다고 가정하는 셈이에요(기준 가정 1%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 3% 손실, 낙관 시나리오면 +40%로 손익 구조는 '유리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 -3.5%씩 늘어난다고 가정하는 셈이에요(기준 가정 1%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 5% 손실, 낙관 시나리오면 +39%로 손익 구조는 '유리'예요."
    },
    "metrics": {
     "q": null,
@@ -43604,8 +45009,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "5.7%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -43657,7 +45062,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -43729,7 +45134,7 @@
     },
     "plan": {
      "start_ps": 2064,
-     "add_ps": 3711,
+     "add_ps": 4229,
      "trim_ps": 4011,
      "trim_per": 6.0,
      "price": 4680,
@@ -43773,7 +45178,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -43821,7 +45226,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.4
       }
      ],
      "med_roe": 10.2,
@@ -43847,11 +45252,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 52900,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.0,
    "dcf": {
     "E1": 5000,
     "r": 12.0,
@@ -43862,27 +45267,27 @@
     "scenarios": {
      "bear": {
       "g": 0,
-      "value": 35256,
-      "per_share": 3266,
-      "upside": -33.4
+      "value": 34207,
+      "per_share": 3169,
+      "upside": -35.3
      },
      "base": {
       "g": 5,
-      "value": 43905,
-      "per_share": 4067,
-      "upside": -17.0
+      "value": 42503,
+      "per_share": 3937,
+      "upside": -19.7
      },
      "bull": {
       "g": 10,
-      "value": 54680,
-      "per_share": 5065,
-      "upside": 3.4
+      "value": 52829,
+      "per_share": 4893,
+      "upside": -0.1
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 9.2,
-    "implied_E1": 6024,
+    "c_T": 0.788,
+    "roe_norm": 9.5,
+    "implied_g": 10.0,
+    "implied_E1": 6223,
     "net_cash_added": 0
    },
    "marks": {
@@ -43894,41 +45299,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 43465,
-    "weighted_ps": 4026,
-    "weighted_upside": -17.8,
+    "weighted": 42079,
+    "weighted_ps": 3898,
+    "weighted_upside": -20.4,
     "stress": {
      "E": 3000,
      "margin": null,
      "g": 0,
-     "value": 31893,
-     "per_share": 2954,
+     "value": 30844,
+     "per_share": 2857,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 2954,
-    "max_loss": 39.7,
-    "up_bull": 3.4,
-    "asym_ratio": 0.1,
+    "down_ps": 2857,
+    "max_loss": 41.7,
+    "up_bull": -0.1,
+    "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 35,
-     "grade": "보통",
+     "score": 10,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 10
      }
     },
-    "mos": 35,
-    "buy_ps": 2617,
-    "buy_gap": -46.6,
+    "mos": 25,
+    "buy_ps": 2924,
+    "buy_gap": -40.3,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
-    "verdict": "기대 선반영",
+    "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 9.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 5%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 40% 손실, 낙관 시나리오면 +3%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 10.0%씩 늘어난다고 가정하는 셈이에요(기준 가정 5%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 42% 손실, 낙관 시나리오면 +0%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -43954,8 +45359,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "9.5%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -44007,7 +45412,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -44079,7 +45484,7 @@
     },
     "plan": {
      "start_ps": 1597,
-     "add_ps": 2617,
+     "add_ps": 2924,
      "trim_ps": 2779,
      "trim_per": 6.0,
      "price": 4900,
@@ -44123,7 +45528,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -44171,7 +45576,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.0
       }
      ],
      "med_roe": 10.2,
@@ -44602,7 +46007,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -45200,7 +46605,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -45274,11 +46679,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 109000,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 0.3,
    "dcf": {
     "E1": 1500,
     "r": 12.0,
@@ -45289,27 +46694,27 @@
     "scenarios": {
      "bear": {
       "g": -3,
-      "value": 9278,
-      "per_share": 422,
-      "upside": -71.6
+      "value": 8502,
+      "per_share": 387,
+      "upside": -74.0
      },
      "base": {
       "g": 1,
-      "value": 11050,
-      "per_share": 503,
-      "upside": -66.2
+      "value": 10064,
+      "per_share": 458,
+      "upside": -69.2
      },
      "bull": {
       "g": 4,
-      "value": 12605,
-      "per_share": 574,
-      "upside": -61.5
+      "value": 11432,
+      "per_share": 521,
+      "upside": -65.0
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 26.0,
-    "implied_E1": 4439,
+    "c_T": 0.7,
+    "roe_norm": 1.4,
+    "implied_g": 28.9,
+    "implied_E1": 4874,
     "net_cash_added": 0
    },
    "marks": {
@@ -45321,41 +46726,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 10829,
-    "weighted_ps": 493,
-    "weighted_upside": -66.9,
+    "weighted": 9869,
+    "weighted_ps": 449,
+    "weighted_upside": -69.8,
     "stress": {
      "E": 900,
      "margin": null,
      "g": -3,
-     "value": 8269,
-     "per_share": 377,
+     "value": 7493,
+     "per_share": 341,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 377,
-    "max_loss": 74.7,
-    "up_bull": -61.5,
+    "down_ps": 341,
+    "max_loss": 77.1,
+    "up_bull": -65.0,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 44,
-     "grade": "보통",
+     "score": 19,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 19
      }
     },
-    "mos": 35,
-    "buy_ps": 320,
-    "buy_gap": -78.5,
+    "mos": 25,
+    "buy_ps": 337,
+    "buy_gap": -77.4,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 26.0%씩 늘어난다고 가정하는 셈이에요(기준 가정 1%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 75% 손실, 낙관 시나리오면 -61%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 28.9%씩 늘어난다고 가정하는 셈이에요(기준 가정 1%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 77% 손실, 낙관 시나리오면 -65%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -45381,8 +46786,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "1.4%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -45434,7 +46839,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -45506,7 +46911,7 @@
     },
     "plan": {
      "start_ps": 202,
-     "add_ps": 320,
+     "add_ps": 337,
      "trim_ps": 410,
      "trim_per": 6.0,
      "price": 1489,
@@ -45550,7 +46955,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -45598,7 +47003,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 0.3
       }
      ],
      "med_roe": 10.2,
@@ -46137,7 +47542,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -46211,11 +47616,11 @@
     "pref_shares": null,
     "pref_price": null
    },
-   "equity": null,
+   "equity": 21917,
    "equity_source": "스냅샷(PBR 역산)",
    "net_cash": null,
    "dividend_yield": null,
-   "pbr": null,
+   "pbr": 1.2,
    "dcf": {
     "E1": 2000,
     "r": 12.0,
@@ -46226,27 +47631,27 @@
     "scenarios": {
      "bear": {
       "g": -2,
-      "value": 12922,
-      "per_share": 762,
-      "upside": -50.9
+      "value": 12492,
+      "per_share": 736,
+      "upside": -52.5
      },
      "base": {
       "g": 3,
-      "value": 16085,
-      "per_share": 948,
-      "upside": -38.8
+      "value": 15507,
+      "per_share": 914,
+      "upside": -41.0
      },
      "bull": {
       "g": 7,
-      "value": 19175,
-      "per_share": 1130,
-      "upside": -27.1
+      "value": 18450,
+      "per_share": 1087,
+      "upside": -29.8
      }
     },
-    "c_T": 0.833,
-    "roe_norm": null,
-    "implied_g": 14.2,
-    "implied_E1": 3270,
+    "c_T": 0.781,
+    "roe_norm": 9.1,
+    "implied_g": 15.2,
+    "implied_E1": 3392,
     "net_cash_added": 0
    },
    "marks": {
@@ -46258,41 +47663,41 @@
      "base": 0.5,
      "bull": 0.2
     },
-    "weighted": 15754,
-    "weighted_ps": 928,
-    "weighted_upside": -40.1,
+    "weighted": 15191,
+    "weighted_ps": 895,
+    "weighted_upside": -42.3,
     "stress": {
      "E": 1200,
      "margin": null,
      "g": -2,
-     "value": 11577,
-     "per_share": 682,
+     "value": 11147,
+     "per_share": 657,
      "how": "실적 이력이 짧아 정상 이익의 60%를 불황 이익으로 가정, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 682,
-    "max_loss": 56.0,
-    "up_bull": -27.1,
+    "down_ps": 657,
+    "max_loss": 57.6,
+    "up_bull": -29.9,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
-     "score": 39,
-     "grade": "보통",
+     "score": 14,
+     "grade": "낮음",
      "parts": {
       "적자 이력": 0,
       "이익 변동폭": 0,
-      "차입 부담": 25,
+      "차입 부담": 0,
       "하방 거리": 14
      }
     },
-    "mos": 35,
-    "buy_ps": 603,
-    "buy_gap": -61.1,
+    "mos": 25,
+    "buy_ps": 671,
+    "buy_gap": -56.7,
     "implied_margin": null,
     "base_margin": null,
     "hist_margin": null,
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가는 1~5년 이익이 연 14.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 56% 손실, 낙관 시나리오면 -27%로 손익 구조는 '불리'예요."
+    "note": "지금 주가는 1~5년 이익이 연 15.2%씩 늘어난다고 가정하는 셈이에요(기준 가정 3%). 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 58% 손실, 낙관 시나리오면 -30%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": null,
@@ -46318,8 +47723,8 @@
     "buffett": [
      {
       "name": "정상 이익 기준 ROE 15% 이상",
-      "ok": null,
-      "val": "–",
+      "ok": false,
+      "val": "9.1%",
       "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
      },
      {
@@ -46371,7 +47776,7 @@
     ],
     "lynch_cat": "분류 불가",
     "lynch_cat_note": "실적 이력이 짧아요",
-    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "buffett_take": "버핏 관점: 숫자 기준 0/1개 통과. 이익이 높고 안정적이며 빚 부담이 적어 '예측 가능한 좋은 사업'에 가까워요.",
     "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
    },
    "lens": {
@@ -46443,7 +47848,7 @@
     },
     "plan": {
      "start_ps": 376,
-     "add_ps": 603,
+     "add_ps": 671,
      "trim_ps": 707,
      "trim_per": 6.0,
      "price": 1550,
@@ -46487,7 +47892,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 3.1
       },
       {
        "code": "089600",
@@ -46535,7 +47940,7 @@
        "ni": null,
        "roe": null,
        "per": null,
-       "pbr": null
+       "pbr": 1.2
       }
      ],
      "med_roe": 10.2,
@@ -46572,8 +47977,8 @@
  "marks_meta": {
   "temperature": {
    "n": 69,
-   "median_upside": -24.4,
-   "share_above": 68,
+   "median_upside": -24.6,
+   "share_above": 70,
    "label": "과열(낙관 쪽)",
    "shift": 1
   },
@@ -46677,8 +48082,8 @@
    {
     "industry": "internet",
     "n": 69,
-    "median_upside": -24.4,
-    "share_above": 68,
+    "median_upside": -24.6,
+    "share_above": 70,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },

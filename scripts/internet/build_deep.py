@@ -46,6 +46,13 @@ def trend(co):
 def write_valuation(V, cos):
     """config/internet/valuation.json = 머리말(valuation_head.json) + 회사별 가정(deep_*.py의 val). 직접 고치지 말고 원고를 고친다."""
     head = json.load(open(os.path.join(HERE, "valuation_head.json"), encoding="utf-8"))
+    # DART 재무상태표가 아직 없는 회사(52개사)는 실적 랭킹의 시총÷PBR로 자기자본을 임시 추정해요(PBR이 소수 1자리라 오차가 커요).
+    # build_valuation은 DART 자기자본(bs.equity)이 들어오면 그쪽을 먼저 써서 이 값은 자동으로 밀려나요.
+    snaps = json.load(open(os.path.join(HERE, "snapshot.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "snapshot.json")) else {}
+    for c, s in snaps.items():
+        if c in V:
+            snap = {k: x for k, x in s.items() if k in ("equity", "net_cash") and x is not None}
+            V[c] = dict(V[c], snapshot={**snap, **(V[c].get("snapshot") or {})})
     head["companies"] = {c: V[c] for c in cos if c in V}
     json.dump(head, open(os.path.join(ROOT, "config/internet/valuation.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
