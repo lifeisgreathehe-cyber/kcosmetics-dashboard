@@ -307,6 +307,12 @@ def run(ind):
     with open(rp, "w", encoding="utf-8") as f:
         json.dump(rv, f, ensure_ascii=False, indent=1)
     print(f"[{ind}] 뉴스 최신화: 자동 분류 {n_auto}건 · Claude 해석 {n_over}건 · 판단 새로 씀 {n_take}개사")
+    # 원인 단어(운임·환율·유가·원재료…) 뒤에 실제 지표 숫자, 평가 끝에 영업이익 영향 추정 (scripts/reviews/evidence.py)
+    try:
+        import evidence
+        evidence.run(ind)
+    except Exception as e:  # noqa: BLE001
+        print(f"[{ind}] 원인 수치 근거 실패: {e}")
 
 
 def main(argv=None):
