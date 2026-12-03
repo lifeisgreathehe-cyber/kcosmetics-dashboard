@@ -163,7 +163,8 @@
     const ttm = (n, f) => { let s = 0; for (let i = 0; i < 4; i++) { const v = val(n - i, f); if (v == null) return null; s += v; } return s; };
     const ser = (n, f) => ST.mode === 'q' ? val(n, f) : ttm(n, f);
     // 시가총액(억원): 현재는 o.v.mcap_eff(자사주 제외·우선주 포함, 백만원), 과거 분기 말은 유효 주식수 × 그 분기 말 수정종가(근사)
-    const V = o.v || {}, MC0 = V.mcap_eff || V.mcap, MC = MC0 > 0 ? MC0 / 100 : null;
+    // 표시 시가총액은 네이버와 같은 기준(V.mcap, 자사주 포함), PER은 대시보드 표와 같은 평가 기준(V.mcap_eff, 자사주 제외)
+    const V = o.v || {}, MC0 = V.mcap_eff || V.mcap, MC = MC0 > 0 ? MC0 / 100 : null, MCD = V.mcap > 0 ? V.mcap / 100 : MC;
     const SH = MC0 > 0 && V.price > 0 ? MC0 * 1e6 / V.price : null;
     const pq = {};   // 분기 → 그 분기 마지막 달 종가
     const PM = [];   // 월별 종가
@@ -425,7 +426,7 @@
         right = `${labels[l.x]} ${eok(l.y)}${y != null ? ` <span class="${y >= 0 ? 'up' : 'down'}">전년 대비 ${pct(y)}</span>` : ''}`;
         if (p.k === 'ni' && MC) {  // 순이익 옆: 현재 시가총액과 PER(현재 시총 ÷ 최근 4분기 합 순이익)
           const t4 = ttm(n, 'ni');
-          right += ` · 시가총액 ${eok(MC)} · PER ${t4 > 0 ? (MC / t4).toFixed(1) + '배' : '적자'}`;
+          right += ` · 시가총액 ${eok(MCD)} · PER ${t4 > 0 ? (MC / t4).toFixed(1) + '배' : '적자'}`;
         }
       }
       return `<div class="fc-pt"><span class="t">${names[p.k]} <span>· ${p.k === 'px' ? '월말 종가, 원' : unitTxt + ', 억원'}</span></span><span class="v">${right}</span></div>

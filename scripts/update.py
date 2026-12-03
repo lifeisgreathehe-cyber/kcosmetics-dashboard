@@ -210,22 +210,35 @@ def to_m(v):
     return None if v is None else round(v / 1_000_000)
 
 
-def fx_convert(rec, ccy):
-    """외화 공시 회사의 실적·재무상태표를 원화(백만원)로 바꾼다. config/fx.json 연평균 환율."""
+def fx_convert(rec, ccy, start=None):
+    """외화 공시 회사의 실적·재무상태표를 원화(백만원)로 바꾼다. config/fx.json 연평균 환율.
+    start: 공시 통화를 중간에 바꾼 회사(두산밥캣: 2023년 사업보고서부터 USD)는 그 연도부터만 환산(config fin_ccy_from).
+    바꾼 해의 Q4(= 외화 연간 − 원화 1~3분기 누적)는 환산한 연간에서 원화 1~3분기를 빼서 다시 계산한다."""
     fc = rec.get("fin_ccy")
     if not ccy or ccy == "KRW" or (isinstance(fc, dict) and fc.get("converted")):
         return rec
     rates = json.loads((ROOT / "config" / "fx.json").read_text("utf-8")).get(ccy, {})
     last = rates[max(rates)] if rates else None
     rate = lambda y: rates.get(str(y)[:4], last)
+    st = str(start) if start else None
     for y, d in (rec.get("annual") or {}).items():
+        if st and str(y) < st:
+            continue
         for f in ("rev", "gp", "op", "ni"):
             if d.get(f) is not None:
                 d[f] = round(d[f] * rate(y))
-    for k, d in (rec.get("quarterly") or {}).items():
+    Q = rec.get("quarterly") or {}
+    for k, d in Q.items():
+        if st and k < f"{int(st) + 1}Q1":
+            continue
         for f in ("rev", "gp", "op", "ni"):
             if d.get(f) is not None:
                 d[f] = round(d[f] * rate(k))
+    if st and f"{st}Q4" in Q and st in (rec.get("annual") or {}):
+        a, q4 = rec["annual"][st], Q[f"{st}Q4"]
+        for f in ("rev", "gp", "op", "ni"):
+            parts = [(Q.get(f"{st}Q{i}") or {}).get(f) for i in (1, 2, 3)]
+            q4[f] = a[f] - sum(parts) if a.get(f) is not None and None not in parts else None
     bs = rec.get("bs") or {}
     for f in ("equity", "cash", "st_fin", "debt"):
         if bs.get(f) is not None:
@@ -295,7 +308,7 @@ def update_dart(key):
         sh = dart_shares(key, corp)
         if sh:
             rec["shares"] = sh
-        fx_convert(rec, c.get("fin_ccy"))
+        fx_convert(rec, c.get("fin_ccy"), c.get("fin_ccy_from"))
         if quick:  # 새로 받은 기간만 덮어쓰고 나머지는 기존 값 유지
             rec["annual"] = {**(o.get("annual") or {}), **rec["annual"]}
             rec["quarterly"] = dict(sorted({**(o.get("quarterly") or {}), **rec["quarterly"]}.items()))
@@ -308,6 +321,10 @@ def update_dart(key):
             result.append(old.get(c["code"], rec))
         else:
             result.append(rec)
+    import qsanity  # 분기 단위 오류·Q4 계산 오류 자동 보정 (scripts/qsanity.py)
+    for r in result:
+        for msg in qsanity.sanitize(r):
+            log(f"  {r.get('name')}: {msg}")
     store = {"updated": TODAY.isoformat(), "companies": result}
     save("companies.json", store)
     return True

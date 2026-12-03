@@ -447,6 +447,14 @@ def main(industry="cosmetics"):
         else:
             out["companies"][code] = rec
             continue
+        # 마지막 시세가 45일 넘게 묵었으면(거래정지·상장폐지) 옛 주가로 시총·PER·적정가 괴리율을 만들지 않는다 (12/3 점검: 카프로 2024-07 주가가 남아 있었음)
+        try:
+            if pdate and (datetime.date.today() - datetime.date.fromisoformat(str(pdate)[:10])).days > 45:
+                rec.update(price_stale=str(pdate)[:10], price_note=f"최근 시세 없음(마지막 {str(pdate)[:10]}, 거래정지·상장폐지 가능)")
+                out["companies"][code] = rec
+                continue
+        except ValueError:
+            pass
         # 시가총액(표시) = 상장주식수(자기주식 포함) × 주가 + 우선주 — 네이버·거래소 표기와 같은 기준
         # 평가 기준 시가총액 = 유통주식수(자기주식 제외) × 주가 + 우선주 → PER·PBR·적정가 괴리율에 사용
         mcap = round(price * (sh_lst or shares0) / 1e6)
