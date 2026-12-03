@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-02",
  "method": "사이클을 반영한 내재가치예요. ① 정상 이익(E1): 최근 1년 순이익이 아니라, 지난 10년 순이익률(가장 좋은 해와 나쁜 해를 뺀 평균)과 추세 매출로 계산한 '사이클 평균 이익'에서 출발해, 사업 구조가 바뀐 회사는 그 이유를 적고 조정했어요. ② 사이클 초과(부족) 이익: 최근 4개 분기 순이익이 정상 이익보다 높거나 낮은 부분은 지금이 사이클의 어디쯤인지(호황 정점권·상승기·중립·회복기·바닥권)에 따라 앞으로 1~3년만 이어진다고 보고 그 현재가치만 더하거나 뺐어요. 시나리오마다 이 기간을 다르게 봐요(강세: 호황 1년 더, 약세: 1년 뒤 불황 2년). ③ 성장률(g)은 사이클이 아닌 구조적 성장만 반영해요. ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인하고, 6~10년차 성장률은 2%로 수렴, 순현금은 더해요(차입은 빼요).",
  "terminal_growth": 2.0,
  "asof": "2026-11-05",
@@ -7737,68 +7737,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.0,
-    "p_emp": 0.0,
-    "prof_years": 0,
-    "n_years": 4,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 4450,
-     "base": 5950,
-     "bull": 8949
-    },
-    "int_cost": 60,
-    "ni_rec": -60,
-    "equity": 13448,
-    "nav": 13448,
-    "noa": 14996,
-    "net_cash": -1548,
-    "rev_base": 39654,
-    "m_rec": 0.0,
-    "nopat_rec": 0,
-    "v_rec": 0,
-    "v_fail": 5950,
-    "start_ni": -3063,
-    "start_raw": -3807,
-    "loss_path": [
-     -2042,
-     -1021
-    ],
-    "loss_pv": -2684,
-    "opm": {
-     "2022": -212.9,
-     "2023": -139.4,
-     "2024": -57.2,
-     "2025": -32.6
-    },
-    "note": "상장 이후 4년 내내 큰 적자라 정상 이익을 추정할 수 없어요. 차량용 칩 양산 매출이 손익분기를 넘는지 먼저 확인해야 해요.",
-    "scenarios": {
-     "bear": {
-      "value": 4450,
-      "per_share": 135,
-      "upside": -91.1
-     },
-     "base": {
-      "value": 5950,
-      "per_share": 181,
-      "upside": -88.1
-     },
-     "bull": {
-      "value": 8949,
-      "per_share": 272,
-      "upside": -82.2
-     }
-    },
-    "pbr_fair": 0.44,
-    "ni_required": 6780,
-    "margin_required": 17.1
    }
   },
   "087600": {
@@ -8244,74 +8182,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.4,
-    "p_emp": 0.4,
-    "prof_years": 4,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 35907,
-     "base": 43570,
-     "bull": 58896
-    },
-    "int_cost": 0,
-    "ni_rec": 1323,
-    "equity": 81885,
-    "nav": 81885,
-    "noa": 76630,
-    "net_cash": 5255,
-    "rev_base": 47691,
-    "m_rec": 3.56,
-    "nopat_rec": 1323,
-    "v_rec": 11580,
-    "v_fail": 43570,
-    "start_ni": -3473,
-    "start_raw": -3473,
-    "loss_path": [
-     -2315,
-     -1158
-    ],
-    "loss_pv": -3043,
-    "opm": {
-     "2016": -10.1,
-     "2017": -19.5,
-     "2018": -24.9,
-     "2019": -23.6,
-     "2020": 2.5,
-     "2021": 6.6,
-     "2022": 4.6,
-     "2023": -12.4,
-     "2024": 1.6,
-     "2025": -13.2
-    },
-    "note": "10년 평균 순이익률이 적자예요. 이익을 낸 해가 드물어 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 30774,
-      "per_share": 4717,
-      "upside": 31.0
-     },
-     "base": {
-      "value": 30774,
-      "per_share": 4717,
-      "upside": 31.0
-     },
-     "bull": {
-      "value": 58896,
-      "per_share": 9027,
-      "upside": 150.7
-     }
-    },
-    "pbr_fair": 0.38,
-    "ni_required": 2728,
-    "margin_required": 5.7
    }
   },
   "038880": {
@@ -8796,74 +8666,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.4,
-    "p_emp": 0.4,
-    "prof_years": 4,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 0,
-     "base": 5938,
-     "bull": 26129
-    },
-    "int_cost": 1737,
-    "ni_rec": 531,
-    "equity": 56416,
-    "nav": 56416,
-    "noa": 100956,
-    "net_cash": -44540,
-    "rev_base": 50723,
-    "m_rec": 5.73,
-    "nopat_rec": 2268,
-    "v_rec": 4142,
-    "v_fail": 5938,
-    "start_ni": 535,
-    "start_raw": 535,
-    "loss_path": [
-     357,
-     178
-    ],
-    "loss_pv": 0,
-    "opm": {
-     "2016": 3.0,
-     "2017": -6.6,
-     "2018": -1.5,
-     "2019": 4.0,
-     "2020": 7.5,
-     "2021": 8.2,
-     "2022": -3.4,
-     "2023": -17.3,
-     "2024": -12.7,
-     "2025": -17.8
-    },
-    "note": "최근 3년 적자 폭이 커지고 있어 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
-     },
-     "base": {
-      "value": 5219,
-      "per_share": 716,
-      "upside": -73.0
-     },
-     "bull": {
-      "value": 26129,
-      "per_share": 3582,
-      "upside": 35.2
-     }
-    },
-    "pbr_fair": 0.09,
-    "ni_required": 2478,
-    "margin_required": 4.9
    }
   },
   "094170": {
@@ -9938,68 +9740,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.0,
-    "p_emp": 0.0,
-    "prof_years": 0,
-    "n_years": 4,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 7254,
-     "base": 8130,
-     "bull": 9884
-    },
-    "int_cost": 0,
-    "ni_rec": 0,
-    "equity": 12513,
-    "nav": 12513,
-    "noa": 8765,
-    "net_cash": 3748,
-    "rev_base": 15328,
-    "m_rec": 0.0,
-    "nopat_rec": 0,
-    "v_rec": 0,
-    "v_fail": 8130,
-    "start_ni": -24136,
-    "start_raw": -33899,
-    "loss_path": [
-     -16091,
-     -8045
-    ],
-    "loss_pv": -21151,
-    "opm": {
-     "2022": -252.3,
-     "2023": -81.0,
-     "2024": -160.6,
-     "2025": -180.0
-    },
-    "note": "IP 라이선스 회사로 상장 이후 매년 매출보다 큰 적자를 내고 있어 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 7254,
-      "per_share": 275,
-      "upside": -96.0
-     },
-     "base": {
-      "value": 8130,
-      "per_share": 309,
-      "upside": -95.5
-     },
-     "bull": {
-      "value": 9884,
-      "per_share": 375,
-      "upside": -94.6
-     }
-    },
-    "pbr_fair": 0.65,
-    "ni_required": 25637,
-    "margin_required": 167.3
    }
   },
   "432720": {
@@ -10383,67 +10123,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.0,
-    "p_emp": 0.0,
-    "prof_years": 0,
-    "n_years": 3,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 0,
-     "base": 3000,
-     "bull": 11881
-    },
-    "int_cost": 749,
-    "ni_rec": -749,
-    "equity": 25203,
-    "nav": 25203,
-    "noa": 44405,
-    "net_cash": -19202,
-    "rev_base": 6075,
-    "m_rec": 0.0,
-    "nopat_rec": 0,
-    "v_rec": 0,
-    "v_fail": 3000,
-    "start_ni": -14841,
-    "start_raw": -19665,
-    "loss_path": [
-     -9894,
-     -4947
-    ],
-    "loss_pv": -13005,
-    "opm": {
-     "2023": -103.8,
-     "2024": -373.6,
-     "2025": -457.4
-    },
-    "note": "상장 이후 적자가 매출의 몇 배라 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
-     },
-     "base": {
-      "value": 3000,
-      "per_share": 212,
-      "upside": -97.6
-     },
-     "bull": {
-      "value": 11881,
-      "per_share": 838,
-      "upside": -90.6
-     }
-    },
-    "pbr_fair": 0.12,
-    "ni_required": 17873,
-    "margin_required": 294.2
    }
   },
   "303030": {
@@ -10904,71 +10583,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.57,
-    "p_emp": 0.57,
-    "prof_years": 4,
-    "n_years": 7,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 2847,
-     "base": 4430,
-     "bull": 7595
-    },
-    "int_cost": 136,
-    "ni_rec": 997,
-    "equity": 12343,
-    "nav": 12343,
-    "noa": 15827,
-    "net_cash": -3484,
-    "rev_base": 36380,
-    "m_rec": 3.99,
-    "nopat_rec": 1133,
-    "v_rec": 2247,
-    "v_fail": 4430,
-    "start_ni": -6314,
-    "start_raw": -8255,
-    "loss_path": [
-     -4210,
-     -2105
-    ],
-    "loss_pv": -5533,
-    "opm": {
-     "2019": 9.9,
-     "2020": 3.8,
-     "2021": 4.1,
-     "2022": -18.9,
-     "2023": -18.3,
-     "2024": 0.5,
-     "2025": -23.5
-    },
-    "note": "최근 7년 중 이익을 낸 해가 거의 없어 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 2847,
-      "per_share": 311,
-      "upside": -66.8
-     },
-     "base": {
-      "value": 3182,
-      "per_share": 348,
-      "upside": -62.9
-     },
-     "bull": {
-      "value": 7595,
-      "per_share": 830,
-      "upside": -11.5
-     }
-    },
-    "pbr_fair": 0.26,
-    "ni_required": 1810,
-    "margin_required": 5.0
    }
   },
   "418420": {
@@ -11396,68 +11010,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.25,
-    "p_emp": 0.25,
-    "prof_years": 1,
-    "n_years": 4,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 164,
-     "base": 1526,
-     "bull": 4250
-    },
-    "int_cost": 206,
-    "ni_rec": -5,
-    "equity": 8337,
-    "nav": 8337,
-    "noa": 13622,
-    "net_cash": -5285,
-    "rev_base": 8746,
-    "m_rec": 2.95,
-    "nopat_rec": 201,
-    "v_rec": 0,
-    "v_fail": 1526,
-    "start_ni": -8033,
-    "start_raw": -11567,
-    "loss_path": [
-     -5356,
-     -2678
-    ],
-    "loss_pv": -7040,
-    "opm": {
-     "2022": 2.9,
-     "2023": -20.0,
-     "2024": -78.5,
-     "2025": -66.4
-    },
-    "note": "최근 3년 매출보다 큰 적자를 내고 있어 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 164,
-      "per_share": 5,
-      "upside": -99.8
-     },
-     "base": {
-      "value": 1144,
-      "per_share": 37,
-      "upside": -98.8
-     },
-     "bull": {
-      "value": 4250,
-      "per_share": 138,
-      "upside": -95.5
-     }
-    },
-    "pbr_fair": 0.14,
-    "ni_required": 13107,
-    "margin_required": 149.9
    }
   },
   "045970": {
@@ -11884,75 +11436,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.4,
-    "p_emp": 0.4,
-    "prof_years": 4,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 39376,
-     "base": 45754,
-     "bull": 58508
-    },
-    "int_cost": 0,
-    "ni_rec": 10806,
-    "equity": 77640,
-    "nav": 77640,
-    "noa": 63773,
-    "net_cash": 13867,
-    "rev_base": 375129,
-    "m_rec": 3.69,
-    "nopat_rec": 10806,
-    "v_rec": 89834,
-    "v_fail": 45754,
-    "start_ni": -6628,
-    "start_raw": -6628,
-    "loss_path": [
-     -4419,
-     -2209
-    ],
-    "loss_pv": -5808,
-    "opm": {
-     "2016": 3.4,
-     "2017": 4.0,
-     "2018": 1.3,
-     "2019": 4.7,
-     "2020": -0.8,
-     "2021": -3.5,
-     "2022": -4.9,
-     "2023": -6.8,
-     "2024": -11.1,
-     "2025": -0.6
-    },
-    "note": "10년 평균 순이익률이 적자예요. 디자인하우스·유통 사업 구조조정이 끝나야 정상 이익을 볼 수 있어요.",
-    "scenarios": {
-     "bear": {
-      "value": 39376,
-      "per_share": 1575,
-      "upside": -56.1
-     },
-     "base": {
-      "value": 63386,
-      "per_share": 2535,
-      "upside": -29.3
-     },
-     "bull": {
-      "value": 89834,
-      "per_share": 3592,
-      "upside": 0.2
-     }
-    },
-    "pbr_fair": 0.82,
-    "ni_required": 10461,
-    "margin_required": 2.8,
-    "p_implied": 1.0
    }
   },
   "123860": {
@@ -12842,10 +12325,6 @@
      "base_rev": 4611,
      "sga": 14287
     }
-   },
-   "alt": {
-    "method": "none",
-    "note": "시세나 주식수가 없어 계산할 수 없어요(상장폐지·합병 여부 확인 필요)."
    }
   },
   "092220": {
@@ -13307,74 +12786,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.5,
-    "p_emp": 0.5,
-    "prof_years": 5,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 170482,
-     "base": 194191,
-     "bull": 241608
-    },
-    "int_cost": 0,
-    "ni_rec": 5260,
-    "equity": 312734,
-    "nav": 312734,
-    "noa": 237086,
-    "net_cash": 75648,
-    "rev_base": 243170,
-    "m_rec": 2.77,
-    "nopat_rec": 5260,
-    "v_rec": 93379,
-    "v_fail": 194191,
-    "start_ni": -10955,
-    "start_raw": -16855,
-    "loss_path": [
-     -7303,
-     -3652
-    ],
-    "loss_pv": -9600,
-    "opm": {
-     "2016": 1.8,
-     "2017": 2.8,
-     "2018": 1.5,
-     "2019": -3.4,
-     "2020": -1.2,
-     "2021": 9.9,
-     "2022": 7.0,
-     "2023": -15.9,
-     "2024": -5.5,
-     "2025": -9.5
-    },
-    "note": "최근 4년 중 3년이 적자라 정상 이익을 추정할 수 없어요. 전력반도체 신제품 성과를 먼저 봐야 해요.",
-    "scenarios": {
-     "bear": {
-      "value": 143785,
-      "per_share": 3581,
-      "upside": 52.7
-     },
-     "base": {
-      "value": 143785,
-      "per_share": 3581,
-      "upside": 52.7
-     },
-     "bull": {
-      "value": 241608,
-      "per_share": 6017,
-      "upside": 156.6
-     }
-    },
-    "pbr_fair": 0.46,
-    "ni_required": 3604,
-    "margin_required": 1.5
    }
   },
   "429270": {
@@ -13783,67 +13194,6 @@
      "med_per": 13.9,
      "med_opm": -1.9
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.0,
-    "p_emp": 0.0,
-    "prof_years": 0,
-    "n_years": 3,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 3387,
-     "base": 5770,
-     "bull": 10534
-    },
-    "int_cost": 240,
-    "ni_rec": -240,
-    "equity": 17681,
-    "nav": 17681,
-    "noa": 23823,
-    "net_cash": -6142,
-    "rev_base": 12173,
-    "m_rec": 0.0,
-    "nopat_rec": 0,
-    "v_rec": 0,
-    "v_fail": 5770,
-    "start_ni": -4431,
-    "start_raw": -5096,
-    "loss_path": [
-     -2954,
-     -1477
-    ],
-    "loss_pv": -3883,
-    "opm": {
-     "2023": -43.5,
-     "2024": -51.6,
-     "2025": -59.5
-    },
-    "note": "상장 이후 매출의 절반 가까운 적자를 내고 있어 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 3387,
-      "per_share": 427,
-      "upside": -82.5
-     },
-     "base": {
-      "value": 5770,
-      "per_share": 727,
-      "upside": -70.2
-     },
-     "bull": {
-      "value": 10534,
-      "per_share": 1327,
-      "upside": -45.6
-     }
-    },
-    "pbr_fair": 0.33,
-    "ni_required": 2981,
-    "margin_required": 24.5
    }
   },
   "240810": {
@@ -36821,73 +36171,6 @@
      "med_per": 37.9,
      "med_opm": 12.7
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.5,
-    "p_emp": 0.5,
-    "prof_years": 5,
-    "n_years": 10,
-    "years": 1,
-    "position": "중립",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 31608,
-     "base": 52398,
-     "bull": 93978
-    },
-    "int_cost": 2011,
-    "ni_rec": 4943,
-    "equity": 156349,
-    "nav": 156349,
-    "noa": 207902,
-    "net_cash": -51553,
-    "rev_base": 50778,
-    "m_rec": 17.56,
-    "nopat_rec": 6954,
-    "v_rec": 42607,
-    "v_fail": 52398,
-    "start_ni": 23898,
-    "start_raw": 23898,
-    "loss_path": [
-     11949
-    ],
-    "loss_pv": 0,
-    "opm": {
-     "2016": -36.7,
-     "2017": -27.4,
-     "2018": -33.2,
-     "2019": -16.3,
-     "2020": 3.0,
-     "2021": 17.6,
-     "2022": 14.3,
-     "2023": -73.5,
-     "2024": 44.8,
-     "2025": 18.0
-    },
-    "note": "DART 주식수(507만주)가 실제보다 적게 잡힌 것으로 보여 PER이 1배대로 나와요. 주식수를 확인하기 전에는 적정가를 계산하지 않아요.",
-    "scenarios": {
-     "bear": {
-      "value": 31608,
-      "per_share": 1138,
-      "upside": -80.5
-     },
-     "base": {
-      "value": 47502,
-      "per_share": 1711,
-      "upside": -70.7
-     },
-     "bull": {
-      "value": 93978,
-      "per_share": 3385,
-      "upside": -41.9
-     }
-    },
-    "pbr_fair": 0.3,
-    "ni_required": 18781,
-    "margin_required": 37.0
    }
   },
   "086390": {
@@ -40092,71 +39375,6 @@
      "med_per": 37.9,
      "med_opm": 12.7
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.29,
-    "p_emp": 0.29,
-    "prof_years": 2,
-    "n_years": 7,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 7640,
-     "base": 9853,
-     "bull": 14279
-    },
-    "int_cost": 47,
-    "ni_rec": 660,
-    "equity": 20919,
-    "nav": 20919,
-    "noa": 22132,
-    "net_cash": -1213,
-    "rev_base": 29574,
-    "m_rec": 3.07,
-    "nopat_rec": 708,
-    "v_rec": 241,
-    "v_fail": 9853,
-    "start_ni": -5603,
-    "start_raw": -7208,
-    "loss_path": [
-     -3735,
-     -1868
-    ],
-    "loss_pv": -4910,
-    "opm": {
-     "2019": -3.4,
-     "2020": -15.3,
-     "2021": -24.8,
-     "2022": -0.1,
-     "2023": 2.9,
-     "2024": 3.2,
-     "2025": -14.1
-    },
-    "note": "7년 중 흑자 해가 2번뿐이라 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 7107,
-      "per_share": 1159,
-      "upside": -68.1
-     },
-     "base": {
-      "value": 7107,
-      "per_share": 1159,
-      "upside": -68.1
-     },
-     "bull": {
-      "value": 14279,
-      "per_share": 2328,
-      "upside": -35.9
-     }
-    },
-    "pbr_fair": 0.34,
-    "ni_required": 3484,
-    "margin_required": 11.8
    }
   },
   "081180": {
@@ -40466,65 +39684,6 @@
      "med_per": 37.9,
      "med_opm": 12.7
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.0,
-    "p_emp": 0.0,
-    "prof_years": 0,
-    "n_years": 1,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 0,
-     "base": 2869,
-     "bull": 11555
-    },
-    "int_cost": 735,
-    "ni_rec": -735,
-    "equity": 24584,
-    "nav": 24584,
-    "noa": 43430,
-    "net_cash": -18846,
-    "rev_base": 57918,
-    "m_rec": 0.0,
-    "nopat_rec": 0,
-    "v_rec": 0,
-    "v_fail": 2869,
-    "start_ni": -7480,
-    "start_raw": -9829,
-    "loss_path": [
-     -4986,
-     -2493
-    ],
-    "loss_pv": -6555,
-    "opm": {
-     "2025": -5.2
-    },
-    "note": "DART 재무가 1년치뿐이고 적자라 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
-     },
-     "base": {
-      "value": 2869,
-      "per_share": 325,
-      "upside": -93.3
-     },
-     "bull": {
-      "value": 11555,
-      "per_share": 1311,
-      "upside": -73.2
-     }
-    },
-    "pbr_fair": 0.12,
-    "ni_required": 6362,
-    "margin_required": 11.0
    }
   },
   "412350": {
@@ -40976,68 +40135,6 @@
      "med_per": 37.9,
      "med_opm": 12.7
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.0,
-    "p_emp": 0.0,
-    "prof_years": 0,
-    "n_years": 4,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 3708,
-     "base": 7210,
-     "bull": 14212
-    },
-    "int_cost": 402,
-    "ni_rec": -402,
-    "equity": 24716,
-    "nav": 24716,
-    "noa": 35013,
-    "net_cash": -10297,
-    "rev_base": 4684,
-    "m_rec": 0.0,
-    "nopat_rec": 0,
-    "v_rec": 0,
-    "v_fail": 7210,
-    "start_ni": -6227,
-    "start_raw": -13692,
-    "loss_path": [
-     -4151,
-     -2076
-    ],
-    "loss_pv": -5456,
-    "opm": {
-     "2022": -83.4,
-     "2023": -95.9,
-     "2024": -229.3,
-     "2025": -289.2
-    },
-    "note": "상장 이후 매출보다 큰 적자이고 시세도 없어 계산하지 않아요.",
-    "scenarios": {
-     "bear": {
-      "value": 3708,
-      "per_share": 254,
-      "upside": -93.9
-     },
-     "base": {
-      "value": 7210,
-      "per_share": 494,
-      "upside": -88.2
-     },
-     "bull": {
-      "value": 14212,
-      "per_share": 973,
-      "upside": -76.7
-     }
-    },
-    "pbr_fair": 0.29,
-    "ni_required": 8507,
-    "margin_required": 181.6
    }
   },
   "451220": {
@@ -47282,74 +46379,6 @@
      "med_per": 23.4,
      "med_opm": 21.0
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.4,
-    "p_emp": 0.4,
-    "prof_years": 4,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 15828,
-     "base": 20898,
-     "bull": 31038
-    },
-    "int_cost": 174,
-    "ni_rec": 2256,
-    "equity": 46249,
-    "nav": 46249,
-    "noa": 50702,
-    "net_cash": -4453,
-    "rev_base": 25288,
-    "m_rec": 12.32,
-    "nopat_rec": 2430,
-    "v_rec": 11379,
-    "v_fail": 20898,
-    "start_ni": -7095,
-    "start_raw": -10785,
-    "loss_path": [
-     -4730,
-     -2365
-    ],
-    "loss_pv": -6218,
-    "opm": {
-     "2016": 12.1,
-     "2017": 12.6,
-     "2018": -7.6,
-     "2019": -7.5,
-     "2020": 9.7,
-     "2021": 16.9,
-     "2022": -13.7,
-     "2023": -15.9,
-     "2024": -53.7,
-     "2025": -80.7
-    },
-    "note": "최근 4년 적자 폭이 커지고 있어 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 15828,
-      "per_share": 791,
-      "upside": -68.3
-     },
-     "base": {
-      "value": 17090,
-      "per_share": 855,
-      "upside": -65.8
-     },
-     "bull": {
-      "value": 31038,
-      "per_share": 1552,
-      "upside": -37.8
-     }
-    },
-    "pbr_fair": 0.37,
-    "ni_required": 7195,
-    "margin_required": 28.5
    }
   },
   "172670": {
@@ -48452,74 +47481,6 @@
      "med_per": 23.4,
      "med_opm": 21.0
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.2,
-    "p_emp": 0.2,
-    "prof_years": 2,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 1631,
-     "base": 6974,
-     "bull": 17658
-    },
-    "int_cost": 770,
-    "ni_rec": 1010,
-    "equity": 33686,
-    "nav": 33686,
-    "noa": 53425,
-    "net_cash": -19739,
-    "rev_base": 41690,
-    "m_rec": 5.47,
-    "nopat_rec": 1780,
-    "v_rec": 0,
-    "v_fail": 6974,
-    "start_ni": -9385,
-    "start_raw": -9385,
-    "loss_path": [
-     -6257,
-     -3128
-    ],
-    "loss_pv": -8224,
-    "opm": {
-     "2016": -12.1,
-     "2017": 5.2,
-     "2018": -2.0,
-     "2019": -40.7,
-     "2020": -32.6,
-     "2021": 5.7,
-     "2022": -13.0,
-     "2023": -26.6,
-     "2024": -17.6,
-     "2025": -30.9
-    },
-    "note": "10년 중 9년이 적자라 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 1631,
-      "per_share": 192,
-      "upside": -96.7
-     },
-     "base": {
-      "value": 5579,
-      "per_share": 657,
-      "upside": -88.7
-     },
-     "bull": {
-      "value": 17658,
-      "per_share": 2079,
-      "upside": -64.3
-     }
-    },
-    "pbr_fair": 0.17,
-    "ni_required": 7393,
-    "margin_required": 17.7
    }
   },
   "357780": {
@@ -57628,72 +56589,6 @@
      "med_per": 14.0,
      "med_opm": 11.1
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.57,
-    "p_emp": 0.57,
-    "prof_years": 4,
-    "n_years": 7,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 0,
-     "base": 0,
-     "bull": 0
-    },
-    "int_cost": 10717,
-    "ni_rec": 5666,
-    "equity": 73402,
-    "nav": 73402,
-    "noa": 348190,
-    "net_cash": -274788,
-    "rev_base": 112079,
-    "m_rec": 18.74,
-    "nopat_rec": 16383,
-    "v_rec": 6176,
-    "v_fail": 0,
-    "start_ni": -43389,
-    "start_raw": -86424,
-    "loss_path": [
-     -28926,
-     -14463
-    ],
-    "loss_pv": -38022,
-    "opm": {
-     "2019": 21.7,
-     "2020": 17.9,
-     "2021": 19.6,
-     "2022": 8.3,
-     "2023": -6.6,
-     "2024": -30.3,
-     "2025": -38.4
-    },
-    "note": "2차전지 소재 자회사 손실로 최근 3년 큰 적자이고, DART 주식수가 없어 시가총액을 계산하지 못해요.",
-    "scenarios": {
-     "bear": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
-     },
-     "base": {
-      "value": 3529,
-      "per_share": 173,
-      "upside": -98.1
-     },
-     "bull": {
-      "value": 6176,
-      "per_share": 302,
-      "upside": -96.7
-     }
-    },
-    "pbr_fair": 0.05,
-    "ni_required": 28576,
-    "margin_required": 25.5,
-    "p_implied": 29.93
    }
   },
   "077360": {
@@ -62196,75 +61091,6 @@
      "med_per": 14.0,
      "med_opm": 11.1
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.6,
-    "p_emp": 0.6,
-    "prof_years": 6,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 0,
-     "base": 0,
-     "bull": 10848
-    },
-    "int_cost": 2139,
-    "ni_rec": 591,
-    "equity": 39001,
-    "nav": 39001,
-    "noa": 93845,
-    "net_cash": -54844,
-    "rev_base": 44501,
-    "m_rec": 7.86,
-    "nopat_rec": 2730,
-    "v_rec": 2492,
-    "v_fail": 0,
-    "start_ni": -2414,
-    "start_raw": -8140,
-    "loss_path": [
-     -1610,
-     -805
-    ],
-    "loss_pv": -2116,
-    "opm": {
-     "2016": -8.8,
-     "2017": 4.9,
-     "2018": 6.5,
-     "2019": 10.3,
-     "2020": 6.1,
-     "2021": 9.2,
-     "2022": 10.3,
-     "2023": -6.9,
-     "2024": -3.7,
-     "2025": -2.2
-    },
-    "note": "최근 3년 적자라 정상 이익을 추정할 수 없어요.",
-    "scenarios": {
-     "bear": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
-     },
-     "base": {
-      "value": 1495,
-      "per_share": 105,
-      "upside": -95.0
-     },
-     "bull": {
-      "value": 10848,
-      "per_share": 760,
-      "upside": -63.4
-     }
-    },
-    "pbr_fair": 0.04,
-    "ni_required": 4070,
-    "margin_required": 9.1,
-    "p_implied": 11.89
    }
   },
   "089010": {
@@ -70523,75 +69349,6 @@
      "med_per": 23.2,
      "med_opm": 6.5
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.6,
-    "p_emp": 0.6,
-    "prof_years": 6,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 0,
-     "base": 0,
-     "bull": 48590
-    },
-    "int_cost": 5968,
-    "ni_rec": 17072,
-    "equity": 135001,
-    "nav": 135001,
-    "noa": 288037,
-    "net_cash": -153036,
-    "rev_base": 521439,
-    "m_rec": 5.66,
-    "nopat_rec": 23040,
-    "v_rec": 133157,
-    "v_fail": 0,
-    "start_ni": 16873,
-    "start_raw": 16873,
-    "loss_path": [
-     11249,
-     5624
-    ],
-    "loss_pv": 0,
-    "opm": {
-     "2016": 3.2,
-     "2017": 6.8,
-     "2018": 8.1,
-     "2019": 17.3,
-     "2020": -1.0,
-     "2021": -3.9,
-     "2022": -1.1,
-     "2023": -14.6,
-     "2024": 0.7,
-     "2025": 4.6
-    },
-    "note": "10년 평균 순이익률이 적자예요. 자회사 정리와 FOPLP 사업 성과를 먼저 봐야 해요.",
-    "scenarios": {
-     "bear": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
-     },
-     "base": {
-      "value": 79894,
-      "per_share": 3465,
-      "upside": -82.3
-     },
-     "bull": {
-      "value": 133157,
-      "per_share": 5775,
-      "upside": -70.4
-     }
-    },
-    "pbr_fair": 0.59,
-    "ni_required": 57709,
-    "margin_required": 11.1,
-    "p_implied": 3.38
    }
   },
   "330860": {
@@ -72384,74 +71141,6 @@
      "med_per": 23.2,
      "med_opm": 6.5
     }
-   },
-   "alt": {
-    "method": "prob",
-    "p": 0.4,
-    "p_emp": 0.4,
-    "prof_years": 4,
-    "n_years": 10,
-    "years": 2,
-    "position": "바닥권",
-    "rd": 5.0,
-    "r": 10.5,
-    "h": 0.5,
-    "liq_by": {
-     "bear": 0,
-     "base": 5484,
-     "bull": 27181
-    },
-    "int_cost": 1902,
-    "ni_rec": 591,
-    "equity": 59728,
-    "nav": 59728,
-    "noa": 108489,
-    "net_cash": -48761,
-    "rev_base": 75548,
-    "m_rec": 4.23,
-    "nopat_rec": 2492,
-    "v_rec": 189,
-    "v_fail": 5484,
-    "start_ni": -5042,
-    "start_raw": -6821,
-    "loss_path": [
-     -3361,
-     -1681
-    ],
-    "loss_pv": -4418,
-    "opm": {
-     "2016": -27.6,
-     "2017": -7.7,
-     "2018": 3.6,
-     "2019": 8.0,
-     "2020": 4.8,
-     "2021": -6.4,
-     "2022": 1.3,
-     "2023": -26.5,
-     "2024": -31.4,
-     "2025": -18.9
-    },
-    "note": "10년 평균 순이익률이 적자이고 최근 3년도 적자예요.",
-    "scenarios": {
-     "bear": {
-      "value": 0,
-      "per_share": 0,
-      "upside": -100.0
-     },
-     "base": {
-      "value": 3366,
-      "per_share": 123,
-      "upside": -93.6
-     },
-     "bull": {
-      "value": 27181,
-      "per_share": 996,
-      "upside": -48.6
-     }
-    },
-    "pbr_fair": 0.06,
-    "ni_required": 7344,
-    "margin_required": 9.7
    }
   },
   "353200": {
@@ -81674,7 +80363,7 @@
    {
     "industry": "chem",
     "n": 54,
-    "median_upside": 4.3,
+    "median_upside": 2.4,
     "share_above": 44,
     "label": "중간",
     "shift": 0
