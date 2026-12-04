@@ -223,7 +223,8 @@ function buildModel(d, ov) {
 }
 
 // ---------------------------------------------------------------- SVG 차트 (막대 + 선, 오른쪽 축, 로그)
-function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v => v, y2Fmt = v => v, log = false, est = null, zero = true }) {
+function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v => v, y2Fmt = v => v, log = false, est = null, zero = true, vals = true }) {
+  h = Math.round(h * 2.2);   // 12/4 채진: 세로 2배 이상 + 점마다 수치 표시
   const W = 680, P = { l: 52, r: lines.some(l => l.right) ? 48 : 12, t: 12, b: 26 }, iw = W - P.l - P.r, ih = h - P.t - P.b;
   const n = labels.length; if (!n) return '';
   const left = [], right = [];
@@ -256,7 +257,9 @@ function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v
       else { y0 = Y(0); y1 = Y(v); }
       const x = X(i) - gw / 2 + (stack ? 0 : ww * j);
       s += `<rect x="${x + 1}" y="${Math.min(y0, y1)}" width="${Math.max(ww - 2, 1)}" height="${Math.max(Math.abs(y1 - y0), 0.5)}" fill="${b.c}" rx="1"><title>${esc(labels[i])} ${esc(b.n)}: ${esc(yFmt(v))}</title></rect>`;
+      if (vals && !stack && !log && n * Math.max(nb, 1) <= 24) s += `<text x="${x + ww / 2}" y="${v >= 0 ? y1 - 4 : y1 + 12}" text-anchor="middle" font-size="${nb > 1 ? 9 : 10.5}" fill="var(--ink-2)">${esc(lblF(yFmt)(v))}</text>`;
     });
+    if (vals && stack && !log && n <= 16 && (pos || neg)) s += `<text x="${X(i)}" y="${Y(pos) - 4}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">${esc(yFmt(pos + neg))}</text>`;
   });
   if (!log && a0 < 0) s += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink-3)"/>`;
   // 선
@@ -265,6 +268,7 @@ function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v
     l.v.forEach((v, i) => { if (isNum(v) && (!log || v > 0 || l.right)) { pth += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + f(v).toFixed(1); on = true; } else on = false; });
     s += `<path d="${pth}" fill="none" stroke="${l.c}" stroke-width="${l.w || 2}" ${l.dash ? 'stroke-dasharray="4 3"' : ''}/>`;
     if (!l.noDots && n <= 40) l.v.forEach((v, i) => { if (isNum(v)) s += `<circle cx="${X(i)}" cy="${f(v)}" r="2.6" fill="${l.c}"><title>${esc(labels[i])} ${esc(l.n)}: ${esc((l.right ? y2Fmt : yFmt)(v))}</title></circle>`; });
+    if (vals && !l.noDots && n <= 24) l.v.forEach((v, i) => { if (!isNum(v) || (log && v <= 0)) return; const y = f(v); s += `<text x="${X(i)}" y="${y < P.t + 14 ? y + 15 : y - 7}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${l.c}" paint-order="stroke" stroke="var(--panel, #fff)" stroke-width="3">${esc(lblF(l.right ? y2Fmt : yFmt)(v))}</text>`; });
   });
   // x 라벨
   const every = Math.ceil(n / 14);
@@ -276,6 +280,9 @@ function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v
 function niceStep(raw) { if (!(raw > 0)) return 1; const e = 10 ** Math.floor(Math.log10(raw)), f = raw / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
 const fE = v => { const e = v / 100; return Math.abs(e) >= 10000 ? (e / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '조' : Math.round(e).toLocaleString('ko-KR'); };  // 백만원 → 억원·조원 축
 const fP = v => (v * 100).toFixed(0) + '%';
+const fP1 = v => (v * 100).toFixed(1) + '%';
+const fE2 = v => { const e = v / 100; return Math.abs(e) >= 10000 ? (e / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '조' : Math.round(e).toLocaleString('ko-KR'); };
+const lblF = f => f === fP ? fP1 : f === fE ? fE2 : f;   // 점 라벨은 등락이 보이게 소수 한 자리
 
 // ---------------------------------------------------------------- 원고/자동 문장
 function txt(s) {   // 원고 문단: 빈 줄 = 문단, "- " = 목록, **굵게**

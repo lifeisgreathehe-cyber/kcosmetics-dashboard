@@ -540,8 +540,7 @@ def describe(U, ind, co, m0, m1, news, qq=None):
     M = C["macro"]
     bits = []
     if rm is not None:
-        bits.append(f"같은 기간 {mname}{josa(mname)} {pct(rm)} 움직였어요" + (
-            f". 하지만 {iname} 업종 중앙값은 {pct(base)}로 이 회사와 다르게 움직여, 시장 흐름이 이 회사 주가를 설명하는 몫은 작아요" if comove < 0.4 and base is not None else ""))
+        bits.append(f"같은 기간 {mname}{josa(mname)} {pct(rm)} 움직였어요")
     fx0, fx1 = U.mval("USDKRW", m0), U.mval("USDKRW", m1)
     if fx0 and fx1 and abs(fx1 / fx0 - 1) >= 0.05:
         w_ = fx1 > fx0
@@ -580,11 +579,7 @@ def describe(U, ind, co, m0, m1, news, qq=None):
             rv.append(b / a - 1)
     rvm = stx.median(rv) if len(rv) >= 5 else None
     bits = []
-    if ri is not None:
-        bits.append(f"{iname} 업종 주가는 중앙값 {pct(ri)}" + (f"(시장 대비 {pct(ind_part)})" if rm is not None and ind_part is not None else ""))
-    if rvm is not None:
-        phase = "확장" if rvm >= 0.1 else "회복" if rvm >= 0.03 else "위축" if rvm <= -0.05 else "정체"
-        bits.append(f"업종 회사들의 매출(4분기 합)은 중앙값 {pct(rvm)}로 업황이 {phase} 국면이었어요")
+    # 2026-12-03 채진: '업종 주가 중앙값·업종 매출 중앙값' 문장은 투자 판단에 도움이 안 되는 군더더기라 표시하지 않음(점수 계산에는 계속 사용)
     E = C["earn"]
     ebits = []
     if de is not None:
@@ -603,10 +598,8 @@ def describe(U, ind, co, m0, m1, news, qq=None):
     if Y["s"]:
         good = Y["s"] > 0
         ev_t = yev[0]["title"] + ", " if yev and yev[0]["_match"] and yev[0]["dir"] != "±" else ""
-        if rvm is not None and _sg(rvm, 0.03) == Y["s"]:
-            Y["b"] = f"{iname} 업황 {'호조' if good else '부진'}({ev_t}업종 매출 {pct(rvm)})"
-        else:
-            Y["b"] = f"{iname} 업황 {'호조' if good else '부진'}({ev_t.rstrip(', ') or '업종 주가 ' + pct(ri)})"
+        et = ev_t.rstrip(", ")
+        Y["b"] = f"{iname} 업황 {'호조' if good else '부진'}" + (f"({et})" if et else "")
 
     # ---- 트렌드: 구조적 변화·테마
     T = C["trend"]
@@ -828,8 +821,6 @@ def describe(U, ind, co, m0, m1, news, qq=None):
                      f" 당시 업황·실적은 아직 나빴지만, 시장은 회복을 먼저 반영했어요(이후 1년 {en} {dtx}).")
             oppo = [c for c in oppo if c["k"] != "earn"]
         if own is not None and abs(own) >= 0.2 and comove < 0.5 and base is not None:
-            head += (f" 같은 기간 {iname} 업종 중앙값은 {pct(base)}" + (f", {mname.split('(')[0]}{josa(mname.split('(')[0])} {pct(rm)}" if rm is not None and '대시보드' not in (mname or '') else "")
-                     + f"였어요. 업종과 {'반대로' if (base or 0) * (r or 0) < 0 else '크게 다르게'} 움직였으니 이 {'상승' if up else '하락'}은 시장보다 회사 고유 요인의 몫이 커요.")
             if not any(c["k"] in ("earn", "cat", "news") or c.get("ok") for c in drive[:2]):
                 head += " 다만 이 시기 회사 고유 원인(실적 발표 반응·공시·뉴스)을 자료에서 확인하지 못해 원인 연결은 불확실해요."
         if oppo:
