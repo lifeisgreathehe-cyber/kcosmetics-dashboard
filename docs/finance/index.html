@@ -223,6 +223,7 @@ td.l,th.l{text-align:left}
 <script src="../shared/ttmchart.js"></script>
 <script src="../shared/qmult.js"></script>
 <script src="../shared/metriclines.js"></script>
+<script src="../shared/dividend.js"></script>
 <script src="../shared/marks.js"></script>
 <script src="../shared/context.js"></script>
 <script src="../shared/normcheck.js"></script>
@@ -600,6 +601,7 @@ function selectCo(code){
   if(window.MetricLines)MetricLines.render($('#ml-q'),qs,Q,{niLabel:NI,eok,colors:[s[0],s[2],s[1],s[6]],prev:prevQ});
   $('#t-quarter').innerHTML=qs.length?finTable(qs,Q,prevQ):'<p class="sub">데이터 없음</p>';
   if(window.QMult&&qs.length)QMult.render($('#t-quarter'),qs,Q,{v:VAL(c.code),eok,niLabel:NI,price:D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code]});
+  if(window.Dividend)Dividend.render($('#t-annual'),c.code,{price:VAL(c.code).price});
   if(window.TTMChart)TTMChart.render(document.getElementById('c-ttm'),c.quarterly,{niLabel:NI,subEl:$('#ttm-sub'),n:20,price:D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code]});
 }
 function renderCompanies(){

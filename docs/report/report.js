@@ -223,7 +223,8 @@ function buildModel(d, ov) {
 }
 
 // ---------------------------------------------------------------- SVG 차트 (막대 + 선, 오른쪽 축, 로그)
-function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v => v, y2Fmt = v => v, log = false, est = null, zero = true }) {
+function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v => v, y2Fmt = v => v, log = false, est = null, zero = true, vals = true }) {
+  h = Math.round(h * 2.2);   // 12/4 채진: 세로 2배 이상 + 점마다 수치 표시
   const W = 680, P = { l: 52, r: lines.some(l => l.right) ? 48 : 12, t: 12, b: 26 }, iw = W - P.l - P.r, ih = h - P.t - P.b;
   const n = labels.length; if (!n) return '';
   const left = [], right = [];
@@ -256,7 +257,9 @@ function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v
       else { y0 = Y(0); y1 = Y(v); }
       const x = X(i) - gw / 2 + (stack ? 0 : ww * j);
       s += `<rect x="${x + 1}" y="${Math.min(y0, y1)}" width="${Math.max(ww - 2, 1)}" height="${Math.max(Math.abs(y1 - y0), 0.5)}" fill="${b.c}" rx="1"><title>${esc(labels[i])} ${esc(b.n)}: ${esc(yFmt(v))}</title></rect>`;
+      if (vals && !stack && !log && n * Math.max(nb, 1) <= 24) s += `<text x="${x + ww / 2}" y="${v >= 0 ? y1 - 4 : y1 + 12}" text-anchor="middle" font-size="${nb > 1 ? 9 : 10.5}" fill="var(--ink-2)">${esc(lblF(yFmt)(v))}</text>`;
     });
+    if (vals && stack && !log && n <= 16 && (pos || neg)) s += `<text x="${X(i)}" y="${Y(pos) - 4}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">${esc(yFmt(pos + neg))}</text>`;
   });
   if (!log && a0 < 0) s += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink-3)"/>`;
   // 선
@@ -265,6 +268,7 @@ function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v
     l.v.forEach((v, i) => { if (isNum(v) && (!log || v > 0 || l.right)) { pth += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + f(v).toFixed(1); on = true; } else on = false; });
     s += `<path d="${pth}" fill="none" stroke="${l.c}" stroke-width="${l.w || 2}" ${l.dash ? 'stroke-dasharray="4 3"' : ''}/>`;
     if (!l.noDots && n <= 40) l.v.forEach((v, i) => { if (isNum(v)) s += `<circle cx="${X(i)}" cy="${f(v)}" r="2.6" fill="${l.c}"><title>${esc(labels[i])} ${esc(l.n)}: ${esc((l.right ? y2Fmt : yFmt)(v))}</title></circle>`; });
+    if (vals && !l.noDots && n <= 24) l.v.forEach((v, i) => { if (!isNum(v) || (log && v <= 0)) return; const y = f(v); s += `<text x="${X(i)}" y="${y < P.t + 14 ? y + 15 : y - 7}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${l.c}" paint-order="stroke" stroke="var(--panel, #fff)" stroke-width="3">${esc(lblF(l.right ? y2Fmt : yFmt)(v))}</text>`; });
   });
   // x 라벨
   const every = Math.ceil(n / 14);
@@ -276,6 +280,9 @@ function chart({ labels, bars = [], lines = [], stack = false, h = 240, yFmt = v
 function niceStep(raw) { if (!(raw > 0)) return 1; const e = 10 ** Math.floor(Math.log10(raw)), f = raw / e; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e; }
 const fE = v => { const e = v / 100; return Math.abs(e) >= 10000 ? (e / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '조' : Math.round(e).toLocaleString('ko-KR'); };  // 백만원 → 억원·조원 축
 const fP = v => (v * 100).toFixed(0) + '%';
+const fP1 = v => (v * 100).toFixed(1) + '%';
+const fE2 = v => { const e = v / 100; return Math.abs(e) >= 10000 ? (e / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '조' : Math.round(e).toLocaleString('ko-KR'); };
+const lblF = f => f === fP ? fP1 : f === fE ? fE2 : f;   // 점 라벨은 등락이 보이게 소수 한 자리
 
 // ---------------------------------------------------------------- 원고/자동 문장
 function txt(s) {   // 원고 문단: 빈 줄 = 문단, "- " = 목록, **굵게**
@@ -460,16 +467,20 @@ function render() {
   s4 += H3('s4-roic', 'ROIC로 본 경쟁력') + secText('roic', always(roicBlock(M, hy)));
   s4 += secText('moat_sum', autoP(moatSummary(d, M)));
 
-  // ---- 5. 재무 분석
+  // ---- 5. 재무 분석 (넥센 리포트식 점검은 docs/shared/deepcheck.js)
+  const DC = window.DeepCheck; if (DC) DC.style();
   let s5 = H2('s5', '재무 분석');
   s5 += H3('s5-capex', '설비 투자와 차입') + secText('capex', always(cfBlock(d, M, hy)));
   s5 += H3('s5-wc', '운전자본') + secText('wc', always(wcBlock(d, hy)));
   s5 += H3('s5-oneoff', '손상과 일회성 비용의 역사') + secText('oneoff', always(oneoffBlock(M, hy)));
   s5 += H3('s5-alloc', '자본 배분') + secText('alloc', always(allocBlock(d, M, hy)));
+  if (DC) { const t = DC.debt(d); if (t) s5 += H3('s5-rate', '빚과 금리(차입 구조)') + t; }
+  if (DC) { const t = DC.returns(d); if (t) s5 += H3('s5-return', '주주에게 돌아온 돈') + t; }
 
   // ---- 6. 실적 및 전망
   let s6 = H2('s6', '실적 및 전망');
   s6 += H3('s6-past', '과거 실적의 변화 요인') + secText('drivers_past', always(pastDrivers(M, hy)));
+  if (DC) { const t = DC.hyp(d); if (t) s6 += H3('s6-hyp', '이익은 왜 변했나: 가설별 확인') + t; }
   s6 += H3('s6-analog', '과거 유사 충격 사례') + secText('analog', always(analogBlock(d)));
   s6 += H3('s6-ytd', `${CY}년 실적`) + secText('ytd', always(autoP(`${ytdTxt} ${gpmLqTxt} ${M.cyNote ? `연간 추정: ${M.cyNote} → 매출 ${eok(cyRow && cyRow.rev)}억원, 영업이익 ${eok(cyRow && cyRow.op)}억원, 지배순이익 ${eok(cyRow && cyRow.ni)}억원.` : ''}`) + quarterChart(d)));
   s6 += H3('s6-future', '향후 변화 요인') + secText('drivers_future', always(driverTable(M)), '');
@@ -483,6 +494,7 @@ function render() {
   s7 += H3('s7-bear', '부정적인 시각') + secText('bear', nb.neg.length ? always(newsList(nb.neg, '부정 신호 기사')) : null, '');
   s7 += H3('s7-debate', '업황 논쟁') + secText('debate', null, '업황 정점·저점 논쟁과 이 회사에 중요한 변수(가격이냐 물량이냐)를 씁니다.');
   s7 += H3('s7-retail', '개인 투자자와 외국 주주') + secText('retail', always(attentionBlock(d)));
+  if (DC) { const t = DC.rerate(d); if (t) s7 += H3('s7-rerate', '이익이 회복될 때 주가는 따라왔나') + t; }
   s7 += H3('s7-disc', '경쟁사 대비 할인·할증 이유') + secText('discount', always(autoP(discountTxt(d, M))));
 
   // ---- 8. 투자포인트, 9. 리스크
