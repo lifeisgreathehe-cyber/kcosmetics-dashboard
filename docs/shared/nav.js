@@ -15,10 +15,14 @@
     fetch(root+p+'index.html',{method:'HEAD'}).then(r=>{if(!r.ok) hide(a)}).catch(()=>{})});
   // ?co=종목코드 로 들어오면(IR 일정 대시보드 등에서 연결) 기업 분석 탭에서 그 회사를 바로 연다
   const co=new URLSearchParams(location.search).get('co');
-  if(co){let n=0;const t=setInterval(()=>{n++;try{
-      if(typeof selectCo==='function'&&typeof CO!=='undefined'&&CO&&CO.companies&&CO.companies.some(x=>x.code===co)){
-        clearInterval(t); if(location.hash!=='#companies') location.hash='#companies';
-        setTimeout(()=>{selectCo(co);const r=document.getElementById('co-review')||document.getElementById('co-name');if(r)r.scrollIntoView({block:'start'})},80);}
+  // 대시보드 본문이 즉시실행 함수 안에 있어 selectCo·CO가 전역이 아닐 수 있으므로(의류 등), 회사 선택 상자를 직접 바꾼다 (12/3 수정)
+  if(co){let n=0;if(location.hash!=='#companies')location.hash='#companies';
+    const t=setInterval(()=>{n++;try{
+      const sel=document.getElementById('co-select');
+      if(sel&&sel.querySelector(`option[value="${co}"]`)){
+        clearInterval(t);
+        if(sel.value!==co){sel.value=co;sel.dispatchEvent(new Event('change'));}
+        setTimeout(()=>{const r=document.getElementById('co-review')||document.getElementById('co-name');if(r)r.scrollIntoView({block:'start'})},80);}
     }catch(e){} if(n>80)clearInterval(t);},250);}
   function hide(a){const prev=a.previousSibling; if(prev&&prev.nodeType===3) prev.remove(); else if(a.nextSibling&&a.nextSibling.nodeType===3) a.nextSibling.remove(); a.remove();}
 })();
