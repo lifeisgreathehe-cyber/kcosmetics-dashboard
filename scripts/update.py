@@ -126,16 +126,70 @@ def check_names(cfg):
         log("⚠ 종목 확인 필요:", b["code"], b["name"], "→ DART:", b["dart"])
 
 
-def dart_report(key, corp, year, reprt):
-    """한 보고서의 손익 항목 추출. 반환: {field: (3개월또는연간, 누적)} 단위 원."""
+IS_KEYS = ("rev", "op", "ni", "ni_total")
+CALLS = {"n": 0}  # 이번 실행의 DART 호출 수(--gaps 상한 확인용)
+
+
+def _prev(hit):
+    """전기(작년 같은 기간) 값: (3개월또는연간, 누적). 다음 해 보고서로 빈 해·빈 분기를 메울 때 쓴다."""
+    a = num(hit.get("frmtrm_q_amount")) if hit.get("frmtrm_q_amount") not in (None, "") else num(hit.get("frmtrm_amount"))
+    c = num(hit.get("frmtrm_add_amount"))
+    return (a, c if c is not None else a)
+
+
+def dart_key_accounts(key, corp, year, reprt):
+    """주요계정(fnlttSinglAcnt) — 전체 재무제표 API가 손익을 못 줄 때의 마지막 대안. 매출액·영업이익·당기순이익만."""
+    CALLS["n"] += 1
+    txt = http_get(f"{DART}/fnlttSinglAcnt.json", {"crtfc_key": key, "corp_code": corp, "bsns_year": year, "reprt_code": reprt})
+    try:
+        j = json.loads(txt or "{}")
+    except json.JSONDecodeError:
+        return None
+    if j.get("status") != "000":
+        return None
+    names = {"rev": ("매출액", "영업수익", "수익(매출액)"), "op": ("영업이익", "영업이익(손실)"), "ni_total": ("당기순이익", "당기순이익(손실)")}
     for fs in ("CFS", "OFS"):
+        rows = [r for r in j.get("list", []) if r.get("fs_div") == fs and r.get("sj_div") in ("IS", "CIS")]
+        out, prev = {}, {}
+        for f, nms in names.items():
+            hit = next((r for r in rows if (r.get("account_nm") or "").replace(" ", "") in nms), None)
+            if hit:
+                a = num(hit.get("thstrm_amount"))
+                c = num(hit.get("thstrm_add_amount"))
+                out[f] = (a, c if c is not None else a)
+                prev[f] = _prev(hit)
+        if out:
+            out["ni"] = out.get("ni_total", (None, None))
+            prev["ni"] = prev.get("ni_total", (None, None))
+            out["_prev"] = prev
+            out["_fs"] = fs + "-주요계정"
+            return out
+    return None
+
+
+def dart_report(key, corp, year, reprt):
+    """한 보고서의 손익 항목 추출. 반환: {field: (3개월또는연간, 누적)} 단위 원, "_prev": 전기 같은 기간.
+
+    손익 항목을 하나도 못 찾으면(재무상태표만 온 경우 등) 연결→별도→주요계정 순으로 다시 찾는다.
+    예전에는 재무상태표만 있어도 결과로 돌려줘 그 해가 빈칸(전부 None)으로 저장되고,
+    --latest 실행은 '이미 받은 해'로 보고 다시 받지 않아 빈칸이 계속 남았다(2026-12 선진 2024년)."""
+    if CALLS["n"] >= 10 ** 9:
+        return None
+    bs_only, seen = None, False
+    for fs in ("CFS", "OFS"):
+        CALLS["n"] += 1
         txt = http_get(f"{DART}/fnlttSinglAcntAll.json",
                        {"crtfc_key": key, "corp_code": corp, "bsns_year": year, "reprt_code": reprt, "fs_div": fs})
         if not txt:
             continue
         j = json.loads(txt)
+        if j.get("status") == "020":  # 하루 호출 한도 초과 — 이번 실행은 여기서 멈춘다
+            CALLS["n"] = 10 ** 9
+            log("DART 호출 한도 초과(020)")
+            return None
         if j.get("status") != "000":
             continue
+        seen = True
         allrows = j.get("list", [])
         rows = [r for r in allrows if r.get("sj_div") in ("IS", "CIS")]
         out = {}
@@ -158,6 +212,7 @@ def dart_report(key, corp, year, reprt):
                 "st_fin": bsval(["ifrs-full_OtherCurrentFinancialAssets", "dart_ShortTermDepositsNotClassifiedAsCashEquivalents"], ["단기금융상품", "기타유동금융자산"]),
                 "debt": debt,
             }
+        prev = {}
         for f, (ids, names) in ACC.items():
             hit = next((r for r in rows if r.get("account_id") in ids), None)
             if not hit:
@@ -166,13 +221,24 @@ def dart_report(key, corp, year, reprt):
                 a = num(hit.get("thstrm_amount"))
                 c = num(hit.get("thstrm_add_amount"))
                 out[f] = (a, c if c is not None else a)
-        if out:
+                prev[f] = _prev(hit)
+        if any(k in out and out[k][0] is not None for k in IS_KEYS):
             if "ni" not in out and "ni_total" in out:  # 별도재무제표 등: 지배주주 구분이 없으면 당기순이익 사용
                 out["ni"] = out["ni_total"]
+                prev["ni"] = prev.get("ni_total", (None, None))
+            out["_prev"] = prev
             out["_fs"] = fs
             return out
+        if out.get("_bs") and not bs_only:
+            bs_only = {"_bs": out["_bs"], "_fs": fs}
         time.sleep(0.2)
-    return None
+    alt = dart_key_accounts(key, corp, year, reprt) if seen else None  # 보고서 자체가 없으면(013) 대안도 없음
+    if alt:
+        if bs_only:
+            alt["_bs"] = bs_only["_bs"]
+        log(f"  {year} {reprt}: 전체 재무제표에 손익이 없어 주요계정으로 채움")
+        return alt
+    return bs_only  # 손익은 없고 재무상태표만: 호출하는 쪽에서 손익 칸은 채우지 않는다
 
 
 def dart_shares(key, corp):
@@ -234,6 +300,188 @@ def fx_convert(rec, ccy):
     return rec
 
 
+def has_is(r):
+    """손익 항목(매출·영업이익·순이익)이 하나라도 있는 보고서인가 — 재무상태표만 온 결과로 빈 해를 만들지 않기 위해."""
+    return bool(r) and any(k in r and r[k][0] is not None for k in IS_KEYS)
+
+
+def _bad(row, strict=True):
+    """연간·분기 한 칸이 비었나: 없음, 매출·영업이익·순이익 모두 없음, (금융 외) 매출 또는 영업이익 없음."""
+    if not row:
+        return True
+    if all(row.get(f) is None for f in ("rev", "op", "ni")):
+        return True
+    return strict and (row.get("rev") is None or row.get("op") is None)
+
+
+def _due(y, n):
+    """분기 보고서 제출 기한(+5일)이 지났나. Q4는 사업보고서(3월 말) 기준."""
+    d = {1: dt.date(y, 5, 20), 2: dt.date(y, 8, 19), 3: dt.date(y, 11, 19), 4: dt.date(y + 1, 4, 5)}[n]
+    return TODAY >= d
+
+
+def gap_periods(o, years_a, years_q):
+    """기존 기록에서 빈 해·빈 분기를 찾는다. 반환 (연도 set, {(연도, 분기번호)})."""
+    strict = INDUSTRY != "finance"  # 은행·보험은 매출총이익·매출 줄이 원래 없음
+    a, q = o.get("annual") or {}, o.get("quarterly") or {}
+    ya, yq = set(), set()
+    if a:
+        first = min(int(y) for y in a)
+        ya = {y for y in years_a if y >= first and _bad(a.get(str(y)), strict)}
+    if q:
+        first = min(q)
+        for y in years_q:
+            for n in (1, 2, 3, 4):
+                k = f"{y}Q{n}"
+                if k >= first and _due(y, n) and _bad(q.get(k), strict):
+                    yq.add((y, n))
+    return ya, yq
+
+
+def _row(vals):
+    return {f: to_m(vals[f][0]) if f in vals and vals[f][0] is not None else None for f in ("rev", "gp", "op", "ni")}
+
+
+def _merge_row(old, new):
+    """새 값이 있는 칸만 덮어쓴다(새로 못 받은 칸은 기존 값 유지)."""
+    out = dict(old or {})
+    for f in ("rev", "gp", "op", "ni"):
+        if new.get(f) is not None or f not in out:
+            out[f] = new.get(f) if new.get(f) is not None else out.get(f)
+    return out
+
+
+def update_dart_gaps(key):
+    """--gaps: 전 종목의 빈 해·빈 분기만 골라 DART에서 다시 받는다(GitHub Actions 매일).
+
+    1) 그 해 보고서(연결→별도→주요계정)  2) 안 되면 다음 해 보고서의 '전기' 열로 채운다.
+    DART 수집 전 다른 출처로 시드만 된 회사(source≠dart)는 10년치를 통째로 받는다.
+    같은 칸을 매일 헛되이 부르지 않도록, 못 채운 칸은 7일 뒤에 다시 시도한다(gap_tried)."""
+    store = load("companies.json")
+    if not store:
+        return False
+    cfg = {c["code"]: c for c in json.loads((CONFIG / "companies.json").read_text("utf-8"))}
+    codes = dart_corp_codes(key)
+    if not codes:
+        log("DART corpCode 조회 실패 — 빈칸 채우기 건너뜀")
+        return False
+    last_year = TODAY.year - 1
+    years_a = list(range(last_year - 9, last_year + 1))
+    years_q = list(range(TODAY.year - 9, TODAY.year + 1))
+    cap = int(os.getenv("DART_GAP_CAP", "6000"))
+    strict = INDUSTRY != "finance"
+    filled, left = [], []
+    for rec in store["companies"]:
+        corp = codes.get(rec["code"])
+        if not corp or rec["code"] not in cfg:
+            continue
+        if CALLS["n"] >= cap:
+            log(f"호출 상한({cap}) 도달 — 나머지는 다음 실행에서")
+            break
+        if rec.get("fin_ccy"):  # 외화 공시 회사는 환산 단계가 따로라 전체 수집(--latest)에 맡긴다
+            continue
+        seeded = rec.get("source") != "dart"
+        tried = rec.get("gap_tried") or {}
+        recent = lambda k: k in tried and (TODAY - dt.date.fromisoformat(tried[k])).days < 7
+        if seeded and recent("all"):
+            continue
+        if seeded:
+            ga = set(years_a)
+            gq = {(y, n) for y in years_q for n in (1, 2, 3, 4) if _due(y, n)}
+        else:
+            ga, gq = gap_periods(rec, years_a, years_q)
+        ga = {y for y in ga if not recent(str(y))}
+        gq = {(y, n) for y, n in gq if not recent(f"{y}Q{n}")}
+        if not ga and not gq:
+            continue
+        log("DART 빈칸:", rec["name"], "전체 10년" if seeded else
+            f"연간 {sorted(ga)} 분기 {sorted(f'{y}Q{n}' for y, n in gq)}")
+        cache = {}
+
+        def rep(y, code):
+            if y > TODAY.year or (code == REPRT["FY"] and y > last_year):
+                return None
+            if (y, code) not in cache:
+                cache[(y, code)] = dart_report(key, corp, y, code)
+            return cache[(y, code)]
+
+        def val(y, code, cum=False):
+            """그 해 보고서 값, 없으면 다음 해 보고서의 전기 값. 반환 {field: (a,)}"""
+            r = rep(y, code)
+            full = lambda x: has_is(x) and not str(x.get("_fs", "")).endswith("주요계정")
+            if full(r):
+                return {f: ((r[f][1] if cum else r[f][0]),) for f in ("rev", "gp", "op", "ni") if f in r}
+            # 주요계정은 매출총이익이 없고 순이익이 지배주주 몫이 아니라서, 다음 해 전체 재무제표의 전기 열을 먼저 쓴다
+            r2 = rep(y + 1, code)
+            if has_is(r2) and r2.get("_prev"):
+                p = r2["_prev"]
+                v = {f: ((p[f][1] if cum else p[f][0]),) for f in ("rev", "gp", "op", "ni") if f in p}
+                if any(x[0] is not None for x in v.values()):
+                    return v
+            if has_is(r):
+                return {f: ((r[f][1] if cum else r[f][0]),) for f in ("rev", "gp", "op", "ni") if f in r}
+            return None
+
+        ann = dict(rec.get("annual") or {})
+        qtr = dict(rec.get("quarterly") or {})
+        got = 0
+        for y in sorted(ga):
+            v = val(y, REPRT["FY"])
+            if v:
+                ann[str(y)] = _merge_row(ann.get(str(y)), _row(v))
+                got += 1
+        qcode = {1: REPRT["Q1"], 2: REPRT["H1"], 3: REPRT["Q3"]}
+        for y, n in sorted(gq):
+            k = f"{y}Q{n}"
+            if n < 4:
+                v = val(y, qcode[n])
+                if v:
+                    qtr[k] = _merge_row(qtr.get(k), _row(v))
+                    got += 1
+            else:
+                fyv, q3c = val(y, REPRT["FY"]), val(y, REPRT["Q3"], cum=True)
+                if fyv and q3c:
+                    q4 = {f: (fyv[f][0] - q3c[f][0]) if fyv.get(f, (None,))[0] is not None and q3c.get(f, (None,))[0] is not None
+                          else None for f in ("rev", "gp", "op", "ni")}
+                    qtr[k] = _merge_row(qtr.get(k), {f: to_m(x) for f, x in q4.items()})
+                    got += 1
+        # 가장 최근 보고서의 재무상태표
+        for (y, code) in sorted(cache, key=lambda t: (t[0], ["11013", "11012", "11014", "11011"].index(t[1])), reverse=True):
+            r = cache[(y, code)]
+            if r and r.get("_bs"):
+                qn = {"11013": "Q1", "11012": "Q2", "11014": "Q3", "11011": "Q4"}[code]
+                if (rec.get("bs") or {}).get("period", "") <= f"{y}{qn}":
+                    rec["bs"] = {"period": f"{y}{qn}", **{kk: to_m(vv) for kk, vv in r["_bs"].items()}}
+                break
+        if got:
+            rec["annual"] = dict(sorted(ann.items()))
+            rec["quarterly"] = dict(sorted(qtr.items()))
+            if seeded:
+                rec["source"] = "dart"
+            filled.append(rec["name"])
+        # 아직 비어 있는 칸은 7일 뒤 재시도
+        if seeded and got:  # 상장 전 해는 빈칸이 아니므로, 받은 첫 해·첫 분기부터만 다시 따진다
+            ga2, gq2 = gap_periods(rec, years_a, years_q)
+            ga, gq = ga & ga2, gq & gq2
+        still_a = {str(y) for y in ga if _bad(ann.get(str(y)), strict)}
+        still_q = {f"{y}Q{n}" for y, n in gq if _bad(qtr.get(f"{y}Q{n}"), strict)}
+        tried = {k: v for k, v in tried.items() if k in still_a | still_q}
+        for k in still_a | still_q:
+            tried[k] = TODAY.isoformat()
+        if seeded and not got:
+            tried = {"all": TODAY.isoformat()}
+        if tried:
+            rec["gap_tried"] = tried
+            left.append(f"{rec['name']}({', '.join(sorted(tried))})")
+        else:
+            rec.pop("gap_tried", None)
+    save("companies.json", store)
+    log(f"빈칸 채움 {len(filled)}개사, DART 호출 {CALLS['n']}회")
+    if left:
+        log("아직 빈칸(공시 자체가 없거나 다음 해 보고서 전):", "; ".join(left[:80]))
+    return True
+
+
 def update_dart(key):
     cfg = json.loads((CONFIG / "companies.json").read_text("utf-8"))
     store = load("companies.json") or {"companies": []}
@@ -264,13 +512,17 @@ def update_dart(key):
         quick = "--latest" in sys.argv and o and o.get("source") == "dart" and o.get("quarterly")
         ya = ([] if str(last_year) in (o.get("annual") or {}) else [last_year]) if quick else years_a
         yq = [TODAY.year] if quick else years_q
+        if quick:  # 예전 실행에서 빈칸으로 남은 해·분기도 다시 받는다(--latest가 '이미 받은 해'로 보고 건너뛰던 문제)
+            ga, gq = gap_periods(o, years_a, years_q)
+            ya = sorted(set(ya) | ga)
+            yq = sorted(set(yq) | {y for y, _ in gq})
         log("DART:", c["name"], "(올해 분기만)" if quick else "")
         fy = {}
         for y in sorted(set(ya) | set(yq)):
             if y > TODAY.year - 1:
                 continue
             r = dart_report(key, corp, y, REPRT["FY"])
-            if r:
+            if has_is(r):
                 fy[y] = r
                 if y in ya:
                     rec["annual"][str(y)] = {f: to_m(r[f][0]) if f in r else None for f in ("rev", "gp", "op", "ni")}
@@ -281,11 +533,11 @@ def update_dart(key):
             for qn, r in (("Q1", q1), ("Q2", h1), ("Q3", q3)):
                 if r and r.get("_bs"):
                     rec["bs"] = {"period": f"{y}{qn}", **{k: to_m(v) for k, v in r["_bs"].items()}}
-                if r:
+                if has_is(r):
                     rec["quarterly"][f"{y}{qn}"] = {f: to_m(r[f][0]) if f in r else None for f in ("rev", "gp", "op", "ni")}
             if y in fy and fy[y].get("_bs"):
                 rec["bs"] = {"period": f"{y}Q4", **{k: to_m(v) for k, v in fy[y]["_bs"].items()}}
-            if y in fy and q3:
+            if y in fy and has_is(q3):
                 q4 = {}
                 for f in ("rev", "gp", "op", "ni"):
                     a = fy[y].get(f, (None,))[0]
@@ -1031,7 +1283,14 @@ def main():
     skip_dart = os.getenv("GITHUB_ACTIONS") == "true" and only != "dart"
     if skip_dart and os.getenv("DART_API_KEY"):
         log("GitHub Actions: DART 수집 건너뜀(PC에서 --only dart 로 실행)")
-    if os.getenv("DART_API_KEY") and only in (None, "dart") and not skip_dart:
+    if "--gaps" in sys.argv:  # 빈 해·빈 분기만 다시 받기(Actions 매일, .github/workflows/fill-gaps.yml)
+        if not os.getenv("DART_API_KEY"):
+            log("DART_API_KEY 없음 — 빈칸 채우기 건너뜀")
+            return
+        if update_dart_gaps(os.environ["DART_API_KEY"].strip().split("=")[-1].strip()):
+            ran.append("DART 빈칸")
+        only = "dart"
+    elif os.getenv("DART_API_KEY") and only in (None, "dart") and not skip_dart:
         ok = update_dart(os.environ["DART_API_KEY"].strip().split("=")[-1].strip())
         if ok:
             ran.append("DART")

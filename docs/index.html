@@ -262,6 +262,7 @@ td.l,th.l{text-align:left}
 <script src="shared/checks.js"></script>
 <script src="shared/lens.js"></script>
 <script src="shared/ercols.js"></script>
+<script src="shared/holdings.js"></script>
 <script src="shared/trends.js"></script>
 <script>
 (function(){
@@ -618,12 +619,13 @@ function renderValueReport(c){
   $('#co-value').innerHTML=`<h2>내재가치 리포트</h2><p class="sub">주가 ${fmt(v.price)}원 (${v.price_date}, ${v.price_source}) · 자기자본 ${v.equity_source}</p>
    <h3><span class="tone ${vc}">${vt}</span>기준 적정가 ${fmt(S0.base.per_share)}원, 현재가 대비 ${pct(S0.base.upside)}</h3>${ERC.flag(v,1)}
    <div class="vgrid">
-     ${kp('시가총액',fmt(eok(v.mcap))+'억',`${v.mcap_eff&&Math.abs(v.mcap_eff/v.mcap-1)>0.02?`자사주 제외 ${fmt(eok(v.mcap_eff))}억 · `:''}${(v.shares_check||{}).pref?'우선주 포함 · ':''}순현금 ${fmt(eok(v.net_cash))}억`)}
+     ${kp('시가총액',fmt(eok(v.mcap))+'억',`${v.mcap_eff&&Math.abs(v.mcap_eff/v.mcap-1)>0.02?`자사주 제외 ${fmt(eok(v.mcap_eff))}억 · `:''}${(v.shares_check||{}).pref?'우선주 포함 · ':''}순현금 ${fmt(eok(v.net_cash))}억${window.Holdings?Holdings.sub(c.code):''}`)}
      ${kp('PER (TTM)',v.per!=null?v.per.toFixed(1)+'배':'적자',`TTM 순이익 ${fmt(eok(v.ttm&&v.ttm.ni))}억`)}
      ${kp('ROE (TTM)',ratio(v.roe,1,'%'),`PBR ${ratio(v.pbr,2,'배')}`)}
      ${kp('정상화 PER',d.norm_per!=null?d.norm_per.toFixed(1)+'배':'–',`정상화 이익 ${fmt(eok(d.E1))}억 기준 · 전망 PER ${d.fwd_per.toFixed(1)}배`)}
      ${kp('역DCF 내재 성장률',igTxt,'1~5년차 연평균, 시가총액 정당화')}
    </div>
+   ${window.Holdings?Holdings.block(c.code):''}
    <div class="tbl"><table><thead><tr><th class="l">시나리오</th><th>1~5년 이익 성장률</th><th>주주가치(억원)</th><th>주당 적정가(원)</th><th>현재가 대비</th></tr></thead><tbody>
    ${[['bear','비관'],['base','기준'],['bull','낙관']].map(([k,l])=>`<tr><td class="l">${l}</td><td class="num">${S0[k].g}%</td><td class="num">${fmt(eok(S0[k].value))}</td><td class="num">${fmt(S0[k].per_share)}</td><td class="num ${cls(S0[k].upside)}">${pct(S0[k].upside)}</td></tr>`).join('')}
    </tbody></table></div>
