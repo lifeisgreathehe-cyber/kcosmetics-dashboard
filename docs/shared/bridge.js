@@ -58,7 +58,7 @@
     if(p.ma_rev) L.push(`<li><b>${NM.ma}</b> ${sg(b.ma)}: 연결로 들어온 회사 매출 약 ${eok(p.ma_rev)}(최근 4개 분기 기준)에 그 회사 영업이익률을 곱한 몫이에요(${(p.ma_names||[]).map(esc).filter(Boolean).join(', ')}).</li>`);
     if(p.step_hint&&p.step_hint.length) L.push(`<li><b>확인 필요</b>: ${p.step_hint.map(x=>`${x.q} 분기 매출이 업종보다 약 ${eok(x.qrev)} 더 계단식으로 뛰고 유지됐어요`).join(', ')}. 이익률은 크게 안 변해서 인수·연결 편입이나 대형 계약일 수 있어요. 확인되면 물량 효과에서 따로 떼어 낼게요.</li>`);
     const dm=Math.abs(p.m1-p.m0); const dl=(p.drivers||[]).filter(x=>x.strong&&Math.abs(x.pp)>=0.3&&Math.abs(x.pp)<=Math.max(1.5*dm,1)).sort((x,y)=>Math.abs(y.pp)-Math.abs(x.pp)).slice(0,2);
-    L.push(`<li><b>${gp?NM.margin:'이익률 변화'}</b> ${sg(b.margin)}: ${gp?'매출총이익률':'영업이익률'}이 ${fmt(p.m0,1)}% → ${fmt(p.m1,1)}%(${pp(p.m1-p.m0)})로 바뀐 몫이에요. 원재료값·환율·판가·제품 구성(믹스)이 여기에 모여요.${dl.length?' 같은 기간 '+dl.map(x=>`${x.label} ${pc(x.chg)}${x.lag?`(${x.lag}분기 시차)`:''}`).join(', ')+'가 과거 관계로 보면 이익률을 '+dl.map(x=>pp(x.pp)).join('·')+' 움직였을 만한 크기예요.':''}${p.peer&&p.peer.gpm!=null&&gp?` 동종 회사 매출총이익률 중앙값은 ${pp(p.peer.gpm)}였어요.`:''}</li>`);
+    L.push(`<li><b>${gp?NM.margin:'이익률 변화'}</b> ${sg(b.margin)}: ${gp?'매출총이익률':'영업이익률'}이 ${fmt(p.m0,1)}% → ${fmt(p.m1,1)}%(${pp(p.m1-p.m0)})로 바뀐 몫이에요. 원재료값·환율·판가·제품 구성(믹스)이 여기에 모여요.${dl.length?' 같은 기간 '+dl.map(x=>`${x.label} ${pc(x.chg)}${x.lag?`(${x.lag}분기 시차)`:''}`).join(', ')+'가 과거 관계로 보면 이익률을 '+dl.map(x=>pp(x.pp)).join('·')+' 움직였을 만한 크기예요.':''}</li>`);
     if(gp&&b.sga!=null) L.push(`<li><b>${NM.sga}</b> ${sg(b.sga)}: 판관비가 ${eok(p.sga0)} → ${eok(p.sga1)}${p.rev0&&p.rev1?`(매출 대비 ${fmt(p.sga0/p.rev0*100,1)}% → ${fmt(p.sga1/p.rev1*100,1)}%)`:''}로 바뀐 몫이에요. 인건비·광고비·운반비·수수료${p.ma_rev?', 인수 회사의 판관비':''}가 여기에 잡혀요.</li>`);
     return L.join('');
   }
@@ -73,20 +73,38 @@
     </div>`).join('');
   }
 
+  // ---------- 애널리스트식 해설(config/drivers → p.story / r.story)
+  const paras=t=>String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p style="margin:0 0 8px">${esc(x)}</p>`).join('');
+  const chain=a=>a&&a.length?`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 10px">${a.map((x,i)=>`${i?'<span style="color:var(--ink-3)">→</span>':''}<span style="border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12.5px;background:var(--accent-soft)">${esc(x)}</span>`).join('')}</div>`:'';
+  const srcs=a=>a&&a.length?`<p class="src" style="margin:6px 0 0">참고한 리포트·자료: ${a.map(x=>x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)).join(' · ')}</p>`:'';
+  function storyBox(n){
+    return `<div style="border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:8px 0 12px;font-size:14px;line-height:1.8">
+      <div style="font-weight:700;font-size:15px">${esc(n.title||'')}</div>
+      ${chain(n.chain)}
+      ${paras(n.story)}
+      ${n.facts&&n.facts.length?`<ul style="margin:2px 0 8px 18px;padding:0;font-size:13px;line-height:1.65;color:var(--ink-2)">${n.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+      ${n.stock?`<p style="margin:0 0 8px"><b>주가는 이렇게 반응했어요.</b> ${esc(n.stock)}</p>`:''}
+      ${n.persist?`<p style="margin:0 0 8px"><b>이 흐름은 이어질까.</b> ${esc(n.persist)}</p>`:''}
+      ${srcs(n.src)}
+    </div>`;
+  }
+  const pxLine=p=>p.px0&&p.px1?` · 주가(분기말) ${fmt(p.px0)}원 → ${fmt(p.px1)}원 <span style="${col(p.px1-p.px0)}">${pc((p.px1/p.px0-1)*100,0)}</span>`:'';
+
   function phaseHtml(p,r,i){
     const ch=p.op1-p.op0;
     const oneoff=(p.oneoff||[]).filter(x=>x.q>p.q0&&x.q<=p.q1);
     const ev=(p.ev||[]);
     const dr=(p.drivers||[]);
-    return `<h4 style="margin:14px 0 4px">${NUM[i]||''} ${p.q0} → ${p.q1}${p.open?' (진행 중)':''}: 영업이익(최근 4개 분기 합) ${eok(p.op0)} → ${eok(p.op1)} <span style="${col(ch)}">${sg(ch)}</span></h4>
-      <p style="margin:0 0 6px;font-size:13.5px"><b>판정:</b> ${esc(p.verdict)}. <span class="sub">이 회사 영업이익률 ${pp(p.peer.me_opm)}, 같은 그룹 ${p.peer.n}개사 중앙값 ${pp(p.peer.opm)}${p.peer.op!=null?` (영업이익 ${pc(p.peer.op)})`:''}.</span></p>
-      ${verBox(p)}
-      <div class="chart" style="height:340px;margin:6px 0"><canvas id="c-bridge-w"></canvas></div>
-      <p class="sub" style="margin:2px 0 4px">자동 분해(재무제표 숫자만으로 계산, 가운데 막대들의 합 = 영업이익 변화). 인수 회사의 매출총이익률을 모를 때는 본업과 같다고 보고 나머지를 판관비로 나눴어요:</p>
+    const st=p.story&&p.story.length;
+    const nums=`<p class="sub" style="margin:2px 0 4px">막대 분해는 재무제표 숫자만으로 계산했어요(가운데 막대들의 합 = 영업이익 변화):</p>
       <ul style="margin:0 0 8px 18px;padding:0;font-size:13.5px;line-height:1.7">${auto(p,r)}</ul>
       ${dr.length?`<div class="tbl" style="overflow-x:auto"><table><thead><tr><th style="text-align:left">같은 기간 지표</th><th>변화(4분기 평균)</th><th>시차</th><th>과거 관계(상관)</th><th>이익률 영향(추정)</th></tr></thead><tbody>${dr.map(x=>`<tr><td style="text-align:left">${esc(x.label)}${x.strong?'':' <span class="sub">(관계 약함, 참고)</span>'}</td><td style="text-align:right;${col(x.chg)}">${pc(x.chg)}</td><td style="text-align:right">${x.lag}분기</td><td style="text-align:right">${fmt(x.r,2)}</td><td style="text-align:right;${col(x.pp)}">${pp(x.pp,2)}</td></tr>`).join('')}</tbody></table></div>`:''}
       ${oneoff.length?`<p style="font-size:13.5px;margin:8px 0 4px"><b>영업 밖(순이익) 요인:</b> ${oneoff.map(x=>`${x.q} 순이익 ${eok(x.ni)} (영업이익 ${eok(x.op)}로 보면 예상보다 ${sg(x.gap)})`).join(' · ')}. 과징금·손상차손·지분법·환차손익·자산 매각 같은 일회성인지 확인이 필요해요.</p>`:''}
       ${ev.length?`<details style="margin:6px 0"><summary style="cursor:pointer;font-size:13px">이 기간 실적 관련 뉴스·리포트 제목 ${ev.length}건</summary><ul style="margin:4px 0 0 18px;font-size:13px">${ev.map(x=>`<li>${esc(x.d)} ${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)} <span class="sub">${esc(x.o)}</span></li>`).join('')}</ul></details>`:''}`;
+    return `<h4 style="margin:14px 0 4px">${NUM[i]||''} ${p.q0} → ${p.q1}${p.open?' (진행 중)':''}: 영업이익(최근 4개 분기 합) ${eok(p.op0)} → ${eok(p.op1)} <span style="${col(ch)}">${sg(ch)}</span><span style="font-weight:400;font-size:13px">${pxLine(p)}</span></h4>
+      ${st?p.story.map(storyBox).join(''):verBox(p)}
+      <div class="chart" style="height:340px;margin:6px 0"><canvas id="c-bridge-w"></canvas></div>
+      ${st?`<details style="margin:4px 0 8px"><summary style="cursor:pointer;font-size:13px">숫자로 쪼갠 분해·지표 상관 보기</summary>${nums}${p.ver&&p.ver.length?verBox(p):''}</details>`:nums}`;
   }
 
   function sensHtml(r){
@@ -100,6 +118,8 @@
   }
 
   function summary(r){
+    const S=r.story;
+    if(S&&S.thesis) return `<div style="font-size:14.5px;line-height:1.8;margin:6px 0 10px"><div style="font-weight:700;margin-bottom:2px">이 회사 이익을 움직이는 힘</div>${chain(S.engine)}${paras(S.thesis)}${S.now?`<div style="font-weight:700;margin:8px 0 2px">지금은 · 앞으로</div>${paras(S.now)}`:''}${(S.extra||[]).map(x=>`<div style="border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0"><div style="font-weight:700;margin-bottom:2px">${esc(x.h)}</div>${paras(x.p)}${x.img?`<img src="${esc(x.img)}" alt="" style="max-width:100%;height:auto;margin-top:4px">`:''}</div>`).join('')}<p class="sub" style="margin:2px 0 0">${S.asof?esc(S.asof)+' 작성':''}${S.basis?' · '+esc(S.basis)+' 실적까지 반영':''}</p>${srcs(S.src)}</div>`;
     if(r.summary) return `<p style="font-size:14px;line-height:1.75;margin:4px 0 8px">${esc(r.summary)}</p>`;
     const a=r.agg||{}, tot=Object.values(a).reduce((x,y)=>x+y,0);
     if(!tot) return '';
@@ -155,10 +175,10 @@
     const tc=ttm&&Chart.getChart&&Chart.getChart(ttm); if(tc) tc.update('none');
     const nm=($('#co-select')&&$('#co-select').selectedOptions[0]&&$('#co-select').selectedOptions[0].textContent)||code;
     box.innerHTML=`<h2>실적이 오르내린 이유 — 국면별 원인 분해</h2>
-      <p class="sub">최근 4개 분기 합 영업이익이 10% 넘게(또는 매출의 0.5% 넘게) 방향을 바꾼 지점으로 국면을 나눴어요. 차트의 띠나 아래 버튼을 누르면 그 국면의 원인이 열려요. 국면마다 영업이익 변화를 <b>물량 · 인수 · 판가·원가·구성 · 판관비</b>로 쪼개고, 같은 업종 회사들과 비교해 업황(사이클) 때문인지 회사 고유 요인인지 판정했어요. ✔ 표시는 사업보고서·IR·기사로 확인한 원인이에요.</p>
+      <p class="sub">최근 4개 분기 합 영업이익이 10% 넘게(또는 매출의 0.5% 넘게) 방향을 바꾼 지점으로 국면을 나눴어요. 차트의 띠나 아래 버튼을 누르면 그 국면의 원인이 열려요. 국면마다 무엇이 이익을 움직였는지(수요·가격·원가·인수 등)를 증권사 리포트·사업보고서·기사로 확인해 설명하고, 그 시기 주가가 어떻게 반응했는지와 흐름이 이어질지를 적었어요. 막대 차트는 영업이익 변화를 물량·판가·원가·판관비로 쪼갠 숫자예요. ✔ 표시는 자료로 확인한 국면이에요.</p>
       ${summary(r)}
       <div class="chart" style="height:420px"><canvas id="c-bridge"></canvas></div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px">${big.map((p,i)=>`<button class="bp" data-i="${i}" style="border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:transparent;color:var(--ink);cursor:pointer;font-size:12.5px">${NUM[i]||''} ${p.q0}→${p.q1} <span style="${col(p.op1-p.op0)}">${sg(p.op1-p.op0)}</span>${p.ver&&p.ver.length?' ✔':''}</button>`).join('')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px">${big.map((p,i)=>`<button class="bp" data-i="${i}" style="border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:transparent;color:var(--ink);cursor:pointer;font-size:12.5px">${NUM[i]||''} ${p.q0}→${p.q1} <span style="${col(p.op1-p.op0)}">${sg(p.op1-p.op0)}</span>${(p.ver&&p.ver.length)||(p.story&&p.story.length)?' ✔':''}</button>`).join('')}</div>
       <div id="bridge-phase"></div>
       ${sensHtml(r)}
       ${r.segments?`<h4 style="margin:16px 0 4px">사업부별로 보면</h4><div style="font-size:13.5px;line-height:1.7">${r.segments.map(x=>`<p style="margin:0 0 6px"><b>${esc(x.h)}</b>: ${esc(x.p)}</p>`).join('')}</div>`:''}
