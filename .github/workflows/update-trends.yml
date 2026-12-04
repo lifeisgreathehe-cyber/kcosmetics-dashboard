@@ -43,7 +43,7 @@ jobs:
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
         run: timeout 600 python scripts/trends/fetch.py --only kosis || true
-      - name: 국제 원자재 가격 (FRED: 북미 프로판·대두유·팜유·어분)
+      - name: "국제 원자재 가격 (FRED: 북미 프로판·대두유·팜유·어분)"
         continue-on-error: true
         run: timeout 300 python scripts/costcheck/fetch.py || true
       - name: 선행·동행 계산
