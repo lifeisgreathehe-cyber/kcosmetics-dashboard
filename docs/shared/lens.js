@@ -19,13 +19,14 @@
   function er5(L,v){
     const e=L.er5; if(!e) return '';
     const nm={bear:'비관',base:'기본',bull:'낙관'};
+    if(e.method!=='unified-2026-11-29') return '';   // 예전 형식 데이터(다음 자동 갱신 때 바뀜)
     const rows=['bear','base','bull'].map(k=>{const s=e.sc[k];return{cells:[
       `<b>${nm[k]}</b>`,
-      jo(s.E_T)+(s.stress?' <span class="sub">(불황)</span>':` <span class="sub">(${sg(s.g,0)}/년)</span>`),
-      fmt(s.per,1)+'배',
-      s.excess?sgj(s.excess):'–',
+      `${sg(s.up)} <span class="sub">(${fmt(Math.round(s.V0*1e6/(v.shares||1)))}원)</span>`,
+      jo(s.E_T)+` <span class="sub">(${sg(s.g,0)}/년)</span>`,
+      s.pipeline?'<span class="sub">파이프라인 포함</span>':(fmt(s.per,1)+'배'+(s.capped?` <span class="sub">(상한 · 모델 ${fmt(s.per_fv,1)}배)</span>`:'')+(s.stress?' <span class="sub">(불황 반영)</span>':'')),
       fmt(s.value_ps)+'원',
-      fmt(s.div_ps)+'원',
+      fmt(s.cash_ps)+'원',
       `<b class="${col(s.ret)}">${sg(s.ret)}</b>`]}});
     const b=e.sc.base, r=e.r;
     const verdict=b.ret>=r?`기본 시나리오의 연 ${fmt(b.ret,1)}%가 요구수익률(할인율) ${fmt(r,1)}%보다 높아 <b>장기 투자를 시작할 만한 가격</b>이에요.`
@@ -33,11 +34,13 @@
       :`기본 시나리오도 연 ${fmt(b.ret,1)}%로 요구수익률 ${fmt(r,1)}%보다 한참 낮아요. 지금 가격은 낙관 쪽 결과를 상당 부분 반영하고 있어요.`;
     const bear=e.sc.bear;
     const ph=(e.per_hist||[]).map(([y,p])=>`${y} ${fmt(p,1)}`).join(' · ');
-    return `<h4>5년 기대수익률 (리포트식)</h4>
-      <p class="sub" style="margin:0 0 4px">5년 뒤 주당 가치(5년 뒤 이익 × 종료 PER) + 5년간 받을 배당을 지금 주가와 비교해 연 몇 %짜리 투자인지 봐요. 5년 뒤 이익은 회사·증권사 추정이 아니라 이 대시보드의 <b>정상 이익 ${jo(b.E1)}</b>(사이클·일회성 보정)에서 시나리오 성장률로 키웠고, 남은 호황(불황) 기간의 초과이익은 현금으로 쌓인다고 봤어요.</p>
-      ${tbl(['시나리오','5년 뒤 순이익','종료 PER','초과이익 현금','5년 뒤 주당 가치','누적 배당','연환산 기대수익률'],rows)}
-      <p style="font-size:13px;line-height:1.65;margin:6px 0 2px">${verdict} 확률 가중(막스 점검의 비관 ${Math.round((e.weights.bear||0)*100)}%·기본 ${Math.round((e.weights.base||0)*100)}%·낙관 ${Math.round((e.weights.bull||0)*100)}%) 기대수익률은 <b class="${col(e.weighted)}">${sg(e.weighted)}</b>예요.</p>
-      <p class="sub" style="margin:2px 0 0">종료 PER: ${e.per_src} 절사평균 ${fmt(e.per_mean,1)}배의 85%를 기본으로, 낙관 120%${bear.stress?', 비관은 이익을 이미 불황 수준으로 낮춰 PER은 기본의 85%만':', 비관 70%'}(리포트: 과거 평균보다 약간 낮게).${ph?` 과거 연말 PER: ${ph}.`:''} 배당은 지금 배당성향 ${fmt(e.payout,1)}% 유지.${bear.stress?` 비관 이익: ${bear.how.replace(/^불황\s*/,'')}.`:''}</p>`;
+    const link=b.capped||b.ret_fv==null?'':` 적정가 괴리율 ${sg(b.up)}가 5년에 걸쳐 메워진다고 보면 (1 + 할인율 ${fmt(r,1)}%) × (1 ${b.up>=0?'+':'−'} ${fmt(Math.abs(b.up),1)}%)<sup>1/5</sup> − 1 = 연 ${fmt(b.ret_fv,1)}%로, 위 표의 적정가와 정확히 같은 계산이에요.`;
+    const capNote=b.capped?` 기본 시나리오는 모델이 보는 5년 뒤 PER ${fmt(b.per_fv,1)}배가 과거 시장 평균 ${fmt(e.cap_per,1)}배보다 높아 <b>시장 평균으로 낮춰</b> 계산했어요(적정가 기준이면 연 ${fmt(b.ret_fv,1)}%). 적정가까지 오르려면 시장이 예전보다 높은 배수를 줘야 한다는 뜻이에요.`:'';
+    return `<h4>5년 기대수익률</h4>
+      <p class="sub" style="margin:0 0 4px">위 내재가치 리포트의 적정가와 <b>같은 모델</b>(정상 이익 ${jo(b.E1)}·시나리오 성장률·할인율 ${fmt(r,1)}%·현금전환율 ${fmt(e.c,2)})로 5년 뒤를 봐요. 5년 뒤 주당 가치 = 그때의 적정가(과거 시장 PER을 넘지 않게), 5년간 현금 = 이익 × 현금전환율(배당 + 빚 상환·현금 적립, 할인율로 재투자), 남은 호황·불황 초과이익 포함.</p>
+      ${tbl(['시나리오','지금 적정가 괴리율','5년 뒤 정상 이익','5년 뒤 PER','5년 뒤 주당 가치','5년간 주주 현금','연환산 기대수익률'],rows)}
+      <p style="font-size:13px;line-height:1.65;margin:6px 0 2px">${verdict} 확률 가중(막스 점검의 비관 ${Math.round((e.weights.bear||0)*100)}%·기본 ${Math.round((e.weights.base||0)*100)}%·낙관 ${Math.round((e.weights.bull||0)*100)}%) 기대수익률은 <b class="${col(e.weighted)}">${sg(e.weighted)}</b>예요.${link}${capNote}</p>
+      <p class="sub" style="margin:2px 0 0">${bear.stress?`비관은 적정가의 비관(성장 0%)에 '5년 뒤 팔 때 불황이 시작돼 3년 간다'를 더해 주당 ${fmt(Math.round(bear.stress_cut*1e6/(v.shares||1)))}원을 뺐어요(${bear.how.replace(/^불황\s*/,'')}). `:''}과거 연말 PER${e.per_src==='과거 연말 PER'?'':'(자료 부족 → 상한 없음)'}: ${ph||'–'}${e.cap_per?`, 절사평균 ${fmt(e.cap_per,1)}배 = 5년 뒤 PER 상한`:''}. 참고로 예전 리포트식(과거 PER × 85%로 팔고 배당만 셈) 기본값은 연 ${fmt(b.ret_old,1)}%였어요 — 배당 대신 주주 현금 전부를 세고, 보고 이익 기준 과거 PER 대신 정상 이익 기준 적정 PER을 쓰도록 바꿨어요.</p>`;
   }
 
   function plan(L,v){
@@ -47,9 +50,9 @@
     return `<h4>투자 방법 — 나눠 사고, 확인하며 늘리고, 비싸지면 줄이기</h4>
       <p class="sub" style="margin:0 0 4px">리포트처럼 '매수/매도' 대신 가격대별 행동을 정했어요. 지금 <b>${fmt(p.price)}원</b> → <b>${z}</b></p>
       <div class="vgrid">
-        ${t('나눠 사기 시작',p.start_ps?fmt(p.start_ps)+'원 이하':'–','기본 시나리오 5년 기대수익률이 할인율 이상이 되는 가격',z==='나눠 사기 구간')}
+        ${t('나눠 사기 시작',p.start_ps?fmt(p.start_ps)+'원 이하':'–','기본 시나리오로 연 할인율만큼 버는 가격(상한이 없으면 기준 적정가와 같음)',z==='나눠 사기 구간')}
         ${t('비중 확대',p.add_ps?fmt(p.add_ps)+'원 이하':'–','막스 점검의 안전마진 매수가(불황이 와도 버틸 가격)',z.startsWith('매수'))}
-        ${t('비중 축소',p.trim_ps?fmt(p.trim_ps)+'원 이상':'–',`정상 이익 기준 PER이 낙관 종료 PER ${fmt(p.trim_per,1)}배에 닿는 가격`,z==='비중 축소 구간')}
+        ${t('비중 축소',p.trim_ps?fmt(p.trim_ps)+'원 이상':'–','낙관 시나리오로도 연 할인율밖에 못 버는 가격',z==='비중 축소 구간')}
       </div>`;
   }
 
@@ -109,7 +112,7 @@
     const L=v&&v.lens; if(!L) return '';
     const code=c&&c.code;
     return box(`<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><b style="font-size:15px">리포트식 점검</b>${code?`<a href="${REPORT}#${code}" target="_blank" rel="noopener" style="color:var(--accent);font-size:13px">이 회사 기업분석 리포트 전체 보기 →</a>`:''}</div>
-      <p class="sub" style="margin:2px 0 6px">20년 가치투자자가 만든 AI 기업분석 툴의 리포트(이엔에프테크놀로지, 2026-11-26)를 역엔지니어링해서 가져온 도구예요. 적정주가는 위 정상 이익 모델 그대로이고, 여기서는 '연 몇 % 투자인지'와 '어떻게 사고팔지'를 봐요.</p>
+      <p class="sub" style="margin:2px 0 6px">AI 기업분석 리포트(이엔에프테크놀로지, 2026-11-26)를 역엔지니어링해서 가져온 도구예요. 적정주가와 기대수익률은 위 내재가치 리포트와 같은 모델이라 서로 같은 말을 해요. 여기서는 '연 몇 % 투자인지'와 '어떻게 사고팔지'를 봐요.</p>
       ${er5(L,v)}${plan(L,v)}${watch(c,D)}${bridge(L)}${shocks(L)}${sens(L)}${peers(L)}`);
   };
 })();
