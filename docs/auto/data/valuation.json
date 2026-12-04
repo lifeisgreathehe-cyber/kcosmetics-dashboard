@@ -12171,15 +12171,23 @@
        ]
       },
       {
-       "start": "2024Q2",
-       "start_m": 13.0,
+       "start": "2023Q4",
+       "start_m": 15.6,
        "trough": "2024Q3",
        "trough_m": 0.1,
-       "drop": 12.9,
+       "drop": 15.5,
        "recovered": "2024Q4",
-       "quarters": 2,
+       "quarters": 4,
        "ongoing": false,
        "path": [
+        [
+         "2023Q4",
+         55.9
+        ],
+        [
+         "2024Q1",
+         12.4
+        ],
         [
          "2024Q2",
          13.3
@@ -12247,7 +12255,7 @@
        ]
       }
      ],
-     "q_median": 2.0,
+     "q_median": 3,
      "now": {
       "q": "2026Q3",
       "m": 8.1,
@@ -37612,15 +37620,15 @@
    {
     "industry": "steel",
     "n": 71,
-    "median_upside": -18.9,
-    "share_above": 63,
+    "median_upside": -18.8,
+    "share_above": 62,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "bio",
     "n": 65,
-    "median_upside": -31.2,
+    "median_upside": -29.8,
     "share_above": 63,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -37628,7 +37636,7 @@
    {
     "industry": "construction",
     "n": 64,
-    "median_upside": -4.2,
+    "median_upside": -3.5,
     "share_above": 52,
     "label": "중간",
     "shift": 0
@@ -37644,10 +37652,18 @@
    {
     "industry": "internet",
     "n": 69,
-    "median_upside": -28.5,
-    "share_above": 72,
+    "median_upside": -20.5,
+    "share_above": 64,
     "label": "과열(낙관 쪽)",
     "shift": 1
+   },
+   {
+    "industry": "finance",
+    "n": 75,
+    "median_upside": -13.5,
+    "share_above": 57,
+    "label": "다소 뜨거움",
+    "shift": 0
    },
    {
     "industry": "travel",

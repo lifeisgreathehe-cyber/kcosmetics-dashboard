@@ -19613,7 +19613,7 @@
        "trough": "2019Q4",
        "trough_m": 14.1,
        "drop": 5.3,
-       "recovered": "2021Q1",
+       "recovered": "2020Q3",
        "quarters": 4,
        "ongoing": false,
        "path": [
@@ -19634,21 +19634,25 @@
          15.6
         ],
         [
-         "2021Q1",
-         23.9
+         "2020Q3",
+         19.4
         ]
        ]
       },
       {
-       "start": "2021Q3",
-       "start_m": 19.4,
+       "start": "2021Q2",
+       "start_m": 21.1,
        "trough": "2022Q3",
        "trough_m": 7.3,
-       "drop": 12.1,
-       "recovered": "2023Q4",
-       "quarters": 9,
-       "ongoing": false,
+       "drop": 13.8,
+       "recovered": null,
+       "quarters": null,
+       "ongoing": true,
        "path": [
+        [
+         "2021Q2",
+         22.7
+        ],
         [
          "2021Q3",
          19.4
@@ -19688,11 +19692,55 @@
         [
          "2023Q4",
          19.9
+        ],
+        [
+         "2024Q1",
+         17.2
+        ],
+        [
+         "2024Q2",
+         17.4
+        ],
+        [
+         "2024Q3",
+         18.6
+        ],
+        [
+         "2024Q4",
+         19.7
+        ],
+        [
+         "2025Q1",
+         18.8
+        ],
+        [
+         "2025Q2",
+         16.7
+        ],
+        [
+         "2025Q3",
+         16.8
+        ],
+        [
+         "2025Q4",
+         19.8
+        ],
+        [
+         "2026Q1",
+         17.7
+        ],
+        [
+         "2026Q2",
+         19.8
+        ],
+        [
+         "2026Q3",
+         18.2
         ]
        ]
       }
      ],
-     "q_median": 4,
+     "q_median": 3.5,
      "now": null
     },
     "bridge": [
@@ -49710,7 +49758,7 @@
    {
     "industry": "bio",
     "n": 65,
-    "median_upside": -31.2,
+    "median_upside": -29.8,
     "share_above": 63,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -49718,7 +49766,7 @@
    {
     "industry": "construction",
     "n": 64,
-    "median_upside": -4.2,
+    "median_upside": -3.5,
     "share_above": 52,
     "label": "중간",
     "shift": 0
@@ -49734,10 +49782,18 @@
    {
     "industry": "internet",
     "n": 69,
-    "median_upside": -28.5,
-    "share_above": 72,
+    "median_upside": -20.5,
+    "share_above": 64,
     "label": "과열(낙관 쪽)",
     "shift": 1
+   },
+   {
+    "industry": "finance",
+    "n": 75,
+    "median_upside": -13.5,
+    "share_above": 57,
+    "label": "다소 뜨거움",
+    "shift": 0
    },
    {
     "industry": "travel",
