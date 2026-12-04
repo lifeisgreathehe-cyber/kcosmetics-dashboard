@@ -2,7 +2,7 @@
  "updated": "2026-12-04",
  "method": "내재가치 가정. E1=향후 12개월 정상화 지배순이익(억원), g=1~5년차 연평균 성장률 시나리오(%), 6~10년차 2%로 선형 수렴, r=자기자본비용(%), c=이익 대비 주주잉여현금흐름 전환율. 스냅샷은 StockAnalysis 집계(가격일 표기), 금융위 시세 API·DART 재무상태표 수집 시 자동 대체. 순현금(순차입)은 주주가치에 더하고(빼고) 그 이자 효과(세후 2%)는 이익에서 제외. 비지배지분이 큰 아모레퍼시픽홀딩스·한국콜마는 조정 제외. 사이클 조정: 연간 순이익률의 여러 해 평균(5년 이상이면 최고·최저 해를 뺀 평균)에 최근 4분기 매출을 곱해 '사이클 평균 이익'을 구하고, 회사별 비중(w_mid)만큼 E1과 섞어 정상화 이익을 정해요.",
  "terminal_growth": 2.0,
- "asof": "2026-12-02",
+ "asof": "2026-12-04",
  "companies": {
   "090430": {
    "name": "아모레퍼시픽",
@@ -31864,55 +31864,55 @@
    {
     "industry": "semi",
     "n": 110,
-    "median_upside": -42.0,
-    "share_above": 77,
+    "median_upside": -37.6,
+    "share_above": 72,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "chem",
     "n": 54,
-    "median_upside": 2.0,
-    "share_above": 46,
+    "median_upside": 4.5,
+    "share_above": 44,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "battery",
     "n": 66,
-    "median_upside": -55.5,
-    "share_above": 86,
+    "median_upside": -55.0,
+    "share_above": 85,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "apparel",
     "n": 32,
-    "median_upside": 26.6,
-    "share_above": 38,
+    "median_upside": 27.7,
+    "share_above": 41,
     "label": "냉각(비관 쪽)",
     "shift": -1
    },
    {
     "industry": "food",
     "n": 48,
-    "median_upside": 18.6,
-    "share_above": 46,
+    "median_upside": 19.1,
+    "share_above": 44,
     "label": "다소 차가움",
     "shift": 0
    },
    {
     "industry": "logistics",
     "n": 25,
-    "median_upside": 7.0,
-    "share_above": 48,
+    "median_upside": 7.8,
+    "share_above": 44,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "auto",
     "n": 55,
-    "median_upside": 48.7,
+    "median_upside": 53.8,
     "share_above": 35,
     "label": "냉각(비관 쪽)",
     "shift": -1
@@ -31920,7 +31920,7 @@
    {
     "industry": "steel",
     "n": 71,
-    "median_upside": -18.9,
+    "median_upside": -23.1,
     "share_above": 62,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -31928,7 +31928,7 @@
    {
     "industry": "bio",
     "n": 65,
-    "median_upside": -29.8,
+    "median_upside": -27.9,
     "share_above": 63,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -31936,23 +31936,31 @@
    {
     "industry": "construction",
     "n": 64,
-    "median_upside": -3.5,
-    "share_above": 52,
+    "median_upside": 0.5,
+    "share_above": 50,
     "label": "중간",
     "shift": 0
    },
    {
+    "industry": "ship",
+    "n": 33,
+    "median_upside": -43.9,
+    "share_above": 85,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
     "industry": "energy",
     "n": 89,
-    "median_upside": -46.9,
-    "share_above": 73,
+    "median_upside": -43.5,
+    "share_above": 71,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "internet",
     "n": 69,
-    "median_upside": -20.5,
+    "median_upside": -19.7,
     "share_above": 64,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -31960,10 +31968,10 @@
    {
     "industry": "finance",
     "n": 75,
-    "median_upside": -13.5,
-    "share_above": 57,
-    "label": "다소 뜨거움",
-    "shift": 0
+    "median_upside": -15.8,
+    "share_above": 56,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
    },
    {
     "industry": "travel",
