@@ -46,6 +46,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "lifeisgreathehe-cyber/kcosmetics-das
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 DRY = os.environ.get("DRY_RUN", "") == "1"
 ONLY_PR = os.environ.get("ONLY_PR", "").strip()
+MANUAL = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch"  # 사람이 번호를 찍어 돌릴 때만 설치일 조건 면제
 SINCE = os.environ.get("AUTOMERGE_SINCE", "2026-12-04T00:00:00Z")
 QUIET_MIN = float(os.environ.get("QUIET_MIN", "5"))
 REQUIRE_SECRETS = os.environ.get("REQUIRE_SECRETS", "1") == "1"
@@ -351,7 +352,7 @@ def handle(pr, secrets):
         return print(f"{tag} 건너뜀: 보류 라벨")
     if re.match(r"(?i)^\s*(\[?wip\]?|\[보류\])", pr.get("title", "")):
         return print(f"{tag} 건너뜀: 제목이 WIP/보류")
-    if iso(pr["created_at"]) < iso(SINCE) and "automerge" not in labels and ONLY_PR != str(num):
+    if iso(pr["created_at"]) < iso(SINCE) and "automerge" not in labels and not (MANUAL and ONLY_PR == str(num)):
         return print(f"{tag} 건너뜀: 자동 병합 설치 전 PR ('automerge' 라벨을 붙이면 대상이 됨)")
 
     sha = head["sha"]
