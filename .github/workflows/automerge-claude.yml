@@ -1,15 +1,23 @@
 name: Claude PR 자동 병합
 
-# claude/ 브랜치 → main PR 을 10분마다 확인해, 충돌 없음 + 체크 통과 + 키 노출 검사 통과면 병합한다.
+# claude/ 브랜치 → main PR 을 (PR 이벤트 + 10분 예비 예약으로) 확인해, 체크 통과 + 키 노출 검사(커밋 이력 전체) 통과면 병합한다.
+# 충돌이 자동 생성 데이터 JSON 뿐이면 main 쪽을 써서 병합, 코드 충돌은 매일 Claude 정리 작업이 푼다.
+# 검사가 불완전하거나 오류가 나면 병합하지 않는다 (fail-closed).
 # 규칙과 검사 내용은 scripts/automerge/automerge.py 맨 위 설명 참고.
 #
-# 보안: schedule/workflow_dispatch 로만 돌고 항상 main 의 코드만 실행한다.
+# 보안: pull_request_target·schedule·workflow_dispatch 모두 항상 main 의 워크플로·스크립트만 실행한다.
 #       PR 코드는 체크아웃·실행하지 않고 API 로 바뀐 글자만 받아 검사한다 (포크 PR 은 대상 아님).
 #       .github/ 나 scripts/automerge/ 를 바꾸는 PR 은 자동 병합하지 않는다 (사람이 직접 확인).
 #       Secrets 값은 검사용 대조에만 쓰고 로그에 찍지 않는다 (GitHub 도 *** 로 가린다).
 on:
+  # PR 이 열리거나 새 커밋이 올라오면 바로 시작 → 조용한 시간(5분) 기다린 뒤 그 PR 만 검사.
+  # pull_request_target 이라 워크플로·스크립트는 항상 main 의 것이 돌고, PR 코드는 체크아웃·실행하지 않는다.
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
+    branches: [main]
   schedule:
-    - cron: "*/10 * * * *"   # 10분마다 (GitHub 사정으로 몇 분 늦을 수 있음)
+    # 예비: GitHub 예약 실행은 붐비면 몇 시간씩 밀리거나 빠지므로 PR 이벤트가 주 경로
+    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       pr:
@@ -30,17 +38,24 @@ permissions:
   actions: write         # 병합 뒤 main push 워크플로 대신 실행
 
 concurrency:
-  group: automerge-claude
-  cancel-in-progress: false
+  # PR 이벤트: PR 별로 하나만 (새 커밋이 오면 기다리던 실행을 취소하고 다시 기다림)
+  group: ${{ github.event_name == 'pull_request_target' && format('automerge-pr-{0}', github.event.pull_request.number) || 'automerge-claude' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
 
 jobs:
   automerge:
+    # 포크 PR 은 아예 실행하지 않음, claude/ 브랜치만
+    if: github.event_name != 'pull_request_target' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'claude/'))
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
+      - name: 조용한 시간 기다리기 (PR 이벤트일 때만)
+        if: github.event_name == 'pull_request_target'
+        run: sleep 330
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0             # PR 이 들여오는 커밋 이력 전체를 검사하려면 전체 이력 필요
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -52,8 +67,9 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-          ONLY_PR: ${{ github.event.inputs.pr }}
+          ONLY_PR: ${{ github.event.pull_request.number || github.event.inputs.pr }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           AUTOMERGE_SINCE: "2026-12-04T00:00:00Z"
           QUIET_MIN: "5"
+          REQUIRE_SECRETS: "1"      # Secret 3종을 못 읽으면 이번 회차는 병합 안 함
         run: python -I scripts/automerge/automerge.py
