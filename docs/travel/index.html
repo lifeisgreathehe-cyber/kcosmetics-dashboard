@@ -30,7 +30,7 @@
   color-scheme:dark }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font-body)}
-.wrap{max-width:1440px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1680px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
 h1{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0;letter-spacing:-.01em;text-wrap:balance}
 h1 small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
@@ -208,7 +208,7 @@ td.l,th.l{text-align:left}
   </section>
 
   <section id="v-companies" data-viewpanel="companies" hidden>
-    <p class="lede">여행사(패키지·FIT), 항공(대형·저비용 항공사, 지상조업, 지주사), 면세점, 택스리펀드, 카지노(내국인·외국인 전용), 호텔·리조트 상장사의 실적이에요. 표에서 회사를 누르면 아래에 최근 4개 분기 리뷰, 내재가치 리포트, 10년 연간 추세와 최근 12개 분기 실적이 나타나요.</p>
+    <p class="lede">여행사(패키지·FIT), 항공(대형·저비용 항공사, 지상조업, 지주사), 면세점, 택스리펀드, 카지노(내국인·외국인 전용), 호텔·리조트 상장사의 실적이에요. 표에서 회사를 누르면 아래에 최근 4개 분기 리뷰, 내재가치 리포트, 10년 연간 추세와 최근 20개 분기 실적이 나타나요.</p>
     <div class="note" id="co-note"></div>
     <div class="card">
       <div class="row"><div><h2>최근 분기 실적 비교</h2><p class="sub" id="co-sub">단위: 억원 · PER·ROE는 최근 4개 분기 지배주주순이익 합계, PBR은 최근 자기자본 기준 · 열 제목을 누르면 정렬돼요</p></div>
@@ -225,11 +225,9 @@ td.l,th.l{text-align:left}
       <div class="card full rv" id="co-biz"></div>
       <div class="card full rv" id="co-ir"></div>
       <div class="card full rv" id="co-value"></div>
-      <div class="card"><h2>연간 매출액 · 매출총이익</h2><p class="sub">단위: 억원</p><div class="chart"><canvas id="c-a1"></canvas></div></div>
-      <div class="card"><h2>연간 영업이익 · <span class="ni-l">지배주주순이익</span></h2><p class="sub">단위: 억원</p><div class="chart"><canvas id="c-a2"></canvas></div></div>
+      <div class="card full"><h2>연간 실적 추이 (최근 10년)</h2><p class="sub">단위: 억원 · 지표마다 따로 그린 꺾은선 · 오른쪽 위는 최근 연도 값과 전년 대비</p><div id="ml-a"></div></div>
       <div class="card full"><h2>연간 실적표</h2><p class="sub">단위: 억원, 괄호는 전년 대비 증감률</p><div class="tbl" id="t-annual"></div></div>
-      <div class="card"><h2>최근 12개 분기 매출액 · 매출총이익</h2><p class="sub">단위: 억원</p><div class="chart"><canvas id="c-q1"></canvas></div></div>
-      <div class="card"><h2>최근 12개 분기 영업이익 · <span class="ni-l">지배주주순이익</span></h2><p class="sub">단위: 억원</p><div class="chart"><canvas id="c-q2"></canvas></div></div>
+      <div class="card full"><h2>최근 20개 분기 실적 추이</h2><p class="sub">단위: 억원 · 지표마다 따로 그린 꺾은선 · 오른쪽 위는 최근 분기 값과 전년 같은 분기 대비</p><div id="ml-q"></div></div>
       <div class="card full"><h2>분기 실적표 (YoY)</h2><p class="sub">단위: 억원, 괄호는 전년 같은 분기 대비 증감률</p><div class="tbl" id="t-quarter"></div></div>
       <div class="card full"><h2>최근 20개 분기 TTM 추이 (최근 4개 분기 합) · 주가 · 매출액 · 영업이익 · <span class="ni-l">지배주주순이익</span></h2><p class="sub" id="ttm-sub">단위: 억원</p><div class="chart" style="height:1190px"><canvas id="c-ttm"></canvas></div></div>
     </div>
@@ -267,13 +265,20 @@ td.l,th.l{text-align:left}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../shared/finchart.js"></script>
+<script src="../shared/deepcheck.js"></script>
 <script src="../shared/ttmchart.js"></script>
 <script src="../shared/qmult.js"></script>
+<script src="../shared/metriclines.js"></script>
+<script src="../shared/orders.js"></script>
+<script src="../shared/dividend.js"></script>
 <script src="../shared/marks.js"></script>
 <script src="../shared/context.js"></script>
 <script src="../shared/normcheck.js"></script>
+<script src="../shared/altval.js"></script>
 <script src="../shared/checks.js"></script>
 <script src="../shared/lens.js"></script>
+<script src="../shared/ercols.js"></script>
+<script src="../shared/holdings.js"></script>
 <script src="../shared/trends.js"></script>
 <script>
 (function(){
@@ -536,7 +541,7 @@ const prevQ=(q)=>{const {y,n}=qkey(q);return `${y-1}Q${n}`};
 const eok=v=>v==null?null:v/100; // 백만원 → 억원
 function latestQ(c){const ks=Object.keys(c.quarterly||{}).sort();return ks[ks.length-1]}
 let coSort=null;
-const VAL=code=>(D.valuation&&D.valuation.companies||{})[code]||{};
+const VAL=code=>((window.altNorm?altNorm(D.valuation):D.valuation)&&D.valuation.companies||{})[code]||{};
 const ratio=(v,d=1,suf='')=>v==null||!isFinite(v)?'–':v.toFixed(d)+suf;
 function sortRows(rows,key,getters){
   if(!key)return rows;const [k,dir]=key;const g=getters[k];
@@ -553,11 +558,11 @@ function renderCompanyTable(){
   const G={name:c=>c.name,rev:c=>L(c)?.a.rev,ry:c=>{const l=L(c);const v=l&&yoy(l.a.rev,l.p.rev);return typeof v==='number'?v:null},
     op:c=>L(c)?.a.op,oy:c=>{const l=L(c);const v=l&&yoy(l.a.op,l.p.op);return typeof v==='number'?v:null},
     opm:c=>{const l=L(c);return l&&l.a.rev?l.a.op/l.a.rev*100:null},ni:c=>L(c)?.a.ni,q:c=>L(c)?.q,ny:c=>{const l=L(c);const v=l&&yoy(l.a.ni,l.p.ni);return typeof v==='number'?v:null},
-    price:c=>VAL(c.code).price,mcap:c=>VAL(c.code).mcap,per:c=>VAL(c.code).per,roe:c=>VAL(c.code).roe,pbr:c=>VAL(c.code).pbr,fv:c=>VAL(c.code).dcf?.scenarios.base.per_share,gap:c=>VAL(c.code).dcf?.scenarios.base.upside};
+    price:c=>VAL(c.code).price,mcap:c=>VAL(c.code).mcap,per:c=>VAL(c.code).per,roe:c=>VAL(c.code).roe,pbr:c=>VAL(c.code).pbr,fv:c=>VAL(c.code).dcf?.scenarios.base.per_share,gap:c=>VAL(c.code).dcf?.scenarios.base.upside,erd:c=>ERC.dcf(VAL(c.code)),erl:c=>ERC.lens(VAL(c.code)),era:c=>ERC.avg(VAL(c.code))};
   const rows=sortRows(CO.companies.filter(c=>grp==='전체'||c.group===grp),coSort,G);
   const body=rows.map(c=>{
     const l=L(c);
-    if(!l) return `<tr data-code="${c.code}" tabindex="0"><td class="l">${c.name} <span class="pill">${c.group}</span>${fisherTag(c.code)}</td><td colspan="16" style="text-align:left;color:var(--ink-3)">데이터 수집 대기 (국내 PC에서 DART 수집 실행 후 표시)</td></tr>`;
+    if(!l) return `<tr data-code="${c.code}" tabindex="0"><td class="l">${c.name} <span class="pill">${c.group}</span>${fisherTag(c.code)}</td><td colspan="19" style="text-align:left;color:var(--ink-3)">데이터 수집 대기 (국내 PC에서 DART 수집 실행 후 표시)</td></tr>`;
     const {q,a,p}=l, v=VAL(c.code);
     const ry=yoy(a.rev,p.rev), oy=yoy(a.op,p.op), opm=a.rev?a.op/a.rev*100:null;
     const per=v.per!=null?ratio(v.per,1,'배'):(v.ttm&&v.ttm.ni<=0?'적자':'–');
@@ -566,10 +571,10 @@ function renderCompanyTable(){
       <td class="num">${fmt(eok(a.op))}</td><td class="num ${cls(oy)}">${pct(oy)}</td><td class="num">${opm==null?'–':opm.toFixed(1)+'%'}</td>
       <td class="num">${fmt(eok(a.ni))}</td><td class="num ${cls(yoy(a.ni,p.ni))}">${pct(yoy(a.ni,p.ni))}</td>
       <td class="num">${fmt(v.price)}${(()=>{const q=D.quotes&&D.quotes.quotes[c.code];return q&&q.chg_pct!=null?`<br><span class="${q.chg_pct>=0?'up':'down'}" style="font-size:11px">${pct(q.chg_pct)}</span>`:''})()}</td><td class="num">${fmt(eok(v.mcap))}</td><td class="num">${per}</td><td class="num ${v.roe!=null&&v.roe<0?'down':''}">${ratio(v.roe,1,'%')}</td><td class="num">${ratio(v.pbr,2,'배')}</td>
-      ${(()=>{const b=v.dcf&&v.dcf.scenarios.base;if(!b)return '<td class="num">–</td><td class="num">–</td>';const [vt,vc]=VERD(b.upside);return `<td class="num">${fmt(b.per_share)}</td><td class="num ${cls(b.upside)}">${pct(b.upside)}<br><span class="tone ${vc}" style="font-size:10.5px;margin:2px 0 0">${vt}</span></td>`})()}</tr>`}).join('');
+      ${(()=>{const b=v.dcf&&v.dcf.scenarios.base;if(!b)return '<td class="num">–</td><td class="num">–</td>';const [vt,vc]=VERD(b.upside);return `<td class="num">${fmt(b.per_share)}</td><td class="num ${cls(b.upside)}">${pct(b.upside)}<br><span class="tone ${vc}" style="font-size:10.5px;margin:2px 0 0">${vt}</span>${ERC.flag(v)}</td>`})()}${ERC.cells(v)}</tr>`}).join('');
   const th=(k,t,num=1)=>`<th class="sort${k==='name'?' l':''}" data-k="${k}" ${num?'data-num="1"':''} title="눌러서 정렬" aria-sort="${coSort&&coSort[0]===k?(coSort[1]>0?'ascending':'descending'):'none'}">${t}<span class="sarr">${coSort&&coSort[0]===k?(coSort[1]>0?'▲':'▼'):'↕'}</span></th>`;
-  $('#co-table').innerHTML=`<thead><tr><th colspan="9" class="grp">최근 분기</th><th colspan="5" class="grp">현재 주가 · 최근 4개 분기(TTM) 기준</th><th colspan="2" class="grp">내재가치(기준 시나리오)</th></tr>
-    <tr>${th('name','회사',0)}${th('q','분기',0)}${th('rev','매출액')}${th('ry','YoY')}${th('op','영업이익')}${th('oy','YoY')}${th('opm','영업이익률')}${th('ni','순이익')}${th('ny','YoY')}${th('price','주가')}${th('mcap','시가총액')}${th('per','PER')}${th('roe','ROE')}${th('pbr','PBR')}${th('fv','적정주가')}${th('gap','괴리율')}</tr></thead><tbody>${body}</tbody>`;
+  $('#co-table').innerHTML=`<thead><tr><th colspan="9" class="grp">최근 분기</th><th colspan="5" class="grp">현재 주가 · 최근 4개 분기(TTM) 기준</th><th colspan="2" class="grp">내재가치(기준 시나리오)</th><th colspan="3" class="grp" title="${ERC.title}">5년 연 기대수익률</th></tr>
+    <tr>${th('name','회사',0)}${th('q','분기',0)}${th('rev','매출액')}${th('ry','YoY')}${th('op','영업이익')}${th('oy','YoY')}${th('opm','영업이익률')}${th('ni','순이익')}${th('ny','YoY')}${th('price','주가')}${th('mcap','시가총액')}${th('per','PER')}${th('roe','ROE')}${th('pbr','PBR')}${th('fv','적정주가')}${th('gap','괴리율')}${th('erd','리포트')}${th('erl','점검')}${th('era','평균')}</tr></thead><tbody>${body}</tbody>`;
   bindSort($('#co-table'),()=>coSort,v=>{coSort=v;renderCompanyTable()});
   $('#co-table').querySelectorAll('tbody tr').forEach(tr=>{const go=()=>{selectCo(tr.dataset.code);document.getElementById('co-detail').scrollIntoView({behavior:'smooth',block:'start'})};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
 }
@@ -702,6 +707,7 @@ function quantBlock(v){
 }
 function renderValueReport(c){
   const v=VAL(c.code), d=v.dcf;
+  if(window.altReport&&v.alt&&(!d||d.pure_alt)){$('#co-value').innerHTML=altReport(v)+(typeof quantBlock==='function'?quantBlock(v):'');return}
   if(!d){$('#co-value').innerHTML=`<h2>내재가치 리포트</h2><p class="sub">${v.ttm?'밸류에이션 가정 준비 중이에요.':'최근 4개 분기 실적이 없어 내재가치를 계산하지 않았어요.'}</p>`;$('#co-value').insertAdjacentHTML('beforeend',quantBlock(v));return}
   const S0=d.scenarios, [vt,vc]=VERD(S0.base.upside);
   const kp=(l,val,sub='')=>`<div class="kpi"><div class="l">${l}</div><div class="v">${val}</div><div class="s">${sub}</div></div>`;
@@ -709,14 +715,15 @@ function renderValueReport(c){
   const igTxt=ig==null?'계산 범위 밖':ig.toFixed(1)+'%';
   const gap=ig==null?'':ig>S0.base.g+3?`현재 주가는 기준 가정(${S0.base.g}%)보다 높은 성장을 전제하고 있어요.`:ig<S0.base.g-3?`현재 주가는 기준 가정(${S0.base.g}%)보다 낮은 성장만 반영하고 있어요.`:`현재 주가는 기준 가정(${S0.base.g}%)과 비슷한 성장을 반영하고 있어요.`;
   $('#co-value').innerHTML=`<h2>내재가치 리포트</h2><p class="sub">주가 ${fmt(v.price)}원 (${v.price_date}, ${v.price_source}) · 자기자본 ${v.equity_source}</p>
-   <h3><span class="tone ${vc}">${vt}</span>기준 적정가 ${fmt(S0.base.per_share)}원, 현재가 대비 ${pct(S0.base.upside)}</h3>
+   <h3><span class="tone ${vc}">${vt}</span>기준 적정가 ${fmt(S0.base.per_share)}원, 현재가 대비 ${pct(S0.base.upside)}</h3>${ERC.flag(v,1)}
    <div class="vgrid">
-     ${kp('시가총액',fmt(eok(v.mcap))+'억',`${v.mcap_eff&&Math.abs(v.mcap_eff/v.mcap-1)>0.02?`자사주 제외 ${fmt(eok(v.mcap_eff))}억 · `:''}${(v.shares_check||{}).pref?'우선주 포함 · ':''}순현금 ${fmt(eok(v.net_cash))}억`)}
+     ${kp('시가총액',fmt(eok(v.mcap))+'억',`${v.mcap_eff&&Math.abs(v.mcap_eff/v.mcap-1)>0.02?`자사주 제외 ${fmt(eok(v.mcap_eff))}억 · `:''}${(v.shares_check||{}).pref?'우선주 포함 · ':''}순현금 ${fmt(eok(v.net_cash))}억${window.Holdings?Holdings.sub(c.code):''}`)}
      ${kp('PER (TTM)',v.per!=null?v.per.toFixed(1)+'배':'적자',`TTM 순이익 ${fmt(eok(v.ttm&&v.ttm.ni))}억`)}
      ${kp('ROE (TTM)',ratio(v.roe,1,'%'),`PBR ${ratio(v.pbr,2,'배')}`)}
      ${kp('정상화 PER',d.norm_per!=null?d.norm_per.toFixed(1)+'배':'–',`정상화 이익 ${fmt(eok(d.E1))}억 기준 · 전망 PER ${d.fwd_per.toFixed(1)}배`)}
      ${kp('역DCF 내재 성장률',igTxt,'1~5년차 연평균, 시가총액 정당화')}
    </div>
+   ${window.Holdings?Holdings.block(c.code):''}
    <div class="tbl"><table><thead><tr><th class="l">시나리오</th><th>1~5년 이익 성장률</th><th>주주가치(억원)</th><th>주당 적정가(원)</th><th>현재가 대비</th></tr></thead><tbody>
    ${[['bear','비관'],['base','기준'],['bull','낙관']].map(([k,l])=>`<tr><td class="l">${l}</td><td class="num">${S0[k].g}%</td><td class="num">${fmt(eok(S0[k].value))}</td><td class="num">${fmt(S0[k].per_share)}</td><td class="num ${cls(S0[k].upside)}">${pct(S0[k].upside)}</td></tr>`).join('')}
    </tbody></table></div>
@@ -743,6 +750,7 @@ function renderSnap(c){  // 공용 모듈 docs/shared/finchart.js
   if(fcH)fcH.destroy();
   const sh=D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code];
   fcH=FinChart.render($('#fc'),{price:sh,quarterly:c.quarterly,niLabel:NI,source:D.stock_hist&&D.stock_hist.source,code:c.code,turnsUrl:'data/turns/'});
+  if(window.DeepCheck)DeepCheck.render(document.getElementById('fc').closest('.card'),c.code,'../report/data/c/');
   $('#fc-sub').textContent='주가와 실적이 같은 출발점에서 얼마나 움직였는지 비교해요'+(sh?'':' · 주가 이력은 자동 수집 후 표시돼요')+(Object.keys(c.quarterly||{}).length?'':' · 분기 실적은 DART 수집 후 표시돼요');
 }
 function bindSnap(){}
@@ -754,29 +762,30 @@ function selectCo(code){
   NI=c.source==='dart'?'지배주주순이익':'순이익';
   document.querySelectorAll('.ni-l').forEach(e=>e.textContent=NI);
   $('#co-meta').textContent=`${c.market} ${c.code} · ${c.group} · 출처: ${srcTxt}`;
-  $('#co-sub').textContent='단위: 억원, 원 · PER·ROE는 최근 4개 분기 지배주주순이익 합계, PBR은 최근 자기자본 기준 · 적정주가는 내재가치 기준 시나리오, 괴리율은 적정주가가 현재가보다 몇 % 높은지(+면 저평가) · '+quoteLine()+' · 열 제목을 누르면 정렬돼요';
+  $('#co-sub').textContent='단위: 억원, 원 · PER·ROE는 최근 4개 분기 지배주주순이익 합계, PBR은 최근 자기자본 기준 · 적정주가는 내재가치 기준 시나리오, 괴리율은 적정주가가 현재가보다 몇 % 높은지(+면 저평가) · 5년 연 기대수익률: 리포트는 괴리율이 5년에 걸쳐 메워진다고 보고 연율로 바꾼 값(할인율 포함), 점검은 리포트식 점검 기본 시나리오, 평균은 두 값의 평균 · 순현금이 시가총액의 절반 이상이라 괴리율이 커진 회사는 붉은 글씨로 표시 · '+quoteLine()+' · 열 제목을 누르면 정렬돼요';
   renderCompanyTable();renderSnap(c);renderReview(c);renderBiz(c);renderIR(c);renderValueReport(c);
   const s=S();
   const ay=Object.keys(c.annual||{}).sort().slice(-10);
   const A=k=>c.annual[k];
   const ao=baseOpts({plugins:{legend:{position:'bottom',labels:{color:css('--ink-2'),boxWidth:10,usePointStyle:true}},tooltip:{callbacks:{label:x=>`${x.dataset.label}: ${fmt(x.raw)}억원`}}}});
-  draw('c-a1',{type:'bar',data:{labels:ay,datasets:[bar('매출액',ay.map(k=>eok(A(k).rev)),s[0]),bar('매출총이익',ay.map(k=>eok(A(k).gp)),s[2])]},options:ao});
-  draw('c-a2',{type:'bar',data:{labels:ay,datasets:[bar('영업이익',ay.map(k=>eok(A(k).op)),s[1]),bar(NI,ay.map(k=>eok(A(k).ni)),s[6])]},options:ao});
+  if(window.MetricLines)MetricLines.render($('#ml-a'),ay,A,{niLabel:NI,eok,colors:[s[0],s[2],s[1],s[6]],prev:k=>String(+k-1)});
   $('#t-annual').innerHTML=ay.length?finTable(ay,A,k=>String(+k-1)):'<p class="sub">데이터 없음</p>';
+  if(window.QMult&&QMult.annual&&ay.length)QMult.annual($('#t-annual'),c.quarterly,{v:VAL(c.code),eok,annual:c.annual,yoy,pct,cls});
   if(window.FinChart&&FinChart.annual)FinChart.annual($('#t-annual'),c.code,'data/turns/');
-  const qs=Object.keys(c.quarterly||{}).sort().slice(-12);
+  const qs=Object.keys(c.quarterly||{}).sort().slice(-20);
   const Q=k=>c.quarterly[k];
-  draw('c-q1',{type:'bar',data:{labels:qs,datasets:[bar('매출액',qs.map(k=>eok(Q(k).rev)),s[0]),bar('매출총이익',qs.map(k=>eok(Q(k).gp)),s[2])]},options:ao});
-  draw('c-q2',{type:'bar',data:{labels:qs,datasets:[bar('영업이익',qs.map(k=>eok(Q(k).op)),s[1]),bar(NI,qs.map(k=>eok(Q(k).ni)),s[6])]},options:ao});
+  if(window.MetricLines)MetricLines.render($('#ml-q'),qs,Q,{niLabel:NI,eok,colors:[s[0],s[2],s[1],s[6]],prev:prevQ});
   $('#t-quarter').innerHTML=qs.length?finTable(qs,Q,prevQ):'<p class="sub">데이터 없음</p>';
   if(window.QMult&&qs.length)QMult.render($('#t-quarter'),qs,Q,{v:VAL(c.code),eok,niLabel:NI,price:D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code]});
+  if(window.Orders)Orders.render(c.code);
+  if(window.Dividend)Dividend.render($('#t-annual'),c.code,{price:VAL(c.code).price});
   if(window.TTMChart)TTMChart.render(document.getElementById('c-ttm'),c.quarterly,{niLabel:NI,subEl:$('#ttm-sub'),n:20,price:D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code]});
 }
 function renderCompanies(){
   CO=D.companies; if(!CO) return;
   const anyDart=CO.companies.some(c=>c.source==='dart');
   $('#co-note').innerHTML=anyDart?`항공사는 DART 전자공시(연결, 지배주주순이익), 나머지는 우선 StockAnalysis 공개 집계로 채웠고 국내 PC에서 DART 수집(scripts\\dart_all.bat)을 돌리면 모두 DART 10년치로 바뀌어요. 마지막 수집 ${CO.updated||''}. 3분기 보고서는 11월 14일 전후 공시돼요. 대한항공 시가총액에는 우선주를 포함했어요. 항공사 순이익에는 환율에 따른 외화환산손익이, 카지노·면세점 이익에는 일회성 손상·임차료 조정이 크게 섞여 있어요.`:
-    `실적 데이터를 모으는 중이에요. 국내 PC에서 DART 수집을 실행하면 <b>10개년 연간 + 12개 분기, 지배주주순이익</b>이 채워져요.`;
+    `실적 데이터를 모으는 중이에요. 국내 PC에서 DART 수집을 실행하면 <b>10개년 연간 + 20개 분기, 지배주주순이익</b>이 채워져요.`;
   $('#co-select').innerHTML=CO.companies.map(c=>`<option value="${c.code}">${c.name}</option>`).join('');
   $('#co-select').onchange=e=>selectCo(e.target.value);bindSnap();
   selectCo(cur||CO.companies[0].code);
@@ -784,7 +793,7 @@ function renderCompanies(){
 
 let valSort=null, vgrp='전체';
 function renderValuation(){
-  const V=D.valuation; if(!V)return;
+  const V=window.altNorm?altNorm(D.valuation):D.valuation; if(!V)return;
   const all=Object.entries(V.companies).map(([code,v])=>({code,...v})).filter(v=>v.dcf);
   const dates=all.map(v=>v.price_date).filter(Boolean).sort();
   $('#val-note').innerHTML=D.quotes?`${quoteLine()}. 주가가 바뀔 때마다 시가총액, PER, PBR, 적정가 대비 괴리율, 역DCF 내재 성장률을 다시 계산해요.`:`주가 기준일 ${dates[0]}~${dates[dates.length-1]} (${[...new Set(all.map(v=>v.price_source))].join(', ')}). 실시간 시세가 수집되면 자동으로 최신 주가로 다시 계산돼요.`;
@@ -870,6 +879,8 @@ loadAll().then(()=>{
 })();
 </script>
 <script src="../shared/codetail.js"></script>
+<script src="../shared/peergap.js"></script>
+<script src="../shared/bridge.js"></script>
 <script src="../shared/stats.js"></script>
 </body>
 </html>

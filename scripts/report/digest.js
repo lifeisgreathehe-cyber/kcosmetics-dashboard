@@ -22,7 +22,7 @@ const srv = http.createServer((q, r) => {
       const out = { code: d.code, name: d.name, ind: d.industry, grp: d.group, price: d.price, mcap_eok: eok(d.mcap), div_yield: d.div_yield,
         annual_eok: ys.map(y => [y, eok(A[y].rev), eok(A[y].op), eok(A[y].ni)]),
         q_eok: qs.map(k => [k, eok(Q[k].rev), eok(Q[k].op), eok(Q[k].ni)]),
-        holders: (d.holders || []).slice(0, 3), restated: !!d.restated };
+        holders: Array.isArray(d.holders) ? d.holders.slice(0, 3) : (d.holders && (d.holders.list || d.holders.top || null)), restated: !!d.restated };
       if (M) {
         out.model = { CY: M.CY, T: M.T, cy_op: eok(M.rows[M.CY] && M.rows[M.CY].op), cy_ni: eok(M.rows[M.CY] && M.rows[M.CY].ni),
           est: M.allY.filter(y => M.rows[y] && M.rows[y].est).map(y => [y, eok(M.rows[y].rev), eok(M.rows[y].op), Math.round(M.rows[y].eps || 0)]),

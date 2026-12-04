@@ -447,6 +447,14 @@ def main(industry="cosmetics"):
         else:
             out["companies"][code] = rec
             continue
+        # 마지막 시세가 45일 넘게 묵었으면(거래정지·상장폐지) 옛 주가로 시총·PER·적정가 괴리율을 만들지 않는다 (12/3 점검: 카프로 2024-07 주가가 남아 있었음)
+        try:
+            if pdate and (datetime.date.today() - datetime.date.fromisoformat(str(pdate)[:10])).days > 45:
+                rec.update(price_stale=str(pdate)[:10], price_note=f"최근 시세 없음(마지막 {str(pdate)[:10]}, 거래정지·상장폐지 가능)")
+                out["companies"][code] = rec
+                continue
+        except ValueError:
+            pass
         # 시가총액(표시) = 상장주식수(자기주식 포함) × 주가 + 우선주 — 네이버·거래소 표기와 같은 기준
         # 평가 기준 시가총액 = 유통주식수(자기주식 제외) × 주가 + 우선주 → PER·PBR·적정가 괴리율에 사용
         mcap = round(price * (sh_lst or shares0) / 1e6)
@@ -493,6 +501,13 @@ def main(industry="cosmetics"):
         if not a:
             out["companies"][code] = rec
             continue
+        fin = None
+        if cfg.get("fin_mode") and equity and equity > 0:
+            # 금융업: 매출·순현금 대신 자기자본 × 정상 ROE (P/B-ROE·잔여이익), scripts/finval.py
+            import sys as _s
+            _s.path.insert(0, os.path.join(ROOT, "scripts"))
+            import finval
+            a, fin = finval.prepare(a, co, rec, equity)
         E1f = a["E1"] * 100  # 억원 → 백만원 (향후 12개월 전망 이익)
         cyc = a.get("cycle") or {}
         w = cyc.get("w_mid", 0) or 0
@@ -567,6 +582,9 @@ def main(industry="cosmetics"):
             v = max(v, 0)
             sc[k] = {"g": a["g"][k], "value": round(v), "per_share": round(v * 1e6 / shares),
                      "upside": round((v / mcap_eff - 1) * 100, 1)}
+        if fin:
+            sc = finval.scenarios(fin, a, gT, shares, mcap_eff, equity_value, xv_by)
+            rec["fin"] = fin
         rec["dcf"] = {"E1": E1, "r": a["r"], "c": a["c"], "note": a.get("note", ""),
                       "fwd_per": round(mcap_eff / E1f, 1) if E1f else None,
                       "norm_per": round(mcap_eff / E1, 1) if E1 > 0 else None, "scenarios": sc,
@@ -614,6 +632,15 @@ def main(industry="cosmetics"):
     except Exception as e:  # noqa: BLE001
         import traceback; traceback.print_exc()
         print("lens 실패:", e)
+    try:
+        # 적자·계산 보류 회사의 대체 적정가(정상 이익 회복 가정 또는 자산가치). dcf가 있는 회사는 건드리지 않아요.
+        import sys as _s
+        _s.path.insert(0, os.path.join(ROOT, "scripts"))
+        import altval
+        altval.apply(cos, out, cfg, core_ttm, ROOT)
+    except Exception as e:  # noqa: BLE001
+        import traceback; traceback.print_exc()
+        print("altval 실패:", e)
     out["companies"] = {c["code"]: out["companies"][c["code"]] for c in cos.get("companies", [])
                         if c["code"] in out["companies"]}
     with open(P(*dd, "valuation.json"), "w", encoding="utf-8") as f:

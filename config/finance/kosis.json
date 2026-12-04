@@ -1,0 +1,13 @@
+[
+ {"file": "loan_rate.json", "title": "예금은행 대출금리 (신규취급액, 연%)", "source": "한국은행 통화금융통계", "orgId": "301", "tblId": "DT_121Y006", "itmId": "ALL",
+  "objL1": "13102134553ACC_ITEM.BECBLA01+13102134553ACC_ITEM.BECBLA02+13102134553ACC_ITEM.BECBLA03+13102134553ACC_ITEM.BECBLA0302+13102134553ACC_ITEM.BECBLA03051",
+  "prdSe": "M", "start": "201001", "series_key": "C1_NM", "rename": {"대출평균 1)": "대출평균", "일반신용대출 2)": "일반신용대출"},
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_121Y006"},
+ {"file": "deposit_rate.json", "title": "예금은행 수신금리 (신규취급액, 연%)", "source": "한국은행 통화금융통계", "orgId": "301", "tblId": "DT_121Y002", "itmId": "ALL",
+  "objL1": "13102134588ACC_ITEM.BEABAA2+13102134588ACC_ITEM.BEABAA211+13102134588ACC_ITEM.BEABAA2211",
+  "prdSe": "M", "start": "201001", "series_key": "C1_NM", "rename": {"양도성예금증서(91일)": "CD(91일)"},
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_121Y002"},
+ {"file": "krx_value.json", "title": "유가증권시장 거래대금 (월 합계·일평균, 백만원)", "source": "한국거래소 증권·파생상품시장통계", "orgId": "343", "tblId": "DT_343_2010_S0040", "itmId": "13103792826T1",
+  "objL1": "13102792826A.030101+13102792826A.030102", "prdSe": "M", "start": "201001", "series_key": "C1_NM", "rename": {"거래대금": "월 거래대금"},
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=343&tblId=DT_343_2010_S0040"}
+]

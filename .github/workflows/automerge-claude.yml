@@ -1,0 +1,59 @@
+name: Claude PR 자동 병합
+
+# claude/ 브랜치 → main PR 을 10분마다 확인해, 충돌 없음 + 체크 통과 + 키 노출 검사 통과면 병합한다.
+# 규칙과 검사 내용은 scripts/automerge/automerge.py 맨 위 설명 참고.
+#
+# 보안: schedule/workflow_dispatch 로만 돌고 항상 main 의 코드만 실행한다.
+#       PR 코드는 체크아웃·실행하지 않고 API 로 바뀐 글자만 받아 검사한다 (포크 PR 은 대상 아님).
+#       .github/ 나 scripts/automerge/ 를 바꾸는 PR 은 자동 병합하지 않는다 (사람이 직접 확인).
+#       Secrets 값은 검사용 대조에만 쓰고 로그에 찍지 않는다 (GitHub 도 *** 로 가린다).
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # 10분마다 (GitHub 사정으로 몇 분 늦을 수 있음)
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "특정 PR 번호만 (비우면 열린 PR 전부)"
+        required: false
+        default: ""
+      dry_run:
+        description: "1 이면 병합하지 않고 판단만"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write        # 병합
+  pull-requests: write   # 병합·댓글
+  issues: write          # PR 댓글
+  checks: read
+  statuses: read
+  actions: write         # 병합 뒤 main push 워크플로 대신 실행
+
+concurrency:
+  group: automerge-claude
+  cancel-in-progress: false
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml
+      - name: 검사 후 병합
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          ONLY_PR: ${{ github.event.inputs.pr }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          AUTOMERGE_SINCE: "2026-12-04T00:00:00Z"
+          QUIET_MIN: "5"
+        run: python -I scripts/automerge/automerge.py

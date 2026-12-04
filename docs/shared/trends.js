@@ -166,7 +166,67 @@
     if (open) drawDetail(D.series.find(s => s.id === open));
   }
 
+  // view: 'level_yoy' — 원자료(월평균)를 그대로 그리고 점마다 전년 같은 달 대비 차이를 붙인다(주가 비교·시차 상관 없음)
+  let lvRange = 24;
+  function detailLevel(s) {
+    const n = s.now || {};
+    const R = [[24, '2년'], [60, '5년'], [0, '전체']];
+    return `<div class="tl-dgrid">
+      <div><div class="tl-seg" style="margin-bottom:6px">${R.map(([v, l]) => `<button data-lv="${v}" aria-pressed="${v === lvRange}">${l}</button>`).join('')}</div>
+        <div class="tl-chart" style="height:300px"><canvas id="tl-c-d" role="img" aria-label="${esc(s.name)} 월별 추이"></canvas></div>
+        <div class="tl-small">선: 월평균 ${esc(s.unit || '')} · 점 옆 숫자: 전년 같은 달 대비 (빨강 = 더 따뜻함, 파랑 = 더 추움)${lvRange === 24 ? '' : lvRange === 60 ? ' · 5년 보기에서는 겨울철(11~2월)만 숫자 표시' : ' · 전체 보기에서는 숫자 대신 겨울철 점 색으로 표시(마우스를 올리면 수치)'}</div></div>
+      <div class="tl-dtext">
+        <p><b>왜 보나</b> ${esc(s.why || '')}</p>
+        <p><b>읽는 법</b> ${esc(s.read || '')}</p>
+        <p><b>지금</b> ${n.m ? `${ym(n.m)} 월평균 ${f1(n.v, 1)}${esc(s.unit || '')}, 전년 같은 달보다 ${sg(n.tf, 1)}${esc(s.unit || '')}` : '–'}</p>
+        <p class="tl-small" style="margin-top:8px">출처: ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)}</a>` : esc(s.source)}</p>
+      </div></div>`;
+  }
+  function drawLevel(s) {
+    const all = s.months.map((m, i) => [m, s.raw[i]]).filter(p => p[1] != null);
+    const v = Object.fromEntries(all);
+    const sh = m => `${+m.slice(0, 4) - 1}${m.slice(4)}`;
+    const L = lvRange ? all.slice(-lvRange) : all;
+    const ms = L.map(p => p[0]), vals = L.map(p => p[1]);
+    const dif = ms.map(m => v[sh(m)] != null ? Math.round((v[m] - v[sh(m)]) * 10) / 10 + 0 : null);
+    const warm = css('--down') || '#c0392b', cold = css('--s1') || '#2a78d6', ink = css('--ink-2') || '#555';
+    const winter = m => ['11', '12', '01', '02'].includes(m.slice(5, 7));
+    const showLbl = i => dif[i] != null && (ms.length <= 30 || (ms.length <= 72 && winter(ms[i])));
+    const lbl = {
+      id: 'tlYoyLabels',
+      afterDatasetsDraw(ch) {
+        const meta = ch.getDatasetMeta(0), c = ch.ctx;
+        c.save(); c.font = `${ms.length <= 30 ? 11 : 9.5}px system-ui, sans-serif`; c.textAlign = 'center';
+        meta.data.forEach((pt, i) => {
+          if (!showLbl(i)) return;
+          const d = dif[i];
+          c.fillStyle = Math.abs(d) < 0.05 ? ink : d > 0 ? warm : cold;
+          const up = i === 0 || vals[i] >= vals[i - 1];
+          c.textBaseline = up ? 'bottom' : 'top';
+          c.fillText(sg(d, 1), pt.x, pt.y + (up ? -6 : 6));
+        });
+        c.restore();
+      }
+    };
+    const unit = s.unit || '';
+    charts.d = new Chart(document.getElementById('tl-c-d'), {
+      type: 'line',
+      data: { labels: ms, datasets: [{ label: s.name, data: vals, borderColor: ink, borderWidth: 1.6, tension: 0.3,
+        pointRadius: ms.length <= 30 ? 3 : ms.map(m => winter(m) ? 2.5 : 0),
+        pointBackgroundColor: dif.map(d => d == null ? ink : d > 0 ? warm : cold), pointBorderWidth: 0 }] },
+      options: { maintainAspectRatio: false, animation: false, layout: { padding: { top: 18, left: 6, right: 18 } },
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false }, tooltip: { callbacks: {
+          label: c => `월평균 ${f1(c.parsed.y, 1)}${unit}`,
+          afterLabel: c => dif[c.dataIndex] == null ? '' : `전년 같은 달 대비 ${sg(dif[c.dataIndex], 1)}${unit} (작년 ${f1(v[sh(ms[c.dataIndex])], 1)}${unit})` } } },
+        scales: { x: { ticks: { color: css('--ink-3'), maxRotation: 0, autoSkipPadding: 10, callback(i) { const m = this.getLabelForValue(i); return ms.length <= 30 ? ym(m) : (m.slice(5) === '01' ? m.slice(0, 4) : null); }, autoSkip: ms.length <= 30 }, grid: { display: false } },
+                  y: { grace: '8%', ticks: { color: css('--ink-3'), callback: x => x + unit }, grid: { color: css('--line') } } } },
+      plugins: [lbl]
+    });
+  }
+
   function detail(s) {
+    if (s.view === 'level_yoy') return detailLevel(s);
     const r = s.rel || {};
     const others = (s.best_others || []).map(t => `<tr><td>${esc(t.name)}</td><td class="tl-num">${t.k > 0 ? `지표가 ${t.k}개월 먼저` : t.k < 0 ? `주가가 ${-t.k}개월 먼저` : '같은 달'}</td><td class="tl-num">${sg(t.r, 2)}</td></tr>`).join('');
     const n = s.now || {};
@@ -212,6 +272,11 @@
   function drawDetail(s) {
     if (!s || !window.Chart) return;
     kill('d'); kill('x');
+    if (s.view === 'level_yoy') {
+      drawLevel(s);
+      document.querySelectorAll('[data-lv]').forEach(b => b.onclick = e => { e.stopPropagation(); lvRange = +b.dataset.lv; render(); });
+      return;
+    }
     const ix = D.index, iy = {};
     ix.months.forEach((m, i) => { if (ix.yoy[i] != null) iy[m] = ix.yoy[i]; });
     const k = (s.rel || {}).k || 0;

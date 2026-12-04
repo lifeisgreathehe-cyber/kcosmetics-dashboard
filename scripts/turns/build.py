@@ -50,11 +50,14 @@ IND_NAME["travel"] = "여행"  # 여행: 공용 사전 줄과 겹치지 않게 �
 FX_SENS["travel"] = 0
 OIL_SENS["travel"] = "항공사 연료비·유류할증료(여행 수요 위축)"
 # 바이오·건설·조선·에너지 (공용 등록, 4개 업종 PR이 같은 줄을 공유)
-IND_NAME.update({"bio": "바이오·제약", "construction": "건설·건자재", "ship": "조선", "energy": "에너지·전력"})
-FX_SENS.update({"bio": 1, "construction": 0, "ship": 1, "energy": 0})
+IND_NAME.update({"bio": "바이오·제약", "construction": "건설·건자재", "ship": "조선", "energy": "에너지·전력", "internet": "인터넷·게임·엔터"})
+FX_SENS.update({"bio": 1, "construction": 0, "ship": 1, "energy": 0, "internet": 1})
 OIL_SENS.update({"construction": "아스팔트·시멘트 연료(유연탄)·운송비 원가",
                  "ship": "해양플랜트·LNG선 발주(유가 상승은 수주에 유리), 후판 원가",
                  "energy": "한전·가스공사 연료비(LNG·석탄) 부담, 발전·가스 정산단가와 요금 조정 시차"})
+IND_NAME["finance"] = "금융"
+FX_SENS["finance"] = 0
+OIL_SENS["finance"] = "유가 상승→물가·금리 상승 경로로 채권 평가손익·연체율에 간접 영향"
 
 def industries(sel=None):
     out = []
@@ -537,8 +540,7 @@ def describe(U, ind, co, m0, m1, news, qq=None):
     M = C["macro"]
     bits = []
     if rm is not None:
-        bits.append(f"같은 기간 {mname}{josa(mname)} {pct(rm)} 움직였어요" + (
-            f". 하지만 {iname} 업종 중앙값은 {pct(base)}로 이 회사와 다르게 움직여, 시장 흐름이 이 회사 주가를 설명하는 몫은 작아요" if comove < 0.4 and base is not None else ""))
+        bits.append(f"같은 기간 {mname}{josa(mname)} {pct(rm)} 움직였어요")
     fx0, fx1 = U.mval("USDKRW", m0), U.mval("USDKRW", m1)
     if fx0 and fx1 and abs(fx1 / fx0 - 1) >= 0.05:
         w_ = fx1 > fx0
@@ -577,11 +579,7 @@ def describe(U, ind, co, m0, m1, news, qq=None):
             rv.append(b / a - 1)
     rvm = stx.median(rv) if len(rv) >= 5 else None
     bits = []
-    if ri is not None:
-        bits.append(f"{iname} 업종 주가는 중앙값 {pct(ri)}" + (f"(시장 대비 {pct(ind_part)})" if rm is not None and ind_part is not None else ""))
-    if rvm is not None:
-        phase = "확장" if rvm >= 0.1 else "회복" if rvm >= 0.03 else "위축" if rvm <= -0.05 else "정체"
-        bits.append(f"업종 회사들의 매출(4분기 합)은 중앙값 {pct(rvm)}로 업황이 {phase} 국면이었어요")
+    # 2026-12-03 채진: '업종 주가 중앙값·업종 매출 중앙값' 문장은 투자 판단에 도움이 안 되는 군더더기라 표시하지 않음(점수 계산에는 계속 사용)
     E = C["earn"]
     ebits = []
     if de is not None:
@@ -600,10 +598,8 @@ def describe(U, ind, co, m0, m1, news, qq=None):
     if Y["s"]:
         good = Y["s"] > 0
         ev_t = yev[0]["title"] + ", " if yev and yev[0]["_match"] and yev[0]["dir"] != "±" else ""
-        if rvm is not None and _sg(rvm, 0.03) == Y["s"]:
-            Y["b"] = f"{iname} 업황 {'호조' if good else '부진'}({ev_t}업종 매출 {pct(rvm)})"
-        else:
-            Y["b"] = f"{iname} 업황 {'호조' if good else '부진'}({ev_t.rstrip(', ') or '업종 주가 ' + pct(ri)})"
+        et = ev_t.rstrip(", ")
+        Y["b"] = f"{iname} 업황 {'호조' if good else '부진'}" + (f"({et})" if et else "")
 
     # ---- 트렌드: 구조적 변화·테마
     T = C["trend"]
@@ -825,8 +821,6 @@ def describe(U, ind, co, m0, m1, news, qq=None):
                      f" 당시 업황·실적은 아직 나빴지만, 시장은 회복을 먼저 반영했어요(이후 1년 {en} {dtx}).")
             oppo = [c for c in oppo if c["k"] != "earn"]
         if own is not None and abs(own) >= 0.2 and comove < 0.5 and base is not None:
-            head += (f" 같은 기간 {iname} 업종 중앙값은 {pct(base)}" + (f", {mname.split('(')[0]}{josa(mname.split('(')[0])} {pct(rm)}" if rm is not None and '대시보드' not in (mname or '') else "")
-                     + f"였어요. 업종과 {'반대로' if (base or 0) * (r or 0) < 0 else '크게 다르게'} 움직였으니 이 {'상승' if up else '하락'}은 시장보다 회사 고유 요인의 몫이 커요.")
             if not any(c["k"] in ("earn", "cat", "news") or c.get("ok") for c in drive[:2]):
                 head += " 다만 이 시기 회사 고유 원인(실적 발표 반응·공시·뉴스)을 자료에서 확인하지 못해 원인 연결은 불확실해요."
         if oppo:
@@ -901,12 +895,46 @@ def build_company(U, ind, co, news):
 
 
 # ---------------------------------------------------------------- 연간 실적표: 크게 변한 해의 이유
+def clean_news(U, ind, co, news):
+    """연도 설명용 뉴스: 다른 회사 이름만 나오는 기사, 자사주·지배구조처럼 실적과 무관한 기사는 뺀다."""
+    others = [c.name for c in U.by_ind.get(ind, []) if c.code != co.code and len(c.name) >= 3 and c.name not in co.name]
+    out = []
+    for x in news or []:
+        t = x.get("title", "")
+        if co.name not in t and any(o in t for o in others):
+            continue
+        if not x.get("read") and news_cat(t) == "자본·지배구조":
+            continue
+        out.append(x)
+    return out
+
+
+def load_year_inputs(data, ind):
+    dart = ((jload(data / "dart_reasons.json", {}) or {}).get("companies")) or {}
+    # 수주: '수주공시 월별' 작업의 orders.json(정정 사슬 반영)을 우선 쓰고, 없으면 dart_reasons 의 예전 수집분
+    oj = ((jload(data / "orders.json", {}) or {}).get("cos")) or {}
+    for code, v in oj.items():
+        by = {}
+        for it in v.get("items") or []:
+            if it.get("k") != "c" or not it.get("d"):
+                continue
+            by.setdefault(it["d"][:4], []).append({"d": it["d"], "who": it.get("cp", ""), "what": it.get("w", ""), "amt": it.get("a"),
+                                                   "pct": it.get("pct"), "hold": it.get("hold"), "from": it.get("s", ""), "to": it.get("e", ""),
+                                                   "u": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={it['rn']}" if it.get("rn") else ""})
+        if by:
+            dart.setdefault(code, {})["orders"] = by
+    research = jload(ROOT / "config/year_causes" / f"{ind}.json", {}) or {}
+    return dart, research
+
 def _yr(a, b):
     return chg(a, b)
 
 
-def year_notes(U, ind, co, news):
+def year_notes(U, ind, co, news, dart=None, research=None):
     A = co.A
+    dart = dart or {}
+    research = research or {}
+    news = clean_news(U, ind, co, news)
     ys = sorted(y for y in A if re.fullmatch(r"\d{4}", y))
     iname = IND_NAME.get(ind, ind)
     out = {}
@@ -1050,14 +1078,48 @@ def year_notes(U, ind, co, news):
         for e in oth:
             F.append({"tag": "업종 사건" if e["scope"] != "all" else "거시·시장 사건", "text": f"{e['d'].replace('-', '.')} {e['title']} — {e['text']}"})
         fit = [e for e in oth if e["scope"] != "all" and f"{y}-01" <= e["d"] <= f"{y}-08" and e["dir"] in "+-" and (e["dir"] == "+") == (dirn > 0)]
-        if fit:
+        # 업종 사건은 회사가 업종과 같이 움직였을 때만 '왜?'에 올린다(업종과 반대로 움직인 해에 업종 호재를 원인으로 쓰지 않음)
+        if fit and not any("회사 고유" in w for w in why):
             why.insert(0, f"{fit[0]['title']}({fit[0]['d'].replace('-', '.')})")
         for x in news_in(news, f"{y}-01", f"{y}-12", 3):
             F.append({"tag": f"뉴스 · {x['cat']}", "text": f"{x['d']} {x['t']}" + (f" — {x['read']}" if x['read'] else ""), "u": x["u"]})
-        if not any(f["tag"] in ("회사 사건", "분기 흐름") and ("계단식" in f["text"] or f["tag"] == "회사 사건") for f in F) \
+        # 7) 1차 사실: 손으로(또는 매일 조사 작업이) 확인한 원인 > 회사가 DART에 쓴 변동 사유 > 수주 공시
+        rec = {}
+        R = research.get(y)
+        if R:
+            rec["ver"] = {"why": R.get("why", ""), "facts": R.get("facts") or [], "cyc": R.get("cyc", ""), "checked": R.get("checked", "")}
+        dr = [r for r in (dart.get("reasons") or {}).get(y) or [] if r.get("why")]
+        if dr:
+            dr.sort(key=lambda r: r.get("basis") != "연결")
+            r0 = dr[0]
+            rec["dart"] = {"why": r0["why"], "u": r0.get("u", ""), "d": r0.get("d", ""), "basis": r0.get("basis", "")}
+        od = []
+        for yy in (str(int(y) - 1), y):
+            for o in (dart.get("orders") or {}).get(yy) or []:
+                if o.get("cancel"):
+                    continue
+                od.append(dict(o, y=yy))
+        if od:
+            tot = {yy: round(sum(o.get("amt") or 0 for o in od if o["y"] == yy), 1) for yy in (str(int(y) - 1), y)}
+            top = sorted(od, key=lambda o: -(o.get("amt") or 0))[:6]
+            rec["orders"] = {"n": {yy: sum(1 for o in od if o["y"] == yy) for yy in tot}, "amt": tot,
+                             "top": [{k: o.get(k) for k in ("d", "who", "what", "amt", "hold", "pct", "from", "to", "u")} for o in top]}
+            who = [o["who"] for o in top if o.get("who")][:2]
+            if not R and not dr:
+                why.insert(0, f"수주 공시 {int(y) - 1}~{y}년 {len(od)}건·{sum(tot.values()):,.0f}억" + (f"(주요 발주처 {', '.join(dict.fromkeys(who))})" if who else ""))
+        if R and R.get("why"):
+            why.insert(0, R["why"])
+        elif dr:
+            why.insert(0, "회사 공시: " + (r0["why"][:90] + ("…" if len(r0["why"]) > 90 else "")))
+        if not R and not dr and not od and not any(f["tag"] in ("회사 사건", "분기 흐름") and ("계단식" in f["text"] or f["tag"] == "회사 사건") for f in F) \
                 and any("회사 고유" in w for w in why):
-            F.append({"tag": "불확실", "text": "업종과 다르게 움직였는데 이 해의 회사 사건·뉴스를 확인하지 못해, 구체적 원인(어느 고객·제품·사업부인지)은 사업보고서 사업부문별 매출로 확인이 필요해요."})
-        out[y] = {"head": head, "why": "; ".join(dict.fromkeys(why)) or "뚜렷한 단일 원인 없음", "f": F}
+            F.append({"tag": "확인 중", "text": "업종과 다르게 움직인 해인데 회사 공시·기사에서 아직 구체적 원인(어느 고객·제품·사업부·현장인지)을 확인하지 못했어요. 매일 조사 작업이 회사별로 사업보고서 부문별 매출·수주 공시·기사를 확인해 채워 넣어요."})
+        # 확인된 원인·회사 공시가 있으면 '왜?'는 그 사실만(자동 추정은 아래 접힌 점검으로)
+        if R and R.get("why"):
+            why = [R["why"]]
+        elif dr:
+            why = [w for w in why if w.startswith("회사 공시")]
+        out[y] = dict({"head": head, "why": "; ".join(dict.fromkeys(why)) or "뚜렷한 단일 원인 없음", "f": F}, **rec)
     return out
 
 
@@ -1084,10 +1146,11 @@ def main():
     for ind, data, _cfg in industries(sel):
         res, n_ev = {}, 0
         yrs = {}
+        dart_all, research_all = load_year_inputs(data, ind)
         for co in U.by_ind[ind]:
             nw = news_for(data, co.code)
             ev = build_company(U, ind, co, nw)
-            yn = year_notes(U, ind, co, nw)
+            yn = year_notes(U, ind, co, nw, dart_all.get(co.code), research_all.get(co.code))
             if ev or yn:
                 res[co.code] = ev
                 yrs[co.code] = yn

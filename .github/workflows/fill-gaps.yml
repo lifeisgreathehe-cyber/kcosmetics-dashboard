@@ -1,0 +1,43 @@
+name: fill-gaps
+# 모든 업종 실적표의 빈 해·빈 분기를 찾아 OpenDART에서 다시 받는다(scripts/update.py --gaps).
+# 그 해 보고서(연결→별도→주요계정)로 안 되면 다음 해 보고서의 '전기' 열로 채운다.
+# 못 채운 칸은 7일 뒤 다시 시도. DART 수집 전 시드 자료만 있는 회사(인터넷·금융 등)는 10년치를 받는다.
+on:
+  schedule:
+    - cron: "10 22 * * *"   # 매일 07:10 KST
+  push:
+    branches: [claude/project-thread-qe43mr]
+    paths: [.github/workflows/fill-gaps.yml, scripts/update.py]
+  workflow_dispatch:
+    inputs:
+      industry: {description: "업종만 (food, internet … 비우면 전체)", required: false, default: ""}
+permissions: {contents: write}
+concurrency: {group: fill-gaps, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: fill
+        env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          IND="${{ inputs.industry }}"
+          if [ -z "$IND" ]; then
+            IND="cosmetics"
+            for d in config/*/; do n=$(basename "$d"); [ -f "config/$n/companies.json" ] && IND="$IND $n"; done
+          fi
+          for i in $IND; do
+            echo "---- $i ----"
+            python -u scripts/update.py --industry "$i" --only dart --gaps || echo "$i 실패(다음 업종 계속)"
+            # 업종마다 바로 올린다(시간 초과로 끊겨도 끝난 업종은 남도록)
+            git config user.name "github-actions"; git config user.email "actions@github.com"
+            git add docs
+            if ! git diff --cached --quiet; then
+              git commit -qm "data: 실적 빈칸 채우기 $i $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+              for t in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((t*5)); done
+            fi
+          done
