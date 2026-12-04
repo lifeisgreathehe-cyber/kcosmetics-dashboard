@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""모든 업종 대시보드의 회사별 배당 — 최근 5개 사업연도 주당배당금(보통주)·배당수익률·배당성향.
+"""모든 업종 대시보드의 회사별 배당 — 최근 10개 사업연도 주당배당금(보통주)·배당수익률·배당성향.
 
 정보원: OpenDART '배당에 관한 사항'(alotMatter, 사업보고서 reprt_code=11011).
-  보고서 한 건에 당기·전기·전전기 3년치가 있으므로 최신 사업연도(FY)와 FY-2 보고서 2건으로 5년을 채운다.
+  보고서 한 건에 당기·전기·전전기 3년치가 있으므로 최신 사업연도(FY)·FY-3·FY-6·FY-9 보고서 4건으로 10년을 채운다.
   배당수익률은 회사가 공시한 '현금배당수익률(보통주)'(기준일 전 일정 기간 평균주가 기준)이고,
   현재가 기준 배당수익률은 화면(docs/shared/dividend.js)에서 최신 주당배당금 ÷ 실시간 주가로 따로 계산한다.
 
@@ -19,6 +19,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -35,6 +36,7 @@ NOW = dt.datetime.now(KST)
 TODAY = NOW.date()
 STALE_DAYS = 7
 ARGV = sys.argv[1:]
+KINDS, BADVAL, INCONS = set(), set(), set()  # 점검용 로그(공시 원문 표기만, 키 없음)
 
 
 def arg(name, default=None):
@@ -75,12 +77,13 @@ def num(s):
     if s is None:
         return None
     s = str(s).replace(",", "").strip()
-    if s in ("", "-"):
+    if s in ("", "-", "−", "–"):
         return 0  # 보고서에 행은 있는데 '-' → 그 해 배당 없음
-    try:
-        return float(s) if "." in s else int(s)
-    except ValueError:
+    m = re.match(r"^\(?(-?\d+(?:\.\d+)?)", s)  # '700원', '700(주1)' 같은 표기도 숫자만
+    if not m:
         return None
+    t = m.group(1)
+    return float(t) if "." in t else int(t)
 
 
 def _n(s):
@@ -124,27 +127,61 @@ def alot(key, corp, year):
     if not j or j.get("status") != "000" or not j.get("list"):
         return None
     out, stlm = {}, None
+    # 종류 칸 해석 (12/3 실제 표기 점검 결과 반영)
+    #  - 보통주 행 우선순위: '보통…'·'의결권 있는…'(2) > 종류 표시가 없거나 '-' 등(1)
+    #  - 우선주·종류주·상환전환주·기타주식·'의결권 없는 주식'은 주당배당금·수익률에서 뺀다
+    #  - '기말배당금'·'중간, 분기배당금'처럼 시기별로 나눠 적은 회사는 둘을 더해 연간 합계로 본다
+    rank, parts, pref_paid = {}, {}, set()
     for r in j["list"]:
         se, kind = _n(r.get("se")), _n(r.get("stock_knd"))
-        common = not kind or kind.startswith("보통")
-        fld = ("dps" if "주당현금배당금" in se and common else
-               "yield" if "현금배당수익률" in se and common else
+        fld = ("dps" if "주당현금배당금" in se else
+               "yield" if "현금배당수익률" in se else
                "payout" if "현금배당성향" in se else
                "total" if "현금배당금총액" in se else None)
         stlm = stlm or (r.get("stlm_dt") or "").strip() or None
         if not fld:
             continue
+        per_share = fld in ("dps", "yield")
+        part = per_share and any(w in kind for w in ("기말", "중간", "분기"))
+        excluded = per_share and not part and (any(w in kind for w in ("우선", "종류", "기타", "상환", "없는")) or kind == "우")
+        if excluded:
+            if fld == "dps":  # 우선주·상환전환주에만 준 해는 보통주 0이 맞다(총액>0 검사에서 빼려고 기록)
+                for col, yy in (("thstrm", year), ("frmtrm", year - 1), ("lwfr", year - 2)):
+                    if (num(r.get(col)) or 0) > 0:
+                        pref_paid.add(str(yy))
+            continue
+        pr = 2 if (kind.startswith("보통") or kind.startswith("의결권있") or kind.startswith("의결권이있")) else 1
+        if per_share and pr == 1 and not part and kind not in ("", "-"):
+            KINDS.add(r.get("stock_knd") or "")
         for col, yy in (("thstrm", year), ("frmtrm", year - 1), ("lwfr", year - 2)):
             if col not in r:
                 continue
             v = num(r.get(col))
-            if v is not None:
-                out.setdefault(str(yy), {}).setdefault(fld, v)
+            if v is None:
+                BADVAL.add(f"{se}={r.get(col)}")
+                continue
+            if part:
+                parts[(yy, fld)] = parts.get((yy, fld), 0) + v
+                continue
+            d = out.setdefault(str(yy), {})
+            if fld not in d or pr > rank.get((yy, fld), 0):
+                d[fld] = v
+                rank[(yy, fld)] = pr
+    for (yy, fld), v in parts.items():
+        d = out.setdefault(str(yy), {})
+        if fld not in d or (not d[fld] and v):  # 보통주 행이 '-'(0)인데 시기별 행에 금액이 있으면 그 합계
+            d[fld] = round(v, 2) if isinstance(v, float) else v
+    # 배당금 총액은 있는데 주당배당금이 0이면 표기가 어긋난 것 → 0(무배당)으로 두지 않고 비워 두고 원문 표기를 로그로 남긴다
+    for yy, d in out.items():
+        if d.get("dps") == 0 and (d.get("total") or 0) > 0 and yy not in pref_paid:
+            d["dps"] = None
+            INCONS.add(f"{corp}/{year}:" + "|".join(f"{_n(r.get('se'))}[{r.get('stock_knd')}]={r.get('thstrm')}" for r in j["list"] if "주당" in _n(r.get("se")))[:300])
     return {"years": out, "stlm": stlm}
 
 
-def fetch_company(key, corp):
-    """최신 사업연도를 찾아(작년 → 재작년) 그 보고서와 2년 전 보고서로 5개년."""
+def fetch_company(key, corp, n_years=10):
+    """최신 사업연도를 찾아(작년 → 재작년) 3년 간격 보고서 4건(FY, FY-3, FY-6, FY-9)으로 10개년.
+    보고서 한 건에 당기·전기·전전기가 있으므로 4건이면 FY-11~FY까지 받고 최근 10년만 남긴다(12/4 채진 요청: 5년 → 10년)."""
     latest, rep = None, None
     for y in (TODAY.year - 1, TODAY.year - 2):
         rep = alot(key, corp, y)
@@ -154,12 +191,14 @@ def fetch_company(key, corp):
     if not rep:
         return None
     years = dict(rep["years"])
-    old = alot(key, corp, latest - 2)
-    if old:
+    for back in range(3, n_years, 3):
+        old = alot(key, corp, latest - back)
+        if not old:
+            continue
         for yy, d in old["years"].items():
             for k, v in d.items():
                 years.setdefault(yy, {}).setdefault(k, v)  # 최신 보고서 값(재작성 포함) 우선
-    keep = [str(y) for y in range(latest - 4, latest + 1)]
+    keep = [str(y) for y in range(latest - n_years + 1, latest + 1)]
     return {"fy": latest, "stlm": rep["stlm"], "years": {y: years[y] for y in keep if y in years}}
 
 
@@ -180,7 +219,7 @@ def main():
                 continue
             s = store.get(c["code"]) or {}
             age = (TODAY - dt.date.fromisoformat(s["fetched"])).days if s.get("fetched") else 999
-            if force or age >= STALE_DAYS:
+            if force or age >= STALE_DAYS or (s.get("years") and s.get("span") != 10):
                 if c["code"] not in seen:
                     seen.add(c["code"])
                     todo.append(c)
@@ -203,7 +242,7 @@ def main():
                 log("DART 일일 한도 — 여기까지 저장")
                 break
             if r:
-                store[c["code"]] = {"name": c.get("name"), "fetched": TODAY.isoformat(), **r}
+                store[c["code"]] = {"name": c.get("name"), "fetched": TODAY.isoformat(), "span": 10, **r}
                 done += 1
             else:
                 # 보고서가 없는 회사(신규 상장 등)도 다시 매일 두드리지 않도록 조회일만 남긴다
@@ -214,6 +253,12 @@ def main():
         STORE.parent.mkdir(parents=True, exist_ok=True)
         STORE.write_text(json.dumps(store, ensure_ascii=False, indent=1, sort_keys=True), "utf-8")
     log(f"받음 {done}, 보고서 없음/실패 {fail}")
+    if KINDS:
+        log("보통주로 본 종류 표기:", sorted(KINDS)[:20])
+    if BADVAL:
+        log("숫자로 못 읽은 값:", sorted(BADVAL)[:20])
+    for x in sorted(INCONS)[:30]:
+        log("총액>0인데 주당 0:", x)
 
     for ind, path, outdir in inds:
         cos = {}

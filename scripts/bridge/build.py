@@ -327,6 +327,48 @@ def load_notes(ind):
     return getattr(m, "NOTES", {}) or {}
 
 
+# ---------------- 8) 애널리스트식 해설(손으로 작성): config/drivers/<업종>/<code>.json
+def load_stories(ind):
+    """회사별 이익 동인 해설. 형식은 config/drivers/README.md."""
+    d = ROOT / "config/drivers" / ind
+    out = {}
+    if d.is_dir():
+        for f in sorted(d.glob("*.json")):
+            try:
+                out[f.stem] = json.loads(f.read_text("utf-8"))
+            except Exception as e:  # noqa: BLE001
+                print("해설 읽기 실패:", f, e)
+    return out
+
+
+def load_prices(data):
+    """월말 수정주가 → {code: {YYYY-MM: 종가}}"""
+    try:
+        s = json.loads((data / "stock_hist.json").read_text("utf-8"))["series"]
+    except Exception:  # noqa: BLE001
+        return {}
+    out = {}
+    for code, v in s.items():
+        ms, ps = v.get("months") or [], v.get("close") or v.get("prices") or v.get("data") or []
+        if isinstance(ps, dict):
+            out[code] = ps
+        else:
+            out[code] = {m: x for m, x in zip(ms, ps) if x}
+    return out
+
+
+def q_price(px, q):
+    """분기 말 월 종가(없으면 그 분기 마지막 값)"""
+    if not px:
+        return None
+    y, n = q[:4], int(q[-1])
+    for m in (3 * n, 3 * n - 1, 3 * n - 2):
+        v = px.get(f"{y}-{m:02d}")
+        if v:
+            return v
+    return None
+
+
 def overlap(a0, a1, b0, b1):
     lo, hi = max(a0, b0), min(a1, b1)
     if lo > hi:
@@ -348,6 +390,8 @@ def build_industry(ind, data):
     news = ((jload(data / "news_hist.json", {}) or {}).get("companies")) or {}
     rsch = ((jload(data / "research_hist.json", {}) or {}).get("companies")) or {}
     notes = load_notes(ind)
+    stories = load_stories(ind)
+    prices = load_prices(data)
     drv = Drivers(ind)
 
     T_all, Q_all = {}, {}
@@ -536,6 +580,9 @@ def build_industry(ind, data):
                 "step_hint": [h for h in hint if q0 < h["q"] <= q1],
                 "ma_names": [x.get("name", "") for x in stp if qprev(q0, 3) < x["q"] <= q1],
                 "ver": ver,
+                "px0": q_price(prices.get(code), q0), "px1": q_price(prices.get(code), q1),
+                "story": [n for n in (stories.get(code) or {}).get("phases") or []
+                          if overlap(n["from"], n["to"], qnext(q0), q1) > 0],
             })
         if not ph_out:
             continue
@@ -554,6 +601,9 @@ def build_industry(ind, data):
         for k in ("summary", "segments", "watch", "src"):
             if note.get(k):
                 rec[k] = note[k]
+        sty = stories.get(code)
+        if sty:
+            rec["story"] = {k: sty[k] for k in ("thesis", "engine", "now", "src", "asof", "basis", "extra") if sty.get(k)}
         out[code] = rec
     return out
 

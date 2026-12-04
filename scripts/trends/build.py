@@ -367,7 +367,7 @@ def run(ind):
                    "pct": S.percentile(vals, x[lm]), "raw_m": max(raw)}
         others = sorted([r for r in tg_rows if r["id"] != main["id"] and r["sig"]], key=lambda r: -abs(r["r"] or 0))[:4]
         months = sorted(raw)
-        rec = {k: sp.get(k) for k in ("id", "name", "group", "unit", "source", "url", "why", "read", "sign", "pub_lag", "ma")}
+        rec = {k: sp.get(k) for k in ("id", "name", "group", "unit", "source", "url", "why", "read", "sign", "pub_lag", "ma", "view")}
         rec.update({"tf": tf, "tf_label": TF_LABEL.get(tf, tf), "months": months, "raw": [fmt(raw[m], 3) for m in months],
                     "x": [fmt(x.get(m), 2) for m in months], "rel": rel, "now": now, "targets": tg_rows, "best_others": others})
         rec["text"] = describe(sp, rel, main["name"])
