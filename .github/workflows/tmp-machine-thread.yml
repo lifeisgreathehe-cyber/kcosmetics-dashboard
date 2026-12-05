@@ -23,9 +23,11 @@ jobs:
             echo "---- $t ----"
             case "$t" in
               listing) python -u scripts/universe/listing.py || true; git add raw/universe ;;
-              dart-*) i="${t#dart-}"; python -u scripts/update.py --industry "$i" --only dart --gaps || true; git add docs raw ;;
+              dart-*) i="${t#dart-}"; python -u scripts/update.py --industry "$i" --only dart || true; git add docs raw ;;
+              gaps-*) i="${t#gaps-}"; python -u scripts/update.py --industry "$i" --only dart --gaps || true; git add docs raw ;;
               quotes-*) i="${t#quotes-}"; timeout 600 python -u scripts/update.py --industry "$i" --only quotes || true; git add docs ;;
-              hist-*) i="${t#hist-}"; timeout 1200 python -u scripts/update.py --industry "$i" --only prices || true; git add docs ;;
+              hist-*) i="${t#hist-}"; timeout 1200 python -u scripts/update.py --industry "$i" --only stock_hist || true; git add docs ;;
+              news-*) i="${t#news-}"; timeout 1200 python -u scripts/update.py --industry "$i" --only news || true; git add docs ;;
             esac
             if ! git diff --cached --quiet; then
               git commit -qm "data(tmp): $t"
