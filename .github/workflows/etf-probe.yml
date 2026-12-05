@@ -1,0 +1,14 @@
+name: etf-probe (임시)
+on:
+  push:
+    branches: [claude/project-thread-cqp0ox]
+    paths: [scripts/etf/probe.py, .github/workflows/etf-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/etf/probe.py
