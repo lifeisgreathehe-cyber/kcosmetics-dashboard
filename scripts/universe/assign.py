@@ -57,6 +57,19 @@ OVERRIDE = {
     "320000": ("semi", "반도체 장비"), "323350": ("semi", "반도체 후공정 장비"), "420770": ("semi", "PCB·패키지 검사 장비"),
     "302430": ("battery", "2차전지 X선 검사 장비"), "378340": ("battery", "2차전지 장비"), "452450": ("battery", "2차전지 검사 장비"),
     "412540": ("battery", "2차전지 믹서 장비"), "484870": ("defense", "방산 구동·유압 장치"),
+    # 방산 스레드 합의(12/5)
+    "272210": ("defense", "방산 전자(한화시스템)"), "361390": ("defense", "방산 전자·커넥터"), "214430": ("defense", "군용 적외선 검출기"),
+    "448710": ("defense", "방산 전자"), "211270": ("defense", "위성 제조(통신 스레드와 합의)"), "005870": ("defense", "군 통신장비(통신 스레드와 합의)"),
+    "451760": ("defense", "위성 지상국"),
+    # 통신 스레드 합의(12/5)
+    "189300": ("telecom", "위성통신 안테나"), "327260": ("telecom", "RF 패키지"), "122990": ("telecom", "RF 필터"), "088280": ("telecom", "RF 필터"),
+    "095270": ("telecom", "RF 증폭기"), "036630": ("telecom", "유선통신"), "053210": ("telecom", "유료방송"), "037560": ("telecom", "유료방송"),
+    "066790": ("telecom", "유료방송"), "078000": ("telecom", "통신 SW"), "072130": ("telecom", "통신 SW"), "069410": ("telecom", "통신 SW"),
+    "065440": ("telecom", "통신 SW"), "039290": ("telecom", "메시징"), "058850": ("telecom", "KT 고객센터"), "058860": ("telecom", "KT 유통"),
+    "042500": ("telecom", "네트워크 구축"), "038680": ("telecom", "네트워크 구축"), "010170": ("telecom", "광섬유·광케이블"),
+    "046970": ("telecom", "광통신 부품"), "380540": ("telecom", "광트랜시버"), "066570": ("electronics", "가전"),
+    "039420": ("software", "소프트웨어 스레드 합의"), "170790": ("software", "네트워크 보안"), "236200": ("software", "생체인증 보안"),
+    "094840": ("software", "생체인증 보안"),
 }
 SKIP = re.compile(r"스팩|기업인수목적|리츠|REIT|인프라|맥쿼리|선박투자")
 
@@ -70,7 +83,19 @@ def covered():
     return out
 
 
+def machine_codes():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("mu", ROOT / "scripts/machine/universe.py")
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    return {c: g for c, _, g in m.rows()}
+
+
+MACHINE = machine_codes()
+
+
 def target(r):
+    if r["code"] in MACHINE:
+        return "machine", "기계·로봇·AI: " + MACHINE[r["code"]]
     if r["code"] in OVERRIDE:
         return OVERRIDE[r["code"]]
     for pat, to, why in NAME_RULES:
