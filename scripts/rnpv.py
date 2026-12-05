@@ -25,6 +25,8 @@ import datetime
 POS = {"전임상": 0.06, "1상": 0.10, "1/2상": 0.15, "2상": 0.22, "2/3상": 0.40, "3상": 0.55, "허가신청": 0.85, "허가": 0.97, "출시": 1.0}
 YEARS_TO_LAUNCH = {"전임상": 7, "1상": 6, "1/2상": 5, "2상": 4.5, "2/3상": 3.5, "3상": 2.5, "허가신청": 1, "허가": 0.5, "출시": 0}
 TAX = 0.22
+# 후보별 분석(scripts/bio/pipeline.py) — 화면에 그대로 넘기는 칸
+EXTRA = ("status", "trial", "readout", "rd", "rd_est", "mkt", "comps", "views", "take", "pos_note", "src", "kw", "checked")
 SCEN = {"bear": (0.6, 0.7, 0.5), "base": (1.0, 1.0, 1.0), "bull": (1.3, 1.3, 1.5)}
 
 
@@ -81,7 +83,8 @@ def apply(out, cfg):
         mode = "add" if d else "pure"
         assets = [dict(name=p.get("name"), ind=p.get("ind", ""), phase=p.get("phase"), pos=p.get("pos", POS.get(p.get("phase"), 0.2)),
                        peak=p.get("peak"), share=p.get("share"), launch=p.get("launch") or round(datetime.date.today().year + YEARS_TO_LAUNCH.get(p.get("phase"), 4)),
-                       ms=p.get("ms"), note=p.get("note", ""), value=round(v * 100))
+                       ms=p.get("ms"), note=p.get("note", ""), value=round(v * 100),
+                       **{k: p[k] for k in EXTRA if p.get(k) not in (None, "", [])})
                   for p, v in zip(a["pipeline"], sc["base"]["assets"])]
         nc = rec.get("net_cash") or 0
         if a.get("nc_share") is not None and nc > 0:

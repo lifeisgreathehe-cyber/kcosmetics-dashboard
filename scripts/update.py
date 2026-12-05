@@ -1294,6 +1294,13 @@ def main():
     if only in (None, "news"):
         if update_news():
             ran.append("뉴스")
+            if INDUSTRY == "bio":  # 임상 후보별 새 소식·발표 예정일 지남 표시(scripts/bio/pipeline_watch.py, 네트워크 안 씀)
+                try:
+                    sys.path.insert(0, str(Path(__file__).resolve().parent / "bio"))
+                    import pipeline_watch
+                    pipeline_watch.main()
+                except Exception as e:  # 뉴스 수집 자체는 막지 않는다
+                    log("임상 점검 실패:", e)
         if only == "news":
             return
     # GitHub Actions(해외 IP)에서는 DART를 건너뛴다. 명시적으로 --only dart 를 줄 때만 실행.

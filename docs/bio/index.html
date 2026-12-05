@@ -117,6 +117,12 @@ td.l,th.l{text-align:left}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 .newsread{list-style:none;padding-left:0}.newsread li{border-top:1px solid var(--line);padding:10px 0}.newsread li p{font-size:14px;color:var(--ink-2)}
 .irt td{vertical-align:top;font-size:13px;line-height:1.5;min-width:90px}.irt td:nth-child(2),.irt td:nth-child(4){min-width:200px}.irlist{margin:6px 0 0;padding-left:18px}.irlist li{margin:3px 0;font-size:13px}
+.pipe{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--panel)}
+.pipe h5{margin:0 0 6px;font-size:14.5px}.pipe dl{display:grid;grid-template-columns:118px 1fr;gap:4px 10px;margin:0;font-size:13px}
+.pipe dt{color:var(--ink-3)}.pipe dd{margin:0;min-width:0;overflow-wrap:anywhere}.pipe ul{margin:0;padding-left:18px}
+.pipe .flag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:9px;margin-left:6px;background:var(--accent-soft);color:var(--ink)}
+.pipe .flag.warn{background:#f6e3c5;color:#6b4300}.pipe.stop{opacity:.7}
+@media (max-width:640px){.pipe dl{grid-template-columns:1fr}.pipe dt{margin-top:6px}}
 </style>
 </head>
 <body>
@@ -228,6 +234,8 @@ td.l,th.l{text-align:left}
       <div class="chart" id="val-chart-wrap" style="height:520px"><canvas id="c-val"></canvas></div></div>
     <div style="height:16px"></div>
     <div class="card"><h2>밸류에이션 요약</h2><p class="sub">단위: 억원, 원 · TTM은 최근 4개 분기 합계 · 열 제목을 누르면 정렬돼요</p><div class="tbl"><table id="val-table"></table></div></div>
+    <div style="height:16px"></div>
+    <div class="card"><h2>임상 결과·허가 결정 일정</h2><p class="sub">신약 후보의 다음 결과 발표·허가 결정 예정 월이에요. 예정 월이 지나면 '지남', 분석 뒤 관련 기사가 나오면 '새 소식'이 붙어요(뉴스 수집 때마다 자동 점검). 줄을 누르면 그 회사의 후보별 분석으로 가요.</p><div class="tbl"><table id="pipe-cal"></table></div></div>
     <div style="height:16px"></div>
     <div class="card"><h2>계산 방법</h2><div class="rv" id="val-method"></div></div>
   </section>
@@ -605,6 +613,41 @@ function quantBlock(v){
    숫자로 정한 사이클 위치는 '${q.pos}'예요(최근 핵심 이익이 사이클 평균보다 높은지 × 이익이 늘고 있는지).</p>
    <p class="src">모델: ${M?M.model:''}. 사람 판단·뉴스를 쓰지 않아 위 적정가와 독립적이에요. 같은 모델의 과거 성적: ${hist||'–'}. 자세한 검증은 <a href="${/\/(semi|chem|battery|food|logistics|apparel|auto|steel|bio)\//.test(location.pathname)?'../':''}backtest/">적정주가 백테스트</a>.</p>`;
 }
+/* 임상 후보별 분석(scripts/bio/pipeline.py → rnpv assets) */
+const YM=()=>new Date().toISOString().slice(0,7);
+const pwatch=()=>((D.news||{}).pipeline_watch||{}).items||[];
+const esc=t=>String(t??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const lk=(t,u)=>u&&/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+function pipeCards(assets){
+  const L=(assets||[]).filter(a=>a.trial||a.mkt||a.status==='중단'); if(!L.length) return '';
+  const W=pwatch(), ym=YM();
+  return `<h4>후보물질별 성공 가능성 분석</h4><p class="sub">지금 단계와 결과 발표 시점, 상품화될 때의 시장 규모·경쟁자, 애널리스트·회사·시장 의견을 모아 성공 확률과 회사 몫을 정했고, 그 값으로 위 rNPV를 계산했어요.</p>`+L.map(a=>{
+    const w=W.find(x=>x.asset===a.name)||{}, over=a.rd&&a.rd<ym&&a.status!=='중단';
+    const flags=(a.status==='중단'?'<span class="flag warn">개발 중단</span>':'')+(over?'<span class="flag warn">발표 예정일 지남: 결과 확인 필요</span>':'')+((w.hits||[]).length?`<span class="flag warn">분석 뒤 새 소식 ${w.hits.length}건</span>`:'');
+    const row=(t,v)=>v?`<dt>${t}</dt><dd>${v}</dd>`:'';
+    return `<div class="pipe${a.status==='중단'?' stop':''}"><h5>${esc(a.name)} <span class="sub">${esc(a.ind)}</span>${flags}</h5><dl>
+     ${row('현재 단계',`<b>${esc(a.phase)}</b>${a.status&&a.status!=='진행'?' · '+esc(a.status):''}${a.trial?' — '+esc(a.trial):''}`)}
+     ${row('결과·결정 시점',a.readout?esc(a.readout)+(a.rd?` <span class="sub">(${a.rd}${a.rd_est?', 추정':''})</span>`:''):'')}
+     ${row('상품화 시 시장',esc(a.mkt))}
+     ${row('경쟁자',(a.comps||[]).length?esc(a.comps.join(' · ')):'')}
+     ${row('점유 전망(의견)',(a.views||[]).length?`<ul>${a.views.map(([who,t,u])=>`<li><b>${esc(who)}</b>: ${lk(t,u)}</li>`).join('')}</ul>`:'')}
+     ${row('가정(회사 몫)',a.status==='중단'?'가치 0':`${esc(a.take||a.note)} <span class="sub">최고 매출 ${a.peak?fmt(a.peak)+'억원':'–'} × 회사 몫 ${a.share!=null?(a.share*100).toFixed(1)+'%':'–'}, 출시 ${a.launch||'–'}</span>`)}
+     ${row('성공 확률',a.status==='중단'?'0%':`<b>${Math.round(a.pos*100)}%</b>${a.pos_note?' — '+esc(a.pos_note):''}`)}
+     ${row('rNPV',a.status==='중단'?'0':fmt(eok(a.value))+'억원')}
+     ${(w.hits||[]).length?row('새 소식',`<ul>${w.hits.map(h=>`<li>${h.date} ${lk(h.title,h.url)}</li>`).join('')}</ul>`):''}
+     ${row('출처',(a.src||[]).map(([t,u])=>lk(t,u)).join(' · ')+(a.checked?` <span class="sub">(확인 ${a.checked})</span>`:''))}
+    </dl></div>`}).join('');
+}
+function renderPipeCal(){
+  const V=D.valuation; if(!V||!$('#pipe-cal')) return;
+  const ym=YM(), L=[];
+  Object.entries(V.companies).forEach(([code,v])=>((v.rnpv||{}).assets||[]).forEach(a=>{if(a.rd&&a.status!=='중단')L.push({code,name:v.name,a})}));
+  L.sort((x,y)=>x.a.rd<y.a.rd?-1:x.a.rd>y.a.rd?1:0);
+  const W=pwatch();
+  $('#pipe-cal').innerHTML=L.length?`<thead><tr><th class="l">예정</th><th class="l">회사</th><th class="l">후보물질</th><th class="l">단계</th><th>성공 확률</th><th>rNPV(억원)</th><th class="l">무엇이 나오나</th></tr></thead><tbody>${L.map(({code,name,a})=>{const w=W.find(x=>x.asset===a.name)||{},over=a.rd<ym;
+    return `<tr data-code="${code}" tabindex="0" style="cursor:pointer"><td class="l">${a.rd}${a.rd_est?' <span class="sub">추정</span>':''}${over?' <span class="tone neg">지남</span>':''}</td><td class="l">${esc(name)}</td><td class="l">${esc(a.name)}${(w.hits||[]).length?` <span class="tone neu">새 소식 ${w.hits.length}</span>`:''}</td><td class="l">${esc(a.phase)}</td><td class="num">${Math.round(a.pos*100)}%</td><td class="num">${fmt(eok(a.value))}</td><td class="l" style="white-space:normal;min-width:240px;font-size:12.5px">${esc(a.readout)}</td></tr>`}).join('')}</tbody>`:'<tbody><tr><td>예정된 일정이 없어요.</td></tr></tbody>';
+  $('#pipe-cal').querySelectorAll('tbody tr[data-code]').forEach(tr=>{const go=()=>{cur=tr.dataset.code;location.hash='#companies';setTimeout(()=>{selectCo(cur);document.getElementById('co-value').scrollIntoView({block:'start'})},50)};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
+}
 function rnpvBlock(v){
   const r=v.rnpv; if(!r) return '';
   const S0=r.scenarios, pure=r.mode==='pure';
@@ -615,6 +658,7 @@ function rnpvBlock(v){
    ${r.platform?`<tr><td class="l">플랫폼(미래 기술이전)</td><td class="l">–</td><td colspan="5" class="l" style="white-space:normal">${r.platform_note||''}</td><td class="num">${fmt(eok(r.platform))}</td><td></td></tr>`:''}</tbody></table></div>
    <div class="tbl"><table><thead><tr><th class="l">시나리오</th><th>파이프라인 가치(억원)</th><th>주주가치(억원)</th><th>주당 적정가(원)</th><th>현재가 대비</th></tr></thead><tbody>
    ${[['bear','비관(확률 ×0.6, 매출 ×0.7)'],['base','기준'],['bull','낙관(확률 ×1.3, 매출 ×1.3)']].map(([k,l])=>`<tr><td class="l">${l}</td><td class="num">${fmt(eok(S0[k].pipeline))}</td><td class="num">${fmt(eok(S0[k].value))}</td><td class="num">${fmt(S0[k].per_share)}</td><td class="num ${cls(S0[k].upside)}">${pct(S0[k].upside)}</td></tr>`).join('')}</tbody></table></div>
+   ${pipeCards(r.assets)}
    ${pure&&r.implied_pipeline!=null?`<p><b>시장이 매긴 파이프라인 가치</b>: 시가총액 − 순현금 + 고정비 현재가치 = ${fmt(eok(r.implied_pipeline))}억원. 위 기준 파이프라인 가치(${fmt(eok(S0.base.pipeline))}억원)보다 ${r.implied_pipeline>S0.base.pipeline?'크면 시장이 더 높은 성공 확률이나 더 큰 시장을 기대한다는 뜻':'작으면 시장이 성공 확률이나 시장 규모를 더 낮게 본다는 뜻'}이에요.</p>`:''}
    <p class="src">성공 확률 기본값(출시까지): 전임상 6%, 1상 10%, 2상 22%, 3상 55%, 허가신청 85%(업계 평균, BIO·Informa 2011~2020 임상 성공률 참고). 회사·적응증별로 조정한 값은 근거에 적었어요. 매출은 최고 매출까지 ${'5'}년에 걸쳐 오르고, 특허 기간 뒤 3년 동안 30%·15%·5%로 줄어든다고 가정했어요.</p>`;
 }
@@ -741,6 +785,7 @@ function renderValuation(){
     <td class="num">${v.dcf.implied_g==null?'–':v.dcf.implied_g.toFixed(1)+'%'}</td><td class="num">${typeof S0.base.g==='number'?S0.base.g+'%':S0.base.g}</td>
     <td class="num">${fmt(S0.bear.per_share)}</td><td class="num">${fmt(S0.base.per_share)}</td><td class="num">${fmt(S0.bull.per_share)}</td><td class="num ${cls(S0.base.upside)}">${pct(S0.base.upside)}</td><td class="l"><span class="tone ${vc}">${vt}</span></td></tr>`}).join('')}</tbody>`;
   bindSort($('#val-table'),()=>valSort||['up',-1],v=>{valSort=v;renderValuation()});
+  renderPipeCal();
   $('#val-table').querySelectorAll('tbody tr').forEach(tr=>{const go=()=>{cur=tr.dataset.code;location.hash='#companies';setTimeout(()=>{selectCo(cur);document.getElementById('co-review').scrollIntoView({block:'start'})},50)};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
   $('#val-method').innerHTML=`<ul>
    <li><b>PER·ROE·PBR</b>: 최근 4개 분기 지배주주순이익 합계(TTM)로 PER과 ROE를 계산하고, PBR은 가장 최근 자기자본 기준이에요. 자기자본은 DART 재무상태표가 수집되면 그 값을, 아니면 공개 집계의 PBR에서 역산한 값을 써요.</li>
