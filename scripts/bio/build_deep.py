@@ -46,6 +46,8 @@ def trend(co):
 def write_valuation(V, cos):
     """config/bio/valuation.json = 머리말(valuation_head.json) + 회사별 가정(deep_*.py의 val). 직접 고치지 말고 원고를 고친다."""
     head = json.load(open(os.path.join(HERE, "valuation_head.json"), encoding="utf-8"))
+    from pipeline import merge  # 임상 후보별 분석(scripts/bio/pipeline.py)이 PL 목록을 덮어씀
+    merge(V)
     head["companies"] = {c: V[c] for c in cos if c in V}
     json.dump(head, open(os.path.join(ROOT, "config/bio/valuation.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
