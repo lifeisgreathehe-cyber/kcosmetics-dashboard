@@ -1,0 +1,34 @@
+name: tmp-machine-thread
+# 임시(기계·로봇·AI 스레드 작업용, PR 전에 지움): 이 브랜치에 push 하면 scripts/universe/RUN 에 적힌 작업을 돌려 결과를 이 브랜치에 올린다.
+on:
+  push:
+    branches: [claude/project-thread-l643vc]
+    paths: [scripts/universe/RUN]
+permissions: {contents: write}
+concurrency: {group: tmp-machine-thread, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: run
+        env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          for t in $(cat scripts/universe/RUN); do
+            echo "---- $t ----"
+            case "$t" in
+              listing) python -u scripts/universe/listing.py || true; git add raw/universe ;;
+              dart-*) i="${t#dart-}"; python -u scripts/update.py --industry "$i" --only dart --gaps || true; git add docs raw ;;
+              quotes-*) i="${t#quotes-}"; timeout 600 python -u scripts/update.py --industry "$i" --only quotes || true; git add docs ;;
+              hist-*) i="${t#hist-}"; timeout 1200 python -u scripts/update.py --industry "$i" --only prices || true; git add docs ;;
+            esac
+            if ! git diff --cached --quiet; then
+              git commit -qm "data(tmp): $t"
+              for k in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((k*5)); done
+            fi
+          done
