@@ -15,9 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: run
-        env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
+        env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}", KOSIS_API_KEY: "${{ secrets.KOSIS_API_KEY }}", DATA_GO_KR_KEY: "${{ secrets.DATA_GO_KR_KEY }}"}
         run: |
-          echo "::add-mask::$DART_API_KEY"
+          echo "::add-mask::$DART_API_KEY"; echo "::add-mask::$KOSIS_API_KEY"; echo "::add-mask::$DATA_GO_KR_KEY"
           git config user.name "github-actions"; git config user.email "actions@github.com"
           for t in $(cat scripts/universe/RUN); do
             echo "---- $t ----"
@@ -27,6 +27,8 @@ jobs:
               gaps-*) i="${t#gaps-}"; python -u scripts/update.py --industry "$i" --only dart --gaps || true; git add docs raw ;;
               quotes-*) i="${t#quotes-}"; timeout 600 python -u scripts/update.py --industry "$i" --only quotes || true; git add docs ;;
               hist-*) i="${t#hist-}"; timeout 1200 python -u scripts/update.py --industry "$i" --only stock_hist || true; git add docs ;;
+              kosis-*) i="${t#kosis-}"; timeout 1200 python -u scripts/update.py --industry "$i" --only kosis || true; git add docs ;;
+              customs-*) i="${t#customs-}"; timeout 2400 python -u scripts/update.py --industry "$i" --only customs || true; git add docs ;;
               news-*) i="${t#news-}"; timeout 1200 python -u scripts/update.py --industry "$i" --only news || true; git add docs ;;
             esac
             if ! git diff --cached --quiet; then

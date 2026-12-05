@@ -1,0 +1,30 @@
+[
+ {
+  "file": "machine_index.json",
+  "title": "기계·장비 제조업 생산·출하·재고지수",
+  "source": "국가데이터처 광업제조업동향조사 (2020=100, 원지수, KSIC C29 기타 기계 및 장비)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+  "orgId": "101", "tblId": "DT_1F02001", "itmId": "T10+T11+T12", "objL1": "00", "objL2": "C29",
+  "prdSe": "M", "start": "201501", "series_key": "ITM_NM",
+  "rename": {"생산지수(원지수)": "생산", "생산자제품 출하지수(원지수)": "출하", "생산자제품 재고지수(원지수)": "재고"}
+ },
+ {
+  "file": "machine_orders.json",
+  "title": "기종별 기계수주 (경상금액, 총수주)",
+  "source": "국가데이터처 기계수주동향조사 (억원, 경상금액, 선박 포함 총수주액 항목)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F48",
+  "orgId": "101", "tblId": "DT_1F48", "itmId": "T1", "objL1": "0", "objL2": "26+31+32+24+21+43+42+41",
+  "prdSe": "M", "start": "201501", "series_key": "C2_NM",
+  "rename": {"산업용로보트": "산업용 로봇", "금속공작기계": "공작기계", "금속가공기계": "금속가공기계", "건설광산기계": "건설·광산기계",
+             "농업용기계": "농기계", "운반기계": "운반기계(물류)", "펌프및압축기": "펌프·압축기", "가열냉각장치": "가열·냉각(공조)"}
+ },
+ {
+  "file": "machine_orders_demand.json",
+  "title": "수요자별 기계수주 (선박 제외, 경상금액)",
+  "source": "국가데이터처 기계수주동향조사 (억원, 선박 제외)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F48",
+  "orgId": "101", "tblId": "DT_1F48", "itmId": "T4", "objL1": "2+4+5+7+9", "objL2": "0",
+  "prdSe": "M", "start": "201501", "series_key": "C1_NM",
+  "rename": {"국내_공공수요": "공공", "국내_민간 제조업": "민간 제조업", "국내_민간 비제조업": "민간 비제조업", "해외수요": "해외(수출)", "수주잔고": "수주잔고"}
+ }
+]
