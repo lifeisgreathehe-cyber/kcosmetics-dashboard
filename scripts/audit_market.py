@@ -17,7 +17,8 @@ INDS = ["cosmetics", "semi", "chem", "battery", "apparel", "food", "logistics", 
 UA = {"User-Agent": "Mozilla/5.0", "Referer": "https://m.stock.naver.com/"}
 PRICE_URL = "https://apis.data.go.kr/1160100/service/GetStockSecuritiesInfoService/getStockPriceInfo"
 INDS.append("travel")  # 여행: 공용 목록 줄과 겹치지 않게 따로 둠
-INDS += [i for i in ("bio", "construction", "ship", "energy", "internet", "finance") if (ROOT / "config" / i / "companies.json").exists()]  # 바이오·건설·조선·에너지: 설정이 생긴 업종만(공용 등록, 4개 업종 PR이 같은 줄을 공유)
+import industries as _IR  # 업종 등록부(config/industries.json): 새 업종은 거기에 한 줄
+INDS += [i for i in _IR.loop_keys() if i not in INDS]
 
 
 def get(url, params=None, quiet=False):

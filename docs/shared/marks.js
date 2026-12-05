@@ -11,6 +11,8 @@
   const IND={cosmetics:'화장품',semi:'반도체',chem:'화학',battery:'2차전지',apparel:'의류',food:'음식료',logistics:'물류',auto:'자동차',steel:'철강',bio:'바이오',construction:'건설',ship:'조선',energy:'에너지',internet:'인터넷·게임',finance:'금융'};
   const P=x=>Math.round(x*100)+'%';
   IND.travel='여행';  // 여행: 공용 목록 줄과 겹치지 않게 따로 둠
+  // 새 업종 이름은 업종 등록부(config/industries.json)에서 채움(짧은 이름 우선)
+  fetch('https://raw.githubusercontent.com/lifeisgreathehe-cyber/kcosmetics-dashboard/main/config/industries.json').then(r=>r.ok?r.json():null).then(j=>{(j&&j.industries||[]).forEach(e=>{if(e.key&&e.key[0]!=='_'&&!(e.key in IND))IND[e.key]=e.short||e.name})}).catch(()=>{});
   // 페이지 스크립트의 함수에 기대지 않도록 자체 포맷 함수를 둔다
   const fmt=(v,d=0)=>v==null||isNaN(v)?'–':Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d});
   const pct=v=>v==null||!isFinite(v)?'–':(v>0?'+':'')+v.toFixed(1)+'%';
