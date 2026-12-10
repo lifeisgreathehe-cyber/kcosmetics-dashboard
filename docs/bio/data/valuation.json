@@ -38826,27 +38826,21 @@
       "name": "경구 비만약(화이자·멧세라)",
       "ind": "비만",
       "phase": "1상",
-      "pos": 0.1,
-      "peak": 80000,
-      "share": 0.03,
+      "pos": 0,
+      "peak": 0,
+      "share": 0,
       "launch": 2032,
       "ms": null,
-      "note": "로열티 3% 가정.",
-      "value": 46483,
-      "status": "진행",
-      "trial": "화이자(멧세라 인수) 개발.",
-      "readout": "일정 미공시.",
-      "mkt": "비만약 시장은 위고비·젭바운드가 주도하고 2030년 1,000억달러 안팎 전망이 업계에서 널리 인용돼요(개별 기사 수치 미확인).",
-      "comps": [
-       "릴리 오포글리프론",
-       "노보 경구 위고비"
-      ],
-      "take": "로열티 3% 가정.",
-      "pos_note": "1상 평균 10%.",
+      "note": "",
+      "value": 0,
+      "status": "중단",
+      "trial": "화이자(멧세라 인수)가 2026-08 MET-224o 개발을 중단했고, 2026-12-09 디앤디파마텍이 기술이전 계약(총 7,747억원 규모) 해지를 통지했어요. 권리를 돌려받아 자체 개발·재이전을 준비하지만 파트너가 정해지기 전까지 가치 0으로 둬요.",
+      "readout": "해당 없음(개발 중단)",
+      "take": "가치 0으로 처리",
       "kw": [
        "멧세라"
       ],
-      "checked": "2026-12-05"
+      "checked": "2026-12-10"
      }
     ],
     "platform": 300000,
@@ -38854,25 +38848,25 @@
     "burn": 450,
     "burn_years": 4,
     "burn_pv": 147088,
-    "note": "적자 바이오텍이라 rNPV로 평가했어요.",
+    "note": "적자 바이오텍이라 rNPV로 평가했어요. 2026-12-09 화이자 경구 비만약 계약 해지로 그 로열티 가치를 0으로 뺐어요.",
     "scenarios": {
      "bear": {
-      "pipeline": 256205,
-      "value": 257333,
-      "per_share": 5595,
-      "upside": -83.5
+      "pipeline": 236682,
+      "value": 237811,
+      "per_share": 5170,
+      "upside": -84.7
      },
      "base": {
-      "pipeline": 552869,
-      "value": 553997,
-      "per_share": 12044,
-      "upside": -64.5
+      "pipeline": 506385,
+      "value": 507514,
+      "per_share": 11034,
+      "upside": -67.5
      },
      "bull": {
-      "pipeline": 877348,
-      "value": 878476,
-      "per_share": 19099,
-      "upside": -43.7
+      "pipeline": 798791,
+      "value": 799920,
+      "per_share": 17391,
+      "upside": -48.7
      }
     },
     "binary": {
@@ -38885,59 +38879,36 @@
        "rd": "2026-12",
        "readout": "연내 기술이전 목표(JP모건 자문).",
        "fail": {
-        "value": 347612,
-        "per_share": 7557,
-        "upside": -77.7
+        "value": 301129,
+        "per_share": 6547,
+        "upside": -80.7
        },
        "next": {
-        "value": 622792,
-        "per_share": 13540,
-        "upside": -60.1
+        "value": 576309,
+        "per_share": 12529,
+        "upside": -63.0
        },
        "approve": {
-        "value": 1035563,
-        "per_share": 22514,
-        "upside": -33.6
-       }
-      },
-      {
-       "name": "경구 비만약(화이자·멧세라)",
-       "phase": "1상",
-       "pos": 0.1,
-       "next_pos": 0.192,
-       "rd": null,
-       "readout": "일정 미공시.",
-       "fail": {
-        "value": 507514,
-        "per_share": 11034,
-        "upside": -67.5
-       },
-       "next": {
-        "value": 596905,
-        "per_share": 12977,
-        "upside": -61.7
-       },
-       "approve": {
-        "value": 972346,
-        "per_share": 21139,
-        "upside": -37.6
+        "value": 989080,
+        "per_share": 21503,
+        "upside": -36.6
        }
       }
      ],
      "base": {
-      "value": 553997,
-      "per_share": 12044,
-      "upside": -64.5
+      "value": 507514,
+      "per_share": 11034,
+      "upside": -67.5
      },
      "all_fail": {
-      "value": 301128,
+      "value": 301129,
       "per_share": 6547,
       "upside": -80.7
      },
      "all_approve": {
-      "value": 1453911,
-      "per_share": 31609,
-      "upside": -6.8
+      "value": 989080,
+      "per_share": 21503,
+      "upside": -36.6
      }
     },
     "net_cash": 148217,
