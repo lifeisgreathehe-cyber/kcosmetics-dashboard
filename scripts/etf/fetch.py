@@ -113,15 +113,44 @@ def fetch_list():
 
 
 # ---------------------------------------------------------------- 2) 분석
-KEEP = ["etfSummary", "listedDate", "issuerName", "etfBaseIndex", "totalNav", "nav", "deviationRate", "totalFee",
-        "chaseErrorRate", "taxationTypeCode", "themeReturns", "returnPerformanceReferenceDate", "returnPerformanceList",
-        "cumulativeNetInflowList", "assetPortfolioList", "countryPortfolioList", "sectorPortfolioList",
-        "etfTop10MajorConstituentAssets", "dividend", "marketValueRaw"]
+PERIODS = {"D1": "d1", "W1": "w1", "M1": "m1", "M3": "m3", "M6": "m6", "YTD": "ytd", "Y1": "y1", "Y3": "y3", "Y5": "y5"}
+
+
+def eok(v):
+    """'1조 7,050억' / '-449억' → 억 단위 숫자."""
+    if v is None:
+        return None
+    t = str(v).replace(",", "").replace(" ", "")
+    neg = t.startswith("-")
+    t = t.lstrip("+-")
+    x = 0.0
+    m = re.search(r"([\d.]+)조", t)
+    if m:
+        x += float(m.group(1)) * 10000
+    m = re.search(r"([\d.]+)억", t)
+    if m:
+        x += float(m.group(1))
+    if not re.search(r"[조억]", t):
+        try:
+            x = float(t) / 1e8
+        except ValueError:
+            return None
+    return round(-x if neg else x)
 
 
 def one_analysis(code):
+    """저장소 용량을 줄이려고 화면·분석에 쓰는 값만 짧은 키로 남긴다."""
     j = jget(f"https://m.stock.naver.com/api/stock/{code}/etfAnalysis", ref="https://m.stock.naver.com/")
-    return {k: j.get(k) for k in KEEP if j.get(k) is not None}
+    fl = j.get("cumulativeNetInflowList") or {}
+    pl = lambda k: [[x.get("detailTypeCode"), x.get("weight")] for x in (j.get(k) or []) if x.get("weight")]  # noqa: E731
+    return {"sum": re.sub(r"<br\s*/?>", " ", j.get("etfSummary") or "")[:400], "listed": j.get("listedDate"),
+            "issuer": j.get("issuerName"), "base": j.get("etfBaseIndex"), "fee": j.get("totalFee"),
+            "te": j.get("chaseErrorRate"), "dev": j.get("deviationRate"),
+            "ret": {PERIODS[x["periodTypeCode"]]: x.get("value") for x in j.get("returnPerformanceList") or []
+                    if x.get("periodTypeCode") in PERIODS},
+            "flow": {k: eok(fl.get(f"cumulativeNetInflow{k[1]}{k[0]}")) for k in ("m1", "m3", "m6", "y1")},
+            "asset": pl("assetPortfolioList"), "country": pl("countryPortfolioList"), "sector": pl("sectorPortfolioList"),
+            "div": (j.get("dividend") or {}).get("dividendYieldTtm")}
 
 
 def fetch_analysis(rows):
@@ -221,7 +250,7 @@ def fetch_detail(rows, limit=None):
     if limit:
         todo = todo[:limit]
     log("상세 대상", len(pick), "· 오늘 갱신", len(todo))
-    res = pmap(one_detail, todo, workers=4)
+    res = pmap(one_detail, todo, workers=3)
     n = 0
     for c, v in res.items():
         if v and v.get("h"):
@@ -254,23 +283,12 @@ def krx_names():
 
 
 def one_stock(code):
-    j = jget(f"https://m.stock.naver.com/api/stock/{code}/integration")
-    kv = {x.get("code"): x.get("value") for x in j.get("totalInfos", [])}
-
-    def pct(k):
-        v = kv.get(k)
-        try:
-            return float(str(v).replace("%", "").replace(",", "").replace("+", ""))
-        except Exception:  # noqa: BLE001
-            return None
-    price = None
-    for di in j.get("dealTrendInfos", [])[:1]:
-        try:
-            price = float(di.get("closePrice", "").replace(",", ""))
-        except Exception:  # noqa: BLE001
-            pass
-    return {"name": j.get("stockName"), "p": price, "m1": pct("oneMonthEarnRate"), "m3": pct("threeMonthEarnRate"),
-            "m6": pct("sixMonthEarnRate"), "y1": pct("oneYearEarnRate")}
+    """구성종목 1년 남짓 일봉 → 현재가·1/3/6/12개월 수익률 (네이버 종목 API엔 기간 수익률이 ETF만 있음)."""
+    pts = naver_daily(code, start=(TODAY - dt.timedelta(days=400)).strftime("%Y%m%d"))
+    if not pts:
+        return None
+    return {"p": pts[-1][1], "d": pts[-1][0], "m1": ret_from(pts, 30), "m3": ret_from(pts, 91),
+            "m6": ret_from(pts, 182), "y1": ret_from(pts, 365)}
 
 
 def fetch_stocks():
@@ -298,6 +316,40 @@ def fetch_stocks():
     old["updated"] = now_str()
     save(RAW / "stocks.json", old)
     log("구성종목 시세", len(q), "/", len(need))
+
+
+# ---------------------------------------------------------------- 4b) ETF 종목 뉴스(네이버 종목뉴스, ETF 코드)
+def one_news(code):
+    d = jget(f"https://m.stock.naver.com/api/news/stock/{code}", params={"pageSize": 10, "page": 1})
+    groups = d if isinstance(d, list) else (d or {}).get("items") or []
+    out = []
+    for g in groups:
+        for it in (g.get("items") if isinstance(g, dict) and "items" in g else [g]):
+            if not isinstance(it, dict) or not it.get("title"):
+                continue
+            ts = str(it.get("datetime") or "")
+            oid, aid = it.get("officeId"), it.get("articleId")
+            title = re.sub(r"<[^>]+>", "", it.get("titleFull") or it["title"])
+            for a, b in (("&quot;", '"'), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&#39;", "'")):
+                title = title.replace(a, b)
+            out.append({"date": f"{ts[:4]}-{ts[4:6]}-{ts[6:8]}" if len(ts) >= 8 else "", "title": title.strip(),
+                        "office": it.get("officeName") or "",
+                        "url": f"https://n.news.naver.com/mnews/article/{oid}/{aid}" if oid and aid else "",
+                        "summary": re.sub(r"<[^>]+>", "", it.get("body") or "")[:140].strip()})
+    return out[:10]
+
+
+def fetch_news(rows):
+    pick = pick_detail(rows)
+    res = pmap(one_news, pick, workers=5)
+    old = load(RAW / "news.json", {"items": {}})
+    for c, v in res.items():
+        if v is not None:
+            old["items"][c] = v
+    old["items"] = {c: v for c, v in old["items"].items() if c in set(pick)}
+    old["updated"] = now_str()
+    save(RAW / "news.json", old)
+    log("ETF 뉴스", sum(1 for v in res.values() if v), "/", len(pick))
 
 
 # ---------------------------------------------------------------- 5) 지표
@@ -394,7 +446,7 @@ def one_us(u):
 
 def fetch_us():
     old = load(OUT / "us.json", {"rows": []})
-    res = pmap(one_us, CFG["us"], workers=3)
+    res = pmap(lambda sym: one_us(next(u for u in CFG["us"] if u["sym"] == sym)), [u["sym"] for u in CFG["us"]], workers=3)
     rows = {r["code"]: r for r in old.get("rows", [])}
     for u, v in res.items():
         if v:
@@ -423,6 +475,11 @@ def main():
             fetch_detail(rows, lim)
         except Exception as e:  # noqa: BLE001
             log("상세 실패", str(e)[:80])
+    if want("news") and rows:
+        try:
+            fetch_news(rows)
+        except Exception as e:  # noqa: BLE001
+            log("뉴스 실패", str(e)[:80])
     for k, fn in (("stocks", fetch_stocks), ("ind", fetch_indicators), ("us", fetch_us)):
         if want(k):
             try:
