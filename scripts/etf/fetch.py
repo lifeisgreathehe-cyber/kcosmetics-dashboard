@@ -354,8 +354,13 @@ def fetch_news(rows):
 
 # ---------------------------------------------------------------- 5) 지표
 def yahoo(sym, rng="max", itv="1wk"):
+    # range=max 는 야후가 간격을 3개월로 바꿔 버려서, 기간을 날짜로 준다
+    if rng == "max":
+        prm = {"period1": 946684800, "period2": int(time.time()), "interval": itv}
+    else:
+        prm = {"range": rng, "interval": itv}
     j = jget(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}",
-             params={"range": rng, "interval": itv, "includeAdjustedClose": "true"})
+             params={**prm, "includeAdjustedClose": "true"})
     r = j["chart"]["result"][0]
     ts = r.get("timestamp") or []
     q = r["indicators"]

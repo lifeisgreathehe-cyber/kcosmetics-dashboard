@@ -47,7 +47,7 @@ h3{font-size:15px;margin:14px 0 6px}
 .top .c{font-size:12px;color:var(--ink-3)} .top .n{font-weight:600;font-size:14px;line-height:1.35;margin:2px 0}
 .top .v{font:600 20px var(--font-mono)}
 .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
-table.t{border-collapse:collapse;width:100%;font-size:13px;min-width:1100px}
+table.t{border-collapse:collapse;width:100%;font-size:13px;min-width:1400px}
 table.t th{font-weight:600;font-size:12px;color:var(--ink-3);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--panel)}
 table.t th.l,table.t td.l{text-align:left}
 table.t th[aria-sort="descending"]::after{content:" ▼";color:var(--accent)}
@@ -56,7 +56,7 @@ table.t td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);
 table.t tr.r{cursor:pointer} table.t tr.r:hover td{background:var(--bg)}
 table.t tr.sel td{background:var(--accent-soft)}
 td.nm{font-weight:600;white-space:normal!important;min-width:200px} td.nm small{display:block;font-weight:400;color:var(--ink-3);font-size:11.5px}
-td.why{white-space:normal!important;text-align:left!important;color:var(--ink-2);font-size:12px;min-width:260px;max-width:420px}
+td.why{white-space:normal!important;text-align:left!important;color:var(--ink-2);font-size:12px;min-width:340px;max-width:460px;line-height:1.45}
 .up{color:var(--up)} .dn{color:var(--down)} .mut{color:var(--ink-3)}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:3px;color:var(--ink-3);font-weight:400}
 .more{margin-top:10px;text-align:center}
@@ -204,20 +204,22 @@ function renderTable(){
 // ------------------------------------------------------------ 상세
 function killCharts(){charts.forEach(c=>c.destroy());charts=[]}
 const pal=()=>[css('--s1'),css('--s2'),css('--s3'),css('--s4'),css('--s5')];
-function lineChart(el,labels,sets,o={}){
-  const ink3=css('--ink-3'),line=css('--line');
-  const ch=new Chart(el,{type:'line',data:{labels,datasets:sets.map((s,i)=>({label:s.label,data:s.data,borderColor:s.color||pal()[i%5],backgroundColor:s.color||pal()[i%5],borderWidth:s.w||1.8,pointRadius:0,pointHoverRadius:3,spanGaps:true,tension:0,yAxisID:s.y||'y'}))},
-    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+const ms=t=>Date.UTC(+t.slice(0,4),+t.slice(4,6)-1,+t.slice(6,8));
+const ymd=v=>{const d=new Date(v);return `${d.getUTCFullYear()}.${String(d.getUTCMonth()+1).padStart(2,'0')}`};
+function lineChart(el,t,sets,o={}){
+  const ink3=css('--ink-3'),line=css('--line');const X=t.map(ms);
+  const ch=new Chart(el,{type:'line',data:{datasets:sets.map((s,i)=>({label:s.label,data:s.data.map((v,k)=>({x:X[k],y:v})),borderColor:s.color||pal()[i%5],backgroundColor:s.color||pal()[i%5],borderWidth:s.w||1.8,pointRadius:0,pointHoverRadius:3,spanGaps:true,tension:0,parsing:false}))},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',axis:'x',intersect:false},
       plugins:{legend:{display:sets.length>1,labels:{color:ink3,boxWidth:12,font:{size:12}}},
-        tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y==null?'–':(+c.parsed.y).toLocaleString('ko-KR',{maximumFractionDigits:o.dec??2})}`}}},
-      scales:Object.assign({x:{ticks:{color:ink3,maxTicksLimit:10,maxRotation:0,callback(v){const l=this.getLabelForValue(v);return l?`${l.slice(0,4)}.${l.slice(4,6)}`:''}},grid:{display:false}},
-        y:{position:'left',ticks:{color:ink3},grid:{color:line},title:{display:!!o.yt,text:o.yt||'',color:ink3}}},o.y2?{y2:{position:'right',ticks:{color:ink3},grid:{display:false},title:{display:true,text:o.y2,color:ink3}}}:{})},
+        tooltip:{callbacks:{title:it=>it.length?new Date(it[0].parsed.x).toISOString().slice(0,10):'',label:c=>`${c.dataset.label}: ${c.parsed.y==null?'–':(+c.parsed.y).toLocaleString('ko-KR',{maximumFractionDigits:o.dec??2})}`}}},
+      scales:{x:{type:'linear',min:X[0],max:X[X.length-1],ticks:{color:ink3,maxTicksLimit:10,maxRotation:0,callback:v=>ymd(v)},grid:{display:false}},
+        y:{ticks:{color:ink3},grid:{color:line},title:{display:!!o.yt,text:o.yt||'',color:ink3}}}},
     plugins:[labelPlugin]});
   charts.push(ch);return ch;
 }
 // 처음·끝·최고·최저 값 표시 (점이 수천 개라 전부는 못 쓰므로 변곡점만)
 const labelPlugin={id:'lbl',afterDatasetsDraw(ch){const {ctx}=ch;ch.data.datasets.forEach((ds,di)=>{const meta=ch.getDatasetMeta(di);if(meta.hidden)return;
-  const d=ds.data;let fi=d.findIndex(v=>v!=null),li=d.length-1;while(li>=0&&d[li]==null)li--;if(fi<0)return;
+  const d=ds.data.map(p=>p&&typeof p==='object'?p.y:p);let fi=d.findIndex(v=>v!=null),li=d.length-1;while(li>=0&&d[li]==null)li--;if(fi<0)return;
   let mx=fi,mn=fi;for(let i=fi;i<=li;i++){if(d[i]==null)continue;if(d[i]>d[mx])mx=i;if(d[i]<d[mn])mn=i}
   const idx=[...new Set([fi,li,mx,mn])];ctx.save();ctx.font='600 11px IBM Plex Mono, monospace';ctx.fillStyle=ds.borderColor;
   idx.forEach(i=>{const p=meta.data[i];if(!p)return;const v=d[i];const t=Math.abs(v)>=1000?Math.round(v).toLocaleString('ko-KR'):(+v).toFixed(Math.abs(v)<10?2:1);
@@ -286,7 +288,7 @@ async function openDetail(code){
     if(inds.length){const sets=[{label:row.name,data:cc.map(v=>v/cc[0]*100),w:2.4,color:css('--ink')}];
       inds.forEach((x,i)=>{const a=align(tt,IND[x.sym]);const b0=a.find(v=>v!=null);sets.push({label:x.name,data:a.map(v=>v==null||!b0?null:v/b0*100),color:pal()[i%5]})});
       lineChart($('#cmix'),tt,sets,{yt:'시작=100',dec:1});
-      inds.forEach((x,i)=>{const s=IND[x.sym];const [it,ic]=rangeFilter(s.t,s.c,yrs);lineChart($(`#ci${i}`),it,[{label:x.name,data:ic,color:pal()[i%5]}],{dec:2})});}
+      inds.forEach((x,i)=>{const s=IND[x.sym];const k0=s.t.findIndex(d=>d>=tt[0]);const it=s.t.slice(Math.max(0,k0)),ic=s.c.slice(Math.max(0,k0));if(!it.length)return;lineChart($(`#ci${i}`),it,[{label:x.name,data:ic,color:pal()[i%5]}],{dec:2})});}
     (w.trend||[]).forEach((ind,ti)=>drawTrend(ind,ti,yrs));
   };
   document.querySelectorAll('#rng button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rng button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(+b.dataset.y)});
