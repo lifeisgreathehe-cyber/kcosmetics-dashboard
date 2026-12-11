@@ -18,7 +18,7 @@ for %%I in (cosmetics semi chem battery apparel food logistics auto steel travel
   python -u scripts\update.py --industry %%I --only dart --latest
 )
 rem bio/construction/ship/energy/internet/finance: only when that dashboard exists
-for %%I in (bio construction ship energy internet finance) do (
+for %%I in (bio construction ship energy internet finance machine) do (
   if exist config\%%I\companies.json (
     echo ---- %%I ----
     python -u scripts\update.py --industry %%I --only dart --latest
