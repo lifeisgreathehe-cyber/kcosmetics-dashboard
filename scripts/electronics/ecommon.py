@@ -28,7 +28,7 @@ def qline(code):
 
 
 def E(code, what, v, cy, st, ck, comp, cust, src, fz, moat, view, up, rk, tone="neu", rt=None, rev=None, watch=None,
-      sm=None, e1=None, cyc="중립", g=(-2, 3, 7), r=11.0, c=0.6, why=None, note=None, news=(), nxt="", ir=None):
+      sm=None, e1=None, cyc="중립", g=(-2, 3, 7), r=11.0, c=0.6, why=None, note=None, news=(), nxt="", ir=None, extra=None):
     """e1: 숫자(억원, 정상 지배순이익) / None(DART 10년 실적의 사이클 평균 이익 자동) / "loss"(적자 → 대체 적정가)."""
     q = qline(code)
     sm = (sm + " " if sm else "") + q
@@ -42,5 +42,7 @@ def E(code, what, v, cy, st, ck, comp, cust, src, fz, moat, view, up, rk, tone="
                "note": note or ("정상 이익은 DART 10년 실적에서 최고·최저 해를 뺀 평균 순이익률 × 추세 매출(사이클 평균)로 자동 계산해요." if e1 is None else f"정상 이익 {e1:,}억원(사이클 평균 기준 가정).")}
     small(code, f"{NAME[code]} 사업 해설", SECS[GRP[code]], what, v, sm, cy, st, ck, list(news), comp, cust, src, 0, fz, why or {}, moat,
           view, up, rk, rt, rev, watch, tone=tone, vtone=tone, nxt=nxt or "다음 분기 실적 발표", ir=ir)
+    if extra and "skip" not in val:
+        val.update(extra)
     from common import V
     V[code] = val
