@@ -1,7 +1,7 @@
 // 모든 대시보드 공용 메뉴. 새 업종을 추가할 때는 이 목록만 고치면 된다.
 // 사용: <div id="dash-nav"></div><script src="../shared/nav.js"></script> (화장품 루트는 shared/nav.js)
 (function(){
-  const L=[['','화장품'],['semi/','반도체'],['chem/','화학·정유'],['battery/','2차전지'],['food/','음식료'],['apparel/','의류'],['logistics/','물류·운송'],['auto/','자동차'],['steel/','철강'],['travel/','여행'],['bio/','바이오·제약'],['construction/','건설·건자재'],['ship/','조선'],['energy/','에너지·전력'],['internet/','인터넷·게임·엔터'],['finance/','금융'],['backtest/','적정주가 백테스트'],['report/','기업분석 리포트'],['ir/','IR 일정'],['picks/','오늘의 종목 추천']];
+  const L=[['','화장품'],['semi/','반도체'],['chem/','화학·정유'],['battery/','2차전지'],['food/','음식료'],['apparel/','의류'],['logistics/','물류·운송'],['auto/','자동차'],['steel/','철강'],['travel/','여행'],['bio/','바이오·제약'],['construction/','건설·건자재'],['ship/','조선'],['energy/','에너지·전력'],['internet/','인터넷·게임·엔터'],['finance/','금융'],['backtest/','적정주가 백테스트'],['report/','기업분석 리포트'],['ir/','IR 일정'],['picks/','오늘의 종목 추천'],['upside50/','괴리율 +50%']];
   const s=document.currentScript, src=s?s.getAttribute('src'):'';
   const root=src.replace(/shared\/nav\.js.*$/,'');
   const here=location.pathname.replace(/index\.html$/,'');
