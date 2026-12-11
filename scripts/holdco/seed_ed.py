@@ -43,6 +43,8 @@ for c in cfg:
                    source="earnings-dashboard")
     else:
         rec.update(annual={}, quarterly={}, source="pending")
+        if d and d.get("mcap") and d.get("px"):   # 실적은 없어도 주식 수(시총÷주가)는 있어야 NAV 할인율을 계산
+            rec["shares"] = {"period": d.get("asof"), "common": round(d["mcap"] * 1e8 / d["px"])}
     q = srcq.get(c["code"])
     if q and q.get("price"):
         quotes[c["code"]] = q

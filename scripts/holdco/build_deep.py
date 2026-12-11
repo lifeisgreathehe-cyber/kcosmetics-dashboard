@@ -75,12 +75,20 @@ def main():
     for c, s in snaps.items():
         if c in cos and not cos[c].get("bs"):
             V[c] = dict(V.get(c) or {}, snapshot={k: x for k, x in s.items() if k in ("equity", "net_cash", "dividend_yield") and x is not None})
-            if set(V[c]) == {"snapshot"}:
-                V[c]["snapshot_only"] = True
-    head["companies"] = {c: V[c] for c in cos if c in V and not V[c].get("snapshot_only")}
-    for c in cos:   # 원고가 아직 없어도 스냅샷(자기자본 추정)은 넘긴다
-        if c in V and V[c].get("snapshot_only"):
-            head["companies"][c] = {"snapshot": V[c]["snapshot"]}
+    dft = head["default"]
+    for c in cos:   # 정상 이익(E1)이 없는 가정은 최근 4개 분기 지배순이익으로 채우고, 적자면 연결 이익 적정가만 보류(NAV는 계산)
+        v = V.get(c)
+        if v is None or v.get("skip") or v.get("E1") is not None:
+            continue
+        Q = cos[c].get("quarterly") or {}
+        ks = sorted(k for k in Q if Q[k].get("ni") is not None)[-4:]
+        ni = sum(Q[k]["ni"] for k in ks) if len(ks) == 4 else None
+        if ni and ni > 0:
+            V[c] = dict(dft, **{k: x for k, x in v.items() if k in ("snapshot", "nav_disc", "nav_disc_note", "nav_note", "cyc_pos", "cycle_note")}, E1=round(ni / 100))
+        else:
+            V[c] = {"skip": "연결 이익 적자·자료 부족(연결 이익 기준 참고 적정가 보류, NAV 적정가는 계산)",
+                    **{k: x for k, x in v.items() if k in ("snapshot", "nav_disc", "nav_disc_note", "nav_note", "cyc_pos")}}
+    head["companies"] = {c: V[c] for c in cos if c in V}
     json.dump(head, open(os.path.join(ROOT, "config/holdco/valuation.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     today = datetime.date.today().isoformat()
     json.dump({"updated": today, "news_asof": today, "source": "DART 사업·분기보고서(타법인 출자현황·별도 재무), 그룹 IR·지배구조 보고서, 2026년 기사",
