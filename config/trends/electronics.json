@@ -1,0 +1,285 @@
+{
+ "title": "전기전자·디스플레이·가전",
+ "index_name": "전기전자·디스플레이·가전 업종 시총가중",
+ "groups": [
+  "수요·물량",
+  "공급·재고",
+  "해외 동종·선행 시장",
+  "거시·금융"
+ ],
+ "intro": "전자부품·디스플레이 업황은 '세트 수요(스마트폰·PC·TV·서버) → 부품 주문 → 재고 → 실적' 순서로 움직이고, 주가는 재고 조정이 끝나는 시점을 미리 반영해요. 아래 지표를 업종 주가와 시차를 두고 맞춰 본 결과예요.",
+ "series": [
+  {
+   "id": "exp",
+   "name": "전자부품·가전 수출액(합계)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "total"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "디스플레이 모듈·MLCC·PCB·카메라 모듈·가전·TV 수출 합계예요. 부품사 매출의 대부분이 수출이라 업황을 가장 직접 보여줘요.",
+   "read": "3개월 평균 전년비가 꺾이면 부품주가 먼저 고점을 지나는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_disp",
+   "name": "디스플레이 모듈 수출액",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.디스플레이 모듈(OLED·LCD)"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청(HS 8524)",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "LG디스플레이·삼성디스플레이 출하와 소재·장비사 업황이에요.",
+   "read": "애플 신모델 시기(8~10월)에 튀어요. 전년비로 보세요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_mlcc",
+   "name": "MLCC 수출액",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.MLCC(적층 세라믹 콘덴서)"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청(HS 853224)",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "삼성전기·삼화콘덴서 등 수동부품 업황의 가장 빠른 지표예요. AI 서버·전장 수요가 반영돼요.",
+   "read": "재고 조정이 끝나면 수출이 6~9개월 급증해요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_pcb",
+   "name": "PCB 수출액",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.인쇄회로기판(PCB)"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청(HS 8534)",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "비에이치·인터플렉스 같은 기판사 업황이에요.",
+   "read": "하반기(아이폰)에 몰리는 계절성이 커요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_appl",
+   "name": "냉장고·세탁기 수출액",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "calc": "sum",
+    "parts": [
+     {
+      "file": "customs_exports.json",
+      "path": "series.냉장고"
+     },
+     {
+      "file": "customs_exports.json",
+      "path": "series.세탁기"
+     }
+    ]
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청(HS 8418·8450)",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "국내 생산 가전의 수출이에요(LG전자 등은 해외 생산 비중이 커 방향만 봐요).",
+   "read": "미국 관세·주택 경기에 반응해요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "comp_ship",
+   "name": "전자부품 출하지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "components_index.json",
+    "path": "series.출하"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "디스플레이·PCB·수동부품 제조업 전체 출하예요.",
+   "read": "출하 증가율이 재고 증가율보다 높아지면 업황 회복이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "comp_inv",
+   "name": "전자부품 재고지수",
+   "group": "공급·재고",
+   "unit": "2020=100",
+   "src": {
+    "file": "components_index.json",
+    "path": "series.재고"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "재고가 쌓이면 다음 분기 가동률·판가가 떨어져요.",
+   "read": "재고 전년비가 마이너스로 바뀌는 시점이 부품주 바닥과 가까웠어요.",
+   "sign": -1,
+   "ma": 3
+  },
+  {
+   "id": "comp_ratio",
+   "name": "전자부품 재고÷출하",
+   "group": "공급·재고",
+   "unit": "배",
+   "src": {
+    "calc": "ratio",
+    "a": {
+     "file": "components_index.json",
+     "path": "series.재고"
+    },
+    "b": {
+     "file": "components_index.json",
+     "path": "series.출하"
+    }
+   },
+   "tf": "diff12",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 광업제조업동향조사(계산)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "재고율이 높을수록 공급 과잉이에요.",
+   "read": "재고율 1년 차이가 내려가면 회복 신호예요.",
+   "sign": -1,
+   "ma": 3
+  },
+  {
+   "id": "comp_gap",
+   "name": "전자부품 출하−재고 증가율 차이",
+   "group": "공급·재고",
+   "unit": "%p",
+   "src": {
+    "calc": "yoy_gap",
+    "a": {
+     "file": "components_index.json",
+     "path": "series.출하"
+    },
+    "b": {
+     "file": "components_index.json",
+     "path": "series.재고"
+    }
+   },
+   "tf": "level",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 광업제조업동향조사(계산)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "출하 증가율에서 재고 증가율을 뺀 '재고 순환' 지표예요. 부품 업황의 대표 선행 지표예요.",
+   "read": "플러스로 돌아서면 재고 조정이 끝나고 회복기에 들어선 신호예요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "appl_ship",
+   "name": "가전 출하지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "appliance_index.json",
+    "path": "series.출하"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "국내 가전 생산·출하예요.",
+   "read": "내수·수출 가전 경기에 동행해요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "optics",
+   "name": "광학기기 생산지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "optics_index.json",
+    "path": "series.생산"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "카메라 렌즈·광학 부품 생산이에요.",
+   "read": "카메라모듈·광학 그룹과 같이 봐요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "tsm",
+   "name": "TSMC 주가(대만 IT 공급망)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:TSM"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TSM",
+   "why": "아시아 IT 하드웨어 공급망 전체의 기대를 반영해요.",
+   "read": "TSMC가 먼저 오르면 국내 부품주가 뒤따르는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "sox",
+   "name": "필라델피아 반도체지수",
+   "group": "해외 동종·선행 시장",
+   "unit": "포인트",
+   "src": {
+    "market": "yahoo:^SOX"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ESOX",
+   "why": "IT 수요 사이클의 대표 선행 시장이에요.",
+   "read": "SOX가 꺾이면 전자부품도 1~2개월 뒤 약해지는 경향이 있어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "mu",
+   "name": "마이크론 주가(메모리 가격)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:MU"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/MU",
+   "why": "메모리 가격이 오르면 세트(TV·PC·폰) 원가가 올라 가전·패널에는 부담이에요(칩플레이션).",
+   "read": "메모리 급등기에는 세트·패널 업체 주가가 상대적으로 약했어요.",
+   "sign": -1,
+   "ma": 3
+  }
+ ]
+}
