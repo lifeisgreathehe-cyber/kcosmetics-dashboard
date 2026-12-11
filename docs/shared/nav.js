@@ -1,7 +1,7 @@
 // 모든 대시보드 공용 메뉴. 새 업종을 추가할 때는 이 목록만 고치면 된다.
 // 사용: <div id="dash-nav"></div><script src="../shared/nav.js"></script> (화장품 루트는 shared/nav.js)
 (function(){
-  const L=[['','화장품'],['semi/','반도체'],['chem/','화학·정유'],['battery/','2차전지'],['food/','음식료'],['apparel/','의류'],['logistics/','물류·운송'],['auto/','자동차'],['steel/','철강'],['travel/','여행'],['bio/','바이오·제약'],['construction/','건설·건자재'],['ship/','조선'],['energy/','에너지·전력'],['internet/','인터넷·게임·엔터'],['finance/','금융'],['backtest/','적정주가 백테스트'],['report/','기업분석 리포트'],['ir/','IR 일정'],['picks/','오늘의 종목 추천'],['upside50/','괴리율 +50%']];
+  const L=[['','화장품'],['semi/','반도체'],['chem/','화학·정유'],['battery/','2차전지'],['food/','음식료'],['apparel/','의류'],['logistics/','물류·운송'],['auto/','자동차'],['steel/','철강'],['travel/','여행'],['bio/','바이오·제약'],['construction/','건설·건자재'],['ship/','조선'],['energy/','에너지·전력'],['internet/','인터넷·게임·엔터'],['finance/','금융'],['paper/','제지·포장'],['backtest/','적정주가 백테스트'],['report/','기업분석 리포트'],['ir/','IR 일정'],['picks/','오늘의 종목 추천'],['upside50/','괴리율 +50%']];
   const s=document.currentScript, src=s?s.getAttribute('src'):'';
   const root=src.replace(/shared\/nav\.js.*$/,'');
   const here=location.pathname.replace(/index\.html$/,'');
@@ -10,7 +10,7 @@
   // 사업 구조 한눈에 보기(기업 설명 보강, 12/11): 회사 선택 상자가 있는 대시보드면 자동 로드
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__bizLoaded){const b=document.createElement('script');b.src=root+'shared/biz.js';document.head.appendChild(b);}});
   const el=document.getElementById('dash-nav'); if(!el) return;
-  el.innerHTML=L.map(([p,n])=>{const cur=here.endsWith('/'+p)&&(p||!/\/(semi|chem|battery|food|apparel|logistics|auto|steel|travel|bio|construction|ship|energy|internet|finance|backtest|report|ir|picks)\/$/.test(here));
+  el.innerHTML=L.map(([p,n])=>{const cur=here.endsWith('/'+p)&&(p||!/\/(semi|chem|battery|food|apparel|logistics|auto|steel|travel|bio|construction|ship|energy|internet|finance|paper|backtest|report|ir|picks)\/$/.test(here));
     return cur?`<b>${n}</b>`:`<a href="${root}${p}" data-p="${p}" style="color:var(--accent)">${n}</a>`}).join(' · ');
   // 아직 배포되지 않은 업종(다른 PR에서 추가 중)은 메뉴에서 숨김
   el.querySelectorAll('a[data-p]').forEach(a=>{const p=a.dataset.p; if(!p) return;

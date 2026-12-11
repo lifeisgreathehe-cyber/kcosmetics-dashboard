@@ -176,7 +176,7 @@ table.src td.n{font-family:var(--font-mono);text-align:right;white-space:nowrap}
 <script>
 const CH={ONLINE:'온라인',ONSITE:'현장',HYBRID:'병행',HOSTED:'주최측만',UNKNOWN:'미상'};
 const KIND={SINGLE:'단독 IR',NDR:'NDR',CORP_DAY:'콥데이',CONFERENCE:'컨퍼런스',JOINT:'합동 IR',EARNINGS:'실적발표',OTHER:'기타'};
-const IND={'':'화장품',semi:'반도체',chem:'화학·정유',battery:'2차전지',food:'음식료',apparel:'의류',logistics:'물류·운송',auto:'자동차',steel:'철강',bio:'바이오·제약',construction:'건설·건자재',ship:'조선',energy:'에너지·전력',internet:'인터넷·게임·엔터',travel:'여행'};
+const IND={'':'화장품',semi:'반도체',chem:'화학·정유',battery:'2차전지',food:'음식료',apparel:'의류',logistics:'물류·운송',auto:'자동차',steel:'철강',bio:'바이오·제약',construction:'건설·건자재',ship:'조선',energy:'에너지·전력',internet:'인터넷·게임·엔터',travel:'여행',finance:'금융',paper:'제지·포장'};
 const WD='일월화수목금토';
 let D=null, st={ch:new Set(['ONLINE','ONSITE','HYBRID','HOSTED','UNKNOWN']),past:false,host:'',kind:'',src:'',ind:'',q:'',ym:null,moreHosts:false};
 try{const s=JSON.parse(localStorage.getItem('irdash')||'{}'); if(s.past) st.past=true;}catch(e){}
