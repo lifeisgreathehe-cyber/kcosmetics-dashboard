@@ -274,7 +274,10 @@ def biz_sections(t):
         return rest[: (e.start() + 200) if e else n][:n]
     ov = cut(r"1\.\s*사업의\s*개요", r"\n\s*2\.\s*주요\s*제품", 3500)
     sales = cut(r"\n\s*\d\.\s*매출\s*(?:및\s*수주\s*상황|에\s*관한\s*사항)?", r"\n\s*\d\.\s*(?:위험\s*관리|파생|시장\s*위험|주요\s*계약|연구\s*개발)", 14000)
-    return {"overview": ov, "sales": sales}
+    # 2026-12-11: 기업 설명 보강(config/biz)용 — 주요 제품 매출 비중 표와 원재료 절
+    prod = cut(r"\n\s*2\.\s*주요\s*제품", r"\n\s*3\.\s*(?:주요\s*)?원재료", 5000)
+    mat = cut(r"\n\s*3\.\s*(?:주요\s*)?원재료", r"\n\s*4\.\s*매출", 4000)
+    return {"overview": ov, "sales": sales, "products": prod, "materials": mat}
 
 
 def fiscal_year(d):
@@ -376,7 +379,9 @@ def main():
                     bj = jload(bf, {}) or {}
                     for fy in sorted(pick):
                         rn = B["reports"][fy]["rcept_no"]
-                        if (bj.get(fy) or {}).get("rcept_no") == rn or docs_left <= 0:
+                        have = bj.get(fy) or {}
+                        # 최신 보고서는 주요 제품·원재료 절까지 있어야 함(12/11 추가 전 캐시는 한 번 다시 받음)
+                        if (have.get("rcept_no") == rn and ("products" in have or fy != fys[-1])) or docs_left <= 0:
                             continue
                         t = doc_text(key, rn)
                         docs_left -= 1
