@@ -68,8 +68,7 @@ def summarize(ofs):
         stf = sum(_n(v) or 0 for _, aid, nm, v in bs if STFIN.search(str(nm)))
         debt = sum(_n(v) or 0 for _, aid, nm, v in bs if DEBT.search(str(nm)) and not DEBT_X.search(str(nm)) and "합계" not in str(nm))
         eq = next((_n(v) for _, aid, nm, v in bs if aid == "ifrs-full_Equity" or str(nm).strip() in ("자본총계", "자본 총계")), None)
-        s.update(bs_period=f"{ofs['bs']['year']} {{'11013':'1분기','11012':'반기','11014':'3분기','11011':'사업'}}[{ofs['bs']['reprt']!r}]",
-                 cash=E(cash), st_fin=E(stf), debt=E(debt), net_debt=E(debt - cash - stf), equity_ofs=E(eq))
+        s.update(cash=E(cash), st_fin=E(stf), debt=E(debt), net_debt=E(debt - cash - stf), equity_ofs=E(eq))
         s["bs_period"] = f"{ofs['bs']['year']}년 " + {"11013": "1분기", "11012": "반기", "11014": "3분기", "11011": "사업"}[ofs["bs"]["reprt"]] + "보고서"
     rows = (ofs.get("is") or {}).get("rows") or []
     if rows:

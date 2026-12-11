@@ -1234,6 +1234,20 @@ def update_stock_hist():
         cc = json.loads((CONFIG / "companies.json").read_text("utf-8"))
         cc = cc["companies"] if isinstance(cc, dict) else cc
         codes = [[c["code"], c["name"]] for c in cc]
+    elif codes == "all+holdings":  # 지주회사: 회사 전체 + 보유 상장 지분(월말 할인율 이력용, docs/holdco/data/holdings.json)
+        cc = json.loads((CONFIG / "companies.json").read_text("utf-8"))
+        cc = cc["companies"] if isinstance(cc, dict) else cc
+        codes = [[c["code"], c["name"]] for c in cc]
+        seen = {c for c, _ in codes}
+        try:
+            hj = json.loads((DATA / "holdings.json").read_text("utf-8")).get("companies", {})
+        except Exception:  # noqa: BLE001
+            hj = {}
+        for h in hj.values():
+            for row in (h.get("listed_all") or []):
+                if row[0] not in seen:
+                    seen.add(row[0])
+                    codes.append([row[0], row[0]])
     out = {}
     for code, name in codes:
         rows = []

@@ -262,7 +262,7 @@ def parse_rows(rows):
     return out
 
 
-def evaluate(code, entry, mkt, name2code, mcap_won, unit_default, equity_won=None):
+def evaluate(code, entry, mkt, name2code, mcap_won, unit_default, equity_won=None, full=False):
     rows = parse_rows(entry.get("rows") or [])
     if not rows:
         return None
@@ -309,7 +309,7 @@ def evaluate(code, entry, mkt, name2code, mcap_won, unit_default, equity_won=Non
                            "pref": pref})
             pairs.append((r["book"], v))
     u = best_unit(pairs) or unit_default   # 상장 지분이 없으면 다수 단위(원). 틀려도 과소 표시 쪽이라 안전
-    unl = []
+    unl, allu = [], []
     for r in rows:
         if any(x["name"] == r["name"] for x in listed):
             continue
@@ -328,7 +328,8 @@ def evaluate(code, entry, mkt, name2code, mcap_won, unit_default, equity_won=Non
         if equity_won and book and book > 2 * equity_won:   # 회사 자본의 2배 넘는 장부가는 공시 단위 오류로 보고 뺀다
             continue
         big = max(est or 0, book or 0)
-        if mcap_won and mcap_won > 1e9 and big >= MEANINGFUL * mcap_won:
+        allu.append(est or 0)
+        if mcap_won and mcap_won > 1e9 and (big >= MEANINGFUL * mcap_won or (full and big >= 0.005 * mcap_won)):
             unl.append({**r, "book_won": book, "ni_won": ni, "value_won": est, "how": how})
     E = lambda w: None if w is None else round(w / 1e8, 1)   # noqa: E731  원 → 억원
     listed.sort(key=lambda x: -x["value_won"])
@@ -353,9 +354,12 @@ def evaluate(code, entry, mkt, name2code, mcap_won, unit_default, equity_won=Non
                       "kind": kind_of(x["stake"], x["purpose"]), "purpose": x["purpose"], "how": x["how"],
                       "pct_mcap": round(x["value_won"] / mcap_won * 100, 1) if mcap_won else None} for x in unl[:10]],
         "unlisted_total": E(ut),
+        "unlisted_all_total": E(sum(allu)), "unlisted_all_count": len(allu),
         "mcap": E(mcap_won),
         "rows": len(rows),
     }
+    if full:   # 지주회사 NAV(scripts/holdco/nav.py): 상장 지분 전부(월말 할인율 이력용)와 표시 개수 늘림
+        rec["listed_all"] = [[x["code"], x["qty"], x["price"]] for x in listed]
     if not rec["listed"] and not rec["unlisted"]:
         rec["none"] = True
     return rec, (u if pairs else None)
@@ -420,6 +424,31 @@ def main():
             time.sleep(0.15)
         jsave(RAW / "dart.json", cache)
         print(f"[dart] 호출 {dart.calls}회", flush=True)
+        # 지주회사 대시보드: 별도 재무(순차입금·배당금수익·상표권 수익)를 30일마다 (scripts/holdco/nav.py)
+        hold = [c for d, cos in boards if d.parent.name == "holdco" for c in cos]
+        if hold and not dart.stop:
+            try:
+                sys.path.insert(0, str(ROOT / "scripts" / "holdco"))
+                import nav as holdnav
+                ofs = jload(RAW / "ofs.json", {}) or {}
+                old = lambda c: (now - dt.datetime.fromisoformat(ofs[c]["fetched"])).days if c in ofs else 9e9   # noqa: E731
+                due2 = sorted([c for c in hold if c in force or old(c) >= 30], key=lambda c: -old(c))[:200]
+                cm2 = corp_codes(dart, due2)
+                for c in due2:
+                    if c not in cm2:
+                        continue
+                    e = holdnav.fetch_ofs(dart, cm2[c], today)
+                    if dart.stop:
+                        print(f"[ofs] 중단: {dart.stop}", flush=True)
+                        break
+                    if e is not None:
+                        e["fetched"] = now.isoformat(timespec="seconds")
+                        ofs[c] = e
+                    time.sleep(0.15)
+                jsave(RAW / "ofs.json", ofs)
+                print(f"[ofs] 별도 재무 {len(due2)}곳 조회, 호출 누계 {dart.calls}회", flush=True)
+            except Exception as ex:  # noqa: BLE001
+                print(f"[ofs] 실패: {type(ex).__name__}", flush=True)
     else:
         print("[dart] DART_API_KEY 없음 → 캐시로만 계산", flush=True)
 
@@ -464,10 +493,29 @@ def main():
             if c in mkt and mkt[c].get("mcap"):
                 mc = mc or mkt[c]["mcap"]
             eq = (v.get("equity") or 0) * 1e6 or None
-            r = evaluate(c, e, mkt, name2code, mc, unit_default, eq)
+            isH = d.parent.name == "holdco"
+            r = evaluate(c, e, mkt, name2code, mc, unit_default, eq, full=isH)
             if r:
                 rec = r[0]
                 rec["fetched"] = (e.get("fetched") or "")[:10]
+                if isH:
+                    try:
+                        sys.path.insert(0, str(ROOT / "scripts" / "holdco"))
+                        import nav as holdnav
+                        ofs_all = jload(RAW / "ofs.json", {}) or {}
+                        extra = (jload(ROOT / "config" / "holdco" / "nav_extra.json", {}) or {}).get(c)
+                        hist = (jload(d / "stock_hist.json", {}) or {}).get("series") or {}
+                        me = (v.get("mcap_eff") or v.get("mcap") or 0) / 100 or (mc or 0) / 1e8
+                        price = (mkt.get(c) or {}).get("price") or v.get("price")
+                        if v.get("price") and price and v.get("mcap_eff"):
+                            me = v["mcap_eff"] / 100 * price / v["price"]   # 지금 시세로 맞춤
+                        nr = holdnav.build(rec, holdnav.summarize(ofs_all.get(c)), me, extra)
+                        h = holdnav.history(nr, rec.get("listed_all") or [], hist, c, price)
+                        if h:
+                            nr["hist"] = h
+                        rec["nav"] = nr
+                    except Exception as ex:  # noqa: BLE001
+                        print(f"  [nav] {c} 실패: {type(ex).__name__}: {ex}", flush=True)
                 out["companies"][c] = rec
             elif e.get("fetched"):
                 out["companies"][c] = {"none": True, "fetched": e["fetched"][:10],
