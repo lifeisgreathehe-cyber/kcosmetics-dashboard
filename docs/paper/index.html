@@ -687,8 +687,8 @@ function selectCo(code){
 function renderCompanies(){
   CO=D.companies; if(!CO) return;
   const anyDart=CO.companies.some(c=>c.source==='dart');
-  $('#co-note').innerHTML=anyDart?`DART 전자공시 기준(연결, 지배주주순이익) 회사와, DART 수집 전이라 같은 DART 원자료를 정리한 '실적 랭킹' 집계에서 옮겨 온 회사가 섞여 있어요(회사 이름 옆 출처 참고). 마지막 수집 ${CO.updated||''}. '데이터 수집 대기' 회사는 국내 PC에서 DART 수집(scripts\\dart_all.bat)을 실행하면 10년치가 채워져요. 3분기 보고서는 11월 14일 공시돼요.`:
-    `실적 데이터를 모으는 중이에요. 국내 PC에서 DART 수집을 실행하면 <b>10개년 연간 + 20개 분기, 지배주주순이익</b>이 채워져요.`;
+  $('#co-note').innerHTML=anyDart?`DART 전자공시 기준(연결, 지배주주순이익) 10년 연간·분기 실적이에요. 마지막 수집 ${CO.updated||''}. GitHub Actions가 매일 07:10 빈칸을 채우고, 새 분기보고서가 나오면 자동으로 들어와요.`:
+    `실적 데이터를 모으는 중이에요. GitHub Actions(fill-gaps)가 DART에서 10개년 연간 + 20개 분기를 채워요.`;
   $('#co-select').innerHTML=CO.companies.map(c=>`<option value="${c.code}">${c.name}</option>`).join('');
   $('#co-select').onchange=e=>selectCo(e.target.value);bindSnap();
   selectCo(cur||CO.companies[0].code);
