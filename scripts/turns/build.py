@@ -57,6 +57,9 @@ OIL_SENS.update({"construction": "아스팔트·시멘트 연료(유연탄)·운
                  "energy": "한전·가스공사 연료비(LNG·석탄) 부담, 발전·가스 정산단가와 요금 조정 시차"})
 IND_NAME["finance"] = "금융"
 FX_SENS["finance"] = 0
+IND_NAME["paper"] = "제지·포장"
+FX_SENS["paper"] = 0  # 수출(한솔·무림 인쇄용지)은 고환율 수혜, 수입 펄프 원가는 부담이라 회사마다 반대
+OIL_SENS["paper"] = "유가 상승→펄프 운임·LNG·전력(제지 원가의 약 15%)·화학약품 비용 상승, 수입 펄프 가격도 동반 상승"
 OIL_SENS["finance"] = "유가 상승→물가·금리 상승 경로로 채권 평가손익·연체율에 간접 영향"
 
 def industries(sel=None):
