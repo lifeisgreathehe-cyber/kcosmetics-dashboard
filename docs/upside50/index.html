@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>괴리율 +50% 모아보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f6f8; --panel:#ffffff; --ink:#17161c; --ink-2:#55525f; --ink-3:#8a8794;
+  --line:#e4e2ea; --accent:#7a2d5c; --accent-soft:#f3e7ef;
+  --up:#0f7a3a; --down:#c0392b;
+  --a1:#2a78d6; --a2:#eb6834; --a3:#1baf7a; --a4:#6250d6;
+  --font-display:"Nanum Myeongjo", "Noto Serif KR", Georgia, serif;
+  --font-body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141317; --panel:#1d1c21; --ink:#f0eef4; --ink-2:#c2bfcb; --ink-3:#8f8c99;
+  --line:#302e36; --accent:#e59ac6; --accent-soft:#3a2432; --up:#4cc47a; --down:#ef7a6c;
+  --a1:#3987e5; --a2:#d95926; --a3:#199e70; --a4:#9085e9; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141317; --panel:#1d1c21; --ink:#f0eef4; --ink-2:#c2bfcb; --ink-3:#8f8c99;
+  --line:#302e36; --accent:#e59ac6; --accent-soft:#3a2432; --up:#4cc47a; --down:#ef7a6c;
+  --a1:#3987e5; --a2:#d95926; --a3:#199e70; --a4:#9085e9; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font-body)}
+.wrap{max-width:1440px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+#dash-nav{font-size:12.5px;color:var(--ink-3);margin-bottom:14px;line-height:1.9}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
+.meta{font-size:12.5px;color:var(--ink-3);text-align:right}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+nav.tabs a{padding:10px 16px;color:var(--ink-2);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+a:focus-visible,button:focus-visible,select:focus-visible,tr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .l{font-size:12.5px;color:var(--ink-2)} .kpi .v{font-family:var(--font-mono);font-weight:500;font-size:22px;margin:2px 0}
+.kpi .s{font-size:12px;color:var(--ink-3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0;margin-bottom:16px}
+.card h2{font-size:16px;font-weight:600;margin:0 0 2px} .card .sub{font-size:12.5px;color:var(--ink-3);margin:0 0 10px}
+.note{font-size:13px;color:var(--ink-2);background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin-bottom:16px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}
+th{font-weight:500;color:var(--ink-2);font-size:12px;cursor:pointer;user-select:none} th.nos{cursor:default}
+th:first-child,td:first-child{text-align:left}
+td.l,th.l{text-align:left} td.num{font-family:var(--font-mono);font-size:12.5px}
+.pick td:nth-child(2){position:sticky;left:0;background:var(--panel);z-index:1}
+tbody tr.row{cursor:pointer} tbody tr.row:hover,tbody tr.sel{background:var(--accent-soft)}
+tbody tr.row:hover td:nth-child(2),tbody tr.sel td:nth-child(2){background:var(--accent-soft)}
+.up{color:var(--up)} .down{color:var(--down)}
+.pill{display:inline-block;font-size:11px;padding:0 7px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);margin-left:4px}
+.pd{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.2}
+.kpi .v.sm{font-size:15px;font-family:var(--font-body)}
+.tag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);margin:1px 3px 1px 0;white-space:nowrap}
+.tag.red{color:var(--down);border-color:var(--down)} .tag.blue{color:var(--a1);border-color:var(--a1)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px;font-size:13px}
+.ctl input[type=number],.ctl input[type=search]{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.ctl input[type=number]{width:70px}
+select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+td.co a{color:var(--ink);text-decoration:none;font-weight:600} td.co a:hover{color:var(--accent);text-decoration:underline}
+td.co .sub{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
+td.flags{white-space:normal;text-align:left;min-width:170px;max-width:260px}
+th[aria-sort] {color:var(--ink)}
+.muted{color:var(--ink-3);font-size:12.5px}
+@media (max-width:640px){ th,td{padding:6px 6px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="dash-nav"></div>
+  <header class="top">
+    <h1><small>UPSIDE ≥ 50% · 전 업종 모아보기</small>괴리율 +50% 이상 종목</h1>
+    <div class="meta" id="meta">불러오는 중…</div>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <h2>종목 목록</h2>
+    <p class="sub">괴리율 = 기준 시나리오 적정주가 ÷ 현재가 − 1. 각 업종 대시보드의 내재가치 계산(valuation.json)을 그대로 모았어요. 회사 이름을 누르면 그 업종 대시보드의 기업 분석 화면으로 가요. 열 제목을 누르면 정렬돼요.</p>
+    <div class="ctl">
+      <label>괴리율 ≥ <input type="number" id="f-min" value="50" step="10">%</label>
+      <label>업종 <select id="f-ind"><option value="">전체</option></select></label>
+      <label>적정가 방식 <select id="f-meth"><option value="">전체</option><option value="dcf">이익 기반(정상 이익)</option><option value="fin">금융 P/B-ROE</option><option value="pipe">이익 + 임상 파이프라인</option><option value="rnpv">rNPV(임상 확률 가중)</option><option value="alt">대체 적정가(회복 확률 가중)</option></select></label>
+      <label><input type="checkbox" id="f-clean"> 주의 표시 없는 종목만</label>
+      <label><input type="search" id="f-q" placeholder="회사명·종목코드"></label>
+    </div>
+    <div class="tbl"><table id="tbl"></table></div>
+    <p class="muted" id="foot"></p>
+  </div>
+  <div class="card">
+    <h2>읽는 법·주의</h2>
+    <ul class="m" style="font-size:13.5px">
+      <li><b>5년 연 기대수익률</b>: 리포트 = (1+괴리율)^(1/5)×(1+할인율)−1, 점검 = 리포트식 점검 기본 시나리오(5년 뒤 PER은 과거 시장 평균 상한), 평균 = 두 값의 평균. 괴리율(한 번에 차이)과 연 %는 단위가 달라 그대로 비교하지 않아요.</li>
+      <li><span class="tag red">시세 오래됨</span> 주가가 45일 넘게 갱신되지 않은 종목(거래정지·상장폐지 가능성). 괴리율을 믿기 어려워요.</li>
+      <li><span class="tag red">대체 적정가</span> 적자·정상 이익을 못 정한 회사라 회복 확률 가중 자산가치로 낸 값이에요. 이익 기반 적정가보다 불확실해요.</li>
+      <li><span class="tag red">rNPV</span> 이익이 없어 임상 성공 확률로 가중한 파이프라인 가치로 낸 값이에요. 임상 결과에 따라 크게 바뀌어요. <span class="tag blue">파이프라인 포함</span>은 이익 기반 가치에 임상 가치를 더한 경우예요.</li>
+      <li><span class="tag red">순현금 큼</span> 순현금이 시가총액의 절반 이상이라 괴리율의 큰 몫이 현금에서 나와요. 현금이 주주에게 돌아오지 않으면 시장은 할인해요.</li>
+      <li><span class="tag red">비관에선 하락</span> 비관 시나리오 적정가가 현재가보다 낮아요. <span class="tag">괴리율 200%↑</span>는 가정이 과하지 않은지 회사 화면에서 꼭 확인하세요.</li>
+      <li>장중에는 각 업종의 실시간 계산(10분 간격 시세 반영)을 5분마다 다시 읽어요. 새 업종 대시보드가 생기면 자동으로 포함돼요.</li>
+    </ul>
+    <p class="muted">공시 실적과 공개 시세로 계산한 참고용 추정이며 투자 권유가 아니에요.</p>
+  </div>
+</div>
+<script src="../shared/nav.js"></script>
+<script src="../shared/ercols.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

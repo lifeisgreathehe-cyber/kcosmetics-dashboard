@@ -95,6 +95,7 @@ p.lede{max-width:70ch;color:var(--ink-2);margin:0 0 18px}
 .moat .dots{letter-spacing:2px;color:var(--accent);font-size:15px}
 .chip{display:inline-block;font-size:11.5px;padding:1px 8px;border:1px solid var(--line);border-radius:99px;color:var(--ink-2);margin:0 4px 4px 0}
 .fisher{width:100%;border-collapse:collapse;font-size:13px}
+.cmz{display:inline-block;font-size:11px;line-height:1.3;margin-top:3px;padding:1px 7px;border-radius:9px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);font-weight:600;cursor:help}
 .fsc{display:block;font-size:11px;line-height:1.2;margin-top:2px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .fisher td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;text-align:left;white-space:normal}
 .fisher td.n{color:var(--ink-3);width:22px;font-variant-numeric:tabular-nums}
@@ -207,6 +208,7 @@ td.l,th.l{text-align:left}
       <div class="row"><div><h2>최근 분기 실적 비교</h2><p class="sub" id="co-sub">단위: 억원 · PER·ROE는 최근 4개 분기 지배주주순이익 합계, PBR은 최근 자기자본 기준 · 열 제목을 누르면 정렬돼요</p></div>
         <div class="segs" role="group" aria-label="업종 필터" id="co-filter"></div></div>
       <div class="tbl"><table id="co-table"></table></div>
+      <p class="src" id="cmz-note"></p>
     </div>
     <div style="height:16px"></div>
     <div class="grid" id="co-detail">
@@ -458,23 +460,42 @@ function sortRows(rows,key,getters){
 function bindSort(tbl,state,set){
   tbl.querySelectorAll('th.sort').forEach(th=>th.onclick=()=>{const k=th.dataset.k;const cur=state();set(cur&&cur[0]===k?[k,-cur[1]]:[k,th.dataset.num?-1:1])});
 }
+/* 상용화 유망: 지금 이익은 작지만(영업 적자 또는 최근 4분기 영업이익률 10% 미만) 출시 전 후보 중
+   성공 확률 50% 이상(3상·허가신청·허가 직후)이고 위험조정 가치(rNPV) 300억원 이상인 것이 있는 회사.
+   값은 scripts/bio/pipeline.py → valuation.json에서 오므로 임상 결과를 반영해 확률이 바뀌면 배지도 자동으로 바뀌어요. */
+const CMZ_POS=0.5, CMZ_MIN=30000, CMZ_OPM=10;
+function cmzInfo(code){
+  const v=VAL(code), r=v&&v.rnpv; if(!r) return null;
+  const t=v.ttm||{}, opm=t.rev?t.op/t.rev*100:null;
+  if(!(t.op==null||t.op<=0||(opm!=null&&opm<CMZ_OPM))) return null;
+  const L=(r.assets||[]).filter(a=>a.status!=='중단'&&a.phase!=='출시'&&a.pos>=CMZ_POS&&a.value>=CMZ_MIN).sort((a,b)=>b.value-a.value);
+  if(!L.length) return null;
+  return {L,opm,op:t.op,share:v.mcap?L.reduce((s,a)=>s+a.value,0)/v.mcap*100:null};
+}
+function cmzTag(code){
+  const x=cmzInfo(code); if(!x) return '';
+  const tip=`지금 이익: ${x.op==null?'없음':x.op<=0?'영업 적자':'영업이익률 '+x.opm.toFixed(1)+'%'}\n`+x.L.map(a=>`· ${a.name} — ${a.phase}, 성공 확률 ${Math.round(a.pos*100)}%, 출시 ${a.launch}년 예상, rNPV ${fmt(eok(a.value))}억원`).join('\n')+(x.share!=null?`\n유망 후보 가치 합계 = 시가총액의 ${x.share.toFixed(0)}%`:'');
+  return `<span class="cmz" title="${esc(tip)}">상용화 유망 · ${Math.round(x.L[0].pos*100)}%</span>`;
+}
 function renderCompanyTable(){
   const groups=['전체',...new Set(CO.companies.map(c=>c.group))];
-  $('#co-filter').innerHTML=groups.map(g=>`<button class="seg" aria-pressed="${g===grp}" data-g="${g}">${g}</button>`).join('');
+  $('#co-filter').innerHTML=groups.map(g=>`<button class="seg" aria-pressed="${g===grp}" data-g="${g}">${g}</button>`).join('')+`<button class="seg" aria-pressed="${grp==='@cmz'}" data-g="@cmz" title="적자·저이익이지만 상용화 가능성이 높은 회사만">★ 상용화 유망만</button>`;
   $('#co-filter').querySelectorAll('button').forEach(b=>b.onclick=()=>{grp=b.dataset.g;renderCompanyTable()});
   const L=c=>{const q=latestQ(c);return q?{q,a:c.quarterly[q],p:c.quarterly[prevQ(q)]||{}}:null};
   const G={name:c=>c.name,rev:c=>L(c)?.a.rev,ry:c=>{const l=L(c);const v=l&&yoy(l.a.rev,l.p.rev);return typeof v==='number'?v:null},
     op:c=>L(c)?.a.op,oy:c=>{const l=L(c);const v=l&&yoy(l.a.op,l.p.op);return typeof v==='number'?v:null},
     opm:c=>{const l=L(c);return l&&l.a.rev?l.a.op/l.a.rev*100:null},ni:c=>L(c)?.a.ni,q:c=>L(c)?.q,ny:c=>{const l=L(c);const v=l&&yoy(l.a.ni,l.p.ni);return typeof v==='number'?v:null},
     price:c=>VAL(c.code).price,mcap:c=>VAL(c.code).mcap,per:c=>VAL(c.code).per,roe:c=>VAL(c.code).roe,pbr:c=>VAL(c.code).pbr,fv:c=>VAL(c.code).dcf?.scenarios.base.per_share,gap:c=>VAL(c.code).dcf?.scenarios.base.upside,erd:c=>ERC.dcf(VAL(c.code)),erl:c=>ERC.lens(VAL(c.code)),era:c=>ERC.avg(VAL(c.code))};
-  const rows=sortRows(CO.companies.filter(c=>grp==='전체'||c.group===grp),coSort,G);
+  const rows=sortRows(CO.companies.filter(c=>grp==='전체'||(grp==='@cmz'?!!cmzInfo(c.code):c.group===grp)),coSort,G);
+  const nC=CO.companies.filter(c=>cmzInfo(c.code)).length;
+  $('#cmz-note').innerHTML=`<b>상용화 유망</b>(${nC}곳): 지금은 영업 적자이거나 최근 4개 분기 영업이익률이 ${CMZ_OPM}% 미만이지만, 아직 팔기 전인 후보 중 <b>성공 확률 ${CMZ_POS*100}% 이상</b>(대개 3상·허가 신청·허가 직후)이고 위험조정 가치(rNPV)가 ${fmt(eok(CMZ_MIN))}억원 이상인 것이 있는 회사예요. 배지 숫자는 가장 큰 후보의 성공 확률이고, 마우스를 올리면 후보·단계·출시 예상 연도가 보여요. 임상 결과가 나와 확률이 바뀌면 배지도 자동으로 붙거나 빠져요. 성공 확률은 회사 리포트의 '후보물질별 성공 가능성 분석'에 근거가 있어요.`;
   const body=rows.map(c=>{
     const l=L(c);
-    if(!l) return `<tr data-code="${c.code}" tabindex="0"><td class="l">${c.name} <span class="pill">${c.group}</span>${fisherTag(c.code)}</td><td colspan="19" style="text-align:left;color:var(--ink-3)">데이터 수집 대기 (국내 PC에서 DART 수집 실행 후 표시)</td></tr>`;
+    if(!l) return `<tr data-code="${c.code}" tabindex="0"><td class="l">${c.name} <span class="pill">${c.group}</span>${fisherTag(c.code)}${cmzTag(c.code)}</td><td colspan="19" style="text-align:left;color:var(--ink-3)">데이터 수집 대기 (국내 PC에서 DART 수집 실행 후 표시)</td></tr>`;
     const {q,a,p}=l, v=VAL(c.code);
     const ry=yoy(a.rev,p.rev), oy=yoy(a.op,p.op), opm=a.rev?a.op/a.rev*100:null;
     const per=v.per!=null?ratio(v.per,1,'배'):(v.ttm&&v.ttm.ni<=0?'적자':'–');
-    return `<tr data-code="${c.code}" tabindex="0" class="${cur===c.code?'sel':''}"><td class="l">${c.name} <span class="pill">${c.group}</span>${fisherTag(c.code)}</td><td>${q}</td>
+    return `<tr data-code="${c.code}" tabindex="0" class="${cur===c.code?'sel':''}"><td class="l">${c.name} <span class="pill">${c.group}</span>${fisherTag(c.code)}${cmzTag(c.code)}</td><td>${q}</td>
       <td class="num">${fmt(eok(a.rev))}</td><td class="num ${cls(ry)}">${pct(ry)}</td>
       <td class="num">${fmt(eok(a.op))}</td><td class="num ${cls(oy)}">${pct(oy)}</td><td class="num">${opm==null?'–':opm.toFixed(1)+'%'}</td>
       <td class="num">${fmt(eok(a.ni))}</td><td class="num ${cls(yoy(a.ni,p.ni))}">${pct(yoy(a.ni,p.ni))}</td>
