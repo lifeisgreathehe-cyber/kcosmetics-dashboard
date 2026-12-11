@@ -208,10 +208,14 @@ def main():
                 val = (cnt or 0) * (q.get("p") or 0)
                 dom.append({"name": nm, "code": c, "w": w, "val": val, "q": q})
             tot = sum(x["val"] for x in dom)
-            # 전체 자산 대비 비중(현금·해외 포함 총액을 모르면 국내 합계 기준)
+            # 비중이 공시되지 않으면 주식 수×현재가로 나누되, 국내 주식이 차지하는 몫(국가 비중의 한국)만큼으로 줄인다
+            kr = next((w for k, w in a.get("country") or [] if k == "KR"), None)
+            if kr is None:
+                kr = 100.0 if cat in ("국내 시장지수", "국내 업종·테마") else 0.0
             for x in dom:
                 if x["w"] is None and tot:
-                    x["w"] = round(x["val"] / tot * 100, 2)
+                    x["w"] = round(x["val"] / tot * kr, 2)
+            dom = [x for x in dom if x["w"]]
             dom.sort(key=lambda x: -(x["w"] or 0))
             # 업종 자동 연결(구성종목 비중 20% 이상인 산업 대시보드)
             iw = {}
@@ -272,11 +276,11 @@ def main():
             text = []
             if m6 is not None:
                 text.append(f"최근 6개월 {fmt(m6)} {dirw}어요" + (f" (1개월 {fmt(ret.get('m1'))}, 3개월 {fmt(ret.get('m3'))})." if ret.get("m1") is not None else "."))
-            if contrib_sorted:
+            if contrib_sorted and sum(x["w"] or 0 for x in dom) >= 30:
                 tops = contrib_sorted[:3]
                 s = ", ".join(f"{c['name']}(6개월 {fmt(c['m6'],0)}, 비중 {c['w']:.0f}% → 기여 {c['c6']:+.1f}%p)" for c in tops)
                 share = sum(c["c6"] for c in tops)
-                text.append(f"가장 크게 움직인 구성종목은 {s}로, 세 종목이 합쳐 약 {share:+.1f}%p를 설명해요.")
+                text.append(f"가장 크게 움직인 구성종목은 {s}" + (f"로, {len(tops)}종목이 합쳐 약 {share:+.1f}%p를 설명해요." if len(tops) > 1 else "이에요."))
             if fx and fx.get("hedged"):
                 text.append("환헤지(H) 상품이라 환율 변화는 수익률에 거의 영향을 주지 않아요.")
             elif fx and fx.get("m6") is not None:
