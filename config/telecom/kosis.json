@@ -1,0 +1,40 @@
+[
+ {
+  "file": "telecom_service.json",
+  "title": "통신·방송 서비스업생산지수 (경상지수 = 매출)",
+  "source": "국가데이터처 서비스업동향조사 (2020=100, 경상지수)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+  "orgId": "101",
+  "tblId": "DT_1KC2020",
+  "itmId": "T1",
+  "objL1": "J612+J6121+J6122+J60",
+  "prdSe": "M",
+  "start": "201501",
+  "series_key": "C1_NM",
+  "rename": {
+   "전기 통신업": "전기통신",
+   "유선 통신업": "유선통신",
+   "무선 및 위성 통신업": "무선·위성통신",
+   "방송업": "방송"
+  }
+ },
+ {
+  "file": "telecom_equip_index.json",
+  "title": "통신·방송장비 제조업 생산·출하·재고지수",
+  "source": "국가데이터처 광업제조업동향조사 (2020=100, 원지수)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+  "orgId": "101",
+  "tblId": "DT_1F02001",
+  "itmId": "T10+T11+T12",
+  "objL1": "00",
+  "objL2": "C264",
+  "prdSe": "M",
+  "start": "201501",
+  "series_key": "ITM_NM",
+  "rename": {
+   "생산지수(원지수)": "생산",
+   "생산자제품 출하지수(원지수)": "출하",
+   "생산자제품 재고지수(원지수)": "재고"
+  }
+ }
+]
