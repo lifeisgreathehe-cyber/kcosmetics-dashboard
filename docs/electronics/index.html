@@ -379,6 +379,12 @@ function latestQ(c){const ks=Object.keys(c.quarterly||{}).sort();return ks[ks.le
 let coSort=null;
 const VAL=code=>((window.altNorm?altNorm(D.valuation):D.valuation)&&D.valuation.companies||{})[code]||{};
 const ratio=(v,d=1,suf='')=>v==null||!isFinite(v)?'–':v.toFixed(d)+suf;
+
+/* ---------------- 기업 ---------------- */
+let CO=null, cur=null, grp='전체';
+const qkey=(q)=>{const y=+q.slice(0,4),n=+q.slice(5);return {y,n}};
+const prevQ=(q)=>{const {y,n}=qkey(q);return `${y-1}Q${n}`};
+const eok=v=>v==null?null:v/100; // 백만원 → 억원
 function sortRows(rows,key,getters){
   if(!key)return rows;const [k,dir]=key;const g=getters[k];
   return rows.slice().sort((a,b)=>{const x=g(a),y=g(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==='string'?x.localeCompare(y):x-y)*dir});
