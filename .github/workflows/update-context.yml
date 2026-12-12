@@ -23,14 +23,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  list:
+    # 업종 목록(여행은 update-context-travel.yml) = config/industries.json 중 config/<업종>/companies.json이 있고 config/context/industries.json에 설정이 있는 것
+    runs-on: ubuntu-latest
+    outputs:
+      inds: ${{ steps.l.outputs.inds }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          echo "inds=$(python3 -c "import json,sys; sys.path.insert(0,'scripts'); import industries as I; cfg=json.load(open('config/context/industries.json',encoding='utf-8')); print(json.dumps([k for k in I.all_keys() if k != 'travel' and (k=='cosmetics' or k in cfg)]))")" >> "$GITHUB_OUTPUT"
   context:
+    needs: list
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        industry: [cosmetics, semi, chem, battery, apparel, food, logistics, auto, steel, bio, construction, ship, energy, internet, finance]
+        industry: ${{ fromJSON(needs.list.outputs.inds) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
