@@ -1,0 +1,418 @@
+{
+ "title": "제지·펄프·포장",
+ "index_name": "제지·포장 업종 시총가중",
+ "groups": [
+  "수요·물량",
+  "가격·마진",
+  "공급·재고",
+  "원가",
+  "해외 동종·선행 시장",
+  "거시·금융"
+ ],
+ "intro": "제지 이익은 '종이 판가 − 펄프·폐지 원가'와 환율이 좌우해요. 펄프는 달러로 사서 원화 판가로 팔기 때문에 원/달러 환율이 오르면 비일관 제지사(한솔제지 인쇄용지·위생용지 회사) 원가가 늘고, 수출 비중이 큰 회사와 펄프를 직접 만드는 무림P&P는 이익을 봐요. 골판지는 폐지(OCC) 가격과 원지 판가 인상 시점이 이익을 결정해요. 상하이 펄프 선물은 아시아 펄프 오퍼보다 1~2개월 먼저 움직이는 경우가 많아요.",
+ "series": [
+  {
+   "id": "exp_total",
+   "name": "종이·판지·펄프 수출액",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "total"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "국내 제지사 매출의 30~50%가 수출이에요(인쇄용지·아트지·백판지·감열지).",
+   "read": "수출이 1년 전보다 늘면 해외 판가·물량이 회복 중이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_print",
+   "name": "인쇄용지 수출액(HS 4802)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.비도공 인쇄용지(백상지·복사지)"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "한솔제지·무림·한국제지의 백상지·복사지 수출이에요.",
+   "read": "국내 수요가 줄어 수출 비중이 커지는 품목이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_coated",
+   "name": "도공지 수출액(HS 4810)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.도공지(아트지·백판지)"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "아트지·백판지 수출(한솔제지·한창제지·깨끗한나라 백판지)이에요.",
+   "read": "미국·동남아 판가와 물량을 같이 보여줘요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "box_ship",
+   "name": "골판지·종이상자 출하지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "box_index.json",
+    "path": "series.출하"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "택배·식품·가전 포장 수요예요(아세아·신대양·태림·삼보).",
+   "read": "소비·택배 물량에 동행해요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "paper_ship",
+   "name": "펄프·종이·판지 출하지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "paper_index.json",
+    "path": "series.출하"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "원지(인쇄용지·백판지·골판지원지·위생용지) 전체 출하예요.",
+   "read": "",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "paper_cyc",
+   "name": "출하−재고 순환(펄프·종이·판지)",
+   "group": "공급·재고",
+   "unit": "%p",
+   "src": {
+    "calc": "yoy_gap",
+    "a": {
+     "file": "paper_index.json",
+     "path": "series.출하"
+    },
+    "b": {
+     "file": "paper_index.json",
+     "path": "series.재고"
+    }
+   },
+   "tf": "level",
+   "pub_lag": 1,
+   "source": "국가데이터처",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "출하 증가율에서 재고 증가율을 뺀 값이에요.",
+   "read": "플러스면 재고가 줄며 판가 인상 여력이 생기는 국면이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "ppi_wf",
+   "name": "백상지 가격(생산자물가)",
+   "group": "가격·마진",
+   "unit": "2020=100",
+   "src": {
+    "file": "paper_ppi.json",
+    "path": "series.백상지"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 생산자물가조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_404Y016",
+   "why": "인쇄용지 대표 지종이에요(한솔·무림·한국제지).",
+   "read": "판가 인상 공지(예: 2026년 12월 11~13%)가 1~2개월 뒤 이 지수에 나와요.",
+   "sign": 1
+  },
+  {
+   "id": "ppi_art",
+   "name": "아트지 가격(생산자물가)",
+   "group": "가격·마진",
+   "unit": "2020=100",
+   "src": {
+    "file": "paper_ppi.json",
+    "path": "series.아트지"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 생산자물가조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_404Y016",
+   "why": "도공 인쇄용지 가격이에요.",
+   "read": "",
+   "sign": 1
+  },
+  {
+   "id": "ppi_kl",
+   "name": "골판지원지 가격(생산자물가)",
+   "group": "가격·마진",
+   "unit": "2020=100",
+   "src": {
+    "file": "paper_ppi.json",
+    "path": "series.골판지원지"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 생산자물가조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_404Y016",
+   "why": "아세아제지·신대양제지·대림제지 원지 판가예요.",
+   "read": "원지 가격 인상 후 상자 가격이 1~3개월 뒤따라요.",
+   "sign": 1
+  },
+  {
+   "id": "ppi_box",
+   "name": "골판지상자 가격(생산자물가)",
+   "group": "가격·마진",
+   "unit": "2020=100",
+   "src": {
+    "file": "paper_ppi.json",
+    "path": "series.골판지상자"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 생산자물가조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_404Y016",
+   "why": "태림포장·삼보판지·대영포장 상자 판가예요.",
+   "read": "",
+   "sign": 1
+  },
+  {
+   "id": "ppi_ivory",
+   "name": "백판지 가격(생산자물가)",
+   "group": "가격·마진",
+   "unit": "2020=100",
+   "src": {
+    "file": "paper_ppi.json",
+    "path": "series.백판지"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 생산자물가조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_404Y016",
+   "why": "식품·화장품 포장용 백판지(한솔제지·한창제지·깨끗한나라)예요.",
+   "read": "",
+   "sign": 1
+  },
+  {
+   "id": "ppi_tissue",
+   "name": "화장지 가격(생산자물가)",
+   "group": "가격·마진",
+   "unit": "2020=100",
+   "src": {
+    "file": "paper_ppi.json",
+    "path": "series.화장지"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 생산자물가조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_404Y016",
+   "why": "깨끗한나라·모나리자·삼정펄프 판가예요.",
+   "read": "",
+   "sign": 1
+  },
+  {
+   "id": "spr_print",
+   "name": "인쇄용지 마진 대용치(백상지 ÷ 화학펄프, 원화)",
+   "group": "가격·마진",
+   "unit": "비율×100",
+   "src": {
+    "calc": "ratio",
+    "a": {
+     "file": "paper_ppi.json",
+     "path": "series.백상지"
+    },
+    "b": {
+     "file": "raw_price_krw.json",
+     "path": "series.화학펄프"
+    },
+    "scale": 100
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 물가로 계산",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_401Y017",
+   "why": "제품가 ÷ 원료가로 본 인쇄용지 마진이에요. 펄프가 원가의 40~50%예요.",
+   "read": "1년 전보다 높으면 펄프 대비 판가가 앞서 이익이 좋아지는 국면이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "spr_kl",
+   "name": "골판지 원지 마진 대용치(골판지원지 ÷ 고지, 원화)",
+   "group": "가격·마진",
+   "unit": "비율×100",
+   "src": {
+    "calc": "ratio",
+    "a": {
+     "file": "paper_ppi.json",
+     "path": "series.골판지원지"
+    },
+    "b": {
+     "file": "raw_price_krw.json",
+     "path": "series.고지"
+    },
+    "scale": 100
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 물가로 계산",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_401Y017",
+   "why": "골판지 원지 원가의 절반 이상이 국산·수입 폐지(OCC)예요.",
+   "read": "원지가 오르고 폐지가 내리면 아세아·신대양 이익이 크게 늘어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "pulp",
+   "name": "화학펄프 수입물가(원화)",
+   "group": "원가",
+   "unit": "2020=100",
+   "src": {
+    "file": "raw_price_krw.json",
+    "path": "series.화학펄프"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 수출입물가조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_401Y017",
+   "why": "표백 활엽수·침엽수 펄프(BEK·SBHK·NBSK) 수입가를 원화로 본 값이에요. 환율 효과가 포함돼요.",
+   "read": "오르면 비일관 인쇄용지·위생용지 회사 원가가 2~3개월 뒤 늘고, 펄프를 파는 무림P&P에는 이익이에요.",
+   "sign": -1
+  },
+  {
+   "id": "occ",
+   "name": "고지(폐지) 수입물가(원화)",
+   "group": "원가",
+   "unit": "2020=100",
+   "src": {
+    "file": "raw_price_krw.json",
+    "path": "series.고지"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "한국은행 수출입물가조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=301&tblId=DT_401Y017",
+   "why": "골판지 원지의 주원료 폐지(OCC) 수입 가격이에요.",
+   "read": "오르면 골판지 원지사 원가가 늘어요.",
+   "sign": -1
+  },
+  {
+   "id": "pulp_up",
+   "name": "펄프 수입 단가(관세청, 달러/kg)",
+   "group": "원가",
+   "unit": "달러/kg",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "extra.화학펄프(크라프트, 표백).imports_price"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "실제 통관 단가라 국제 시세보다 1~2개월 늦어요.",
+   "read": "",
+   "sign": -1,
+   "ma": 3
+  },
+  {
+   "id": "occ_up",
+   "name": "고지 수입 단가(관세청, 달러/kg)",
+   "group": "원가",
+   "unit": "달러/kg",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "extra.고지(폐지·OCC).imports_price"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "수입 폐지 통관 단가예요.",
+   "read": "",
+   "sign": -1,
+   "ma": 3
+  },
+  {
+   "id": "shfe_pulp",
+   "name": "상하이 펄프 선물(침엽수 표백펄프)",
+   "group": "해외 동종·선행 시장",
+   "unit": "위안/톤",
+   "src": {
+    "market": "sina:SP0"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Sina Finance(SHFE SP)",
+   "url": "https://finance.sina.com.cn/futures/quotes/SP0.shtml",
+   "why": "중국 펄프 선물은 아시아 펄프 오퍼 가격보다 먼저 움직여요.",
+   "read": "오르면 펄프 판매사(무림P&P) 이익 개선, 비일관 제지사 원가 부담이에요.",
+   "sign": 1
+  },
+  {
+   "id": "suzano",
+   "name": "Suzano 주가(세계 최대 활엽수 펄프)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:SUZ"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance(SUZ)",
+   "url": "https://finance.yahoo.com/quote/SUZ/",
+   "why": "세계 펄프 사이클을 대표하는 회사예요.",
+   "read": "",
+   "sign": 1
+  },
+  {
+   "id": "ip",
+   "name": "International Paper 주가(미국 골판지)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:IP"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance(IP)",
+   "url": "https://finance.yahoo.com/quote/IP/",
+   "why": "미국 골판지·상자 1위예요. 글로벌 포장 수요를 보여줘요.",
+   "read": "",
+   "sign": 1
+  },
+  {
+   "id": "upm",
+   "name": "UPM 주가(유럽 인쇄용지·펄프)",
+   "group": "해외 동종·선행 시장",
+   "unit": "유로",
+   "src": {
+    "market": "yahoo:UPM.HE"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance(UPM.HE)",
+   "url": "https://finance.yahoo.com/quote/UPM.HE/",
+   "why": "유럽 최대 인쇄용지·펄프 회사예요.",
+   "read": "",
+   "sign": 1
+  }
+ ]
+}

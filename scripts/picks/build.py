@@ -26,7 +26,7 @@ HIST = ROOT / "raw" / "picks" / "history.json"
 CNS = ROOT / "raw" / "picks" / "consensus.json"
 IND_NAMES = {"cosmetics": "화장품", "semi": "반도체", "chem": "화학·정유", "battery": "2차전지", "food": "음식료",
              "apparel": "의류", "logistics": "물류·운송", "auto": "자동차", "steel": "철강", "travel": "여행",
-             "bio": "바이오·제약", "construction": "건설", "ship": "조선", "energy": "에너지", "internet": "인터넷·게임", "finance": "금융"}
+             "bio": "바이오·제약", "construction": "건설", "ship": "조선", "energy": "에너지", "internet": "인터넷·게임", "finance": "금융", "paper": "제지·포장"}
 DEFAULT_W = {"trend": 0.30, "earn": 0.25, "flow": 0.25, "value": 0.20}
 
 
