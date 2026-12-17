@@ -27,6 +27,8 @@ YEARS_TO_LAUNCH = {"전임상": 7, "1상": 6, "1/2상": 5, "2상": 4.5, "2/3상"
 TAX = 0.22
 # 후보별 분석(scripts/bio/pipeline.py) — 화면에 그대로 넘기는 칸
 EXTRA = ("status", "trial", "readout", "rd", "rd_est", "mkt", "comps", "views", "take", "pos_note", "src", "kw", "checked")
+# 이번 단계 결과가 성공했을 때 다음 단계로 넘어갈 확률(BIO 2011~2020 단계별 통과율). 성공하면 확률 = 현재 확률 ÷ 이 값
+STEP = {"전임상": 0.6, "1상": 0.52, "1/2상": 0.45, "2상": 0.29, "2/3상": 0.5, "3상": 0.58, "허가신청": 0.9, "허가": 0.97}
 SCEN = {"bear": (0.6, 0.7, 0.5), "base": (1.0, 1.0, 1.0), "bull": (1.3, 1.3, 1.5)}
 
 
@@ -102,6 +104,7 @@ def apply(out, cfg):
             if shares and mcap:
                 row.update(per_share=round(v * 1e6 / shares), upside=round((v / mcap - 1) * 100, 1))
             res["scenarios"][k] = row
+        res["binary"] = binary(a["pipeline"], sc["base"]["assets"], r, res["scenarios"]["base"]["value"], mode, shares, mcap)
         if mode == "pure":
             res["net_cash"] = nc
             if mcap:  # 시장이 매긴 파이프라인 가치 = 시가총액 − 순현금 + 고정비 현재가치
@@ -113,3 +116,32 @@ def apply(out, cfg):
                 d["scenarios"][k].update({kk: row[kk] for kk in ("value", "per_share", "upside") if kk in row})
             d["pipeline_added"] = res["scenarios"]["base"]["pipeline"]
         rec["rnpv"] = res
+
+
+def binary(pipe, base_vals, r, base_v, mode, shares, mcap):
+    """임상 결과에 따른 주당 가치: 후보마다 ① 실패(확률 0) ② 이번 결과 성공(다음 단계 확률) ③ 허가까지 성공(확률 1).
+    나머지 후보는 기준 확률 그대로 둔다. 확률 가중 적정가는 이 경우들을 확률로 평균한 값이에요. 금액은 백만원."""
+    if not shares:
+        return None
+
+    def row(v):
+        v = max(v, 0) if mode == "pure" else v
+        d = {"value": round(v), "per_share": round(v * 1e6 / shares)}
+        if mcap:
+            d["upside"] = round((v / mcap - 1) * 100, 1)
+        return d
+    rows, lo, hi = [], 0.0, 0.0
+    for p, v0 in zip(pipe, base_vals):
+        pos0 = p.get("pos", POS.get(p.get("phase"), 0.2))
+        if p.get("status") == "중단" or pos0 <= 0 or pos0 >= 0.97:
+            continue
+        nxt = p.get("next_pos") or min(pos0 / STEP.get(p.get("phase"), 0.5), 0.9 if p.get("phase") != "허가신청" else 1.0)  # 3상 성공 뒤에도 허가 심사(약 90%)가 남아요
+        vn, va = asset_value(dict(p, pos=nxt), r), asset_value(dict(p, pos=1.0), r)
+        lo += v0
+        hi += va - v0
+        rows.append(dict(name=p.get("name"), phase=p.get("phase"), pos=pos0, next_pos=round(nxt, 3), rd=p.get("rd"), readout=p.get("readout", ""),
+                         fail=row(base_v - v0 * 100), next=row(base_v + (vn - v0) * 100), approve=row(base_v + (va - v0) * 100)))
+    if not rows:
+        return None
+    rows.sort(key=lambda x: x["approve"]["value"] - x["fail"]["value"], reverse=True)
+    return {"assets": rows, "base": row(base_v), "all_fail": row(base_v - lo * 100), "all_approve": row(base_v + hi * 100)}
