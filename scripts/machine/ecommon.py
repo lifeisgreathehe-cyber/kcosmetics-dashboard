@@ -40,7 +40,7 @@ def E(code, what, v, cy, st, ck, comp, cust, src, fz, moat, view, up, rk, tone="
     else:
         val = {"cyc_pos": cyc, "cycle_note": cy[0] if cy else "", "E1": e1, "g": {"bear": g[0], "base": g[1], "bull": g[2]}, "r": r, "c": c,
                "note": note or ("정상 이익은 DART 10년 실적에서 최고·최저 해를 뺀 평균 순이익률 × 추세 매출(사이클 평균)로 자동 계산해요." if e1 is None else f"정상 이익 {e1:,}억원(사이클 평균 기준 가정).")}
-    small(code, f"{NAME[code]} 사업 해설", SECS[GRP[code]], what, v, sm, cy, st, ck, list(news), comp, cust, src, 0, fz, why or {}, moat,
+    small(code, f"{NAME[code]} 사업 해설", SECS[GRP[code]], what, v, sm, cy, st, ck, [n for n in news if n], comp, cust, src, 0, fz, why or {}, moat,
           view, up, rk, rt, rev, watch, tone=tone, vtone=tone, nxt=nxt or "다음 분기 실적 발표", ir=ir)
     if val.get("E1", 0) is None:
         val.pop("E1")
@@ -48,3 +48,17 @@ def E(code, what, v, cy, st, ck, comp, cust, src, fz, moat, view, up, rk, tone="
         val.update(extra)
     from common import V
     V[code] = val
+
+
+_N = json.load(open(os.path.join(HERE, "../../docs/machine/data/news.json"), encoding="utf-8")).get("companies", {})
+
+
+def NW(code, read, imp="0", i=0, kw=None):
+    """자동 수집 뉴스(docs/machine/data/news.json) i번째(또는 제목에 kw가 든 첫 기사)에 '이렇게 보세요' 해석을 붙인다."""
+    L = _N.get(code) or []
+    if kw:
+        L = [n for n in L if kw in n["title"]] or L
+    if len(L) <= i:
+        return None
+    n = L[i]
+    return (n["date"], n["title"], n["url"], n.get("office", ""), read, imp)
