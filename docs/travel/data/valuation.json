@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "method": "여행 업종은 이익이 환율·유가·방한객 같은 외부 변수에 크게 출렁이고, 면세점·카지노·호텔은 일회성 손상과 매각 손실이 자주 섞여요. 그래서 ① 정상 이익(E1): 최근 1년 순이익이 아니라 회사별로 '사이클이 평균적인 해'의 이익을 썼어요(근거는 회사별 메모). ② 사이클 초과(부족) 이익: 최근 4개 분기 순이익이 정상 이익보다 높거나 낮은 부분은 지금 위치에 따라 1~3년만 이어진다고 보고 현재가치만 더하거나 빼요. ③ 성장률(g)은 구조적 성장만 반영해요. ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인, 순현금은 더해요(여행사는 현금 대부분이 고객 선수금이라, 비지배지분이 큰 백화점 계열은 연결 현금이 주주 몫과 달라 더하지 않았어요). 순차입은 빼지 않아요(정상 이익이 이미 이자를 뺀 순이익이라).",
  "terminal_growth": 2.0,
  "asof": "2026-11-14",
@@ -42,13 +42,13 @@
    "price": 30200,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 442132,
-   "mcap_eff": 417224,
-   "shares": 13815364,
+   "mcap": 442900,
+   "mcap_eff": 417992,
+   "shares": 13840795,
    "shares_check": {
     "dart_common": 14665179,
     "dart_period": "2026-11012",
-    "listed": 14640133,
+    "listed": 14665563,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -57,9 +57,9 @@
    "equity_source": "DART 2026Q3",
    "net_cash": 119221,
    "dividend_yield": null,
-   "per": 10.8,
+   "per": 10.9,
    "roe": 26.4,
-   "pbr": 2.86,
+   "pbr": 2.87,
    "dcf": {
     "E1": 40000,
     "r": 10.5,
@@ -71,26 +71,26 @@
      "bear": {
       "g": -6,
       "value": 280937,
-      "per_share": 20335,
-      "upside": -32.7
+      "per_share": 20298,
+      "upside": -32.8
      },
      "base": {
       "g": 3,
       "value": 418164,
-      "per_share": 30268,
-      "upside": 0.2
+      "per_share": 30212,
+      "upside": 0.0
      },
      "bull": {
       "g": 8,
       "value": 522105,
-      "per_share": 37792,
-      "upside": 25.1
+      "per_share": 37722,
+      "upside": 24.9
      }
     },
     "c_T": 0.85,
     "roe_norm": 27.5,
-    "implied_g": 2.9,
-    "implied_E1": 39910,
+    "implied_g": 3.0,
+    "implied_E1": 39984,
     "cycle": {
      "position": "둔화",
      "note": "패키지 송출이 3분기 40만 명(-11%)으로 줄었어요. 중동 정세(2월 이란 공습), 11월 유류할증료 27단계, 원/달러 1,450원 이상이 장거리 패키지를 눌렀고, 일본·중국 단거리와 개별여행(FIT 126만 명, +15%)으로 수요가 옮겨가고 있어요.",
@@ -129,8 +129,8 @@
      "bull": 0.2
     },
     "weighted": 397784,
-    "weighted_ps": 28793,
-    "weighted_upside": -4.7,
+    "weighted_ps": 28740,
+    "weighted_upside": -4.8,
     "stress": {
      "E": -340005,
      "margin": -109.3,
@@ -141,8 +141,8 @@
     },
     "down_ps": 0,
     "max_loss": 100.0,
-    "up_bull": 25.1,
-    "asym_ratio": 0.3,
+    "up_bull": 24.9,
+    "asym_ratio": 0.2,
     "asym": "불리",
     "risk": {
      "score": 69,
@@ -155,8 +155,8 @@
      }
     },
     "mos": 45,
-    "buy_ps": 15836,
-    "buy_gap": -47.6,
+    "buy_ps": 15807,
+    "buy_gap": -47.7,
     "implied_margin": 12.8,
     "base_margin": 12.9,
     "hist_margin": [
@@ -175,9 +175,9 @@
     "ni_q": 6860,
     "por_ttm": 7.6,
     "op_ttm": 54749,
-    "por_q": 20.3,
+    "por_q": 20.4,
     "op_q": 5132,
-    "cns_per": 9.98,
+    "cns_per": 10.02,
     "div_yield": 3.95,
     "dps": 1200.0,
     "debt_eq": 2,
@@ -293,21 +293,21 @@
       ],
       [
        "2025",
-       21.1
+       21.2
       ]
      ],
-     "per_mean": 10.8,
+     "per_mean": 10.9,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.85,
-     "payout": 43.1,
+     "payout": 43.2,
      "sc": {
       "bear": {
        "E_T": 31230,
        "E1": 40000,
        "g": -6.0,
        "V0": 280937,
-       "up": -32.7,
+       "up": -32.8,
        "per": 0.0,
        "pipeline": false,
        "per_fv": 8.8,
@@ -320,9 +320,9 @@
        "value": 0,
        "cash": 150788,
        "cash_fv": 188245,
-       "div": 76746,
+       "div": 76888,
        "value_ps": 0,
-       "cash_ps": 13626,
+       "cash_ps": 13601,
        "div_ps": 5555,
        "ret": -14.7,
        "ret_fv": 2.1,
@@ -333,7 +333,7 @@
        "E1": 40000,
        "g": 3.0,
        "V0": 418164,
-       "up": 0.2,
+       "up": 0.0,
        "per": 10.4,
        "pipeline": false,
        "per_fv": 10.4,
@@ -346,20 +346,20 @@
        "value": 467598,
        "cash": 180511,
        "cash_fv": 221305,
-       "div": 91605,
-       "value_ps": 33846,
-       "cash_ps": 16019,
+       "div": 91773,
+       "value_ps": 33784,
+       "cash_ps": 15989,
        "div_ps": 6631,
        "ret": 10.5,
        "ret_fv": 10.5,
-       "ret_old": 3.6
+       "ret_old": 4.4
       },
       "bull": {
        "E_T": 54420,
        "E1": 40000,
        "g": 8.0,
        "V0": 522105,
-       "up": 25.1,
+       "up": 24.9,
        "per": 11.4,
        "pipeline": false,
        "per_fv": 11.4,
@@ -372,16 +372,16 @@
        "value": 617899,
        "cash": 199464,
        "cash_fv": 242241,
-       "div": 101732,
-       "value_ps": 44725,
-       "cash_ps": 17534,
+       "div": 101919,
+       "value_ps": 44643,
+       "cash_ps": 17502,
        "div_ps": 7364,
-       "ret": 15.6,
-       "ret_fv": 15.6,
-       "ret_old": 10.9
+       "ret": 15.5,
+       "ret_fv": 15.5,
+       "ret_old": 11.7
       }
      },
-     "weighted": 4.0,
+     "weighted": 3.9,
      "weights": {
       "bear": 0.3,
       "base": 0.5,
@@ -390,9 +390,9 @@
      "r": 10.5
     },
     "plan": {
-     "start_ps": 30268,
-     "add_ps": 15836,
-     "trim_ps": 37792,
+     "start_ps": 30212,
+     "add_ps": 15807,
+     "trim_ps": 37722,
      "price": 30200,
      "zone": "나눠 사기 구간"
     },
@@ -629,19 +629,19 @@
        "code": "039130",
        "name": "하나투어",
        "self": true,
-       "mcap": 442132,
+       "mcap": 442900,
        "rev": 577190,
        "opm": 9.5,
        "ni": 38467,
        "roe": 26.4,
-       "per": 10.8,
-       "pbr": 2.86
+       "per": 10.9,
+       "pbr": 2.87
       },
       {
        "code": "080160",
        "name": "모두투어",
        "self": false,
-       "mcap": 168799,
+       "mcap": 168800,
        "rev": 206279,
        "opm": 0.6,
        "ni": 4008,
@@ -653,7 +653,7 @@
        "code": "038390",
        "name": "레드캡투어",
        "self": false,
-       "mcap": 165734,
+       "mcap": 165700,
        "rev": 348560,
        "opm": 14.1,
        "ni": 25292,
@@ -665,19 +665,19 @@
        "code": "104620",
        "name": "노랑풍선",
        "self": false,
-       "mcap": 65776,
+       "mcap": 65800,
        "rev": 108473,
        "opm": 7.1,
        "ni": 4820,
        "roe": 11.1,
-       "per": 13.6,
+       "per": 13.7,
        "pbr": 1.51
       },
       {
        "code": "094850",
        "name": "참좋은여행",
        "self": false,
-       "mcap": 52250,
+       "mcap": 52300,
        "rev": 46803,
        "opm": 9.0,
        "ni": 6715,
@@ -689,7 +689,7 @@
        "code": "039310",
        "name": "세중",
        "self": false,
-       "mcap": 20166,
+       "mcap": 20200,
        "rev": 45303,
        "opm": -5.2,
        "ni": -4761,
@@ -699,7 +699,7 @@
       }
      ],
      "med_roe": 8.8,
-     "med_per": 10.8,
+     "med_per": 10.9,
      "med_opm": 8.1
     }
    }
@@ -747,13 +747,13 @@
    "price": 8930,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 168799,
-   "mcap_eff": 168799,
-   "shares": 18902464,
+   "mcap": 168800,
+   "mcap_eff": 168800,
+   "shares": 18902576,
    "shares_check": {
     "dart_common": 18900000,
     "dart_period": "2026-11012",
-    "listed": 18902439,
+    "listed": 18902576,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -1370,19 +1370,19 @@
        "code": "039130",
        "name": "하나투어",
        "self": false,
-       "mcap": 442132,
+       "mcap": 442900,
        "rev": 577190,
        "opm": 9.5,
        "ni": 38467,
        "roe": 26.4,
-       "per": 10.8,
-       "pbr": 2.86
+       "per": 10.9,
+       "pbr": 2.87
       },
       {
        "code": "080160",
        "name": "모두투어",
        "self": true,
-       "mcap": 168799,
+       "mcap": 168800,
        "rev": 206279,
        "opm": 0.6,
        "ni": 4008,
@@ -1394,7 +1394,7 @@
        "code": "038390",
        "name": "레드캡투어",
        "self": false,
-       "mcap": 165734,
+       "mcap": 165700,
        "rev": 348560,
        "opm": 14.1,
        "ni": 25292,
@@ -1406,19 +1406,19 @@
        "code": "104620",
        "name": "노랑풍선",
        "self": false,
-       "mcap": 65776,
+       "mcap": 65800,
        "rev": 108473,
        "opm": 7.1,
        "ni": 4820,
        "roe": 11.1,
-       "per": 13.6,
+       "per": 13.7,
        "pbr": 1.51
       },
       {
        "code": "094850",
        "name": "참좋은여행",
        "self": false,
-       "mcap": 52250,
+       "mcap": 52300,
        "rev": 46803,
        "opm": 9.0,
        "ni": 6715,
@@ -1430,7 +1430,7 @@
        "code": "039310",
        "name": "세중",
        "self": false,
-       "mcap": 20166,
+       "mcap": 20200,
        "rev": 45303,
        "opm": -5.2,
        "ni": -4761,
@@ -1440,7 +1440,7 @@
       }
      ],
      "med_roe": 8.8,
-     "med_per": 10.8,
+     "med_per": 10.9,
      "med_opm": 8.1
     }
    }
@@ -1481,13 +1481,13 @@
    "price": 3915,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 65776,
-   "mcap_eff": 65776,
-   "shares": 16801022,
+   "mcap": 65800,
+   "mcap_eff": 65800,
+   "shares": 16807152,
    "shares_check": {
     "dart_common": 16810552,
     "dart_period": "2026-11014",
-    "listed": 16801008,
+    "listed": 16807152,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -1496,7 +1496,7 @@
    "equity_source": "DART 2026Q3",
    "net_cash": 21617,
    "dividend_yield": null,
-   "per": 13.6,
+   "per": 13.7,
    "roe": 11.1,
    "pbr": 1.51,
    "dcf": {
@@ -1510,26 +1510,26 @@
      "bear": {
       "g": -10,
       "value": 17807,
-      "per_share": 1060,
+      "per_share": 1059,
       "upside": -72.9
      },
      "base": {
       "g": 2,
       "value": 29740,
-      "per_share": 1770,
+      "per_share": 1769,
       "upside": -54.8
      },
      "bull": {
       "g": 10,
       "value": 42099,
-      "per_share": 2506,
+      "per_share": 2505,
       "upside": -36.0
      }
     },
     "c_T": 0.783,
     "roe_norm": 9.2,
     "implied_g": 20.4,
-    "implied_E1": 8847,
+    "implied_E1": 8850,
     "cycle": {
      "position": "둔화",
      "note": "동남아·장거리 패키지 비중이 커서 유가·환율 부담을 크게 받아요. 2024년 적자, 2025년 순손실 28억원으로 이익 체력이 약해요.",
@@ -1724,10 +1724,10 @@
      "per_hist": [
       [
        "2023",
-       18.6
+       18.7
       ]
      ],
-     "per_mean": 10.8,
+     "per_mean": 10.9,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.7,
@@ -1753,7 +1753,7 @@
        "cash_fv": 14914,
        "div": 0,
        "value_ps": 0,
-       "cash_ps": 888,
+       "cash_ps": 887,
        "div_ps": 0,
        "ret": -25.7,
        "ret_fv": -13.8,
@@ -1778,12 +1778,12 @@
        "cash": 14571,
        "cash_fv": 18431,
        "div": 0,
-       "value_ps": 2023,
+       "value_ps": 2022,
        "cash_ps": 1097,
        "div_ps": 0,
        "ret": -4.4,
        "ret_fv": -4.4,
-       "ret_old": -9.9
+       "ret_old": -9.0
       },
       "bull": {
        "E_T": 5856,
@@ -1804,12 +1804,12 @@
        "cash": 17094,
        "cash_fv": 21256,
        "div": 0,
-       "value_ps": 3151,
+       "value_ps": 3150,
        "cash_ps": 1265,
        "div_ps": 0,
        "ret": 2.4,
        "ret_fv": 2.4,
-       "ret_old": -0.4
+       "ret_old": 0.5
       }
      },
      "weighted": -9.4,
@@ -1821,9 +1821,9 @@
      "r": 12.0
     },
     "plan": {
-     "start_ps": 1770,
+     "start_ps": 1769,
      "add_ps": 937,
-     "trim_ps": 2506,
+     "trim_ps": 2505,
      "price": 3915,
      "zone": "비중 축소 구간"
     },
@@ -2092,19 +2092,19 @@
        "code": "039130",
        "name": "하나투어",
        "self": false,
-       "mcap": 442132,
+       "mcap": 442900,
        "rev": 577190,
        "opm": 9.5,
        "ni": 38467,
        "roe": 26.4,
-       "per": 10.8,
-       "pbr": 2.86
+       "per": 10.9,
+       "pbr": 2.87
       },
       {
        "code": "080160",
        "name": "모두투어",
        "self": false,
-       "mcap": 168799,
+       "mcap": 168800,
        "rev": 206279,
        "opm": 0.6,
        "ni": 4008,
@@ -2116,7 +2116,7 @@
        "code": "038390",
        "name": "레드캡투어",
        "self": false,
-       "mcap": 165734,
+       "mcap": 165700,
        "rev": 348560,
        "opm": 14.1,
        "ni": 25292,
@@ -2128,19 +2128,19 @@
        "code": "104620",
        "name": "노랑풍선",
        "self": true,
-       "mcap": 65776,
+       "mcap": 65800,
        "rev": 108473,
        "opm": 7.1,
        "ni": 4820,
        "roe": 11.1,
-       "per": 13.6,
+       "per": 13.7,
        "pbr": 1.51
       },
       {
        "code": "094850",
        "name": "참좋은여행",
        "self": false,
-       "mcap": 52250,
+       "mcap": 52300,
        "rev": 46803,
        "opm": 9.0,
        "ni": 6715,
@@ -2152,7 +2152,7 @@
        "code": "039310",
        "name": "세중",
        "self": false,
-       "mcap": 20166,
+       "mcap": 20200,
        "rev": 45303,
        "opm": -5.2,
        "ni": -4761,
@@ -2162,7 +2162,7 @@
       }
      ],
      "med_roe": 8.8,
-     "med_per": 10.8,
+     "med_per": 10.9,
      "med_opm": 8.1
     }
    }
@@ -2217,13 +2217,13 @@
    "price": 3735,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 52250,
-   "mcap_eff": 50523,
-   "shares": 13526908,
+   "mcap": 52300,
+   "mcap_eff": 50573,
+   "shares": 13540295,
    "shares_check": {
     "dart_common": 13537717,
     "dart_period": "2026-11012",
-    "listed": 13989218,
+    "listed": 14002677,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -2245,16 +2245,16 @@
     "E": 796,
     "per_share": 415,
     "bear": 333,
-    "bull": 475,
+    "bull": 474,
     "upside": -88.9,
     "pct": 8,
     "tier": "비싼 ⅓",
-    "exp_ex": -8.7
+    "exp_ex": -8.8
    },
    "metrics": {
     "q": "2026Q3",
     "ttm_period": "2025Q4~2026Q3",
-    "per_q": 22.2,
+    "per_q": 22.3,
     "ni_q": 568,
     "por_ttm": 12.0,
     "op_ttm": 4224,
@@ -2643,19 +2643,19 @@
        "code": "039130",
        "name": "하나투어",
        "self": false,
-       "mcap": 442132,
+       "mcap": 442900,
        "rev": 577190,
        "opm": 9.5,
        "ni": 38467,
        "roe": 26.4,
-       "per": 10.8,
-       "pbr": 2.86
+       "per": 10.9,
+       "pbr": 2.87
       },
       {
        "code": "080160",
        "name": "모두투어",
        "self": false,
-       "mcap": 168799,
+       "mcap": 168800,
        "rev": 206279,
        "opm": 0.6,
        "ni": 4008,
@@ -2667,7 +2667,7 @@
        "code": "038390",
        "name": "레드캡투어",
        "self": false,
-       "mcap": 165734,
+       "mcap": 165700,
        "rev": 348560,
        "opm": 14.1,
        "ni": 25292,
@@ -2679,19 +2679,19 @@
        "code": "104620",
        "name": "노랑풍선",
        "self": false,
-       "mcap": 65776,
+       "mcap": 65800,
        "rev": 108473,
        "opm": 7.1,
        "ni": 4820,
        "roe": 11.1,
-       "per": 13.6,
+       "per": 13.7,
        "pbr": 1.51
       },
       {
        "code": "094850",
        "name": "참좋은여행",
        "self": true,
-       "mcap": 52250,
+       "mcap": 52300,
        "rev": 46803,
        "opm": 9.0,
        "ni": 6715,
@@ -2703,7 +2703,7 @@
        "code": "039310",
        "name": "세중",
        "self": false,
-       "mcap": 20166,
+       "mcap": 20200,
        "rev": 45303,
        "opm": -5.2,
        "ni": -4761,
@@ -2713,7 +2713,7 @@
       }
      ],
      "med_roe": 8.8,
-     "med_per": 10.8,
+     "med_per": 10.9,
      "med_opm": 8.1
     }
    },
@@ -2767,22 +2767,22 @@
     "scenarios": {
      "bear": {
       "value": 102107,
-      "per_share": 7548,
-      "upside": 102.1
+      "per_share": 7541,
+      "upside": 101.9
      },
      "base": {
       "value": 125365,
-      "per_share": 9268,
-      "upside": 148.1
+      "per_share": 9259,
+      "upside": 147.9
      },
      "bull": {
       "value": 135175,
-      "per_share": 9993,
-      "upside": 167.6
+      "per_share": 9983,
+      "upside": 167.3
      }
     },
     "pbr_fair": 1.2,
-    "ni_required": -6792,
+    "ni_required": -6785,
     "margin_required": -8.4,
     "p_implied": -1.59
    }
@@ -2825,13 +2825,13 @@
    "price": 9910,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 165734,
-   "mcap_eff": 165734,
-   "shares": 16723915,
+   "mcap": 165700,
+   "mcap_eff": 165700,
+   "shares": 16720484,
    "shares_check": {
     "dart_common": 16720822,
     "dart_period": "2026-11014",
-    "listed": 16723964,
+    "listed": 16720484,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -2855,26 +2855,26 @@
      "bear": {
       "g": -4,
       "value": 145437,
-      "per_share": 8696,
+      "per_share": 8698,
       "upside": -12.2
      },
      "base": {
       "g": 3,
       "value": 204570,
-      "per_share": 12232,
-      "upside": 23.4
+      "per_share": 12235,
+      "upside": 23.5
      },
      "bull": {
       "g": 6,
       "value": 236471,
-      "per_share": 14140,
+      "per_share": 14143,
       "upside": 42.7
      }
     },
     "c_T": 0.8,
     "roe_norm": 10.8,
     "implied_g": -1.3,
-    "implied_E1": 18634,
+    "implied_E1": 18630,
     "cycle": {
      "position": "중립",
      "note": "이름은 여행사지만 이익의 대부분은 법인 장기 렌터카(차량 1.7만 대 안팎)에서 나와요. 출장 여행은 기업 출장 수요, 렌터카는 금리·중고차 가격에 따라 움직여요.",
@@ -2903,9 +2903,9 @@
     "ttm_ni": 25292,
     "oneoff": false,
     "E": 25925,
-    "per_share": 10942,
-    "bear": 8769,
-    "bull": 12502,
+    "per_share": 10945,
+    "bear": 8771,
+    "bull": 12505,
     "upside": 10.4,
     "pct": 85,
     "tier": "싼 ⅓",
@@ -2922,17 +2922,17 @@
      "bull": 0.25
     },
     "weighted": 197762,
-    "weighted_ps": 11825,
-    "weighted_upside": 19.3,
+    "weighted_ps": 11828,
+    "weighted_upside": 19.4,
     "stress": {
      "E": 16924,
      "margin": 4.8,
      "g": -4,
      "value": 137882,
-     "per_share": 8245,
+     "per_share": 8246,
      "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 4.8% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 8245,
+    "down_ps": 8246,
     "max_loss": 16.8,
     "up_bull": 42.7,
     "asym_ratio": 2.5,
@@ -2948,8 +2948,8 @@
      }
     },
     "mos": 30,
-    "buy_ps": 8278,
-    "buy_gap": -16.5,
+    "buy_ps": 8280,
+    "buy_gap": -16.4,
     "implied_margin": 5.3,
     "base_margin": 6.6,
     "hist_margin": [
@@ -3137,9 +3137,9 @@
        "value": 165666,
        "cash": 53080,
        "cash_fv": 65315,
-       "div": 56251,
-       "value_ps": 9906,
-       "cash_ps": 3905,
+       "div": 56240,
+       "value_ps": 9908,
+       "cash_ps": 3906,
        "div_ps": 3364,
        "ret": 6.9,
        "ret_fv": 7.2,
@@ -3150,7 +3150,7 @@
        "E1": 23000,
        "g": 3.0,
        "V0": 204570,
-       "up": 23.4,
+       "up": 23.5,
        "per": 9.8,
        "pipeline": false,
        "per_fv": 9.9,
@@ -3163,9 +3163,9 @@
        "value": 252950,
        "cash": 61055,
        "cash_fv": 74132,
-       "div": 66896,
-       "value_ps": 15125,
-       "cash_ps": 4433,
+       "div": 66882,
+       "value_ps": 15128,
+       "cash_ps": 4434,
        "div_ps": 4000,
        "ret": 14.6,
        "ret_fv": 14.7,
@@ -3189,9 +3189,9 @@
        "value": 283733,
        "cash": 64827,
        "cash_fv": 78282,
-       "div": 68817,
-       "value_ps": 16966,
-       "cash_ps": 4681,
+       "div": 68803,
+       "value_ps": 16969,
+       "cash_ps": 4682,
        "div_ps": 4115,
        "ret": 16.9,
        "ret_fv": 18.1,
@@ -3207,9 +3207,9 @@
      "r": 10.0
     },
     "plan": {
-     "start_ps": 12144,
-     "add_ps": 8278,
-     "trim_ps": 13441,
+     "start_ps": 12146,
+     "add_ps": 8280,
+     "trim_ps": 13444,
      "price": 9910,
      "zone": "나눠 사기 구간"
     },
@@ -3426,19 +3426,19 @@
        "code": "039130",
        "name": "하나투어",
        "self": false,
-       "mcap": 442132,
+       "mcap": 442900,
        "rev": 577190,
        "opm": 9.5,
        "ni": 38467,
        "roe": 26.4,
-       "per": 10.8,
-       "pbr": 2.86
+       "per": 10.9,
+       "pbr": 2.87
       },
       {
        "code": "080160",
        "name": "모두투어",
        "self": false,
-       "mcap": 168799,
+       "mcap": 168800,
        "rev": 206279,
        "opm": 0.6,
        "ni": 4008,
@@ -3450,7 +3450,7 @@
        "code": "038390",
        "name": "레드캡투어",
        "self": true,
-       "mcap": 165734,
+       "mcap": 165700,
        "rev": 348560,
        "opm": 14.1,
        "ni": 25292,
@@ -3462,19 +3462,19 @@
        "code": "104620",
        "name": "노랑풍선",
        "self": false,
-       "mcap": 65776,
+       "mcap": 65800,
        "rev": 108473,
        "opm": 7.1,
        "ni": 4820,
        "roe": 11.1,
-       "per": 13.6,
+       "per": 13.7,
        "pbr": 1.51
       },
       {
        "code": "094850",
        "name": "참좋은여행",
        "self": false,
-       "mcap": 52250,
+       "mcap": 52300,
        "rev": 46803,
        "opm": 9.0,
        "ni": 6715,
@@ -3486,7 +3486,7 @@
        "code": "039310",
        "name": "세중",
        "self": false,
-       "mcap": 20166,
+       "mcap": 20200,
        "rev": 45303,
        "opm": -5.2,
        "ni": -4761,
@@ -3496,7 +3496,7 @@
       }
      ],
      "med_roe": 8.8,
-     "med_per": 10.8,
+     "med_per": 10.9,
      "med_opm": 8.1
     }
    }
@@ -3538,13 +3538,13 @@
    "price": 1114,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 20166,
-   "mcap_eff": 20166,
-   "shares": 18102334,
+   "mcap": 20200,
+   "mcap_eff": 20200,
+   "shares": 18132855,
    "shares_check": {
     "dart_common": 18121667,
     "dart_period": "2026-11012",
-    "listed": 18101933,
+    "listed": 18132855,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -3561,14 +3561,14 @@
     "r": 11.0,
     "c": 0.6,
     "note": "DART 수집 후 자동 계산",
-    "fwd_per": 50.4,
-    "norm_per": 50.4,
+    "fwd_per": 50.5,
+    "norm_per": 50.5,
     "scenarios": {
      "bear": {
       "g": -5,
       "value": 1967,
-      "per_share": 109,
-      "upside": -90.2
+      "per_share": 108,
+      "upside": -90.3
      },
      "base": {
       "g": 2,
@@ -3579,14 +3579,14 @@
      "bull": {
       "g": 6,
       "value": 3177,
-      "per_share": 176,
-      "upside": -84.2
+      "per_share": 175,
+      "upside": -84.3
      }
     },
     "c_T": 0.6,
     "roe_norm": 0.4,
     "implied_g": 50.4,
-    "implied_E1": 3025,
+    "implied_E1": 3030,
     "cycle": {
      "position": "중립",
      "note": "여행(세중투어몰 등 법인 출장)과 투자 자산을 함께 가진 회사예요.",
@@ -3625,8 +3625,8 @@
      "bull": 0.25
     },
     "weighted": 2620,
-    "weighted_ps": 145,
-    "weighted_upside": -87.0,
+    "weighted_ps": 144,
+    "weighted_upside": -87.1,
     "stress": {
      "E": -358,
      "margin": -1.0,
@@ -3637,7 +3637,7 @@
     },
     "down_ps": 28,
     "max_loss": 97.5,
-    "up_bull": -84.2,
+    "up_bull": -84.3,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
@@ -3651,8 +3651,8 @@
      }
     },
     "mos": 40,
-    "buy_ps": 87,
-    "buy_gap": -92.2,
+    "buy_ps": 86,
+    "buy_gap": -92.3,
     "implied_margin": 8.8,
     "base_margin": 1.2,
     "hist_margin": [
@@ -3779,20 +3779,20 @@
       ],
       [
        "2021",
-       15.0
+       15.1
       ],
       [
        "2022",
-       34.9
+       35.0
       ],
       [
        "2024",
        15.7
       ]
      ],
-     "per_mean": 22.8,
+     "per_mean": 22.9,
      "per_src": "과거 연말 PER",
-     "cap_per": 22.8,
+     "cap_per": 22.9,
      "c": 0.6,
      "payout": 0.0,
      "sc": {
@@ -3801,7 +3801,7 @@
        "E1": 400,
        "g": -5.0,
        "V0": 1967,
-       "up": -90.2,
+       "up": -90.3,
        "per": 1.8,
        "pipeline": false,
        "per_fv": 6.0,
@@ -3816,9 +3816,9 @@
        "cash_fv": 1367,
        "div": 0,
        "value_ps": 33,
-       "cash_ps": 76,
+       "cash_ps": 75,
        "div_ps": 0,
-       "ret": -37.2,
+       "ret": -37.3,
        "ret_fv": -30.3,
        "ret_old": -26.3
       },
@@ -3841,11 +3841,11 @@
        "cash": 1249,
        "cash_fv": 1549,
        "div": 0,
-       "value_ps": 163,
-       "cash_ps": 86,
+       "value_ps": 162,
+       "cash_ps": 85,
        "div_ps": 0,
-       "ret": -25.9,
-       "ret_fv": -25.9,
+       "ret": -26.0,
+       "ret_fv": -26.0,
        "ret_old": -16.0
       },
       "bull": {
@@ -3853,7 +3853,7 @@
        "E1": 400,
        "g": 6.0,
        "V0": 3177,
-       "up": -84.2,
+       "up": -84.3,
        "per": 7.3,
        "pipeline": false,
        "per_fv": 7.3,
@@ -3867,7 +3867,7 @@
        "cash": 1353,
        "cash_fv": 1665,
        "div": 0,
-       "value_ps": 204,
+       "value_ps": 203,
        "cash_ps": 92,
        "div_ps": 0,
        "ret": -23.3,
@@ -3885,8 +3885,8 @@
     },
     "plan": {
      "start_ps": 147,
-     "add_ps": 87,
-     "trim_ps": 176,
+     "add_ps": 86,
+     "trim_ps": 175,
      "price": 1114,
      "zone": "비중 축소 구간"
     },
@@ -4132,19 +4132,19 @@
        "code": "039130",
        "name": "하나투어",
        "self": false,
-       "mcap": 442132,
+       "mcap": 442900,
        "rev": 577190,
        "opm": 9.5,
        "ni": 38467,
        "roe": 26.4,
-       "per": 10.8,
-       "pbr": 2.86
+       "per": 10.9,
+       "pbr": 2.87
       },
       {
        "code": "080160",
        "name": "모두투어",
        "self": false,
-       "mcap": 168799,
+       "mcap": 168800,
        "rev": 206279,
        "opm": 0.6,
        "ni": 4008,
@@ -4156,7 +4156,7 @@
        "code": "038390",
        "name": "레드캡투어",
        "self": false,
-       "mcap": 165734,
+       "mcap": 165700,
        "rev": 348560,
        "opm": 14.1,
        "ni": 25292,
@@ -4168,19 +4168,19 @@
        "code": "104620",
        "name": "노랑풍선",
        "self": false,
-       "mcap": 65776,
+       "mcap": 65800,
        "rev": 108473,
        "opm": 7.1,
        "ni": 4820,
        "roe": 11.1,
-       "per": 13.6,
+       "per": 13.7,
        "pbr": 1.51
       },
       {
        "code": "094850",
        "name": "참좋은여행",
        "self": false,
-       "mcap": 52250,
+       "mcap": 52300,
        "rev": 46803,
        "opm": 9.0,
        "ni": 6715,
@@ -4192,7 +4192,7 @@
        "code": "039310",
        "name": "세중",
        "self": true,
-       "mcap": 20166,
+       "mcap": 20200,
        "rev": 45303,
        "opm": -5.2,
        "ni": -4761,
@@ -4202,7 +4202,7 @@
       }
      ],
      "med_roe": 8.8,
-     "med_per": 10.8,
+     "med_per": 10.9,
      "med_opm": 8.1
     }
    }
@@ -4245,15 +4245,15 @@
    "price": 30550,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 11276757,
-   "mcap_eff": 11276755,
-   "shares": 369124550,
+   "mcap": 11276800,
+   "mcap_eff": 11276798,
+   "shares": 369125957,
    "shares_check": {
     "dart_common": 368220609,
     "dart_period": "2026-11012",
-    "listed": 368219355,
+    "listed": 368219313,
     "pref": "003495",
-    "pref_shares": 1110661,
+    "pref_shares": 1112447,
     "pref_price": 24900
    },
    "equity": 11467971,
@@ -4294,7 +4294,7 @@
     "c_T": 0.5,
     "roe_norm": 9.6,
     "implied_g": 13.0,
-    "implied_E1": 1724740,
+    "implied_E1": 1724746,
     "cycle": {
      "position": "중립",
      "note": "여객은 국제선 탑승률 86.7%로 정상화가 끝났고, 화물은 반도체(HBM) 수출 호조로 운임이 km당 629원(+27.5%)으로 높아요. 반대로 항공유(싱가포르 MOPS 배럴당 174달러)와 환율(1,540원대)이 비용을 키워 호재와 악재가 엇갈리는 '중립' 위치로 봤어요.",
@@ -4390,7 +4390,7 @@
     "op_ttm": 814359,
     "por_q": 8.1,
     "op_q": 349171,
-    "cns_per": 18.96,
+    "cns_per": 18.69,
     "div_yield": 2.46,
     "dps": 750.0,
     "debt_eq": 110,
@@ -4545,7 +4545,7 @@
        "value": 1630741,
        "cash": 2538625,
        "cash_fv": 3123754,
-       "div": 1462101,
+       "div": 1462107,
        "value_ps": 4418,
        "cash_ps": 8463,
        "div_ps": 3961,
@@ -4571,7 +4571,7 @@
        "value": 8037459,
        "cash": 2920025,
        "cash_fv": 3545425,
-       "div": 1680436,
+       "div": 1680442,
        "value_ps": 21774,
        "cash_ps": 9605,
        "div_ps": 4552,
@@ -4597,8 +4597,8 @@
        "value": 9515494,
        "cash": 3100401,
        "cash_fv": 3743911,
-       "div": 1788724,
-       "value_ps": 25779,
+       "div": 1788730,
+       "value_ps": 25778,
        "cash_ps": 10143,
        "div_ps": 4846,
        "ret": 3.3,
@@ -4891,7 +4891,7 @@
        "code": "180640",
        "name": "한진칼",
        "self": false,
-       "mcap": 11471039,
+       "mcap": 11471000,
        "rev": 300879,
        "opm": 18.0,
        "ni": 321261,
@@ -4903,7 +4903,7 @@
        "code": "003490",
        "name": "대한항공",
        "self": true,
-       "mcap": 11276757,
+       "mcap": 11276800,
        "rev": 27703768,
        "opm": 2.9,
        "ni": 962959,
@@ -4927,7 +4927,7 @@
        "code": "089590",
        "name": "제주항공",
        "self": false,
-       "mcap": 884615,
+       "mcap": 884600,
        "rev": 1950326,
        "opm": 5.0,
        "ni": 155544,
@@ -4939,19 +4939,19 @@
        "code": "272450",
        "name": "진에어",
        "self": false,
-       "mcap": 475073,
+       "mcap": 476100,
        "rev": 1549183,
        "opm": -1.3,
        "ni": -26828,
        "roe": -12.8,
        "per": null,
-       "pbr": 2.24
+       "pbr": 2.25
       },
       {
        "code": "298690",
        "name": "에어부산",
        "self": false,
-       "mcap": 377154,
+       "mcap": 377100,
        "rev": 976233,
        "opm": -0.6,
        "ni": -36473,
@@ -4963,13 +4963,13 @@
        "code": "005430",
        "name": "한국공항",
        "self": false,
-       "mcap": 307818,
+       "mcap": 308100,
        "rev": 714498,
        "opm": 7.6,
        "ni": 46790,
        "roe": 10.6,
        "per": 6.4,
-       "pbr": 0.67
+       "pbr": 0.68
       }
      ],
      "med_roe": -2.2,
@@ -5394,7 +5394,7 @@
        "code": "180640",
        "name": "한진칼",
        "self": false,
-       "mcap": 11471039,
+       "mcap": 11471000,
        "rev": 300879,
        "opm": 18.0,
        "ni": 321261,
@@ -5406,7 +5406,7 @@
        "code": "003490",
        "name": "대한항공",
        "self": false,
-       "mcap": 11276757,
+       "mcap": 11276800,
        "rev": 27703768,
        "opm": 2.9,
        "ni": 962959,
@@ -5430,7 +5430,7 @@
        "code": "089590",
        "name": "제주항공",
        "self": false,
-       "mcap": 884615,
+       "mcap": 884600,
        "rev": 1950326,
        "opm": 5.0,
        "ni": 155544,
@@ -5442,19 +5442,19 @@
        "code": "272450",
        "name": "진에어",
        "self": false,
-       "mcap": 475073,
+       "mcap": 476100,
        "rev": 1549183,
        "opm": -1.3,
        "ni": -26828,
        "roe": -12.8,
        "per": null,
-       "pbr": 2.24
+       "pbr": 2.25
       },
       {
        "code": "298690",
        "name": "에어부산",
        "self": false,
-       "mcap": 377154,
+       "mcap": 377100,
        "rev": 976233,
        "opm": -0.6,
        "ni": -36473,
@@ -5466,13 +5466,13 @@
        "code": "005430",
        "name": "한국공항",
        "self": false,
-       "mcap": 307818,
+       "mcap": 308100,
        "rev": 714498,
        "opm": 7.6,
        "ni": 46790,
        "roe": 10.6,
        "per": 6.4,
-       "pbr": 0.67
+       "pbr": 0.68
       }
      ],
      "med_roe": -2.2,
@@ -5587,13 +5587,13 @@
    "price": 10970,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 884615,
-   "mcap_eff": 883848,
-   "shares": 80569553,
+   "mcap": 884600,
+   "mcap_eff": 883833,
+   "shares": 80568186,
    "shares_check": {
     "dart_common": 80571111,
     "dart_period": "2026-11012",
-    "listed": 80639432,
+    "listed": 80638104,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -5636,7 +5636,7 @@
     "c_T": 0.5,
     "roe_norm": 11.3,
     "implied_g": 23.4,
-    "implied_E1": 132923,
+    "implied_E1": 132921,
     "cycle": {
      "position": "바닥권",
      "note": "2024년 12월 무안 사고 이후 수요 회복이 늦었고 2025년 공급 과잉·운임 하락으로 적자였어요. 2026년 3분기 별도 영업이익 549억원으로 흑자 전환했지만 외화 정비부채 환산 같은 일회성이 섞여 있어 바닥권에서 막 벗어나는 단계로 봤어요. 고유가·고환율이 회복 속도를 늦춰요.",
@@ -5739,7 +5739,7 @@
     "op_ttm": 97775,
     "por_q": 4.0,
     "op_q": 55931,
-    "cns_per": 5.91,
+    "cns_per": 5.76,
     "div_yield": null,
     "dps": null,
     "debt_eq": 44,
@@ -5939,7 +5939,7 @@
        "cash": 264366,
        "cash_fv": 337802,
        "div": 0,
-       "value_ps": 7118,
+       "value_ps": 7119,
        "cash_ps": 4193,
        "div_ps": 0,
        "ret": 0.6,
@@ -6184,7 +6184,7 @@
        "code": "180640",
        "name": "한진칼",
        "self": false,
-       "mcap": 11471039,
+       "mcap": 11471000,
        "rev": 300879,
        "opm": 18.0,
        "ni": 321261,
@@ -6196,7 +6196,7 @@
        "code": "003490",
        "name": "대한항공",
        "self": false,
-       "mcap": 11276757,
+       "mcap": 11276800,
        "rev": 27703768,
        "opm": 2.9,
        "ni": 962959,
@@ -6220,7 +6220,7 @@
        "code": "089590",
        "name": "제주항공",
        "self": true,
-       "mcap": 884615,
+       "mcap": 884600,
        "rev": 1950326,
        "opm": 5.0,
        "ni": 155544,
@@ -6232,19 +6232,19 @@
        "code": "272450",
        "name": "진에어",
        "self": false,
-       "mcap": 475073,
+       "mcap": 476100,
        "rev": 1549183,
        "opm": -1.3,
        "ni": -26828,
        "roe": -12.8,
        "per": null,
-       "pbr": 2.24
+       "pbr": 2.25
       },
       {
        "code": "298690",
        "name": "에어부산",
        "self": false,
-       "mcap": 377154,
+       "mcap": 377100,
        "rev": 976233,
        "opm": -0.6,
        "ni": -36473,
@@ -6256,13 +6256,13 @@
        "code": "005430",
        "name": "한국공항",
        "self": false,
-       "mcap": 307818,
+       "mcap": 308100,
        "rev": 714498,
        "opm": 7.6,
        "ni": 46790,
        "roe": 10.6,
        "per": 6.4,
-       "pbr": 0.67
+       "pbr": 0.68
       }
      ],
      "med_roe": -2.2,
@@ -6308,13 +6308,13 @@
    "price": 9120,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 475073,
-   "mcap_eff": 468995,
-   "shares": 51424890,
+   "mcap": 476100,
+   "mcap_eff": 470023,
+   "shares": 51537610,
    "shares_check": {
     "dart_common": 51533634,
     "dart_period": "2026-11012",
-    "listed": 52091295,
+    "listed": 52203947,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -6325,7 +6325,7 @@
    "dividend_yield": null,
    "per": null,
    "roe": -12.8,
-   "pbr": 2.24,
+   "pbr": 2.25,
    "dcf": {
     "E1": 70000,
     "r": 11.0,
@@ -6337,26 +6337,26 @@
      "bear": {
       "g": -5,
       "value": 274237,
-      "per_share": 5333,
-      "upside": -41.5
+      "per_share": 5321,
+      "upside": -41.7
      },
      "base": {
       "g": 5,
       "value": 439525,
-      "per_share": 8547,
-      "upside": -6.3
+      "per_share": 8528,
+      "upside": -6.5
      },
      "bull": {
       "g": 12,
       "value": 625576,
-      "per_share": 12165,
-      "upside": 33.4
+      "per_share": 12138,
+      "upside": 33.1
      }
     },
     "c_T": 0.5,
     "roe_norm": 33.5,
     "implied_g": 6.5,
-    "implied_E1": 74652,
+    "implied_E1": 74814,
     "cycle": {
      "position": "바닥권",
      "note": "2025년~2026년 상반기 적자(2분기 영업손실 731억원) 뒤 3분기 매출 4,131억원(+36%, 분기 최대)·영업이익 78억원으로 흑자 전환했어요. 2027년 3월 17일 에어부산·에어서울을 흡수해 국내 1위 LCC가 돼요.",
@@ -6407,8 +6407,8 @@
      "bull": 0.4
     },
     "weighted": 489152,
-    "weighted_ps": 9512,
-    "weighted_upside": 4.3,
+    "weighted_ps": 9491,
+    "weighted_upside": 4.1,
     "stress": {
      "E": -652681,
      "margin": -54.0,
@@ -6419,7 +6419,7 @@
     },
     "down_ps": 0,
     "max_loss": 100.0,
-    "up_bull": 33.4,
+    "up_bull": 33.1,
     "asym_ratio": 0.3,
     "asym": "불리",
     "risk": {
@@ -6433,8 +6433,8 @@
      }
     },
     "mos": 35,
-    "buy_ps": 6183,
-    "buy_gap": -32.2,
+    "buy_ps": 6169,
+    "buy_gap": -32.4,
     "implied_margin": 6.2,
     "base_margin": 5.8,
     "hist_margin": [
@@ -6455,7 +6455,7 @@
     "op_ttm": -20356,
     "por_q": 15.1,
     "op_q": 7765,
-    "cns_per": -33.57,
+    "cns_per": -32.57,
     "div_yield": null,
     "dps": null,
     "debt_eq": 0,
@@ -6561,7 +6561,7 @@
       ],
       [
        "2018",
-       19.3
+       19.4
       ],
       [
        "2023",
@@ -6572,9 +6572,9 @@
        5.2
       ]
      ],
-     "per_mean": 11.2,
+     "per_mean": 11.3,
      "per_src": "과거 연말 PER",
-     "cap_per": 11.2,
+     "cap_per": 11.3,
      "c": 0.5,
      "payout": 0.0,
      "sc": {
@@ -6583,7 +6583,7 @@
        "E1": 70000,
        "g": -5.0,
        "V0": 274237,
-       "up": -41.5,
+       "up": -41.7,
        "per": 5.4,
        "pipeline": false,
        "per_fv": 5.4,
@@ -6597,8 +6597,8 @@
        "cash": 93427,
        "cash_fv": 107633,
        "div": 0,
-       "value_ps": 6893,
-       "cash_ps": 2093,
+       "value_ps": 6878,
+       "cash_ps": 2088,
        "div_ps": 0,
        "ret": -0.3,
        "ret_fv": -0.3,
@@ -6609,7 +6609,7 @@
        "E1": 70000,
        "g": 5.0,
        "V0": 439525,
-       "up": -6.3,
+       "up": -6.5,
        "per": 6.3,
        "pipeline": false,
        "per_fv": 6.3,
@@ -6623,19 +6623,19 @@
        "cash": 142554,
        "cash_fv": 164148,
        "div": 0,
-       "value_ps": 11210,
-       "cash_ps": 3192,
+       "value_ps": 11186,
+       "cash_ps": 3185,
        "div_ps": 0,
-       "ret": 9.6,
-       "ret_fv": 9.6,
-       "ret_old": 11.4
+       "ret": 9.5,
+       "ret_fv": 9.5,
+       "ret_old": 11.3
       },
       "bull": {
        "E_T": 110146,
        "E1": 70000,
        "g": 12.0,
        "V0": 625576,
-       "up": 33.4,
+       "up": 33.1,
        "per": 6.9,
        "pipeline": false,
        "per_fv": 6.9,
@@ -6649,15 +6649,15 @@
        "cash": 205033,
        "cash_fv": 245047,
        "div": 0,
-       "value_ps": 15733,
-       "cash_ps": 4765,
+       "value_ps": 15699,
+       "cash_ps": 4755,
        "div_ps": 0,
-       "ret": 17.6,
-       "ret_fv": 17.6,
+       "ret": 17.5,
+       "ret_fv": 17.5,
        "ret_old": 22.5
       }
      },
-     "weighted": 11.3,
+     "weighted": 11.2,
      "weights": {
       "bear": 0.15,
       "base": 0.45,
@@ -6666,9 +6666,9 @@
      "r": 11.0
     },
     "plan": {
-     "start_ps": 8547,
-     "add_ps": 6183,
-     "trim_ps": 12165,
+     "start_ps": 8528,
+     "add_ps": 6169,
+     "trim_ps": 12138,
      "price": 9120,
      "zone": "보유·관찰 구간"
     },
@@ -6958,7 +6958,7 @@
        "code": "180640",
        "name": "한진칼",
        "self": false,
-       "mcap": 11471039,
+       "mcap": 11471000,
        "rev": 300879,
        "opm": 18.0,
        "ni": 321261,
@@ -6970,7 +6970,7 @@
        "code": "003490",
        "name": "대한항공",
        "self": false,
-       "mcap": 11276757,
+       "mcap": 11276800,
        "rev": 27703768,
        "opm": 2.9,
        "ni": 962959,
@@ -6994,7 +6994,7 @@
        "code": "089590",
        "name": "제주항공",
        "self": false,
-       "mcap": 884615,
+       "mcap": 884600,
        "rev": 1950326,
        "opm": 5.0,
        "ni": 155544,
@@ -7006,19 +7006,19 @@
        "code": "272450",
        "name": "진에어",
        "self": true,
-       "mcap": 475073,
+       "mcap": 476100,
        "rev": 1549183,
        "opm": -1.3,
        "ni": -26828,
        "roe": -12.8,
        "per": null,
-       "pbr": 2.24
+       "pbr": 2.25
       },
       {
        "code": "298690",
        "name": "에어부산",
        "self": false,
-       "mcap": 377154,
+       "mcap": 377100,
        "rev": 976233,
        "opm": -0.6,
        "ni": -36473,
@@ -7030,13 +7030,13 @@
        "code": "005430",
        "name": "한국공항",
        "self": false,
-       "mcap": 307818,
+       "mcap": 308100,
        "rev": 714498,
        "opm": 7.6,
        "ni": 46790,
        "roe": 10.6,
        "per": 6.4,
-       "pbr": 0.67
+       "pbr": 0.68
       }
      ],
      "med_roe": -2.2,
@@ -7081,13 +7081,13 @@
    "price": 3005,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 306852,
-   "mcap_eff": 306674,
-   "shares": 102054576,
+   "mcap": 306800,
+   "mcap_eff": 306622,
+   "shares": 102037271,
    "shares_check": {
     "dart_common": 102046914,
     "dart_period": "2026-11014",
-    "listed": 102113821,
+    "listed": 102096506,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -7110,26 +7110,26 @@
      "bear": {
       "g": -8,
       "value": 305551,
-      "per_share": 2994,
-      "upside": -0.4
+      "per_share": 2995,
+      "upside": -0.3
      },
      "base": {
       "g": 5,
       "value": 382708,
-      "per_share": 3750,
+      "per_share": 3751,
       "upside": 24.8
      },
      "bull": {
       "g": 12,
       "value": 512246,
-      "per_share": 5019,
-      "upside": 67.0
+      "per_share": 5020,
+      "upside": 67.1
      }
     },
     "c_T": 0.45,
     "roe_norm": 33.8,
     "implied_g": -27.8,
-    "implied_E1": 14356,
+    "implied_E1": 14345,
     "cycle": {
      "position": "바닥권",
      "note": "2026년 9월 10일 '트리니티항공'으로 이름을 바꾸고 소노트리니티그룹 체제가 됐어요. 유럽 노선 확대에 따른 비용 부담으로 3분기도 영업손실 335억원(컨센서스) 예상이에요.",
@@ -7180,7 +7180,7 @@
      "bull": 0.4
     },
     "weighted": 422950,
-    "weighted_ps": 4144,
+    "weighted_ps": 4145,
     "weighted_upside": 37.9,
     "stress": {
      "E": -887219,
@@ -7192,7 +7192,7 @@
     },
     "down_ps": 0,
     "max_loss": 100.0,
-    "up_bull": 67.0,
+    "up_bull": 67.1,
     "asym_ratio": 0.7,
     "asym": "불리",
     "risk": {
@@ -7348,7 +7348,7 @@
        "E1": 30000,
        "g": -8.0,
        "V0": 305551,
-       "up": -0.4,
+       "up": -0.3,
        "per": 18.0,
        "pipeline": false,
        "per_fv": 18.0,
@@ -7362,8 +7362,8 @@
        "cash": -163004,
        "cash_fv": -249054,
        "div": 0,
-       "value_ps": 7836,
-       "cash_ps": -2440,
+       "value_ps": 7837,
+       "cash_ps": -2441,
        "div_ps": 0,
        "ret": 12.4,
        "ret_fv": 12.4,
@@ -7388,7 +7388,7 @@
        "cash": -103386,
        "cash_fv": -175217,
        "div": 0,
-       "value_ps": 8475,
+       "value_ps": 8476,
        "cash_ps": -1717,
        "div_ps": 0,
        "ret": 17.6,
@@ -7400,7 +7400,7 @@
        "E1": 30000,
        "g": 12.0,
        "V0": 512246,
-       "up": 67.0,
+       "up": 67.1,
        "per": 10.8,
        "pipeline": false,
        "per_fv": 10.8,
@@ -7414,7 +7414,7 @@
        "cash": 14947,
        "cash_fv": 2035,
        "div": 0,
-       "value_ps": 9025,
+       "value_ps": 9027,
        "cash_ps": 20,
        "div_ps": 0,
        "ret": 24.7,
@@ -7431,9 +7431,9 @@
      "r": 12.5
     },
     "plan": {
-     "start_ps": 3750,
+     "start_ps": 3751,
      "add_ps": 2694,
-     "trim_ps": 5019,
+     "trim_ps": 5020,
      "price": 3005,
      "zone": "나눠 사기 구간"
     },
@@ -7731,7 +7731,7 @@
        "code": "180640",
        "name": "한진칼",
        "self": false,
-       "mcap": 11471039,
+       "mcap": 11471000,
        "rev": 300879,
        "opm": 18.0,
        "ni": 321261,
@@ -7743,7 +7743,7 @@
        "code": "003490",
        "name": "대한항공",
        "self": false,
-       "mcap": 11276757,
+       "mcap": 11276800,
        "rev": 27703768,
        "opm": 2.9,
        "ni": 962959,
@@ -7767,7 +7767,7 @@
        "code": "089590",
        "name": "제주항공",
        "self": false,
-       "mcap": 884615,
+       "mcap": 884600,
        "rev": 1950326,
        "opm": 5.0,
        "ni": 155544,
@@ -7779,19 +7779,19 @@
        "code": "272450",
        "name": "진에어",
        "self": false,
-       "mcap": 475073,
+       "mcap": 476100,
        "rev": 1549183,
        "opm": -1.3,
        "ni": -26828,
        "roe": -12.8,
        "per": null,
-       "pbr": 2.24
+       "pbr": 2.25
       },
       {
        "code": "298690",
        "name": "에어부산",
        "self": false,
-       "mcap": 377154,
+       "mcap": 377100,
        "rev": 976233,
        "opm": -0.6,
        "ni": -36473,
@@ -7803,7 +7803,7 @@
        "code": "091810",
        "name": "티웨이항공",
        "self": true,
-       "mcap": 306852,
+       "mcap": 306800,
        "rev": 2139165,
        "opm": -12.2,
        "ni": -319951,
@@ -7854,13 +7854,13 @@
    "price": 2315,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 377154,
-   "mcap_eff": 377020,
-   "shares": 162859611,
+   "mcap": 377100,
+   "mcap_eff": 376966,
+   "shares": 162836285,
    "shares_check": {
     "dart_common": 162856856,
     "dart_period": "2026-11012",
-    "listed": 162917548,
+    "listed": 162894168,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -7892,7 +7892,7 @@
     "ni_q": 73004,
     "por_ttm": null,
     "op_ttm": -5421,
-    "por_q": 20.2,
+    "por_q": 20.1,
     "op_q": 4677,
     "cns_per": null,
     "div_yield": null,
@@ -8260,7 +8260,7 @@
        "code": "180640",
        "name": "한진칼",
        "self": false,
-       "mcap": 11471039,
+       "mcap": 11471000,
        "rev": 300879,
        "opm": 18.0,
        "ni": 321261,
@@ -8272,7 +8272,7 @@
        "code": "003490",
        "name": "대한항공",
        "self": false,
-       "mcap": 11276757,
+       "mcap": 11276800,
        "rev": 27703768,
        "opm": 2.9,
        "ni": 962959,
@@ -8296,7 +8296,7 @@
        "code": "089590",
        "name": "제주항공",
        "self": false,
-       "mcap": 884615,
+       "mcap": 884600,
        "rev": 1950326,
        "opm": 5.0,
        "ni": 155544,
@@ -8308,19 +8308,19 @@
        "code": "272450",
        "name": "진에어",
        "self": false,
-       "mcap": 475073,
+       "mcap": 476100,
        "rev": 1549183,
        "opm": -1.3,
        "ni": -26828,
        "roe": -12.8,
        "per": null,
-       "pbr": 2.24
+       "pbr": 2.25
       },
       {
        "code": "298690",
        "name": "에어부산",
        "self": true,
-       "mcap": 377154,
+       "mcap": 377100,
        "rev": 976233,
        "opm": -0.6,
        "ni": -36473,
@@ -8332,13 +8332,13 @@
        "code": "005430",
        "name": "한국공항",
        "self": false,
-       "mcap": 307818,
+       "mcap": 308100,
        "rev": 714498,
        "opm": 7.6,
        "ni": 46790,
        "roe": 10.6,
        "per": 6.4,
-       "pbr": 0.67
+       "pbr": 0.68
       }
      ],
      "med_roe": -2.2,
@@ -8399,17 +8399,17 @@
      },
      "base": {
       "value": 401041,
-      "per_share": 2462,
+      "per_share": 2463,
       "upside": 6.4
      },
      "bull": {
       "value": 899721,
       "per_share": 5525,
-      "upside": 138.6
+      "upside": 138.7
      }
     },
     "pbr_fair": 2.6,
-    "ni_required": 42478,
+    "ni_required": 42471,
     "margin_required": 4.4,
     "p_implied": 0.34
    }
@@ -8452,15 +8452,15 @@
    "price": 171300,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 11471039,
-   "mcap_eff": 11470617,
-   "shares": 66962154,
+   "mcap": 11471000,
+   "mcap_eff": 11470577,
+   "shares": 66961921,
    "shares_check": {
     "dart_common": 66762276,
     "dart_period": "2026-11012",
-    "listed": 66762337,
+    "listed": 66762405,
     "pref": "18064K",
-    "pref_shares": 524174,
+    "pref_shares": 523393,
     "pref_price": 65300
    },
    "equity": 3579674,
@@ -8487,7 +8487,7 @@
      "base": {
       "g": 3,
       "value": 1647636,
-      "per_share": 24605,
+      "per_share": 24606,
       "upside": -85.6
      },
      "bull": {
@@ -8500,7 +8500,7 @@
     "c_T": 0.45,
     "roe_norm": 7.8,
     "implied_g": 48.5,
-    "implied_E1": 1949322,
+    "implied_E1": 1949316,
     "cycle": {
      "position": "중립",
      "note": "대한항공 지분(약 26%)이 가치의 대부분인 지주회사예요. 대한항공 사이클을 그대로 따라요.",
@@ -8773,7 +8773,7 @@
        "value": 1841310,
        "cash": 668951,
        "cash_fv": 812225,
-       "div": 120532,
+       "div": 120531,
        "value_ps": 27498,
        "cash_ps": 12130,
        "div_ps": 1800,
@@ -8799,8 +8799,8 @@
        "value": 2179913,
        "cash": 710274,
        "cash_fv": 857696,
-       "div": 120532,
-       "value_ps": 32554,
+       "div": 120531,
+       "value_ps": 32555,
        "cash_ps": 12809,
        "div_ps": 1800,
        "ret": -23.3,
@@ -8817,7 +8817,7 @@
      "r": 10.0
     },
     "plan": {
-     "start_ps": 24605,
+     "start_ps": 24606,
      "add_ps": 14300,
      "trim_ps": 28167,
      "price": 171300,
@@ -9121,7 +9121,7 @@
        "code": "180640",
        "name": "한진칼",
        "self": true,
-       "mcap": 11471039,
+       "mcap": 11471000,
        "rev": 300879,
        "opm": 18.0,
        "ni": 321261,
@@ -9133,7 +9133,7 @@
        "code": "003490",
        "name": "대한항공",
        "self": false,
-       "mcap": 11276757,
+       "mcap": 11276800,
        "rev": 27703768,
        "opm": 2.9,
        "ni": 962959,
@@ -9157,7 +9157,7 @@
        "code": "089590",
        "name": "제주항공",
        "self": false,
-       "mcap": 884615,
+       "mcap": 884600,
        "rev": 1950326,
        "opm": 5.0,
        "ni": 155544,
@@ -9169,19 +9169,19 @@
        "code": "272450",
        "name": "진에어",
        "self": false,
-       "mcap": 475073,
+       "mcap": 476100,
        "rev": 1549183,
        "opm": -1.3,
        "ni": -26828,
        "roe": -12.8,
        "per": null,
-       "pbr": 2.24
+       "pbr": 2.25
       },
       {
        "code": "298690",
        "name": "에어부산",
        "self": false,
-       "mcap": 377154,
+       "mcap": 377100,
        "rev": 976233,
        "opm": -0.6,
        "ni": -36473,
@@ -9193,13 +9193,13 @@
        "code": "005430",
        "name": "한국공항",
        "self": false,
-       "mcap": 307818,
+       "mcap": 308100,
        "rev": 714498,
        "opm": 7.6,
        "ni": 46790,
        "roe": 10.6,
        "per": 6.4,
-       "pbr": 0.67
+       "pbr": 0.68
       }
      ],
      "med_roe": -2.2,
@@ -9252,13 +9252,13 @@
    "price": 97300,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 307818,
-   "mcap_eff": 297296,
-   "shares": 3055457,
+   "mcap": 308100,
+   "mcap_eff": 297578,
+   "shares": 3058356,
    "shares_check": {
     "dart_common": 3058211,
     "dart_period": "2026-11012",
-    "listed": 3163599,
+    "listed": 3166495,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -9269,7 +9269,7 @@
    "dividend_yield": null,
    "per": 6.4,
    "roe": 10.6,
-   "pbr": 0.67,
+   "pbr": 0.68,
    "dcf": {
     "E1": 21000,
     "r": 9.5,
@@ -9281,26 +9281,26 @@
      "bear": {
       "g": -2,
       "value": 229198,
-      "per_share": 75013,
-      "upside": -22.9
+      "per_share": 74941,
+      "upside": -23.0
      },
      "base": {
       "g": 3,
       "value": 264808,
-      "per_share": 86667,
-      "upside": -10.9
+      "per_share": 86585,
+      "upside": -11.0
      },
      "bull": {
       "g": 6,
       "value": 290394,
-      "per_share": 95041,
-      "upside": -2.3
+      "per_share": 94951,
+      "upside": -2.4
      }
     },
     "c_T": 0.65,
     "roe_norm": 4.8,
-    "implied_g": 6.7,
-    "implied_E1": 24581,
+    "implied_g": 6.8,
+    "implied_E1": 24612,
     "cycle": {
      "position": "중립",
      "note": "대한항공 계열 지상조업(수하물·급유·항공기 견인) 회사예요. 운항 편수에 비례해 안정적이고, 아시아나 통합으로 인천공항 물량이 늘어요.",
@@ -9329,9 +9329,9 @@
     "ttm_ni": 46790,
     "oneoff": false,
     "E": 33081,
-    "per_share": 76426,
-    "bear": 61244,
-    "bull": 87319,
+    "per_share": 76353,
+    "bear": 61186,
+    "bull": 87236,
     "upside": -21.5,
     "pct": 77,
     "tier": "싼 ⅓",
@@ -9348,19 +9348,19 @@
      "bull": 0.25
     },
     "weighted": 262302,
-    "weighted_ps": 85847,
-    "weighted_upside": -11.8,
+    "weighted_ps": 85766,
+    "weighted_upside": -11.9,
     "stress": {
      "E": 3259,
      "margin": 0.6,
      "g": -2,
      "value": 200265,
-     "per_share": 65544,
+     "per_share": 65481,
      "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 0.6% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 65544,
-    "max_loss": 32.6,
-    "up_bull": -2.3,
+    "down_ps": 65481,
+    "max_loss": 32.7,
+    "up_bull": -2.4,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
@@ -9374,9 +9374,9 @@
      }
     },
     "mos": 30,
-    "buy_ps": 60093,
-    "buy_gap": -38.2,
-    "implied_margin": 4.1,
+    "buy_ps": 60036,
+    "buy_gap": -38.3,
+    "implied_margin": 4.2,
     "base_margin": 3.5,
     "hist_margin": [
      -15.9,
@@ -9385,16 +9385,16 @@
     ],
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가가 맞으려면 이익이 연 3%씩 늘면서 순이익률 4.1%가 이어져야 해요(과거 -15.9%~6.5%, 평균 3.5%, 이 리포트의 정상 이익 가정 3.5%). 평균보다 좋은 수익성이 이어진다는 낙관이 들어 있어요. 그 근거(신제품·점유율·가격 결정력)가 확인되는지가 관건이에요. 불황이 길어지면 최대 약 33% 손실, 낙관 시나리오면 -2%로 손익 구조는 '불리'예요."
+    "note": "지금 주가가 맞으려면 이익이 연 3%씩 늘면서 순이익률 4.2%가 이어져야 해요(과거 -15.9%~6.5%, 평균 3.5%, 이 리포트의 정상 이익 가정 3.5%). 평균보다 좋은 수익성이 이어진다는 낙관이 들어 있어요. 그 근거(신제품·점유율·가격 결정력)가 확인되는지가 관건이에요. 불황이 길어지면 최대 약 33% 손실, 낙관 시나리오면 -2%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": "2026Q3",
     "ttm_period": "2025Q4~2026Q3",
-    "per_q": 5.9,
+    "per_q": 6.0,
     "ni_q": 12495,
     "por_ttm": 5.5,
     "op_ttm": 54178,
-    "por_q": 4.9,
+    "por_q": 5.0,
     "op_q": 15018,
     "cns_per": null,
     "div_yield": 1.02,
@@ -9516,7 +9516,7 @@
       ],
       [
        "2021",
-       41.2
+       41.3
       ],
       [
        "2022",
@@ -9546,7 +9546,7 @@
        "E1": 21000,
        "g": -2.0,
        "V0": 229198,
-       "up": -22.9,
+       "up": -23.0,
        "per": 7.6,
        "pipeline": false,
        "per_fv": 10.2,
@@ -9559,11 +9559,11 @@
        "value": 237512,
        "cash": 59907,
        "cash_fv": 72687,
-       "div": 6591,
-       "value_ps": 77734,
-       "cash_ps": 23789,
+       "div": 6597,
+       "value_ps": 77660,
+       "cash_ps": 23767,
        "div_ps": 2157,
-       "ret": 0.9,
+       "ret": 0.8,
        "ret_fv": 3.9,
        "ret_old": -8.2
       },
@@ -9572,7 +9572,7 @@
        "E1": 21000,
        "g": 3.0,
        "V0": 264808,
-       "up": -10.9,
+       "up": -11.0,
        "per": 8.9,
        "pipeline": false,
        "per_fv": 10.4,
@@ -9585,9 +9585,9 @@
        "value": 301894,
        "cash": 66206,
        "cash_fv": 79611,
-       "div": 15277,
-       "value_ps": 98805,
-       "cash_ps": 26055,
+       "div": 15292,
+       "value_ps": 98711,
+       "cash_ps": 26031,
        "div_ps": 5000,
        "ret": 5.1,
        "ret_fv": 7.0,
@@ -9598,7 +9598,7 @@
        "E1": 21000,
        "g": 6.0,
        "V0": 290394,
-       "up": -2.3,
+       "up": -2.4,
        "per": 8.9,
        "pipeline": false,
        "per_fv": 10.6,
@@ -9611,16 +9611,16 @@
        "value": 327590,
        "cash": 70296,
        "cash_fv": 84090,
-       "div": 15277,
-       "value_ps": 107215,
-       "cash_ps": 27521,
+       "div": 15292,
+       "value_ps": 107113,
+       "cash_ps": 27495,
        "div_ps": 5000,
        "ret": 6.7,
        "ret_fv": 9.0,
        "ret_old": 3.0
       }
      },
-     "weighted": 4.5,
+     "weighted": 4.4,
      "weights": {
       "bear": 0.25,
       "base": 0.5,
@@ -9629,9 +9629,9 @@
      "r": 9.5
     },
     "plan": {
-     "start_ps": 79315,
-     "add_ps": 60093,
-     "trim_ps": 103109,
+     "start_ps": 79239,
+     "add_ps": 60036,
+     "trim_ps": 103011,
      "price": 97300,
      "zone": "보유·관찰 구간"
     },
@@ -9917,7 +9917,7 @@
        "code": "180640",
        "name": "한진칼",
        "self": false,
-       "mcap": 11471039,
+       "mcap": 11471000,
        "rev": 300879,
        "opm": 18.0,
        "ni": 321261,
@@ -9929,7 +9929,7 @@
        "code": "003490",
        "name": "대한항공",
        "self": false,
-       "mcap": 11276757,
+       "mcap": 11276800,
        "rev": 27703768,
        "opm": 2.9,
        "ni": 962959,
@@ -9953,7 +9953,7 @@
        "code": "089590",
        "name": "제주항공",
        "self": false,
-       "mcap": 884615,
+       "mcap": 884600,
        "rev": 1950326,
        "opm": 5.0,
        "ni": 155544,
@@ -9965,19 +9965,19 @@
        "code": "272450",
        "name": "진에어",
        "self": false,
-       "mcap": 475073,
+       "mcap": 476100,
        "rev": 1549183,
        "opm": -1.3,
        "ni": -26828,
        "roe": -12.8,
        "per": null,
-       "pbr": 2.24
+       "pbr": 2.25
       },
       {
        "code": "298690",
        "name": "에어부산",
        "self": false,
-       "mcap": 377154,
+       "mcap": 377100,
        "rev": 976233,
        "opm": -0.6,
        "ni": -36473,
@@ -9989,13 +9989,13 @@
        "code": "005430",
        "name": "한국공항",
        "self": true,
-       "mcap": 307818,
+       "mcap": 308100,
        "rev": 714498,
        "opm": 7.6,
        "ni": 46790,
        "roe": 10.6,
        "per": 6.4,
-       "pbr": 0.67
+       "pbr": 0.68
       }
      ],
      "med_roe": -2.2,
@@ -10042,15 +10042,15 @@
    "price": 35200,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 1401501,
-   "mcap_eff": 1327744,
-   "shares": 37720000,
+   "mcap": 1401400,
+   "mcap_eff": 1327644,
+   "shares": 37717159,
    "shares_check": {
     "dart_common": 37161352,
     "dart_period": "2026-11012",
-    "listed": 39248933,
+    "listed": 39247159,
     "pref": "008775",
-    "pref_shares": 740992,
+    "pref_shares": 739536,
     "pref_price": 26500
    },
    "equity": 1145083,
@@ -10072,26 +10072,26 @@
      "bear": {
       "g": -4,
       "value": 583287,
-      "per_share": 15464,
+      "per_share": 15465,
       "upside": -56.1
      },
      "base": {
       "g": 4,
       "value": 848009,
-      "per_share": 22482,
+      "per_share": 22483,
       "upside": -36.1
      },
      "bull": {
       "g": 9,
       "value": 1069829,
-      "per_share": 28362,
+      "per_share": 28365,
       "upside": -19.4
      }
     },
     "c_T": 0.746,
     "roe_norm": 7.9,
     "implied_g": 13.7,
-    "implied_E1": 140915,
+    "implied_E1": 140904,
     "cycle": {
      "position": "회복",
      "note": "면세(TR) 부문이 2025년 2월 미국 3Sixty 매각, 2026년 4월 인천공항 DF1 철수로 적자 사업을 정리해 1~3분기 영업이익 759억원 흑자로 돌아섰어요. 다이궁 수수료 축소로 매출은 줄지만(-4%) 이익은 늘어나는 구조조정 후 회복 단계예요. 호텔·레저도 영업이익 608억원(+37%)으로 좋아요.",
@@ -10120,9 +10120,9 @@
     "ttm_ni": 49231,
     "oneoff": false,
     "E": 38218,
-    "per_share": 7152,
-    "bear": 5731,
-    "bull": 8171,
+    "per_share": 7153,
+    "bear": 5732,
+    "bull": 8172,
     "upside": -79.7,
     "pct": 31,
     "tier": "비싼 ⅓",
@@ -10139,7 +10139,7 @@
      "bull": 0.3
     },
     "weighted": 861611,
-    "weighted_ps": 22842,
+    "weighted_ps": 22844,
     "weighted_upside": -35.1,
     "stress": {
      "E": -169862,
@@ -10165,7 +10165,7 @@
      }
     },
     "mos": 40,
-    "buy_ps": 13705,
+    "buy_ps": 13706,
     "buy_gap": -61.1,
     "implied_margin": 3.5,
     "base_margin": 2.3,
@@ -10187,7 +10187,7 @@
     "op_ttm": 132622,
     "por_q": 6.0,
     "op_q": 55183,
-    "cns_per": 14.99,
+    "cns_per": 15.01,
     "div_yield": null,
     "dps": null,
     "debt_eq": 101,
@@ -10357,8 +10357,8 @@
        "cash": 292481,
        "cash_fv": 354471,
        "div": 0,
-       "value_ps": 26810,
-       "cash_ps": 9397,
+       "value_ps": 26812,
+       "cash_ps": 9398,
        "div_ps": 0,
        "ret": 0.6,
        "ret_fv": 0.6,
@@ -10383,15 +10383,15 @@
        "cash": 323174,
        "cash_fv": 388185,
        "div": 0,
-       "value_ps": 35387,
-       "cash_ps": 10291,
+       "value_ps": 35389,
+       "cash_ps": 10292,
        "div_ps": 0,
-       "ret": 5.3,
-       "ret_fv": 5.3,
+       "ret": 5.4,
+       "ret_fv": 5.4,
        "ret_old": -4.0
       }
      },
-     "weighted": -2.4,
+     "weighted": -2.3,
      "weights": {
       "bear": 0.2,
       "base": 0.5,
@@ -10400,9 +10400,9 @@
      "r": 10.0
     },
     "plan": {
-     "start_ps": 22482,
-     "add_ps": 13705,
-     "trim_ps": 28362,
+     "start_ps": 22483,
+     "add_ps": 13706,
+     "trim_ps": 28365,
      "price": 35200,
      "zone": "비중 축소 구간"
     },
@@ -10582,7 +10582,7 @@
        "code": "004170",
        "name": "신세계",
        "self": false,
-       "mcap": 2276290,
+       "mcap": 2276300,
        "rev": 7217429,
        "opm": 9.7,
        "ni": 251771,
@@ -10594,7 +10594,7 @@
        "code": "069960",
        "name": "현대백화점",
        "self": false,
-       "mcap": 1706633,
+       "mcap": 1706600,
        "rev": 4232077,
        "opm": 8.9,
        "ni": 237171,
@@ -10606,7 +10606,7 @@
        "code": "008770",
        "name": "호텔신라",
        "self": true,
-       "mcap": 1401501,
+       "mcap": 1401400,
        "rev": 4029732,
        "opm": 3.3,
        "ni": 49231,
@@ -10670,13 +10670,13 @@
    "price": 241000,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 2276290,
-   "mcap_eff": 2113013,
-   "shares": 8767689,
+   "mcap": 2276300,
+   "mcap_eff": 2113022,
+   "shares": 8767726,
    "shares_check": {
     "dart_common": 8767681,
     "dart_period": "2026-11012",
-    "listed": 9445188,
+    "listed": 9445228,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -10699,26 +10699,26 @@
      "bear": {
       "g": -3,
       "value": 1777382,
-      "per_share": 202720,
+      "per_share": 202719,
       "upside": -15.9
      },
      "base": {
       "g": 3,
       "value": 2355225,
-      "per_share": 268626,
+      "per_share": 268624,
       "upside": 11.5
      },
      "bull": {
       "g": 7,
       "value": 2838908,
-      "per_share": 323792,
+      "per_share": 323791,
       "upside": 34.4
      }
     },
     "c_T": 0.635,
     "roe_norm": 5.5,
     "implied_g": 0.7,
-    "implied_E1": 251205,
+    "implied_E1": 251206,
     "cycle": {
      "position": "회복",
      "note": "백화점은 외국인 매출이 1~3분기 8,500억원으로 2배 넘게 늘었고, 신세계디에프(면세)는 3분기 영업이익 253억원으로 흑자 전환했어요. 3분기 연결 영업이익 1,643억원(+64.7%)으로 분기 최대예요.",
@@ -10747,9 +10747,9 @@
     "ttm_ni": 251771,
     "oneoff": false,
     "E": 362712,
-    "per_share": 292017,
-    "bear": 234011,
-    "bull": 333641,
+    "per_share": 292016,
+    "bear": 234010,
+    "bull": 333639,
     "upside": 21.2,
     "pct": 92,
     "tier": "싼 ⅓",
@@ -10766,17 +10766,17 @@
      "bull": 0.3
     },
     "weighted": 2384761,
-    "weighted_ps": 271994,
+    "weighted_ps": 271993,
     "weighted_upside": 12.9,
     "stress": {
      "E": 131698,
      "margin": 1.6,
      "g": -3,
      "value": 1572741,
-     "per_share": 179379,
+     "per_share": 179378,
      "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 1.6% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 179379,
+    "down_ps": 179378,
     "max_loss": 25.6,
     "up_bull": 34.4,
     "asym_ratio": 1.3,
@@ -10792,7 +10792,7 @@
      }
     },
     "mos": 30,
-    "buy_ps": 190396,
+    "buy_ps": 190395,
     "buy_gap": -21.0,
     "implied_margin": 3.1,
     "base_margin": 3.5,
@@ -10814,7 +10814,7 @@
     "op_ttm": 701803,
     "por_q": 3.2,
     "op_q": 164310,
-    "cns_per": 5.44,
+    "cns_per": 5.49,
     "div_yield": 4.26,
     "dps": 10400.0,
     "debt_eq": 88,
@@ -10973,9 +10973,9 @@
        "value": 1756200,
        "cash": 725165,
        "cash_fv": 881502,
-       "div": 477958,
-       "value_ps": 200304,
-       "cash_ps": 100540,
+       "div": 477960,
+       "value_ps": 200303,
+       "cash_ps": 100539,
        "div_ps": 54514,
        "ret": 4.5,
        "ret_fv": 5.8,
@@ -10999,8 +10999,8 @@
        "value": 2464414,
        "cash": 817607,
        "cash_fv": 983147,
-       "div": 538857,
-       "value_ps": 281079,
+       "div": 538860,
+       "value_ps": 281078,
        "cash_ps": 112133,
        "div_ps": 61459,
        "ret": 10.3,
@@ -11025,9 +11025,9 @@
        "value": 2870119,
        "cash": 885614,
        "cash_fv": 1057592,
-       "div": 585831,
-       "value_ps": 327352,
-       "cash_ps": 120624,
+       "div": 585834,
+       "value_ps": 327350,
+       "cash_ps": 120623,
        "div_ps": 66817,
        "ret": 13.2,
        "ret_fv": 16.2,
@@ -11043,9 +11043,9 @@
      "r": 9.5
     },
     "plan": {
-     "start_ps": 249779,
-     "add_ps": 190396,
-     "trim_ps": 284567,
+     "start_ps": 249778,
+     "add_ps": 190395,
+     "trim_ps": 284565,
      "price": 241000,
      "zone": "나눠 사기 구간"
     },
@@ -11318,7 +11318,7 @@
        "code": "004170",
        "name": "신세계",
        "self": true,
-       "mcap": 2276290,
+       "mcap": 2276300,
        "rev": 7217429,
        "opm": 9.7,
        "ni": 251771,
@@ -11330,7 +11330,7 @@
        "code": "069960",
        "name": "현대백화점",
        "self": false,
-       "mcap": 1706633,
+       "mcap": 1706600,
        "rev": 4232077,
        "opm": 8.9,
        "ni": 237171,
@@ -11342,7 +11342,7 @@
        "code": "008770",
        "name": "호텔신라",
        "self": false,
-       "mcap": 1401501,
+       "mcap": 1401400,
        "rev": 4029732,
        "opm": 3.3,
        "ni": 49231,
@@ -11406,13 +11406,13 @@
    "price": 80000,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 1706633,
-   "mcap_eff": 1688036,
-   "shares": 21100450,
+   "mcap": 1706600,
+   "mcap_eff": 1688003,
+   "shares": 21100038,
    "shares_check": {
     "dart_common": 21332452,
     "dart_period": "2026-11012",
-    "listed": 21332910,
+    "listed": 21332500,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -11435,26 +11435,26 @@
      "bear": {
       "g": -3,
       "value": 1166682,
-      "per_share": 55292,
+      "per_share": 55293,
       "upside": -30.9
      },
      "base": {
       "g": 2,
       "value": 1466667,
-      "per_share": 69509,
+      "per_share": 69510,
       "upside": -13.1
      },
      "bull": {
       "g": 6,
       "value": 1761068,
-      "per_share": 83461,
+      "per_share": 83463,
       "upside": 4.3
      }
     },
     "c_T": 0.55,
     "roe_norm": 4.3,
     "implied_g": 5.1,
-    "implied_E1": 230187,
+    "implied_E1": 230182,
     "cycle": {
      "position": "중립",
      "note": "3분기 연결 영업이익 946억원(+30%)으로 백화점과 면세(매출 3,666억원 +65%, 인천공항 DF2 개장)가 좋았지만, 가구 자회사 지누스가 영업손실 125억원으로 발목을 잡았어요.",
@@ -11483,9 +11483,9 @@
     "ttm_ni": 237171,
     "oneoff": false,
     "E": 294646,
-    "per_share": 98569,
-    "bear": 78989,
-    "bull": 112619,
+    "per_share": 98571,
+    "bear": 78991,
+    "bull": 112621,
     "upside": 23.2,
     "pct": 100,
     "tier": "싼 ⅓",
@@ -11502,17 +11502,17 @@
      "bull": 0.25
     },
     "weighted": 1465271,
-    "weighted_ps": 69443,
+    "weighted_ps": 69444,
     "weighted_upside": -13.2,
     "stress": {
      "E": 157491,
      "margin": 3.1,
      "g": -3,
      "value": 1108024,
-     "per_share": 52512,
+     "per_share": 52513,
      "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 3.1% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 52512,
+    "down_ps": 52513,
     "max_loss": 34.4,
     "up_bull": 4.3,
     "asym_ratio": 0.1,
@@ -11528,7 +11528,7 @@
      }
     },
     "mos": 30,
-    "buy_ps": 48610,
+    "buy_ps": 48611,
     "buy_gap": -39.2,
     "implied_margin": 4.5,
     "base_margin": 3.9,
@@ -11550,7 +11550,7 @@
     "op_ttm": 378584,
     "por_q": 4.5,
     "op_q": 94564,
-    "cns_per": 6.42,
+    "cns_per": 6.53,
     "div_yield": 2.72,
     "dps": 2150.0,
     "debt_eq": 50,
@@ -11709,9 +11709,9 @@
        "value": 1179991,
        "cash": 517975,
        "cash_fv": 629644,
-       "div": 180309,
-       "value_ps": 55923,
-       "cash_ps": 29840,
+       "div": 180305,
+       "value_ps": 55924,
+       "cash_ps": 29841,
        "div_ps": 8545,
        "ret": 1.4,
        "ret_fv": 1.7,
@@ -11735,9 +11735,9 @@
        "value": 1619319,
        "cash": 572444,
        "cash_fv": 689565,
-       "div": 226830,
-       "value_ps": 76743,
-       "cash_ps": 32680,
+       "div": 226825,
+       "value_ps": 76745,
+       "cash_ps": 32681,
        "div_ps": 10750,
        "ret": 6.5,
        "ret_fv": 6.5,
@@ -11761,8 +11761,8 @@
        "value": 2030586,
        "cash": 620080,
        "cash_fv": 741756,
-       "div": 226830,
-       "value_ps": 96234,
+       "div": 226825,
+       "value_ps": 96236,
        "cash_ps": 35154,
        "div_ps": 10750,
        "ret": 10.4,
@@ -11779,9 +11779,9 @@
      "r": 9.5
     },
     "plan": {
-     "start_ps": 69509,
-     "add_ps": 48610,
-     "trim_ps": 83461,
+     "start_ps": 69510,
+     "add_ps": 48611,
+     "trim_ps": 83463,
      "price": 80000,
      "zone": "보유·관찰 구간"
     },
@@ -12051,7 +12051,7 @@
        "code": "004170",
        "name": "신세계",
        "self": false,
-       "mcap": 2276290,
+       "mcap": 2276300,
        "rev": 7217429,
        "opm": 9.7,
        "ni": 251771,
@@ -12063,7 +12063,7 @@
        "code": "069960",
        "name": "현대백화점",
        "self": true,
-       "mcap": 1706633,
+       "mcap": 1706600,
        "rev": 4232077,
        "opm": 8.9,
        "ni": 237171,
@@ -12075,7 +12075,7 @@
        "code": "008770",
        "name": "호텔신라",
        "self": false,
-       "mcap": 1401501,
+       "mcap": 1401400,
        "rev": 4029732,
        "opm": 3.3,
        "ni": 49231,
@@ -12127,13 +12127,13 @@
    "price": 6160,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 435100,
-   "mcap_eff": 435034,
-   "shares": 70622403,
+   "mcap": 432900,
+   "mcap_eff": 432834,
+   "shares": 70265260,
    "shares_check": {
     "dart_common": 70272633,
     "dart_period": "2026-11012",
-    "listed": 70633117,
+    "listed": 70275974,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -12142,40 +12142,40 @@
    "equity_source": "DART 2026Q3",
    "net_cash": 159454,
    "dividend_yield": null,
-   "per": 11.7,
+   "per": 11.6,
    "roe": 22.0,
-   "pbr": 2.57,
+   "pbr": 2.55,
    "dcf": {
     "E1": 26000,
     "r": 11.0,
     "c": 0.8,
     "note": "정상 이익 260억원은 증권사 2026년 영업이익 전망(326억원)에 세후 전환율을 곱한 값이에요. 2025년 순이익 347억원에는 금융자산 평가이익 같은 영업외 이익이 섞였어요. 설비 부담이 작아 현금 전환율 80%",
-    "fwd_per": 16.7,
-    "norm_per": 16.7,
+    "fwd_per": 16.6,
+    "norm_per": 16.6,
     "scenarios": {
      "bear": {
       "g": 0,
       "value": 347514,
-      "per_share": 4921,
-      "upside": -20.1
+      "per_share": 4946,
+      "upside": -19.7
      },
      "base": {
       "g": 10,
       "value": 451220,
-      "per_share": 6389,
-      "upside": 3.7
+      "per_share": 6422,
+      "upside": 4.2
      },
      "bull": {
       "g": 18,
       "value": 572887,
-      "per_share": 8112,
-      "upside": 31.7
+      "per_share": 8153,
+      "upside": 32.4
      }
     },
     "c_T": 0.818,
     "roe_norm": 15.3,
-    "implied_g": 8.7,
-    "implied_E1": 24735,
+    "implied_g": 8.5,
+    "implied_E1": 24563,
     "cycle": {
      "position": "확장",
      "note": "방한객 +21%, 특히 중국(+29%)·대만(+32%) 쇼핑객 급증으로 2분기 매출 469억원(+17%), 영업이익률 19.3%로 최대예요. 2026년 미용성형 부가세 환급 일몰은 부담이지만 이를 빼면 실질 성장률은 +46%예요. 11월 시작한 일본 사후환급 제도(시장 3~6천억원)가 새 성장 동력이에요.",
@@ -12204,10 +12204,10 @@
     "ttm_ni": 37323,
     "oneoff": false,
     "E": 9174,
-    "per_share": 917,
-    "bear": 735,
-    "bull": 1048,
-    "upside": -85.1,
+    "per_share": 922,
+    "bear": 739,
+    "bull": 1053,
+    "upside": -85.0,
     "pct": 15,
     "tier": "비싼 ⅓",
     "exp_ex": -7.0,
@@ -12223,19 +12223,19 @@
      "bull": 0.2
     },
     "weighted": 439256,
-    "weighted_ps": 6220,
-    "weighted_upside": 1.0,
+    "weighted_ps": 6251,
+    "weighted_upside": 1.5,
     "stress": {
      "E": -77094,
      "margin": -54.0,
      "g": 0,
      "value": 108290,
-     "per_share": 1533,
+     "per_share": 1541,
      "how": "2017~2025 중 두 번째로 나쁜 해의 순이익률 -54.0% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 1533,
-    "max_loss": 75.1,
-    "up_bull": 31.7,
+    "down_ps": 1541,
+    "max_loss": 75.0,
+    "up_bull": 32.4,
     "asym_ratio": 0.4,
     "asym": "불리",
     "risk": {
@@ -12249,9 +12249,9 @@
      }
     },
     "mos": 45,
-    "buy_ps": 3421,
-    "buy_gap": -44.5,
-    "implied_margin": 17.3,
+    "buy_ps": 3438,
+    "buy_gap": -44.2,
+    "implied_margin": 17.2,
     "base_margin": 18.2,
     "hist_margin": [
      -67.9,
@@ -12260,14 +12260,14 @@
     ],
     "verdict": "가치 이하·안전마진 부족",
     "tone": "neu",
-    "note": "지금 주가가 맞으려면 이익이 연 10%씩 늘면서 순이익률 17.3%가 이어져야 해요(과거 -67.9%~22.5%, 평균 -8.5%, 이 리포트의 정상 이익 가정 18.2%). 평균보다 좋은 수익성이 이어진다는 낙관이 들어 있어요. 그 근거(신제품·점유율·가격 결정력)가 확인되는지가 관건이에요. 사이클이 좋은 쪽에 있는데 가격도 좋은 수익성을 전제해, 남들과 같은 낙관에 올라타는 위치예요. 불황이 길어지면 최대 약 75% 손실, 낙관 시나리오면 +32%로 손익 구조는 '불리'예요."
+    "note": "지금 주가가 맞으려면 이익이 연 10%씩 늘면서 순이익률 17.2%가 이어져야 해요(과거 -67.9%~22.5%, 평균 -8.5%, 이 리포트의 정상 이익 가정 18.2%). 평균보다 좋은 수익성이 이어진다는 낙관이 들어 있어요. 그 근거(신제품·점유율·가격 결정력)가 확인되는지가 관건이에요. 사이클이 좋은 쪽에 있는데 가격도 좋은 수익성을 전제해, 남들과 같은 낙관에 올라타는 위치예요. 불황이 길어지면 최대 약 75% 손실, 낙관 시나리오면 +32%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": "2026Q3",
     "ttm_period": "2025Q4~2026Q3",
     "per_q": 16.5,
     "ni_q": 6577,
-    "por_ttm": 14.4,
+    "por_ttm": 14.3,
     "op_ttm": 30164,
     "por_q": 13.7,
     "op_q": 7917,
@@ -12379,24 +12379,24 @@
      "per_hist": [
       [
        "2018",
-       25.5
+       25.4
       ],
       [
        "2019",
-       39.5
+       39.3
       ],
       [
        "2024",
-       43.1
+       42.9
       ],
       [
        "2025",
        9.1
       ]
      ],
-     "per_mean": 29.3,
+     "per_mean": 29.2,
      "per_src": "과거 연말 PER",
-     "cap_per": 29.3,
+     "cap_per": 29.2,
      "c": 0.8,
      "payout": 0.0,
      "sc": {
@@ -12405,7 +12405,7 @@
        "E1": 26000,
        "g": 0.0,
        "V0": 347514,
-       "up": -20.1,
+       "up": -19.7,
        "per": 2.8,
        "pipeline": false,
        "per_fv": 12.0,
@@ -12419,19 +12419,19 @@
        "cash": 91244,
        "cash_fv": 113650,
        "div": 0,
-       "value_ps": 3295,
-       "cash_ps": 1609,
+       "value_ps": 3312,
+       "cash_ps": 1617,
        "div_ps": 0,
-       "ret": -4.5,
-       "ret_fv": 6.1,
-       "ret_old": 7.2
+       "ret": -4.4,
+       "ret_fv": 6.2,
+       "ret_old": 7.3
       },
       "base": {
        "E_T": 38067,
        "E1": 26000,
        "g": 10.0,
        "V0": 451220,
-       "up": 3.7,
+       "up": 4.2,
        "per": 12.2,
        "pipeline": false,
        "per_fv": 12.2,
@@ -12445,19 +12445,19 @@
        "cash": 111410,
        "cash_fv": 136041,
        "div": 0,
-       "value_ps": 8840,
-       "cash_ps": 1926,
+       "value_ps": 8885,
+       "cash_ps": 1936,
        "div_ps": 0,
-       "ret": 11.8,
-       "ret_fv": 11.8,
-       "ret_old": 20.6
+       "ret": 11.9,
+       "ret_fv": 11.9,
+       "ret_old": 20.8
       },
       "bull": {
        "E_T": 50408,
        "E1": 26000,
        "g": 18.0,
        "V0": 572887,
-       "up": 31.7,
+       "up": 32.4,
        "per": 12.9,
        "pipeline": false,
        "per_fv": 12.9,
@@ -12471,15 +12471,15 @@
        "cash": 130555,
        "cash_fv": 157122,
        "div": 0,
-       "value_ps": 11444,
-       "cash_ps": 2225,
+       "value_ps": 11503,
+       "cash_ps": 2236,
        "div_ps": 0,
-       "ret": 17.3,
-       "ret_fv": 17.3,
-       "ret_old": 30.9
+       "ret": 17.4,
+       "ret_fv": 17.4,
+       "ret_old": 31.0
       }
      },
-     "weighted": 7.2,
+     "weighted": 7.3,
      "weights": {
       "bear": 0.35,
       "base": 0.45,
@@ -12488,9 +12488,9 @@
      "r": 11.0
     },
     "plan": {
-     "start_ps": 6389,
-     "add_ps": 3421,
-     "trim_ps": 8112,
+     "start_ps": 6422,
+     "add_ps": 3438,
+     "trim_ps": 8153,
      "price": 6160,
      "zone": "나눠 사기 구간"
     },
@@ -12731,13 +12731,13 @@
    "price": 13180,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 2819782,
-   "mcap_eff": 2612240,
-   "shares": 198197269,
+   "mcap": 2819700,
+   "mcap_eff": 2612159,
+   "shares": 198191123,
    "shares_check": {
     "dart_common": 198193804,
     "dart_period": "2026-11012",
-    "listed": 213943982,
+    "listed": 213937785,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -12766,20 +12766,20 @@
      "base": {
       "g": 1,
       "value": 4042820,
-      "per_share": 20398,
+      "per_share": 20399,
       "upside": 54.8
      },
      "bull": {
       "g": 3,
       "value": 4360220,
-      "per_share": 21999,
+      "per_share": 22000,
       "upside": 66.9
      }
     },
     "c_T": 0.763,
     "roe_norm": 8.4,
     "implied_g": -11.5,
-    "implied_E1": 191617,
+    "implied_E1": 191609,
     "cycle": {
      "position": "중립",
      "note": "내국인 카지노는 매출 총량 규제와 영업시간 제한으로 성장이 묶여 있어요. 방한 외국인 증가의 수혜가 거의 없고, 인건비·워터월드 같은 비카지노 투자로 이익률이 내려오는 중이에요.",
@@ -12834,10 +12834,10 @@
      "margin": -1.3,
      "g": -3,
      "value": 2821391,
-     "per_share": 14235,
+     "per_share": 14236,
      "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 -1.3% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 14235,
+    "down_ps": 14236,
     "max_loss": 0.0,
     "up_bull": 66.9,
     "asym_ratio": null,
@@ -12875,7 +12875,7 @@
     "op_ttm": 202217,
     "por_q": 10.9,
     "op_q": 59666,
-    "cns_per": 13.93,
+    "cns_per": 13.9,
     "div_yield": 7.12,
     "dps": 950.0,
     "debt_eq": 0,
@@ -13034,7 +13034,7 @@
        "value": 3438315,
        "cash": 1109227,
        "cash_fv": 1334632,
-       "div": 1361000,
+       "div": 1360958,
        "value_ps": 17348,
        "cash_ps": 6734,
        "div_ps": 6867,
@@ -13060,7 +13060,7 @@
        "value": 4784592,
        "cash": 1201600,
        "cash_fv": 1435788,
-       "div": 1473120,
+       "div": 1473074,
        "value_ps": 24141,
        "cash_ps": 7244,
        "div_ps": 7433,
@@ -13086,9 +13086,9 @@
        "value": 5219402,
        "cash": 1250628,
        "cash_fv": 1489337,
-       "div": 1534413,
-       "value_ps": 26334,
-       "cash_ps": 7514,
+       "div": 1534365,
+       "value_ps": 26335,
+       "cash_ps": 7515,
        "div_ps": 7742,
        "ret": 20.8,
        "ret_fv": 20.8,
@@ -13104,9 +13104,9 @@
      "r": 9.0
     },
     "plan": {
-     "start_ps": 20398,
+     "start_ps": 20399,
      "add_ps": 14071,
-     "trim_ps": 26517,
+     "trim_ps": 26518,
      "price": 13180,
      "zone": "매수 구간(안전마진 확보)"
     },
@@ -13400,7 +13400,7 @@
        "code": "035250",
        "name": "강원랜드",
        "self": true,
-       "mcap": 2819782,
+       "mcap": 2819700,
        "rev": 1459460,
        "opm": 13.9,
        "ni": 215177,
@@ -13412,7 +13412,7 @@
        "code": "034230",
        "name": "파라다이스",
        "self": false,
-       "mcap": 854974,
+       "mcap": 855000,
        "rev": 1257564,
        "opm": 12.2,
        "ni": 77884,
@@ -13424,7 +13424,7 @@
        "code": "032350",
        "name": "롯데관광개발",
        "self": false,
-       "mcap": 632992,
+       "mcap": 633000,
        "rev": 726199,
        "opm": 21.4,
        "ni": 44335,
@@ -13436,7 +13436,7 @@
        "code": "114090",
        "name": "GKL",
        "self": false,
-       "mcap": 421267,
+       "mcap": 421200,
        "rev": 443535,
        "opm": 10.8,
        "ni": 39399,
@@ -13500,13 +13500,13 @@
    "price": 9230,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 854974,
-   "mcap_eff": 810022,
-   "shares": 87759697,
+   "mcap": 855000,
+   "mcap_eff": 810048,
+   "shares": 87762514,
    "shares_check": {
     "dart_common": 87759214,
     "dart_period": "2026-11012",
-    "listed": 92629870,
+    "listed": 92632719,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -13530,14 +13530,14 @@
      "bear": {
       "g": -4,
       "value": 657815,
-      "per_share": 7496,
+      "per_share": 7495,
       "upside": -18.8
      },
      "base": {
       "g": 4,
       "value": 944105,
-      "per_share": 10758,
-      "upside": 16.6
+      "per_share": 10757,
+      "upside": 16.5
      },
      "bull": {
       "g": 9,
@@ -13549,7 +13549,7 @@
     "c_T": 0.662,
     "roe_norm": 5.9,
     "implied_g": 0.6,
-    "implied_E1": 90088,
+    "implied_E1": 90091,
     "cycle": {
      "position": "확장",
      "note": "외국인 카지노 3사 중 가장 좋아요. 3분기 매출 3,517억원(+22%)·영업이익 641억원(+62%)으로 컨센서스를 넘었고, 일본 VIP 드롭이 늘고 홀드율 12.9%로 좋았어요. 하얏트리젠시인천 편입으로 호텔 매출도 늘어요.",
@@ -13597,7 +13597,7 @@
      "bull": 0.2
     },
     "weighted": 891685,
-    "weighted_ps": 10161,
+    "weighted_ps": 10160,
     "weighted_upside": 10.1,
     "stress": {
      "E": -129652,
@@ -13623,8 +13623,8 @@
      }
     },
     "mos": 45,
-    "buy_ps": 5589,
-    "buy_gap": -39.4,
+    "buy_ps": 5588,
+    "buy_gap": -39.5,
     "implied_margin": 8.8,
     "base_margin": 10.3,
     "hist_margin": [
@@ -13645,7 +13645,7 @@
     "op_ttm": 153153,
     "por_q": 3.2,
     "op_q": 64121,
-    "cns_per": 11.39,
+    "cns_per": 11.38,
     "div_yield": 1.6,
     "dps": 150.0,
     "debt_eq": 63,
@@ -13788,7 +13788,7 @@
        "value": 205205,
        "cash": 315020,
        "cash_fv": 387629,
-       "div": 82051,
+       "div": 82054,
        "value_ps": 2338,
        "cash_ps": 4417,
        "div_ps": 935,
@@ -13801,7 +13801,7 @@
        "E1": 105000,
        "g": 4.0,
        "V0": 944105,
-       "up": 16.6,
+       "up": 16.5,
        "per": 8.7,
        "pipeline": false,
        "per_fv": 8.7,
@@ -13814,8 +13814,8 @@
        "value": 1072478,
        "cash": 369664,
        "cash_fv": 448012,
-       "div": 96272,
-       "value_ps": 12221,
+       "div": 96275,
+       "value_ps": 12220,
        "cash_ps": 5105,
        "div_ps": 1097,
        "ret": 13.4,
@@ -13840,9 +13840,9 @@
        "value": 1414630,
        "cash": 408456,
        "cash_fv": 490622,
-       "div": 106996,
+       "div": 107000,
        "value_ps": 16119,
-       "cash_ps": 5591,
+       "cash_ps": 5590,
        "div_ps": 1219,
        "ret": 18.7,
        "ret_fv": 18.7,
@@ -13858,8 +13858,8 @@
      "r": 10.0
     },
     "plan": {
-     "start_ps": 10758,
-     "add_ps": 5589,
+     "start_ps": 10757,
+     "add_ps": 5588,
      "trim_ps": 13480,
      "price": 9230,
      "zone": "나눠 사기 구간"
@@ -14081,7 +14081,7 @@
        "code": "035250",
        "name": "강원랜드",
        "self": false,
-       "mcap": 2819782,
+       "mcap": 2819700,
        "rev": 1459460,
        "opm": 13.9,
        "ni": 215177,
@@ -14093,7 +14093,7 @@
        "code": "034230",
        "name": "파라다이스",
        "self": true,
-       "mcap": 854974,
+       "mcap": 855000,
        "rev": 1257564,
        "opm": 12.2,
        "ni": 77884,
@@ -14105,7 +14105,7 @@
        "code": "032350",
        "name": "롯데관광개발",
        "self": false,
-       "mcap": 632992,
+       "mcap": 633000,
        "rev": 726199,
        "opm": 21.4,
        "ni": 44335,
@@ -14117,7 +14117,7 @@
        "code": "114090",
        "name": "GKL",
        "self": false,
-       "mcap": 421267,
+       "mcap": 421200,
        "rev": 443535,
        "opm": 10.8,
        "ni": 39399,
@@ -14170,13 +14170,13 @@
    "price": 6810,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 421267,
-   "mcap_eff": 421267,
-   "shares": 61860059,
+   "mcap": 421200,
+   "mcap_eff": 421200,
+   "shares": 61850220,
    "shares_check": {
     "dart_common": 61855670,
     "dart_period": "2026-11012",
-    "listed": 61860119,
+    "listed": 61850220,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -14199,26 +14199,26 @@
      "bear": {
       "g": -4,
       "value": 675080,
-      "per_share": 10913,
+      "per_share": 10915,
       "upside": 60.3
      },
      "base": {
       "g": 2,
       "value": 754650,
-      "per_share": 12199,
-      "upside": 79.1
+      "per_share": 12201,
+      "upside": 79.2
      },
      "bull": {
       "g": 5,
       "value": 803351,
-      "per_share": 12987,
+      "per_share": 12989,
       "upside": 90.7
      }
     },
     "c_T": 0.8,
     "roe_norm": 9.2,
     "implied_g": -30.0,
-    "implied_E1": 8662,
+    "implied_E1": 8655,
     "cycle": {
      "position": "중립",
      "note": "방한객은 신기록인데 입장객은 -1.9%(중국 -8.7%)로 줄었고, 콤프(고객 무료 제공) +9%와 인건비 +12.8%로 3분기 영업이익이 96억원(-44%)에 그쳤어요. 공기업이라 마케팅·투자 자율성이 낮아요.",
@@ -14247,9 +14247,9 @@
     "ttm_ni": 39399,
     "oneoff": false,
     "E": 25714,
-    "per_share": 2934,
-    "bear": 2351,
-    "bull": 3352,
+    "per_share": 2935,
+    "bear": 2352,
+    "bull": 3353,
     "upside": -56.9,
     "pct": 46,
     "tier": "가운데 ⅓",
@@ -14266,17 +14266,17 @@
      "bull": 0.25
     },
     "weighted": 746933,
-    "weighted_ps": 12075,
+    "weighted_ps": 12076,
     "weighted_upside": 77.3,
     "stress": {
      "E": -107429,
      "margin": -34.9,
      "g": -4,
      "value": 324363,
-     "per_share": 5243,
+     "per_share": 5244,
      "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 -34.9% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 5243,
+    "down_ps": 5244,
     "max_loss": 23.0,
     "up_bull": 90.7,
     "asym_ratio": 3.9,
@@ -14292,7 +14292,7 @@
      }
     },
     "mos": 30,
-    "buy_ps": 8452,
+    "buy_ps": 8453,
     "buy_gap": 24.1,
     "implied_margin": 2.8,
     "base_margin": 13.6,
@@ -14314,7 +14314,7 @@
     "op_ttm": 47805,
     "por_q": 10.9,
     "op_q": 9623,
-    "cns_per": 8.65,
+    "cns_per": 8.76,
     "div_yield": 6.11,
     "dps": 414.0,
     "debt_eq": 0,
@@ -14469,9 +14469,9 @@
        "value": 596273,
        "cash": 124194,
        "cash_fv": 152820,
-       "div": 126221,
-       "value_ps": 9639,
-       "cash_ps": 2470,
+       "div": 126201,
+       "value_ps": 9641,
+       "cash_ps": 2471,
        "div_ps": 2040,
        "ret": 12.2,
        "ret_fv": 20.9,
@@ -14482,7 +14482,7 @@
        "E1": 42000,
        "g": 2.0,
        "V0": 754650,
-       "up": 79.1,
+       "up": 79.2,
        "per": 13.8,
        "pipeline": false,
        "per_fv": 13.8,
@@ -14495,9 +14495,9 @@
        "value": 1045040,
        "cash": 140025,
        "cash_fv": 170331,
-       "div": 142130,
-       "value_ps": 16894,
-       "cash_ps": 2753,
+       "div": 142107,
+       "value_ps": 16896,
+       "cash_ps": 2754,
        "div_ps": 2298,
        "ret": 23.6,
        "ret_fv": 23.6,
@@ -14521,8 +14521,8 @@
        "value": 1113943,
        "cash": 148678,
        "cash_fv": 179862,
-       "div": 151213,
-       "value_ps": 18007,
+       "div": 151188,
+       "value_ps": 18010,
        "cash_ps": 2908,
        "div_ps": 2444,
        "ret": 25.2,
@@ -14539,9 +14539,9 @@
      "r": 10.0
     },
     "plan": {
-     "start_ps": 12199,
-     "add_ps": 8452,
-     "trim_ps": 15859,
+     "start_ps": 12201,
+     "add_ps": 8453,
+     "trim_ps": 15862,
      "price": 6810,
      "zone": "매수 구간(안전마진 확보)"
     },
@@ -14851,7 +14851,7 @@
        "code": "035250",
        "name": "강원랜드",
        "self": false,
-       "mcap": 2819782,
+       "mcap": 2819700,
        "rev": 1459460,
        "opm": 13.9,
        "ni": 215177,
@@ -14863,7 +14863,7 @@
        "code": "034230",
        "name": "파라다이스",
        "self": false,
-       "mcap": 854974,
+       "mcap": 855000,
        "rev": 1257564,
        "opm": 12.2,
        "ni": 77884,
@@ -14875,7 +14875,7 @@
        "code": "032350",
        "name": "롯데관광개발",
        "self": false,
-       "mcap": 632992,
+       "mcap": 633000,
        "rev": 726199,
        "opm": 21.4,
        "ni": 44335,
@@ -14887,7 +14887,7 @@
        "code": "114090",
        "name": "GKL",
        "self": true,
-       "mcap": 421267,
+       "mcap": 421200,
        "rev": 443535,
        "opm": 10.8,
        "ni": 39399,
@@ -14940,13 +14940,13 @@
    "price": 7940,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 632992,
-   "mcap_eff": 632992,
-   "shares": 79721914,
+   "mcap": 633000,
+   "mcap_eff": 633000,
+   "shares": 79722922,
    "shares_check": {
     "dart_common": 79725458,
     "dart_period": "2026-11012",
-    "listed": 79721871,
+    "listed": 79722922,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -14964,8 +14964,8 @@
     "r": 11.5,
     "c": 0.6,
     "note": "정상 이익 600억원은 영업이익 약 1,900억원에서 이자(차입 9,500억원, 연 이자 약 1,000억원대로 하락 중)와 법인세를 뺀 값이에요. 2027년 리파이낸싱으로 이자가 30% 줄면 이익이 더 늘 수 있어 성장률을 높게 잡았어요. 차입이 커서 할인율 11.5%",
-    "fwd_per": 10.5,
-    "norm_per": 10.5,
+    "fwd_per": 10.6,
+    "norm_per": 10.6,
     "scenarios": {
      "bear": {
       "g": -6,
@@ -14989,7 +14989,7 @@
     "c_T": 0.826,
     "roe_norm": 16.1,
     "implied_g": 9.2,
-    "implied_E1": 69387,
+    "implied_E1": 69388,
     "cycle": {
      "position": "확장",
      "note": "제주 드림타워 카지노가 10월 625억원(+24%)으로 국내 단일 카지노 최초 600억원을 넘었어요. 3분기 드롭 8,759억원(+3.2%)은 늘었지만 홀드율이 15.9%(전년 17.7%)로 낮아 순매출은 -8.7%였어요. 제주 국제선이 동계 주 486편(+39%)으로 늘어요.",
@@ -15076,7 +15076,7 @@
     "op_ttm": 155744,
     "por_q": 5.1,
     "op_q": 30798,
-    "cns_per": 26.37,
+    "cns_per": 26.47,
     "div_yield": null,
     "dps": null,
     "debt_eq": 246,
@@ -15575,7 +15575,7 @@
        "code": "035250",
        "name": "강원랜드",
        "self": false,
-       "mcap": 2819782,
+       "mcap": 2819700,
        "rev": 1459460,
        "opm": 13.9,
        "ni": 215177,
@@ -15587,7 +15587,7 @@
        "code": "034230",
        "name": "파라다이스",
        "self": false,
-       "mcap": 854974,
+       "mcap": 855000,
        "rev": 1257564,
        "opm": 12.2,
        "ni": 77884,
@@ -15599,7 +15599,7 @@
        "code": "032350",
        "name": "롯데관광개발",
        "self": true,
-       "mcap": 632992,
+       "mcap": 633000,
        "rev": 726199,
        "opm": 21.4,
        "ni": 44335,
@@ -15611,7 +15611,7 @@
        "code": "114090",
        "name": "GKL",
        "self": false,
-       "mcap": 421267,
+       "mcap": 421200,
        "rev": 443535,
        "opm": 10.8,
        "ni": 39399,
@@ -15664,13 +15664,13 @@
    "price": 3395,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 330352,
-   "mcap_eff": 330352,
-   "shares": 97305449,
+   "mcap": 330300,
+   "mcap_eff": 330300,
+   "shares": 97290133,
    "shares_check": {
     "dart_common": 97300990,
     "dart_period": "2026-11012",
-    "listed": 97305389,
+    "listed": 97290133,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -15706,14 +15706,14 @@
      "bull": {
       "g": 12,
       "value": 97247,
-      "per_share": 999,
+      "per_share": 1000,
       "upside": -70.6
      }
     },
     "c_T": 0.4,
     "roe_norm": 2.1,
     "implied_g": 41.4,
-    "implied_E1": 68933,
+    "implied_E1": 68923,
     "cycle": {
      "position": "투자기",
      "note": "부산 기장 빌라쥬 드 아난티 분양이 끝난 2024년부터 운영만으로는 적자예요. 다음 리조트 개발로 차입이 커지고 있어요. 객실 단가는 높지만 다음 분양 이익이 언제 나오는지가 관건이에요.",
@@ -15764,7 +15764,7 @@
     },
     "down_ps": 0,
     "max_loss": 100.0,
-    "up_bull": -70.6,
+    "up_bull": -70.5,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
@@ -16005,7 +16005,7 @@
     "plan": {
      "start_ps": 739,
      "add_ps": 514,
-     "trim_ps": 999,
+     "trim_ps": 1000,
      "price": 3395,
      "zone": "비중 축소 구간"
     },
@@ -16326,7 +16326,7 @@
        "code": "025980",
        "name": "아난티",
        "self": true,
-       "mcap": 330352,
+       "mcap": 330300,
        "rev": 242120,
        "opm": -0.9,
        "ni": -46563,
@@ -16338,7 +16338,7 @@
        "code": "070960",
        "name": "HJ매그놀리아용평호텔앤리조트",
        "self": false,
-       "mcap": 85670,
+       "mcap": 85700,
        "rev": 175389,
        "opm": 4.6,
        "ni": -43906,
@@ -17040,7 +17040,7 @@
        "code": "025980",
        "name": "아난티",
        "self": false,
-       "mcap": 330352,
+       "mcap": 330300,
        "rev": 242120,
        "opm": -0.9,
        "ni": -46563,
@@ -17052,7 +17052,7 @@
        "code": "070960",
        "name": "HJ매그놀리아용평호텔앤리조트",
        "self": false,
-       "mcap": 85670,
+       "mcap": 85700,
        "rev": 175389,
        "opm": 4.6,
        "ni": -43906,
@@ -17116,13 +17116,13 @@
    "price": 1780,
    "price_date": "2026-12-17 02:38",
    "price_source": "네이버 금융",
-   "mcap": 85670,
-   "mcap_eff": 84195,
-   "shares": 47300562,
+   "mcap": 85700,
+   "mcap_eff": 84225,
+   "shares": 47317416,
    "shares_check": {
     "dart_common": 47304483,
     "dart_period": "2026-11012",
-    "listed": 48129252,
+    "listed": 48146067,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -17156,20 +17156,20 @@
      "base": {
       "g": 2,
       "value": 33333,
-      "per_share": 705,
+      "per_share": 704,
       "upside": -60.4
      },
      "bull": {
       "g": 6,
       "value": 39713,
-      "per_share": 840,
+      "per_share": 839,
       "upside": -52.8
      }
     },
     "c_T": 0.5,
     "roe_norm": 1.7,
-    "implied_g": 23.3,
-    "implied_E1": 15155,
+    "implied_g": 23.4,
+    "implied_E1": 15161,
     "cycle": {
      "position": "중립",
      "note": "평창 용평리조트 운영사로 스키 시즌(4분기~1분기)에 이익이 몰려요. 2025년 4분기 순손실 399억원은 자산 손상 같은 일회성이에요.",
@@ -17229,7 +17229,7 @@
     },
     "down_ps": 0,
     "max_loss": 100.0,
-    "up_bull": -52.8,
+    "up_bull": -52.9,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
@@ -17463,7 +17463,7 @@
        "cash": 16911,
        "cash_fv": 20810,
        "div": 0,
-       "value_ps": 975,
+       "value_ps": 974,
        "cash_ps": 440,
        "div_ps": 0,
        "ret": -4.5,
@@ -17480,9 +17480,9 @@
      "r": 11.0
     },
     "plan": {
-     "start_ps": 705,
+     "start_ps": 704,
      "add_ps": 415,
-     "trim_ps": 840,
+     "trim_ps": 839,
      "price": 1780,
      "zone": "비중 축소 구간"
     },
@@ -17712,7 +17712,7 @@
        "code": "025980",
        "name": "아난티",
        "self": false,
-       "mcap": 330352,
+       "mcap": 330300,
        "rev": 242120,
        "opm": -0.9,
        "ni": -46563,
@@ -17724,7 +17724,7 @@
        "code": "070960",
        "name": "HJ매그놀리아용평호텔앤리조트",
        "self": true,
-       "mcap": 85670,
+       "mcap": 85700,
        "rev": 175389,
        "opm": 4.6,
        "ni": -43906,
@@ -17782,7 +17782,7 @@
    {
     "industry": "semi",
     "n": 111,
-    "median_upside": -38.1,
+    "median_upside": -37.9,
     "share_above": 70,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -17822,7 +17822,7 @@
    {
     "industry": "logistics",
     "n": 25,
-    "median_upside": 7.8,
+    "median_upside": 7.4,
     "share_above": 48,
     "label": "중간",
     "shift": 0
@@ -17830,7 +17830,7 @@
    {
     "industry": "auto",
     "n": 55,
-    "median_upside": 48.5,
+    "median_upside": 47.7,
     "share_above": 35,
     "label": "냉각(비관 쪽)",
     "shift": -1
@@ -17838,7 +17838,7 @@
    {
     "industry": "steel",
     "n": 71,
-    "median_upside": -19.3,
+    "median_upside": -21.5,
     "share_above": 63,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -17846,7 +17846,7 @@
    {
     "industry": "bio",
     "n": 65,
-    "median_upside": -29.0,
+    "median_upside": -29.2,
     "share_above": 62,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -17854,7 +17854,7 @@
    {
     "industry": "construction",
     "n": 64,
-    "median_upside": 2.0,
+    "median_upside": 0.9,
     "share_above": 50,
     "label": "중간",
     "shift": 0
@@ -17862,15 +17862,15 @@
    {
     "industry": "ship",
     "n": 33,
-    "median_upside": -47.7,
-    "share_above": 88,
+    "median_upside": -48.4,
+    "share_above": 91,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "energy",
     "n": 89,
-    "median_upside": -42.1,
+    "median_upside": -43.0,
     "share_above": 71,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -17878,7 +17878,7 @@
    {
     "industry": "internet",
     "n": 69,
-    "median_upside": -19.3,
+    "median_upside": -19.6,
     "share_above": 64,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -17886,7 +17886,7 @@
    {
     "industry": "finance",
     "n": 75,
-    "median_upside": -17.1,
+    "median_upside": -17.8,
     "share_above": 56,
     "label": "과열(낙관 쪽)",
     "shift": 1
