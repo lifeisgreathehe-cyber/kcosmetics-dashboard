@@ -2,6 +2,7 @@ import json,sys,re
 R='/home/user/kcosmetics-dashboard/'
 cos={c['code']:c for c in json.load(open(R+'docs/machine/data/companies.json'))['companies']}
 Q=json.load(open(R+'docs/machine/data/quotes.json'))['quotes']
+N=json.load(open(R+'docs/machine/data/news.json'))['companies']
 V=json.load(open(R+'docs/machine/data/valuation.json')).get('companies',{})
 grp=sys.argv[1]; lim=int(sys.argv[2]) if len(sys.argv)>2 else 900
 cfg=[c for c in json.load(open(R+'config/machine/companies.json')) if c['group']==grp]
@@ -24,3 +25,5 @@ for c in cfg:
         m=re.search(r'(주요 ?제품[^.]{0,30}(매출|현황).{0,%d})'%(lim//2),b)
         if m: print("제품:",m.group(1)[:lim//2])
     except Exception as ex: print("사업: 없음",ex)
+    for n in (N.get(c['code']) or [])[:3]:
+        print(f"뉴스: {n['date']} {n['title']} ({n['office']}) {n['url']} :: {(n.get('summary') or '')[:140]}")
