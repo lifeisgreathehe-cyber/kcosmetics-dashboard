@@ -39,3 +39,13 @@ def H(code, title, what, subs, disc, cy, st, ck, news, comp, fz, why, moat, view
     if nav_note:
         val["nav_note"] = nav_note
     V[code] = val
+
+
+def S(code, title, what, subs, disc, view="중립", vsum=None, up=None, rk=None, fz="1111110111111101", why=None,
+      moat=("좁음", 2), msrc=None, cy=None, st=None, tone="neu", **kw):
+    """중소형 지주를 짧게: 구성(what)·지배구조(subs)·할인 원인(disc)만 쓰고 나머지는 기본 문장."""
+    H(code, title, what, subs, disc, cy or ["핵심 자회사 업황"], st or ["지배구조·주주환원"],
+      ["핵심 자회사 실적·주가", "배당·자사주 공시", "별도 순차입금", "지배구조 변경 공시"], [],
+      "같은 그룹 규모의 중소형 지주", fz, why or {}, (moat[0], moat[1], msrc or ["핵심 자회사 사업"], "경쟁력은 주로 핵심 자회사에 있어요."),
+      (view, vsum or "NAV는 핵심 자회사 주가에 연동되고, 할인율은 주주환원 실행에 따라 움직여요."), up or ["자회사 실적 개선", "주주환원 확대"], rk or ["자회사 부진", "유동성 낮음"],
+      title.split(",")[0][:28], "지금 할인율이 최근 5년 평균보다 깊은지(NAV 블록)를 먼저 보세요. 숫자는 매일 자동 갱신돼요.", tone=tone, vtone=tone, **kw)
