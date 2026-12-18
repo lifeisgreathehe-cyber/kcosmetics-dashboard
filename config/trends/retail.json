@@ -1,0 +1,279 @@
+{
+ "title": "유통·생활소비재",
+ "index_name": "유통·생활소비재 업종 시총가중",
+ "groups": [
+  "수요·물량",
+  "원가·가격",
+  "해외 동종·선행 시장",
+  "거시·금융"
+ ],
+ "intro": "유통 업종은 소비 경기(소비자심리·실질소득)와 채널 이동(오프라인→온라인)이 함께 움직여요. 백화점은 고가품·의류, 마트는 생필품과 온라인 경쟁, 편의점은 점포 수, 가구는 주택 거래, 교육은 학령인구와 입시 제도가 핵심이에요. 아래 지표를 업종 주가와 시차를 두고 맞춰 본 결과예요.",
+ "series": [
+  {
+   "id": "dept",
+   "name": "백화점 판매액지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "retail_format.json",
+    "path": "series.백화점"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(업태별 판매액지수, 경상, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+   "why": "롯데쇼핑·신세계·현대백화점·한화갤러리아 매출과 같이 움직여요. 고가품·의류 소비 경기예요.",
+   "read": "전년비가 마이너스로 가면 백화점 마진이 먼저 빠져요(고정비가 커서).",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "mart",
+   "name": "대형마트 판매액지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "retail_format.json",
+    "path": "series.대형마트"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(업태별 판매액지수, 경상, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+   "why": "이마트·롯데마트 매출이에요. 온라인으로 수요가 옮겨 가면서 구조적으로 약해요.",
+   "read": "플러스 전환은 드물고, 마이너스 폭이 줄면 이마트 주가가 반등하는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "cvs",
+   "name": "편의점 판매액지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "retail_format.json",
+    "path": "series.편의점"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(업태별 판매액지수, 경상, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+   "why": "BGF리테일·GS리테일 매출이에요. 점포 수 증가와 1인 가구가 성장 동력이에요.",
+   "read": "전년비가 한 자릿수 초반으로 내려오면 점포당 매출이 줄고 있다는 뜻이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "nonstore",
+   "name": "무점포소매 판매액지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "retail_format.json",
+    "path": "series.무점포소매"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(업태별 판매액지수, 경상, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+   "why": "온라인·홈쇼핑·방문판매를 합친 지수예요. 오프라인 유통의 경쟁 강도를 보여줘요.",
+   "read": "무점포가 빨리 늘수록 마트·백화점은 점유율을 잃어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "dfs",
+   "name": "면세점 판매액지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "retail_format.json",
+    "path": "series.면세점"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(업태별 판매액지수, 경상, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+   "why": "신세계·현대백화점·한화갤러리아의 면세 부문과 연결돼요.",
+   "read": "따이궁(중국 보따리상) 물량과 관광객 수에 크게 좌우돼요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "furn",
+   "name": "가구 판매액지수(전문점)",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "retail_items.json",
+    "path": "series.가구(전문점)"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(업태별 판매액지수, 경상, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+   "why": "한샘·현대리바트·에이스침대·퍼시스 매출이에요. 주택 거래량에 6~12개월 뒤따라요.",
+   "read": "주택 매매가 늘고 반년쯤 뒤 가구 매출이 살아나요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "appl",
+   "name": "가전 판매액지수(전문점)",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "retail_items.json",
+    "path": "series.가전(전문점)"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(업태별 판매액지수, 경상, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+   "why": "롯데하이마트·신일전자·쿠쿠 매출과 같은 방향이에요.",
+   "read": "교체 수요 사이클(5~7년)과 이사·입주 물량을 따라가요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "book",
+   "name": "서적·문구 판매액지수(전문점)",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "retail_items.json",
+    "path": "series.서적·문구(전문점)"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 서비스업동향조사(업태별 판매액지수, 경상, 2020=100)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+   "why": "예스24·모나미·양지사·교육 출판사 판매와 연결돼요.",
+   "read": "학령인구 감소로 길게 보면 줄어드는 시장이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "online",
+   "name": "온라인쇼핑 거래액(합계)",
+   "group": "수요·물량",
+   "unit": "백만원",
+   "src": {
+    "file": "online_shopping.json",
+    "path": "series.합계"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 온라인쇼핑동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KE10051",
+   "why": "이커머스 전체 거래액이에요. 쿠팡·네이버 점유율이 커질수록 오프라인 유통은 불리해요.",
+   "read": "증가율이 한 자릿수로 내려오면 온라인 침투가 성숙기라는 뜻이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "online_furn",
+   "name": "온라인 가구 거래액",
+   "group": "수요·물량",
+   "unit": "백만원",
+   "src": {
+    "file": "online_shopping.json",
+    "path": "series.가구"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 온라인쇼핑동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KE10051",
+   "why": "온라인 가구 판매 — 지누스·한샘몰·오늘의집 수요예요.",
+   "read": "주택 거래와 이사 수요를 따라가요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "online_kids",
+   "name": "온라인 아동·유아용품 거래액",
+   "group": "수요·물량",
+   "unit": "백만원",
+   "src": {
+    "file": "online_shopping.json",
+    "path": "series.아동·유아용품"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 온라인쇼핑동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KE10051",
+   "why": "아가방·제로투세븐·메디앙스·꿈비 수요예요.",
+   "read": "출생아 수 반등이 이어지면 늘어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "wmt",
+   "name": "월마트 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:WMT"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/WMT",
+   "why": "세계 최대 오프라인 유통사로, 소비 경기에 대한 시장의 기대를 보여줘요.",
+   "read": "국내 대형마트와 같은 방향이지만 온라인 전환에 성공해 더 강해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "cost",
+   "name": "코스트코 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:COST"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/COST",
+   "why": "창고형 할인점 — 이마트 트레이더스와 같은 사업 모델이에요.",
+   "read": "창고형 할인점의 구조적 성장을 보여줘요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "amzn",
+   "name": "아마존 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:AMZN"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/AMZN",
+   "why": "이커머스 대표주 — 국내 쿠팡과 같은 흐름이에요.",
+   "read": "온라인 유통 밸류에이션의 기준이에요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "lumber",
+   "name": "목재 선물",
+   "group": "원가·가격",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:LBS=F"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance 월말 종가",
+   "url": "https://finance.yahoo.com/quote/LBS=F",
+   "why": "가구·인테리어 원재료(목재·합판) 가격이에요.",
+   "read": "목재 가격이 오르면 가구사 원가 부담이 커져요.",
+   "sign": 1,
+   "ma": 1
+  }
+ ]
+}
