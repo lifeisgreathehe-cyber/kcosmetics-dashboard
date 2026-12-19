@@ -58,6 +58,14 @@ OIL_SENS.update({"construction": "아스팔트·시멘트 연료(유연탄)·운
 IND_NAME["finance"] = "금융"
 FX_SENS["finance"] = 0
 OIL_SENS["finance"] = "유가 상승→물가·금리 상승 경로로 채권 평가손익·연체율에 간접 영향"
+# 이후 새 업종: 업종 등록부(config/industries.json)에서 이름·환율·유가 민감도를 읽음
+sys.path.insert(0, str(ROOT / "scripts")); import industries as _IR
+for _k, _v in _IR.names().items():
+    IND_NAME.setdefault(_k, _v)
+for _k, _v in _IR.fx_sens().items():
+    FX_SENS.setdefault(_k, _v)
+for _k, _v in _IR.oil_sens().items():
+    OIL_SENS.setdefault(_k, _v)
 
 def industries(sel=None):
     out = []

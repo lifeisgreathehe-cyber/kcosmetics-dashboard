@@ -1,0 +1,22 @@
+{"_note": "업종 등록부. 새 대시보드는 _end 바로 위에 한 줄만 추가(워크플로·공용 목록은 이 파일을 읽음). loop=true면 Actions(데이터·시세·맥락)와 PC dart_all.bat이 config/<key>/companies.json이 있을 때 자동으로 돌림. fx: 원화 약세가 이익에 +1 유리/-1 불리/0 혼재, oil: 유가 영향 문장(선택), short: 짧은 이름(선택).",
+ "industries": [
+  {"key": "cosmetics", "name": "화장품", "fx": 1, "loop": false},
+  {"key": "semi", "name": "반도체", "fx": 1, "loop": false},
+  {"key": "chem", "name": "화학·정유", "fx": 0, "loop": false, "oil": "정유는 재고평가이익·정제마진, 석유화학은 원가 부담"},
+  {"key": "battery", "name": "2차전지", "fx": 1, "loop": false},
+  {"key": "food", "name": "음식료", "fx": -1, "loop": false, "oil": "포장재·물류비 부담"},
+  {"key": "apparel", "name": "의류", "fx": 1, "loop": false, "oil": "합성섬유 원가"},
+  {"key": "logistics", "name": "물류·운송", "fx": 0, "loop": false, "oil": "항공·해운 연료비 부담"},
+  {"key": "auto", "name": "자동차", "fx": 1, "loop": true, "oil": "타이어 원재료(합성고무·카본블랙)·플라스틱 부품 원가와 소비자 유류비 부담"},
+  {"key": "steel", "name": "철강", "fx": 0, "loop": true},
+  {"key": "travel", "name": "여행", "fx": 0, "loop": false, "oil": "항공사 연료비·유류할증료(여행 수요 위축)"},
+  {"key": "bio", "name": "바이오·제약", "fx": 1, "loop": true},
+  {"key": "construction", "name": "건설·건자재", "short": "건설", "fx": 0, "loop": true, "oil": "아스팔트·시멘트 연료(유연탄)·운송비 원가"},
+  {"key": "ship", "name": "조선", "fx": 1, "loop": true, "oil": "해양플랜트·LNG선 발주(유가 상승은 수주에 유리), 후판 원가"},
+  {"key": "energy", "name": "에너지·전력", "short": "에너지", "fx": 0, "loop": true, "oil": "한전·가스공사 연료비(LNG·석탄) 부담, 발전·가스 정산단가와 요금 조정 시차"},
+  {"key": "internet", "name": "인터넷·게임·엔터", "short": "인터넷·게임", "fx": 1, "loop": true},
+  {"key": "finance", "name": "금융", "fx": 0, "loop": true, "oil": "유가 상승→물가·금리 상승 경로로 채권 평가손익·연체율에 간접 영향"},
+  {"key": "retail", "name": "유통·생활소비재", "short": "유통", "fx": -1, "loop": true, "oil": "물류·포장재(펄프·플라스틱)·점포 전기료 원가"},
+  {"key": "_end"}
+ ]
+}

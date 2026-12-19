@@ -27,6 +27,8 @@ CNS = ROOT / "raw" / "picks" / "consensus.json"
 IND_NAMES = {"cosmetics": "화장품", "semi": "반도체", "chem": "화학·정유", "battery": "2차전지", "food": "음식료",
              "apparel": "의류", "logistics": "물류·운송", "auto": "자동차", "steel": "철강", "travel": "여행",
              "bio": "바이오·제약", "construction": "건설", "ship": "조선", "energy": "에너지", "internet": "인터넷·게임", "finance": "금융"}
+sys.path.insert(0, str(ROOT / "scripts")); import industries as _IR  # 업종 등록부(config/industries.json)
+IND_NAMES.update({k: v for k, v in _IR.short_names().items() if k not in IND_NAMES})
 DEFAULT_W = {"trend": 0.30, "earn": 0.25, "flow": 0.25, "value": 0.20}
 
 

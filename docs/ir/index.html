@@ -188,7 +188,9 @@ const addD=(s,n)=>{const d=dObj(s);d.setUTCDate(d.getUTCDate()+n);return d.toISO
 const wd=s=>WD[dObj(s).getUTCDay()];
 const hostNorm=h=>h.replace(/\(주\)|주식회사|\s+외$|\s*외\s*\d*개?사?$/g,'').replace(/\s+/g,'').replace(/^JP모건|^제이피모간|^J\.?P\.?Morgan|^JPMorgan/i,'JP Morgan').replace(/^한국IR협의회|^한국 IR 협의회/,'한국IR협의회').replace(/^코넥스 협회/,'코넥스협회').trim();
 
-fetch('data/ir_events.json?'+Date.now()).then(r=>r.json()).then(j=>{D=j; init()}).catch(e=>{$('meta').textContent='데이터를 불러오지 못했습니다: '+e});
+// 새 업종 이름은 업종 등록부(config/industries.json)에서 채움
+const REGP=fetch('https://raw.githubusercontent.com/lifeisgreathehe-cyber/kcosmetics-dashboard/main/config/industries.json').then(r=>r.ok?r.json():null).then(j=>{(j&&j.industries||[]).forEach(e=>{if(e.key&&e.key[0]!=='_'&&e.key!=='cosmetics'&&!(e.key in IND))IND[e.key]=e.name})}).catch(()=>{});
+fetch('data/ir_events.json?'+Date.now()).then(r=>r.json()).then(j=>REGP.then(()=>{D=j; init()})).catch(e=>{$('meta').textContent='데이터를 불러오지 못했습니다: '+e});
 
 function init(){
   const T=kst();
