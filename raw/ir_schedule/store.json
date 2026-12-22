@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-22 12:30",
+"updated": "2026-12-23 02:12",
 "sources": {
 "dart": {
 "id": "dart",
@@ -7,10 +7,10 @@
 "url": "https://dart.fss.or.kr/",
 "note": "OpenDART 거래소공시 중 '기업설명회(IR)개최' 본문: 일시·장소·방법·대상·목적·후원기관",
 "ok": true,
-"msg": "공시 48건",
-"fetched": "2026-12-22 12:30",
-"count_new": 47,
-"count": 1348,
+"msg": "공시 41건",
+"fetched": "2026-12-23 02:12",
+"count_new": 40,
+"count": 1349,
 "short": "DART"
 },
 "kind": {
@@ -18,10 +18,10 @@
 "name": "KIND IR일정",
 "url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain&gubun=iRScheduleCalendar",
 "note": "한국거래소 KIND에 등록된 IR 일정(합동 IR·거래소 주관 포함)",
-"ok": true,
-"msg": "5개월 달력 182건",
+"ok": false,
+"msg": "접속 실패",
 "fetched": "2026-12-22 12:30",
-"count_new": 182,
+"count_new": 0,
 "count": 230,
 "short": "KIND"
 },
@@ -31,10 +31,10 @@
 "url": "https://m.irgo.co.kr/IR%EC%9D%BC%EC%A0%95",
 "note": "한국IR협의회 IR 플랫폼의 일정(IPO IR·온라인 IR 포함)",
 "ok": true,
-"msg": "39건",
-"fetched": "2026-12-22 12:30",
-"count_new": 39,
-"count": 268,
+"msg": "29건",
+"fetched": "2026-12-23 02:12",
+"count_new": 29,
+"count": 269,
 "short": "IRGO"
 },
 "tg:darthacking": {
@@ -44,7 +44,7 @@
 "url": "https://t.me/s/darthacking",
 "note": "공시 요약 채널: 기업설명회 공시의 개최일자·시각·목적",
 "ok": true,
-"fetched": "2026-12-22 12:30",
+"fetched": "2026-12-23 02:12",
 "count_new": 22,
 "count": 105
 },
@@ -55,9 +55,9 @@
 "url": "https://t.me/s/finter_gpt",
 "note": "공시 요약 채널: 기업설명회 공시의 일시·장소·대상",
 "ok": true,
-"fetched": "2026-12-22 12:30",
+"fetched": "2026-12-23 02:12",
 "count_new": 22,
-"count": 128
+"count": 129
 },
 "tg:kirsofficial": {
 "id": "tg:kirsofficial",
@@ -66,7 +66,7 @@
 "url": "https://t.me/s/kirsofficial",
 "note": "한국IR협의회 공식 채널: IPO IR·합동 IR·중계 링크",
 "ok": true,
-"fetched": "2026-12-22 12:30",
+"fetched": "2026-12-23 02:12",
 "count_new": 17,
 "count": 26
 }
@@ -45141,6 +45141,37 @@
 "id": "420610_20261222_1400"
 },
 {
+"corp": "삼진",
+"code": "032750",
+"date": "2026-12-22",
+"start": "",
+"end": "",
+"venue": "서울 여의도 SK증권빌딩",
+"how": "",
+"target": "국내 기관투자자",
+"purpose": "투자자 이해도 증진 및 기업가치 제고 주요 경영현황 및 사업전략 설명, 질의응답",
+"hosts": [
+"SK증권"
+],
+"title": "기업설명회(IR)개최",
+"disc": "2026-12-22",
+"rcept_no": "20261222900664",
+"src": [
+{
+"s": "dart",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222900664"
+},
+{
+"s": "tg:finter_gpt",
+"url": "https://t.me/finter_gpt/319101"
+}
+],
+"content": "투자자 이해도 증진 및 기업가치 제고 주요 경영현황 및 사업전략 설명, 질의응답",
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "032750_20261222_"
+},
+{
 "corp": "오픈놀",
 "code": "440320",
 "date": "2026-12-22",
@@ -45283,6 +45314,29 @@
 "ch": "ONSITE",
 "kind": "SINGLE",
 "id": "069140_20261223_1400"
+},
+{
+"corp": "삼진",
+"code": "032750",
+"date": "2026-12-23",
+"start": "",
+"end": "",
+"venue": "서울 여의도 SK증권빌딩",
+"how": "",
+"target": "국내 기관투자자",
+"purpose": "주요 경영현황 및 사업전략 설명 — 투자자 이해도 증진 및 기업가치 제고",
+"hosts": [],
+"title": "주요 경영현황 및 사업전략 설명",
+"disc": "",
+"src": [
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40772/TCPI/삼진-삼진-주요-경영현황-및-사업전략-설명"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "032750_20261223_"
 }
 ]
 }
