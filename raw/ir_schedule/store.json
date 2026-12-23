@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23 02:12",
+"updated": "2026-12-23 11:55",
 "sources": {
 "dart": {
 "id": "dart",
@@ -7,10 +7,10 @@
 "url": "https://dart.fss.or.kr/",
 "note": "OpenDART 거래소공시 중 '기업설명회(IR)개최' 본문: 일시·장소·방법·대상·목적·후원기관",
 "ok": true,
-"msg": "공시 41건",
-"fetched": "2026-12-23 02:12",
-"count_new": 40,
-"count": 1349,
+"msg": "공시 42건",
+"fetched": "2026-12-23 11:55",
+"count_new": 41,
+"count": 1350,
 "short": "DART"
 },
 "kind": {
@@ -18,11 +18,11 @@
 "name": "KIND IR일정",
 "url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain&gubun=iRScheduleCalendar",
 "note": "한국거래소 KIND에 등록된 IR 일정(합동 IR·거래소 주관 포함)",
-"ok": false,
-"msg": "접속 실패",
-"fetched": "2026-12-22 12:30",
-"count_new": 0,
-"count": 230,
+"ok": true,
+"msg": "5개월 달력 185건",
+"fetched": "2026-12-23 11:55",
+"count_new": 185,
+"count": 232,
 "short": "KIND"
 },
 "irgo": {
@@ -31,10 +31,10 @@
 "url": "https://m.irgo.co.kr/IR%EC%9D%BC%EC%A0%95",
 "note": "한국IR협의회 IR 플랫폼의 일정(IPO IR·온라인 IR 포함)",
 "ok": true,
-"msg": "29건",
-"fetched": "2026-12-23 02:12",
-"count_new": 29,
-"count": 269,
+"msg": "30건",
+"fetched": "2026-12-23 11:55",
+"count_new": 30,
+"count": 270,
 "short": "IRGO"
 },
 "tg:darthacking": {
@@ -44,9 +44,9 @@
 "url": "https://t.me/s/darthacking",
 "note": "공시 요약 채널: 기업설명회 공시의 개최일자·시각·목적",
 "ok": true,
-"fetched": "2026-12-23 02:12",
+"fetched": "2026-12-23 11:55",
 "count_new": 22,
-"count": 105
+"count": 106
 },
 "tg:finter_gpt": {
 "id": "tg:finter_gpt",
@@ -55,9 +55,9 @@
 "url": "https://t.me/s/finter_gpt",
 "note": "공시 요약 채널: 기업설명회 공시의 일시·장소·대상",
 "ok": true,
-"fetched": "2026-12-23 02:12",
+"fetched": "2026-12-23 11:55",
 "count_new": 22,
-"count": 129
+"count": 130
 },
 "tg:kirsofficial": {
 "id": "tg:kirsofficial",
@@ -66,7 +66,7 @@
 "url": "https://t.me/s/kirsofficial",
 "note": "한국IR협의회 공식 채널: IPO IR·합동 IR·중계 링크",
 "ok": true,
-"fetched": "2026-12-23 02:12",
+"fetched": "2026-12-23 11:55",
 "count_new": 17,
 "count": 26
 }
@@ -45218,6 +45218,34 @@
 "id": "088340_20261222_"
 },
 {
+"corp": "삼진",
+"code": "032750",
+"date": "2026-12-23",
+"start": "08:30",
+"end": "",
+"venue": "서울 여의도 SK증권빌딩",
+"how": "",
+"target": "국내 기관투자자",
+"purpose": "회사의 경영현황 및 사업전략 설명을 통한 투자자 이해제고 — 투자자 이해도 증진 및 기업가치 제고\n주요 경영현황 및 사업전략 설명, 질의응답",
+"hosts": [],
+"title": "회사의 경영현황 및 사업전략 설명을 통한 투자자 이해제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47807"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40772/TCPI/삼진-삼진-주요-경영현황-및-사업전략-설명"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"id": "032750_20261223_0830"
+},
+{
 "corp": "디앤디파마텍",
 "code": "347850",
 "date": "2026-12-23",
@@ -45316,27 +45344,49 @@
 "id": "069140_20261223_1400"
 },
 {
-"corp": "삼진",
-"code": "032750",
-"date": "2026-12-23",
-"start": "",
+"corp": "포스코인터내셔널",
+"code": "047050",
+"date": "2026-12-28",
+"start": "10:00",
 "end": "",
-"venue": "서울 여의도 SK증권빌딩",
-"how": "",
-"target": "국내 기관투자자",
-"purpose": "주요 경영현황 및 사업전략 설명 — 투자자 이해도 증진 및 기업가치 제고",
-"hosts": [],
-"title": "주요 경영현황 및 사업전략 설명",
-"disc": "",
+"venue": "-",
+"how": "웹캐스팅 (Webcasting) · 기간 2026-12-28 ~ 12-29",
+"target": "증권사 애널리스트, 신용평가사, 언론기관, 투자자(기관 및 모든 일반투자자)",
+"purpose": "인도네시아 Andaman 가스전 지분인수 관련 사업설명회",
+"hosts": [
+"자사"
+],
+"title": "기업설명회(IR)개최(안내공시)",
+"disc": "2026-12-23",
+"rcept_no": "20261223800121",
 "src": [
 {
+"s": "dart",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800121"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47809"
+},
+{
 "s": "irgo",
-"url": "https://m.irgo.co.kr/IR일정/40772/TCPI/삼진-삼진-주요-경영현황-및-사업전략-설명"
+"url": "https://m.irgo.co.kr/IR일정/40774/TCPI/포스코인터내셔널-포스코인터내셔널-인도네시아-Andaman-가스전-지분인수-관련-사업전략"
+},
+{
+"s": "tg:darthacking",
+"url": "https://t.me/darthacking/161494"
+},
+{
+"s": "tg:finter_gpt",
+"url": "https://t.me/finter_gpt/319271"
 }
 ],
-"ch": "ONSITE",
+"content": "인도네시아 Andaman 가스전 지분인수 관련 사업전략 및 향후 추진 계획 설명, 질의응답",
+"market": "유가증권",
+"ch": "ONLINE",
 "kind": "SINGLE",
-"id": "032750_20261223_"
+"ind": "steel",
+"id": "047050_20261228_1000"
 }
 ]
 }
