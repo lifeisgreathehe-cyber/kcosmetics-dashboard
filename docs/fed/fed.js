@@ -6,7 +6,8 @@ const [LEX,OFF,REM,FW,AUTO]=await Promise.all(['data/lexicon.json','data/officia
 const CUES=LEX.cues.map(c=>({...c,rx:c.re.map(r=>new RegExp(r,'i'))}));
 const O={};OFF.officials.forEach(o=>O[o.id]=o);
 const TODAY=new Date().toISOString().slice(0,10);
-const WIN=60, W_AUTO=0.4;
+const WIN=60, W_AUTO=0.4, PRIOR=1;
+const SPEAK=/\b(says?|said|warns?|sees|expects?|signals?|argues?|urges?|calls for|backs|favors|remarks|speech|interview)\b|말했|밝혔|발언|강조|시사|언급|전망했|주장|경고|["“”‘’']/i;
 
 // ---------- 점수 ----------
 function score(text,adj=0){
@@ -31,14 +32,17 @@ function highlight(text,hits){
 const ALL=[];
 REM.remarks.forEach(r=>{const sc=score(r.quote,r.adj);ALL.push({...r,kind:'c',w:1,sc});});
 (AUTO?.items||[]).forEach((a,i)=>{const t=a.title+(a.desc?' — '+a.desc:'');const sc=score(t);
-  ALL.push({id:'a'+i,who:a.who,date:a.date,quote:t,src:(a.source||'뉴스')+', '+a.date,link:a.link,kind:'a',w:W_AUTO,sc,lang:a.lang});});
+  // 위원 본인의 말이라는 표시(says·밝혔다·따옴표)가 없는 기사(예: 과거 인상을 다룬 해설)는 기조 계산에서 뺀다
+  const spoke=SPEAK.test(a.title+' '+(a.desc||''));
+  ALL.push({id:'a'+i,who:a.who,date:a.date,quote:t,src:(a.source||'뉴스')+', '+a.date,link:a.link,kind:'a',w:spoke?W_AUTO:0,sc,lang:a.lang});});
 ALL.sort((a,b)=>b.date.localeCompare(a.date));
 const daysAgo=d=>(new Date(TODAY)-new Date(d))/864e5;
 
 function stance(id,win=WIN){
-  const rs=ALL.filter(r=>r.who===id&&daysAgo(r.date)<=win&&(r.kind==='c'||r.sc.hits.length));
+  const rs=ALL.filter(r=>r.who===id&&r.w>0&&daysAgo(r.date)<=win&&(r.kind==='c'||r.sc.hits.length));
   const wsum=rs.reduce((a,r)=>a+r.w,0); if(!wsum) return {idx:null,n:0,nc:0};
-  const avg=rs.reduce((a,r)=>a+r.w*r.sc.s,0)/wsum;
+  // 평소 성향을 발언 1건 무게의 사전값으로 섞어, 기사 몇 건에 지수가 튀지 않게 한다
+  const avg=(rs.reduce((a,r)=>a+r.w*r.sc.s,0)+PRIOR*(O[id].base*2))/(wsum+PRIOR);
   return {idx:Math.max(-3,Math.min(3,avg/2)),n:rs.length,nc:rs.filter(r=>r.kind==='c').length};
 }
 const ST={};OFF.officials.forEach(o=>{const s=stance(o.id);s.shift=s.idx==null?null:s.idx-o.base;ST[o.id]=s;});
@@ -71,7 +75,7 @@ function remarkHTML(r,opt={}){
   const notes=opt.notes&&r.sc.hits.length?`<ul class="cues">${r.sc.hits.map(h=>`<li><b>${esc(h.c.key)}</b>: ${esc(h.c.note)}</li>`).join('')}</ul>`:'';
   const adj=r.adj?` <span class="chip" title="${esc(r.adj_why)}">사람 보정 ${sgn(r.adj)}</span>`:'';
   const src=r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.src)}</a>`:esc(r.src||'');
-  return `<div class="rm"><div class="hd"><span class="sc ${tc}">${sgn(r.sc.s)}</span><b style="color:var(--ink)">${esc(o.name)}</b><span>${esc(o.role||'')}</span><span>${esc(r.date)}${r.venue?' · '+esc(r.venue):''}</span><span class="${tc}">${tn}</span>${r.kind==='a'?'<span class="chip z">자동 수집</span>':'<span class="chip">큐레이션</span>'}${adj}</div>
+  return `<div class="rm"><div class="hd"><span class="sc ${tc}">${sgn(r.sc.s)}</span><b style="color:var(--ink)">${esc(o.name)}</b><span>${esc(o.role||'')}</span><span>${esc(r.date)}${r.venue?' · '+esc(r.venue):''}</span><span class="${tc}">${tn}</span>${r.kind==='a'?(r.w?'<span class="chip z">자동 수집</span>':'<span class="chip z" title="본인 발언 표시가 없어 기조 계산에서 제외">자동 수집·계산 제외</span>'):'<span class="chip">큐레이션</span>'}${adj}</div>
   <div class="q">${highlight(r.quote,r.sc.hits)}</div><div>${cues}</div>${read}${autoRd}${notes}<div class="src">출처: ${src}</div></div>`;
 }
 
@@ -87,7 +91,7 @@ function overview(){
     k('평소보다 매파로 이동한 위원',movers.length+'명',movers.slice(0,4).map(o=>`${o.name} ${sgn(ST[o.id].shift)}`).join(', ')||'없음','hawk')+
     k('한국은행 총재 기조',sgn(bok.idx),bok.n?`${tone((bok.idx||0)*2)[0]} · 발언 ${bok.n}건`:'최근 발언 없음',cls(bok.idx));
   // 체크리스트
-  const recent=ALL.filter(r=>daysAgo(r.date)<=WIN&&r.who!=='bok');
+  const recent=ALL.filter(r=>r.w>0&&daysAgo(r.date)<=WIN&&r.who!=='bok');
   const cnt=ids=>recent.filter(r=>r.sc.hits.some(h=>ids.includes(h.c.id))).length;
   const last=ids=>{const r=recent.find(r=>r.sc.hits.some(h=>ids.includes(h.c.id)));return r?`${esc(O[r.who]?.name)} ${r.date}`:'';};
   const rows=[
@@ -121,7 +125,7 @@ function pathSVG(A,B){
 }
 function heat(){
   const months=[];const d=new Date(TODAY);for(let i=5;i>=0;i--){const m=new Date(d.getFullYear(),d.getMonth()-i,1);months.push(m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0'));}
-  const cell=(id,m)=>{const rs=ALL.filter(r=>r.who===id&&r.date.startsWith(m)&&(r.kind==='c'||r.sc.hits.length));const w=rs.reduce((a,r)=>a+r.w,0);return w?{v:rs.reduce((a,r)=>a+r.w*r.sc.s,0)/w,n:rs.length}:null;};
+  const cell=(id,m)=>{const rs=ALL.filter(r=>r.who===id&&r.w>0&&r.date.startsWith(m)&&(r.kind==='c'||r.sc.hits.length));const w=rs.reduce((a,r)=>a+r.w,0);return w?{v:rs.reduce((a,r)=>a+r.w*r.sc.s,0)/w,n:rs.length}:null;};
   const bg=v=>{const a=Math.min(1,Math.abs(v)/4)*0.85;return v>0?`rgba(192,57,43,${a})`:`rgba(42,120,214,${a})`;};
   const order=OFF.officials.slice().sort((a,b)=>(ST[b.id].idx??-9)-(ST[a.id].idx??-9));
   $('#heat').innerHTML=`<table><thead><tr><th class="l">위원</th><th>투표권</th>${months.map(m=>`<th>${m.slice(2)}</th>`).join('')}</tr></thead><tbody>`+order.map(o=>`<tr><td class="l"><a href="#members" data-who="${o.id}" style="color:var(--accent)">${esc(o.name)}</a> <span class="src">${esc(o.role)}</span></td><td>${o.v26?'26':''}${o.v26&&o.v27?'·':''}${o.v27?'27':''}</td>`+months.map(m=>{const c=cell(o.id,m);return c?`<td class="num" style="background:${bg(c.v)};color:${Math.abs(c.v)>2.5?'#fff':'inherit'}" title="${c.n}건">${sgn(c.v)}</td>`:'<td class="num mid">·</td>';}).join('')+'</tr>').join('')+'</tbody></table>';
@@ -139,7 +143,7 @@ function member(id){
   const o=O[id],s=ST[id];$('#mname').textContent=o.name+' · '+o.role;
   $('#msub').innerHTML=`평소 성향 <b class="${cls(o.base)}">${sgn(o.base)}</b> · 최근 60일 지수 <b class="${cls(s.idx)}">${sgn(s.idx)}</b> · 이동 폭 <b class="${cls(s.shift)}">${sgn(s.shift)}</b> · ${o.v26?'2026 투표권':''} ${o.v27?'2027 투표권':''}`;
   const rs=ALL.filter(r=>r.who===id);
-  $('#mchart').innerHTML=timeSVG(rs.filter(r=>r.kind==='c'||r.sc.hits.length).slice().reverse());
+  $('#mchart').innerHTML=timeSVG(rs.filter(r=>r.w>0&&(r.kind==='c'||r.sc.hits.length)).slice().reverse());
   $('#mlist').innerHTML=rs.slice(0,40).map(r=>remarkHTML(r,{notes:r.kind==='c'})).join('')||'<p class="src">수집된 발언이 없습니다.</p>';
   document.getElementById('mdetail').scrollIntoView({block:'start',behavior:'smooth'});
 }
