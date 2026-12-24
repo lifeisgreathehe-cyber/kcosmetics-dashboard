@@ -169,6 +169,9 @@ PATTERNS = [
 ALLOW = [
     # quartr 실적 발표 주소: https://quartr.com/events/sk-square-co-ltd-402340-q3-2026_FRDdpMIX (회사 이름이 sk- 로 시작)
     ("Anthropic/OpenAI 키", re.compile(r"https://quartr\.com/events/sk-[a-z0-9]+(?:-[a-z0-9]+)+_[A-Za-z0-9]{4,16}(?![A-Za-z0-9_-])")),
+    # 뉴스 기사 주소의 소문자 제목 슬러그: https://www.digitaltoday.co.kr/jp/view/126350/sk-square-q3-operating-profit-up-...
+    # 진짜 Anthropic/OpenAI 키는 대소문자가 섞인 난수라 '소문자·숫자 단어를 하이픈으로 이은 주소 경로 한 칸'과 겹치지 않는다.
+    ("Anthropic/OpenAI 키", re.compile(r"https?://[A-Za-z0-9.-]+/(?:[^\s\"'?#/]+/)*sk-[a-z0-9]+(?:-[a-z0-9]+)+(?=[/?#\"'\s]|$)")),
 ]
 
 
