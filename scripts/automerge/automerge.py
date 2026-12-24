@@ -443,10 +443,12 @@ def resolve_data_conflicts(pr, sha, base, secrets, tag):
     num, ref = pr["number"], pr["head"]["ref"]
     git("checkout", "-q", "--detach", base)
     try:
-        r = git("merge", "--no-ff", "--no-commit", sha, check=False)
+        # Actions 러너에는 git 사용자 정보가 없어 merge 가 충돌 계산 전에 멈춘다 → 봇 이름을 넘김
+        r = git("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                "merge", "--no-ff", "--no-commit", sha, check=False)
         conflicted = [c for c in git("diff", "--name-only", "--diff-filter=U").stdout.decode("utf-8", "replace").split("\n") if c]
         if r.returncode != 0 and not conflicted:
-            return print(f"{tag} 건너뜀: 병합 시도 실패(충돌 목록 없음)")
+            return print(f"{tag} 건너뜀: 병합 시도 실패(충돌 목록 없음): {r.stderr.decode('utf-8', 'replace')[:200]}")
         code = [c for c in conflicted if not DATA_FILE.match(c)]
         if code:
             comment(num, sha, "conflict", "⏸️ main 과 코드 충돌이 있어 자동 병합하지 못했습니다. 매일 정리 작업(또는 이 PR 의 스레드)이 main 을 받아 풀면 다시 검사합니다.\n\n"
