@@ -20,10 +20,16 @@ POLICY = re.compile(r"금리|물가|인플레|긴축|완화|인상|인하|동결
 FED_RSS = "https://www.federalreserve.gov/feeds/speeches.xml"
 
 
-def get(url, timeout=20):
+def get(url, timeout=20, tries=3):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(6 * (i + 1))
 
 
 def clean(s):
