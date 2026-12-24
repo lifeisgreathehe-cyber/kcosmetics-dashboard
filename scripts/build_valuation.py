@@ -600,6 +600,16 @@ def main(industry="cosmetics"):
         _s.path.insert(0, os.path.join(ROOT, "scripts"))
         import rnpv
         rnpv.apply(out, cfg)
+    if cfg.get("nav_mode"):
+        # 지주회사: NAV × (1 − 정상 지주 할인율), scripts/navval.py (연결 이익 적정가는 scenarios_earn으로 남김)
+        try:
+            import sys as _s
+            _s.path.insert(0, os.path.join(ROOT, "scripts"))
+            import navval
+            navval.apply(out, cfg, ROOT, dd)
+        except Exception as e:  # noqa: BLE001
+            import traceback; traceback.print_exc()
+            print("navval 실패:", e)
     try:
         quant_check(cos, out, cfg, dd)
     except Exception as e:  # noqa: BLE001  검증 모델 오류가 본 계산을 막지 않게
