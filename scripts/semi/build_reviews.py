@@ -8,6 +8,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 
 # 신규 상장사: 첫 사업보고서가 나오기 전까지 DART에는 연간 실적이 없어서, 증권신고서 연간 숫자(백만원)를 함께 보여 준다.
 SEED_ANNUAL = {
+    "0155E0": {"2023": {"rev": 11400}, "2024": {"rev": 16200, "op": -300, "ni": -100}, "2025": {"rev": 14100, "op": -2400, "ni": -8000}},
     "0162D0": {"2023": {"rev": 50500, "op": 900}, "2024": {"rev": 59500, "op": 1100}, "2025": {"rev": 92300, "op": 7800, "ni": 3400}},
     "345290": {"2023": {"rev": 26135, "op": -6314}, "2024": {"rev": 37059, "op": -4735}, "2025": {"rev": 51609, "op": 4476}},
 }
@@ -85,8 +86,8 @@ def sector_for(group, code):
 
 def main():
     cos = {c["code"]: c for c in json.load(open(os.path.join(ROOT, "docs/semi/data/companies.json")))["companies"]}
-    out = {"updated": "2026-12-04",
-           "period": "DART 확정 실적(2026년 3분기까지, 일부 회사는 2분기) + 2026-12-04까지 나온 3분기 잠정실적과 뉴스",
+    out = {"updated": "2026-12-12",
+           "period": "DART 확정 실적(2026년 3분기까지, 일부 회사는 2분기) + 2026-12-12까지 나온 3분기 잠정실적과 뉴스",
            "disclaimer": "공시 수치와 언론 보도를 바탕으로 정리한 참고용 해석이며 투자 권유가 아닙니다.",
            "companies": {}}
     for code, co in cos.items():

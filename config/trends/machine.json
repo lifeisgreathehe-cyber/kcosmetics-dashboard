@@ -1,0 +1,365 @@
+{
+ "title": "기계·로봇·AI",
+ "index_name": "기계·로봇·AI 업종 시총가중",
+ "groups": [
+  "수요·물량",
+  "공급·재고",
+  "해외 동종·선행 시장",
+  "거시·금융"
+ ],
+ "intro": "이 업종은 하위 업종마다 보는 지표가 달라요. 로봇·자동화·공작기계는 국내외 제조업 설비투자(기계수주)와 화낙·야스카와 같은 해외 동종사, 건설·농기계는 북미 건설·농업 경기(캐터필러·디어), AI 모델·플랫폼은 AI 인프라 투자 열기(엔비디아·서버 수출)를 따라가요. 아래 지표를 업종 주가와 시차를 두고 맞춰 본 결과예요.",
+ "series": [
+  {
+   "id": "ord_robot",
+   "name": "기계수주: 산업용 로봇",
+   "group": "수요·물량",
+   "unit": "억원",
+   "src": {
+    "file": "machine_orders.json",
+    "path": "series.산업용 로봇"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "KOSIS 기계수주통계(DT_1F48)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F48",
+   "why": "국내 공장이 로봇을 사겠다고 주문한 금액이에요. 로봇 완성품·부품 회사 매출을 1~2분기 먼저 보여줘요.",
+   "read": "3개월 평균 전년비가 플러스로 돌아서면 로봇주 실적 회복을 미리 반영하는 경우가 많아요. 한 달 대형 수주로 튈 수 있어 3개월 평균으로 봐요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "ord_mt",
+   "name": "기계수주: 공작기계",
+   "group": "수요·물량",
+   "unit": "억원",
+   "src": {
+    "file": "machine_orders.json",
+    "path": "series.공작기계"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "KOSIS 기계수주통계(DT_1F48)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F48",
+   "why": "공작기계는 제조업 설비투자의 맨 앞단이에요. 주문이 늘면 몇 달 뒤 공작기계·공구·부품 회사 매출이 늘어요.",
+   "read": "전년비가 바닥에서 꺾여 오르면 설비투자 사이클 회복 신호예요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "ord_con",
+   "name": "기계수주: 건설·광산기계",
+   "group": "수요·물량",
+   "unit": "억원",
+   "src": {
+    "file": "machine_orders.json",
+    "path": "series.건설·광산기계"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "KOSIS 기계수주통계(DT_1F48)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F48",
+   "why": "국내 굴착기·로더 주문이에요. 건설경기와 같이 움직여요.",
+   "read": "국내 비중이 작은 회사(두산밥캣·HD건설기계)는 해외 지표가 더 중요해요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "ord_mfg",
+   "name": "기계수주: 민간 제조업",
+   "group": "수요·물량",
+   "unit": "억원",
+   "src": {
+    "file": "machine_orders_demand.json",
+    "path": "series.민간 제조업"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "KOSIS 기계수주통계(DT_1F48)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F48",
+   "why": "제조업체가 주문한 기계 전체예요. 반도체·자동차·2차전지 공장 투자를 한꺼번에 보여줘요.",
+   "read": "자동화·로봇 회사 수주의 바탕이에요. 2개 분기 연속 늘면 업황이 돌아선 것으로 봐요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "ord_exp",
+   "name": "기계수주: 해외(수출)",
+   "group": "수요·물량",
+   "unit": "억원",
+   "src": {
+    "file": "machine_orders_demand.json",
+    "path": "series.해외(수출)"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "KOSIS 기계수주통계(DT_1F48)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F48",
+   "why": "해외 고객이 국내 기계업체에 낸 주문이에요.",
+   "read": "환율·해외 설비투자 영향이 커요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "backlog",
+   "name": "기계 수주잔고",
+   "group": "수요·물량",
+   "unit": "억원",
+   "src": {
+    "file": "machine_orders_demand.json",
+    "path": "series.수주잔고"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "KOSIS 기계수주통계(DT_1F48)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F48",
+   "why": "앞으로 만들어 팔 물량이 쌓인 정도예요.",
+   "read": "잔고가 줄기 시작하면 1년 안쪽에 매출 둔화가 와요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_robot",
+   "name": "산업용 로봇 수출(HS 847950)",
+   "group": "해외 동종·선행 시장",
+   "unit": "천 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.산업용 로봇"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "국산 로봇의 해외 판매예요. 레인보우로보틱스·두산로보틱스 등 수출 비중이 늘고 있어요.",
+   "read": "전년비 플러스가 이어지면 해외 수요가 붙고 있다는 뜻이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_excv",
+   "name": "건설기계 수출(굴착기·로더)",
+   "group": "해외 동종·선행 시장",
+   "unit": "천 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.건설기계(굴착기·로더)"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "HD건설기계·두산밥캣 등 건설기계 수출이에요. 북미·신흥국 건설경기를 반영해요.",
+   "read": "3개월 평균 전년비가 바닥을 지나면 건설기계주가 먼저 오르는 경향이 있어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_gear",
+   "name": "감속기·기어 수출",
+   "group": "해외 동종·선행 시장",
+   "unit": "천 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.동력전달장치(감속기·기어)"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "로봇·자동화 핵심 부품 수출이에요.",
+   "read": "로봇 부품 회사의 해외 고객 확대를 확인하는 지표예요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_server",
+   "name": "컴퓨터·서버 수출(AI 서버 포함)",
+   "group": "해외 동종·선행 시장",
+   "unit": "천 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "extra.컴퓨터·서버(AI 서버 포함).exports"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "AI 인프라 투자 열기를 보여줘요. AI 모델·플랫폼 회사 주가와 같이 움직이는 경향이 있어요.",
+   "read": "전년비가 꺾이면 AI 테마 열기가 식는 신호일 수 있어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "prod",
+   "name": "기계장비 생산지수",
+   "group": "공급·재고",
+   "unit": "2020=100",
+   "src": {
+    "file": "machine_index.json",
+    "path": "series.생산"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "KOSIS 광업제조업동향조사(C29)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "국내 기계장비 생산량이에요.",
+   "read": "출하와 함께 오르면 업황 개선이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "inv",
+   "name": "기계장비 재고지수",
+   "group": "공급·재고",
+   "unit": "2020=100",
+   "src": {
+    "file": "machine_index.json",
+    "path": "series.재고"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "KOSIS 광업제조업동향조사(C29)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "팔리지 않고 쌓인 기계 재고예요.",
+   "read": "재고 전년비가 내려가면(감산·소진) 다음 회복 준비 신호예요.",
+   "sign": -1,
+   "ma": 3
+  },
+  {
+   "id": "6954",
+   "name": "화낙(일본 로봇·CNC) 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "",
+   "src": {
+    "market": "yahoo:6954.T"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/6954.T",
+   "why": "세계 1위 공장자동화·CNC 회사예요. 글로벌 공작기계·로봇 경기의 대표 지표예요.",
+   "read": "해외 동종사 주가가 먼저 꺾이거나 돌아서면 국내 동종 주가가 따라가는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "6506",
+   "name": "야스카와전기 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "",
+   "src": {
+    "market": "yahoo:6506.T"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/6506.T",
+   "why": "세계 산업용 로봇·서보모터 대표 회사예요. 중국 제조업 투자에 민감해요.",
+   "read": "해외 동종사 주가가 먼저 꺾이거나 돌아서면 국내 동종 주가가 따라가는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "6273",
+   "name": "SMC(공압 부품) 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "",
+   "src": {
+    "market": "yahoo:6273.T"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/6273.T",
+   "why": "공장 자동화 기본 부품 세계 1위예요. 설비투자 사이클에 앞서 움직여요.",
+   "read": "해외 동종사 주가가 먼저 꺾이거나 돌아서면 국내 동종 주가가 따라가는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "rok",
+   "name": "록웰오토메이션 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "",
+   "src": {
+    "market": "yahoo:ROK"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/ROK",
+   "why": "미국 공장 자동화 대표 회사예요. 미국 리쇼어링 투자를 반영해요.",
+   "read": "해외 동종사 주가가 먼저 꺾이거나 돌아서면 국내 동종 주가가 따라가는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "cat",
+   "name": "캐터필러 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "",
+   "src": {
+    "market": "yahoo:CAT"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CAT",
+   "why": "세계 1위 건설기계 회사예요. HD건설기계·두산밥캣과 같이 움직여요.",
+   "read": "해외 동종사 주가가 먼저 꺾이거나 돌아서면 국내 동종 주가가 따라가는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "de",
+   "name": "디어(농기계) 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "",
+   "src": {
+    "market": "yahoo:DE"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DE",
+   "why": "세계 1위 농기계 회사예요. 대동·TYM의 북미 수요를 가늠해요.",
+   "read": "해외 동종사 주가가 먼저 꺾이거나 돌아서면 국내 동종 주가가 따라가는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "botz",
+   "name": "글로벌 로봇·AI ETF",
+   "group": "해외 동종·선행 시장",
+   "unit": "",
+   "src": {
+    "market": "yahoo:BOTZ"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BOTZ",
+   "why": "전 세계 로봇·AI 회사 묶음이에요. 테마 열기를 보여줘요.",
+   "read": "해외 동종사 주가가 먼저 꺾이거나 돌아서면 국내 동종 주가가 따라가는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "nvda",
+   "name": "엔비디아 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "",
+   "src": {
+    "market": "yahoo:NVDA"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NVDA",
+   "why": "AI 투자 열기의 대표예요. 국내 AI 모델·플랫폼 주가와 같이 움직여요.",
+   "read": "해외 동종사 주가가 먼저 꺾이거나 돌아서면 국내 동종 주가가 따라가는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  }
+ ]
+}
