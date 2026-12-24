@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연준 발언 매파·비둘기 읽기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f6f8; --panel:#ffffff; --ink:#17161c; --ink-2:#55525f; --ink-3:#8a8794;
+  --line:#e4e2ea; --accent:#7a2d5c; --accent-soft:#f3e7ef;
+  --hawk:#c0392b; --hawk-soft:#fbe9e6; --dove:#2a78d6; --dove-soft:#e6f0fb; --mid:#8a8794;
+  --font-display:"Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141317; --panel:#1d1c21; --ink:#f0eef4; --ink-2:#c2bfcb; --ink-3:#8f8c99;
+  --line:#302e36; --accent:#e59ac6; --accent-soft:#3a2432;
+  --hawk:#ef7a6c; --hawk-soft:#3a2220; --dove:#5a9be8; --dove-soft:#1c2a3c; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font-body)}
+.wrap{max-width:1320px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 64px}
+#dash-nav{font-size:12.5px;color:var(--ink-3);margin-bottom:14px;line-height:1.9}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0}
+h1 small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.meta{font-size:12.5px;color:var(--ink-3);text-align:right}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+nav.tabs a{padding:10px 16px;color:var(--ink-2);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+section.tab{display:none} section.tab.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px;min-width:0}
+.card h2{font-size:16.5px;font-weight:600;margin:0 0 2px} .card .sub{font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+.kpi .l{font-size:12.5px;color:var(--ink-2)} .kpi .v{font-family:var(--font-mono);font-size:26px;font-weight:500;margin:2px 0}
+.kpi .s{font-size:12.5px;color:var(--ink-3)}
+.note{font-size:13.5px;color:var(--ink-2);background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin-bottom:16px}
+.hawk{color:var(--hawk)} .dove{color:var(--dove)} .mid{color:var(--mid)}
+.chip{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);margin:2px 4px 2px 0;white-space:nowrap}
+.chip.h{border-color:var(--hawk);color:var(--hawk);background:var(--hawk-soft)} .chip.d{border-color:var(--dove);color:var(--dove);background:var(--dove-soft)}
+.chip.z{border-style:dashed}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;white-space:nowrap}
+th{font-weight:500;color:var(--ink-2);font-size:12px} th:first-child,td:first-child,td.l,th.l{text-align:left}
+td.num{font-family:var(--font-mono);font-size:13px}
+tr.row{cursor:pointer} tr.row:hover{background:var(--accent-soft)}
+.tbl{overflow-x:auto}
+.rm{border-top:1px solid var(--line);padding:12px 0} .rm:first-child{border-top:0}
+.rm .hd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:13px;color:var(--ink-3)}
+.rm .sc{font-family:var(--font-mono);font-weight:600;font-size:14px;min-width:34px}
+.rm .q{margin:6px 0;font-size:14.5px}
+.rm .q mark{background:var(--hawk-soft);color:inherit;border-bottom:2px solid var(--hawk);padding:0 1px}
+.rm .q mark.d{background:var(--dove-soft);border-bottom-color:var(--dove)} .rm .q mark.z{background:transparent;border-bottom:2px dashed var(--ink-3)}
+.rm .rd{font-size:13.5px;color:var(--ink-2);background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:6px}
+.rm .rd b{color:var(--ink)}
+.rm ul.cues{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--ink-2)}
+.rm a{color:var(--accent)}
+select,textarea,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+textarea{width:100%;min-height:150px;resize:vertical}
+button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}
+svg text{font-family:var(--font-body)}
+.chk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13.5px}
+.chk>div{padding:9px 11px;border-bottom:1px solid var(--line)} .chk>div.h{background:var(--bg);font-weight:600;font-size:12.5px;color:var(--ink-2)}
+.chk .st{font-weight:600}
+@media (max-width:760px){.chk{grid-template-columns:1fr}.chk>div.h:not(:first-child){display:none}}
+.pr h3{font-size:15px;margin:14px 0 4px} .pr p{margin:0 0 6px;color:var(--ink-2);font-size:14px}
+.src{font-size:12.5px;color:var(--ink-3)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="dash-nav"></div>
+<header class="top">
+  <h1><small>FED · BOK REMARKS</small>연준 발언 매파·비둘기 읽기</h1>
+  <div class="meta" id="meta">불러오는 중…</div>
+</header>
+<nav class="tabs" id="tabs">
+  <a data-t="overview" aria-current="page">종합</a>
+  <a data-t="members">위원별</a>
+  <a data-t="feed">최근 발언</a>
+  <a data-t="lab">발언 해석기</a>
+  <a data-t="method">읽는 법</a>
+  <a data-t="lexicon">단서 사전</a>
+</nav>
+
+<section class="tab on" id="t-overview">
+  <div class="grid" id="kpis"></div>
+  <div class="card"><h2>지금은 2018~19년과 다른가: 6가지 체크</h2>
+    <p class="sub">최근 60일 발언에서 단서가 몇 번 나왔는지로 자동 판정. 2019년 파월의 '백기 투항'은 금융여건 긴축 → 인내심 → 양적긴축 중단 → 인하 순서였다.</p>
+    <div class="chk" id="chk"></div></div>
+  <div class="card"><h2>피벗 경로 비교: 2018-10~2019-07 vs 2026-11~</h2>
+    <p class="sub">같은 사전으로 점수를 매긴 발언 경로(+매파, −비둘기). 왼쪽은 파월 피벗 7개월, 오른쪽은 최근 큐레이션 발언.</p>
+    <div id="pivot"></div></div>
+  <div class="card"><h2>위원별 월간 기조 지도</h2>
+    <p class="sub">칸 숫자 = 그달 발언 평균 점수(큐레이션 1, 자동 수집 기사 0.4 가중). 빨강 매파 · 파랑 비둘기. 줄 이름을 누르면 위원 화면으로.</p>
+    <div class="tbl" id="heat"></div></div>
+  <div class="card"><h2>이번 국면의 사건</h2><div id="events"></div></div>
+</section>
+
+<section class="tab" id="t-members">
+  <div class="card"><h2>위원 기조 표</h2>
+    <p class="sub">평소 성향(2025~26 공개 발언 기준, −2~+2) 대비 최근 60일 기조 지수(−3~+3)와 이동 폭. 이동 폭이 큰 사람이 위원회 중심 이동을 알려 준다(읽는 법 5).</p>
+    <div class="tbl" id="mtable"></div></div>
+  <div class="card" id="mdetail"><h2 id="mname">위원을 고르세요</h2><p class="sub" id="msub"></p>
+    <div id="mchart"></div><div id="mlist"></div></div>
+</section>
+
+<section class="tab" id="t-feed">
+  <div class="card"><h2>최근 발언</h2>
+    <div class="filters">
+      <label>위원 <select id="f-who"><option value="">전체</option></select></label>
+      <label>종류 <select id="f-kind"><option value="">전체</option><option value="c">큐레이션(해석 포함)</option><option value="a">자동 수집 기사</option></select></label>
+      <label>기조 <select id="f-tone"><option value="">전체</option><option value="h">매파(+2 이상)</option><option value="d">비둘기(−2 이하)</option></select></label>
+    </div>
+    <div id="feed"></div></div>
+</section>
+
+<section class="tab" id="t-lab">
+  <div class="card"><h2>발언 해석기</h2>
+    <p class="sub">기사나 연설문 문장을 붙여 넣으면 단서를 찾아 점수와 행간 해석을 보여 줍니다. 한국어·영어 모두 됩니다.</p>
+    <label class="src">말한 사람(선택: 평소 성향 대비 해석) <select id="lab-who"><option value="">모름</option></select></label>
+    <textarea id="lab-in" placeholder="예) 인플레이션은 지속적으로 너무 높고 위험은 상방으로 기울어져 있다. 내년에 어느 정도 추가 긴축이 적절할 가능성이 높다."></textarea>
+    <p><button id="lab-go">해석하기</button></p>
+    <div id="lab-out"></div></div>
+</section>
+
+<section class="tab" id="t-method">
+  <div class="card pr"><h2>연준 발언 읽는 법 8가지</h2>
+    <p class="sub" id="caveat"></p><div id="principles"></div>
+    <h3>출처</h3><div id="sources" class="src"></div>
+    <h3>점수 계산</h3>
+    <p>발언 문장에서 단서 사전의 표현을 찾아 가중치를 더한다(매파 +, 비둘기 −, 같은 단서는 한 번만). '긴축적이라고 평가하기 어렵다'처럼 부정·반성 문장은 반대 단서를 지운다. 큐레이션 발언은 사전이 놓친 뉘앙스를 사람이 ±1 보정하고 이유를 적는다. 위원 기조 지수 = 최근 60일 발언 점수의 가중 평균 ÷ 2(−3~+3)이며, 평소 성향을 발언 1건 무게로 섞어 기사 몇 건에 튀지 않게 한다. 자동 수집 기사는 제목·요약만 보므로 가중치 0.4이고, 본인 발언 표시(says·밝혔다·따옴표)가 없는 해설 기사는 계산에서 뺀다.</p>
+    <p>새 발언은 매일 Google News(한국어·영어)와 연준 공식 연설 목록에서 위원 이름으로 자동 수집한다. 큐레이션 발언과 해석은 docs/fed/data/remarks.json에 추가한다.</p></div>
+</section>
+
+<section class="tab" id="t-lexicon">
+  <div class="card"><h2>단서 사전</h2><p class="sub">가중치 + 매파, − 비둘기, 0 = 점수 없이 해석만. 표현은 정규식 일부를 사람이 읽기 쉽게 보여 준 것.</p>
+    <div class="tbl" id="lex"></div></div>
+</section>
+</div>
+<script src="../shared/nav.js"></script>
+<script src="fed.js"></script>
+</body>
+</html>
