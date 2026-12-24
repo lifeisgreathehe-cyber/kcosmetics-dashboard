@@ -691,7 +691,8 @@ function quoteLine(){
 }
 loadAll().then(()=>{
   const m=D.meta;
-  $('#meta').innerHTML=`마지막 갱신 ${m&&m.last_run?m.last_run:'2026-11-04'}<br>공공데이터 · 전자공시 기반`;
+  const lr=m?(m.last_run||Object.keys(m).filter(k=>k.startsWith('last_run')).map(k=>m[k]).sort().pop()):null;
+  $('#meta').innerHTML=`마지막 갱신 ${lr||'-'}<br>공공데이터 · 전자공시 기반`;
   show();
   refreshLive(); setInterval(refreshLive,5*60*1000);
 });
