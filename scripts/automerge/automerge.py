@@ -46,6 +46,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "lifeisgreathehe-cyber/kcosmetics-das
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 DRY = os.environ.get("DRY_RUN", "") == "1"
 ONLY_PR = os.environ.get("ONLY_PR", "").strip()
+ONLY_BRANCH = os.environ.get("ONLY_BRANCH", "").strip()  # push 로 시작했을 때 그 브랜치의 PR 만
 MANUAL = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch"  # 사람이 번호를 찍어 돌릴 때만 설치일 조건 면제
 SINCE = os.environ.get("AUTOMERGE_SINCE", "2026-12-04T00:00:00Z")
 QUIET_MIN = float(os.environ.get("QUIET_MIN", "5"))
@@ -163,6 +164,24 @@ PATTERNS = [
         r"[\"'][A-Za-z0-9+/=_%-]{16,}[\"']")),
 ]
 
+# 키처럼 보이지만 키가 아닌 것 (규칙 이름, 허용할 '전체 모양'). 찾은 자리가 이 모양 안에 통째로 들어갈 때만 넘긴다.
+# 넓게 풀지 말고, 오탐이 확인된 모양만 정확히 적는다.
+ALLOW = [
+    # quartr 실적 발표 주소: https://quartr.com/events/sk-square-co-ltd-402340-q3-2026_FRDdpMIX (회사 이름이 sk- 로 시작)
+    ("Anthropic/OpenAI 키", re.compile(r"https://quartr\.com/events/sk-[a-z0-9]+(?:-[a-z0-9]+)+_[A-Za-z0-9]{4,16}(?![A-Za-z0-9_-])")),
+]
+
+
+def _allowed(rule, line, m):
+    for name, rx in ALLOW:
+        if name != rule:
+            continue
+        for a in rx.finditer(line):
+            if a.start() <= m.start() and m.end() <= a.end():
+                return True
+    return False
+
+
 BAD_FILES = re.compile(
     r"(?i)(^|/)(\.env(\..*)?|.*\.pem|.*\.p12|.*\.pfx|.*\.key|id_rsa.*|id_ed25519.*|dart_key.*|.*_key\.txt|"
     r".*token.*\.txt|credentials.*\.json|secrets?\.(json|ya?ml|txt|ini)|.*\.kdbx)$")
@@ -175,7 +194,7 @@ def scan_text(text, secrets):
             if val in line:
                 hits.append((i, f"저장소 Secret 값 {name}"))
         for name, rx in PATTERNS:
-            if rx.search(line):
+            if any(not _allowed(name, line, m) for m in rx.finditer(line)):
                 hits.append((i, name))
     return hits
 
@@ -479,6 +498,8 @@ def main():
         prs = [p for p in [gh("GET", f"/repos/{REPO}/pulls/{ONLY_PR}")] if p.get("state") == "open"]
     else:
         prs = paged(f"/repos/{REPO}/pulls?state=open&base=main&sort=created&direction=asc")
+        if ONLY_BRANCH:
+            prs = [p for p in prs if p["head"]["ref"] == ONLY_BRANCH]
     print(f"열린 PR {len(prs)}개")
     for pr in prs:
         try:
