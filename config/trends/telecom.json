@@ -1,0 +1,328 @@
+{
+ "title": "통신·통신장비",
+ "index_name": "통신·통신장비 업종 시총가중",
+ "groups": [
+  "수요·물량",
+  "공급·재고",
+  "해외 동종·선행 시장",
+  "거시·금융"
+ ],
+ "intro": "통신 3사는 경기와 무관한 배당주라 금리·규제에, 장비·부품사는 국내외 통신사 설비투자와 AI 데이터센터 광통신 투자에 주가가 움직여요. 아래 지표를 업종 주가와 시차를 두고 맞춰 본 결과예요.",
+ "series": [
+  {
+   "id": "exp_total",
+   "name": "통신장비·광통신 수출액(합계)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "total"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "국내 통신장비·광케이블 업체의 해외 매출을 실적 발표보다 1~2개월 먼저 보여줘요.",
+   "read": "3개월 평균 전년비가 플러스로 돌아서면 장비주 실적 회복이 가까워진 신호예요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_bts",
+   "name": "기지국 장비 수출(HS 851761)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.기지국 장비"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "해외 통신사 무선 투자(5G)의 직접 지표예요.",
+   "read": "미국·일본 통신사 투자 재개 시 먼저 늘어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_net",
+   "name": "네트워크·전송 장비 수출(HS 851762)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.네트워크·전송 장비"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "스위치·라우터·광전송 장비 수출로 유선·데이터센터 투자를 보여줘요.",
+   "read": "AI 데이터센터 투자가 늘면 먼저 반응해요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "exp_fiber",
+   "name": "광섬유 케이블 수출(HS 854470)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.광섬유 케이블"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "광섬유 업황(대한광통신 등)의 선행 지표예요.",
+   "read": "전년비 플러스 전환은 광섬유 가격 반등과 같이 오는 경우가 많아요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "svc_tel",
+   "name": "전기통신업 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "telecom_service.json",
+    "path": "series.전기통신"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "국가데이터처 서비스업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "통신 3사 서비스 매출의 월별 흐름이에요.",
+   "read": "통신사 매출 성장률은 1~3%로 안정적이라 주가와 상관이 약할 수 있어요. 마이너스로 내려가면 요금 경쟁·규제 신호예요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "svc_wl",
+   "name": "무선·위성통신 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "telecom_service.json",
+    "path": "series.무선·위성통신"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "국가데이터처 서비스업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "이동통신 매출 흐름이에요(해킹 보상·요금 인하가 여기서 보여요).",
+   "read": "급락은 일회성 보상·요금 인하, 회복은 가입자·ARPU 회복이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "svc_bc",
+   "name": "방송업 매출지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "telecom_service.json",
+    "path": "series.방송"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "국가데이터처 서비스업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KC2020",
+   "why": "유료방송·지상파 매출 흐름이에요(스카이라이프·헬로비전).",
+   "read": "구조적으로 줄어드는 추세에서 감소 폭이 커지는지를 봐요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "mfg_prod",
+   "name": "통신·방송장비 생산지수",
+   "group": "공급·재고",
+   "unit": "2020=100",
+   "src": {
+    "file": "telecom_equip_index.json",
+    "path": "series.생산"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "국내 통신장비 제조 물량이에요(스마트폰 포함이라 단말 부품사에도 영향).",
+   "read": "생산이 늘고 재고가 줄면 업황 회복 신호예요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "mfg_inv",
+   "name": "통신·방송장비 재고지수",
+   "group": "공급·재고",
+   "unit": "2020=100",
+   "src": {
+    "file": "telecom_equip_index.json",
+    "path": "series.재고"
+   },
+   "tf": "yoy",
+   "pub_lag": 1,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "재고가 쌓이면 가격·생산 조정이 뒤따라요.",
+   "read": "재고 전년비가 내려가면(감소) 주가에 유리해요.",
+   "sign": -1,
+   "ma": 3
+  },
+  {
+   "id": "nok",
+   "name": "노키아 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:NOK"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NOK",
+   "why": "글로벌 무선·광 장비 1위권, 국내 장비사의 고객·경쟁사예요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "eric",
+   "name": "에릭슨 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:ERIC"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/ERIC",
+   "why": "글로벌 RAN 시장 업황을 보여줘요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "cien",
+   "name": "시에나 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:CIEN"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CIEN",
+   "why": "광전송 장비 대표 기업으로 데이터센터 광통신 투자를 반영해요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "cohr",
+   "name": "코히어런트 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:COHR"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/COHR",
+   "why": "데이터센터 광트랜시버 대표 기업이에요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "lite",
+   "name": "루멘텀 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:LITE"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/LITE",
+   "why": "광부품·레이저 대표 기업이에요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "glw",
+   "name": "코닝 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:GLW"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GLW",
+   "why": "광섬유 세계 1위, 광섬유 업황 지표예요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "vz",
+   "name": "버라이즌 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:VZ"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/VZ",
+   "why": "미국 1위 통신사, 통신 서비스주 비교 대상이에요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "tmus",
+   "name": "T모바일 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:TMUS"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/TMUS",
+   "why": "미국 통신사 투자의 큰손이에요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  },
+  {
+   "id": "iri",
+   "name": "이리듐 주가",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:IRDM"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/IRDM",
+   "why": "위성통신 서비스 업황 비교 지표예요.",
+   "read": "해외 동종사 주가가 국내보다 먼저 움직이는지 시차 상관으로 확인해요.",
+   "sign": 1,
+   "ma": 1
+  }
+ ]
+}
