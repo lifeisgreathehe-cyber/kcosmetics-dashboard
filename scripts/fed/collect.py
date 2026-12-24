@@ -4,9 +4,10 @@
   - Google News RSS: 위원별 한국어·영어 검색어(officials.json q_ko/q_en), 최근 30일
   - federalreserve.gov 연설 RSS(이사·의장 연설)
 제목·요약에서 위원 이름(alias)을 찾아 배정하고, 점수는 화면(fed.js)이 lexicon.json으로 계산한다.
-기존 항목은 유지하고 새 항목만 더한다(위원별 최근 80건, 400일).
+기존 항목은 유지하고 새 항목만 더한다(위원별 최근 400건, 400일).
 
-사용: python scripts/fed/collect.py [--limit-officials N]
+사용: python scripts/fed/collect.py [--limit-officials N] [--backfill]
+  --backfill: 최근 360일을 90일 구간 4개로 나눠 한 번 채운다(평소 실행은 최근 30일만)
 """
 import argparse, datetime as dt, email.utils, html, json, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
@@ -58,12 +59,12 @@ def parse_rss(raw):
     return out
 
 
-def gnews(q, lang):
+def gnews(q, lang, window=None):
     if lang == "ko":
         p = "hl=ko&gl=KR&ceid=KR:ko"
     else:
         p = "hl=en-US&gl=US&ceid=US:en"
-    url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:30d") + "&" + p
+    url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + (f" after:{window[0]} before:{window[1]}" if window else " when:30d")) + "&" + p
     return parse_rss(get(url))
 
 
@@ -81,6 +82,7 @@ def norm(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit-officials", type=int, default=0)
+    ap.add_argument("--backfill", action="store_true")
     a = ap.parse_args()
     offs = json.loads((DATA / "officials.json").read_text(encoding="utf-8"))["officials"]
     if a.limit_officials:
@@ -99,12 +101,15 @@ def main():
         store["items"].append({"who": off["id"], "lang": lang, **it})
         new += 1
 
-    for off in offs:
-        for lang, q in (("ko", off.get("q_ko")), ("en", off.get("q_en"))):
-            if not q:
-                continue
+    today = dt.date.today()
+    windows = [None]
+    if a.backfill:
+        windows = [((today - dt.timedelta(days=90 * (k + 1))).isoformat(), (today - dt.timedelta(days=90 * k - 1)).isoformat()) for k in range(4)]
+    jobs = [(off, lang, q, w) for off in offs for lang, q in (("ko", off.get("q_ko")), ("en", off.get("q_en"))) if q for w in windows]
+    for off, lang, q, w in jobs:
+        if True:
             try:
-                items = gnews(q, lang)
+                items = gnews(q, lang, w)
             except Exception as e:  # URL에 키 없음, 그래도 메시지만 짧게
                 errs += 1
                 print(f"[warn] {off['id']} {lang}: {type(e).__name__}", file=sys.stderr)
@@ -132,7 +137,7 @@ def main():
         if x["date"] < cutoff:
             continue
         by.setdefault(x["who"], []).append(x)
-    store["items"] = [x for v in by.values() for x in v[:80]]
+    store["items"] = [x for v in by.values() for x in v[:400]]
     store["items"].sort(key=lambda x: x["date"], reverse=True)
     store["updated"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%d %H:%M KST")
     path.write_text(json.dumps(store, ensure_ascii=False, indent=0), encoding="utf-8")
