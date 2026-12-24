@@ -1,0 +1,17 @@
+name: amtest-B-perms
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+    branches: [claude/am-test-base]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  checks: read
+  statuses: read
+  actions: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

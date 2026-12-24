@@ -1,0 +1,13 @@
+name: amtest-C-concurrency
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+    branches: [claude/am-test-base]
+concurrency:
+  group: ${{ github.event_name == 'pull_request_target' && format('am-{0}', github.event.pull_request.number) || 'x' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

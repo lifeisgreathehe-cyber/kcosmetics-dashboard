@@ -1,0 +1,12 @@
+name: amtest-D-secrets-env
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+    branches: [claude/am-test-base]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+        env:
+          K: ${{ secrets.DART_API_KEY != '' }}
