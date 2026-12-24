@@ -1,0 +1,623 @@
+{
+ "_doc": "연준·한은 발언 매파(+)/비둘기파(-) 단서 사전. w=가중치(+매파, -비둘기, 0=점수 없이 해석만). re=정규식(대소문자 무시, JS·Python 공용). suppress=이 단서가 잡히면 함께 잡힌 반대 단서를 지운다(부정·반성 문장 처리). 해석(note)은 오건영 팀장의 공개 글·책에서 반복되는 읽는 법을 요약한 것(원문 인용 아님).",
+ "cats": {
+  "infl": "물가 진단",
+  "pass": "비용 전가·기대 심리",
+  "growth": "성장·고용",
+  "fci": "금융여건·시장 평가",
+  "policy": "정책 방향",
+  "tools": "유동성 도구(RMP·QE)",
+  "self": "판단 반성·리스크 균형",
+  "bok": "한국은행 고유 변수",
+  "label": "기사 꼬리표"
+ },
+ "cues": [
+  {
+   "id": "broad",
+   "cat": "infl",
+   "w": 2,
+   "key": "광범위한 물가 상승",
+   "re": [
+    "광범위",
+    "광\\s*!?범\\s*!?위",
+    "여러 (업종|품목|분야)(에|으로)? ?(걸쳐|확산)",
+    "broad[- ]based",
+    "broaden",
+    "widespread"
+   ],
+   "note": "유가 한 품목 때문이라면 일부 품목만 오른다. 여러 품목으로 번졌다는 말은 '공급 충격이라 지나간다'는 해석을 버렸다는 뜻이다. 오건영 팀장이 가장 먼저 표시하라고 강조하는 단어."
+  },
+  {
+   "id": "breadth_stat",
+   "cat": "infl",
+   "w": 2,
+   "key": "품목 확산 통계(몇 %가 3% 넘게 상승)",
+   "re": [
+    "\\d+\\s*%[^.]{0,30}(3\\s*%|3%)(를|을)? ?(넘|웃|상회)",
+    "share of (items|categories)",
+    "품목 중 \\d+"
+   ],
+   "note": "물가 상승의 '폭'이 아니라 '넓이'를 숫자로 보여주는 지표. 넓이가 커지면 근원 물가가 쉽게 내려오지 않는다."
+  },
+  {
+   "id": "persist",
+   "cat": "infl",
+   "w": 2,
+   "key": "지속적·고착·끈적한 물가",
+   "re": [
+    "지속적(으로)? ?(너무 )?높",
+    "지속적이",
+    "끈질",
+    "끈적",
+    "고착",
+    "꺾이지 않",
+    "persistent",
+    "sticky",
+    "entrenched",
+    "stubborn"
+   ],
+   "note": "'일시적'의 반대말. 일시적이면 기다리고, 지속적이면 금리로 수요를 눌러야 한다."
+  },
+  {
+   "id": "toohigh",
+   "cat": "infl",
+   "w": 1,
+   "key": "물가가 너무 높다",
+   "re": [
+    "너무 높",
+    "여전히 높",
+    "목표(치)?를? ?(크게 )?(웃|상회)",
+    "too high",
+    "well above (our |the )?(2|two)",
+    "elevated"
+   ],
+   "note": "수준 평가. 단독으로는 약한 매파 신호, '지속적·광범위'와 같이 나오면 강해진다."
+  },
+  {
+   "id": "stall",
+   "cat": "infl",
+   "w": 2,
+   "key": "디스인플레이션 멈춤",
+   "suppress": [
+    "easing"
+   ],
+   "re": [
+    "디스인플레이션(은|이)? ?(멈|정체|중단)",
+    "(물가 )?둔화(세)?(가|는)? ?(멈|정체)",
+    "오히려 (악화|상승)",
+    "disinflation (has )?(stalled|stopped|paused)",
+    "progress (on inflation )?(has )?stalled"
+   ],
+   "note": "물가가 내려오던 흐름이 멈췄다는 진단. 비둘기파가 이 말을 쓰면 '인하'라는 선택지가 사실상 사라졌다는 신호."
+  },
+  {
+   "id": "upside",
+   "cat": "self",
+   "w": 2,
+   "key": "물가 위험이 위쪽으로 기울어",
+   "re": [
+    "상방(으로)? ?(위험|리스크|기울)",
+    "위험(은|이)? ?상방",
+    "upside risks? to inflation",
+    "risks?[^.]{0,20}tilted to the upside",
+    "skewed to the upside"
+   ],
+   "note": "리스크 균형 문구. '양쪽 위험이 균형'에서 '상방'으로 바뀌면 다음 행동이 인상 쪽이라는 예고."
+  },
+  {
+   "id": "spread_svc",
+   "cat": "infl",
+   "w": 1,
+   "key": "서비스·다른 품목으로 전이",
+   "re": [
+    "서비스(부문)?(으로|로|까지)? ?(확산|확대|전이)",
+    "다른 (분야|부문|품목)(으로|로)? ?(확산|전이)",
+    "근원 서비스",
+    "spill(ing)? ?over",
+    "second[- ]round"
+   ],
+   "note": "에너지·재화에서 시작된 물가가 임금·서비스로 옮겨 붙는 '2차 효과'. 이 단계부터는 유가가 내려도 물가가 버틴다."
+  },
+  {
+   "id": "transitory",
+   "cat": "infl",
+   "w": -1,
+   "key": "일시적·일회성 물가",
+   "re": [
+    "일시적",
+    "일회성",
+    "한시적",
+    "transitory",
+    "temporary",
+    "one-time",
+    "one-off"
+   ],
+   "note": "공급 충격은 지나간다고 보고 금리로 대응하지 않겠다는 논리. 2021년 '일시적' 판단이 틀린 뒤로 위원들이 이 단어를 쓰는 데 훨씬 조심스러워졌다."
+  },
+  {
+   "id": "easing",
+   "cat": "infl",
+   "w": -2,
+   "key": "물가 둔화·안정 진단",
+   "re": [
+    "물가(가|는|상승률이|상승률은)? ?(둔화|안정|하락|내려)",
+    "안정될 것",
+    "디스인플레이션(이)? ?(진행|지속|이어)",
+    "inflation (is )?(easing|cooling|moderating|coming down|slowing)",
+    "disinflation (continues|is continuing|resumed)",
+    "목표(를|치를)? ?밑(돌|돈)",
+    "below (our |the )?(2|two)"
+   ],
+   "note": "물가가 내려오고 있다는 판단. 인하·동결 논리의 출발점."
+  },
+  {
+   "id": "passthru",
+   "cat": "pass",
+   "w": 2,
+   "key": "기업의 비용 전가·가격 인상",
+   "re": [
+    "(비용|원가)[^.]{0,15}(전가|떠넘)",
+    "가격(을)? ?인상",
+    "가격 인상",
+    "판매 ?가격(을|에)? ?(올|반영|전가)",
+    "pass(ing|ed)? (through|on)[^.]{0,20}(cost|price)",
+    "pricing power",
+    "rais(e|ing) prices",
+    "price increases"
+   ],
+   "note": "그동안 원가가 올라도 판매가를 못 올리던 기업들이 이제 올린다는 뜻. 유가가 내려가도 이미 오른 판매가는 잘 안 내려오므로 물가 안정이 늦어진다."
+  },
+  {
+   "id": "expect_up",
+   "cat": "pass",
+   "w": 2,
+   "key": "인플레이션 심리·기대 불안",
+   "re": [
+    "인플레(이션)? ?(심리|기대)(가|이)? ?(확산|자리|상승|불안|높)",
+    "기대 ?인플레(이션)?(이|가)? ?(상승|불안|높아)",
+    "inflation (psychology|mentality)",
+    "expectations[^.]{0,25}(rising|unanchored|drift|de-?anchor)"
+   ],
+   "note": "가계·기업이 '앞으로도 오를 것'이라 믿기 시작하면 임금·가격 요구가 연쇄적으로 붙는다. 연준이 가장 두려워하는 단계이자 '뒤처졌다'는 고백으로 이어지는 단어."
+  },
+  {
+   "id": "expect_ok",
+   "cat": "pass",
+   "w": -1,
+   "key": "기대 인플레이션 안정",
+   "re": [
+    "기대 ?인플레(이션)?(은|이)? ?(안정|잘 고정|고정)",
+    "well[- ]anchored",
+    "expectations remain anchored"
+   ],
+   "note": "기대가 안정돼 있으니 서두를 필요 없다는 논리."
+  },
+  {
+   "id": "demand",
+   "cat": "pass",
+   "w": 1,
+   "key": "수요 측 압력",
+   "re": [
+    "수요 ?(측|쪽)? ?(압력|견인)",
+    "강한 수요",
+    "수요가 (강하|견조)",
+    "demand[- ]pull",
+    "strong demand",
+    "robust demand"
+   ],
+   "note": "공급 충격은 금리로 못 막지만 수요가 받쳐주는 물가는 금리로 눌러야 한다. 공급 충격이 수요를 타고 번지는 크기도 수요가 결정한다(신현송 총재 12/15 발언의 핵심)."
+  },
+  {
+   "id": "supply",
+   "cat": "pass",
+   "w": 0,
+   "key": "공급·비용 충격(점수 없음)",
+   "re": [
+    "공급 ?(측|쪽)? ?(충격|요인)",
+    "비용 ?충격",
+    "유가(와|·|,)? ?관세",
+    "supply shocks?",
+    "tariffs?"
+   ],
+   "note": "공급 충격 자체는 '금리로 해결 안 됨 → 기다림' 논리로 쓰일 수 있지만, 전이·확산 단어와 같이 나오면 매파 근거가 된다. 같이 나온 단어를 보라."
+  },
+  {
+   "id": "strong",
+   "cat": "growth",
+   "w": 1,
+   "key": "경제·소비 견조, 완전고용",
+   "re": [
+    "(경제|성장|소비)(는|은|가|이)? ?(여전히 )?(강하|강해|견조|탄탄|양호)",
+    "잠재 ?성장률(을)? ?(웃|상회)",
+    "완전고용",
+    "노동시장(은|이)? ?(균형|안정|탄탄)",
+    "economy (is |remains )?(strong|solid|resilient)",
+    "above[- ](trend|potential)",
+    "full employment",
+    "labor market (is |remains )?(solid|tight|balanced|stable)"
+   ],
+   "note": "경기가 버틸 체력이 있다는 평가. '금리를 더 올려도 괜찮다'는 말의 전제."
+  },
+  {
+   "id": "absorb",
+   "cat": "growth",
+   "w": 2,
+   "key": "추가 인상을 감당할 수 있다",
+   "re": [
+    "(추가 )?금리 인상(을|도)? ?감당",
+    "감당할 수 있",
+    "견딜 수 있",
+    "can (handle|absorb|withstand)",
+    "resilient enough"
+   ],
+   "note": "시장 불안에도 경제가 인상을 버틸 수 있다는 말 = 주가 하락이 인상을 멈출 이유가 아니라는 선언.",
+   "suppress": [
+    "finstab"
+   ]
+  },
+  {
+   "id": "weak",
+   "cat": "growth",
+   "w": -2,
+   "key": "고용·경기 둔화 우려",
+   "re": [
+    "고용(시장)?(이|은)? ?(둔화|약화|냉각|악화)",
+    "실업률(이)? ?(상승|오르)",
+    "경기 ?(둔화|침체|하강) ?(우려|위험|가능성)",
+    "labor market (is )?(softening|weakening|cooling|deteriorat)",
+    "unemployment (is )?rising",
+    "downside risks? to (employment|growth|the labor market)",
+    "recession"
+   ],
+   "note": "이중 책무 중 고용 쪽이 위험하다는 진단. 비둘기파의 핵심 근거."
+  },
+  {
+   "id": "fci_loose",
+   "cat": "fci",
+   "w": 2,
+   "key": "금융여건이 긴축적이지 않다",
+   "suppress": [
+    "fci_tight",
+    "finstab"
+   ],
+   "re": [
+    "(금융 ?(여건|환경|상황))[^.]{0,40}긴축적(이라고|이라|이지)[^.]{0,15}(어렵|않)",
+    "긴축적이라고 (평가하기|보기)(는)? 어렵",
+    "긴축적이지 않",
+    "financial conditions (are |remain )?(not|aren't) (particularly |especially )?(tight|restrictive)",
+    "financial conditions (remain |are )?(accommodative|easy|loose|supportive)"
+   ],
+   "note": "2018년 말 파월은 '금융여건이 긴축됐다'며 멈췄다. 지금 의장이 반대로 '긴축적이라 보기 어렵다'고 하면 주가 하락이 정책을 바꿀 이유가 못 된다는 뜻. 연준 풋(주가 방어)을 기대하지 말라는 신호."
+  },
+  {
+   "id": "fci_tight",
+   "cat": "fci",
+   "w": -1,
+   "key": "금융여건 긴축·악화",
+   "re": [
+    "금융 ?(여건|환경)(이|은)?[^.]{0,15}(긴축|악화|경색)",
+    "tighter financial conditions",
+    "financial conditions (have )?tightened"
+   ],
+   "note": "시장 금리·스프레드·주가 하락이 이미 긴축 효과를 낸다는 논리 = 연준이 덜 올려도 된다(2018년 12월~2019년 1월 파월의 논리)."
+  },
+  {
+   "id": "no_stim",
+   "cat": "fci",
+   "w": 2,
+   "key": "불필요한 부양은 하지 않는다(분리 원칙)",
+   "suppress": [
+    "finstab"
+   ],
+   "re": [
+    "불필요한 (경기 )?부양",
+    "부양(을|은)? ?(제공하지|하지) ?(않|말)",
+    "통화정책(에|과)?[^.]{0,20}(분리|별개)",
+    "without (providing )?(unnecessary |additional )?(stimulus|accommodation)",
+    "separate (from|tools)",
+    "separation principle"
+   ],
+   "note": "금융시장 안정(유동성 공급)과 통화정책(금리)을 분리하겠다는 말. 시장이 아파도 배관(유동성)만 고치고 금리 인상 기조는 유지하겠다는 뜻. 2019년 '백기 투항'과 다른 점."
+  },
+  {
+   "id": "finstab",
+   "cat": "fci",
+   "w": -1,
+   "key": "금융 불안·유동성 경색 언급",
+   "re": [
+    "금융 ?(시스템|시장)(의)? ?(불안|스트레스|경색)",
+    "유동성 ?(경색|부족|위기)",
+    "지준 ?부족",
+    "financial stability (risk|concern)",
+    "market (stress|dysfunction|turmoil)",
+    "liquidity strains?"
+   ],
+   "note": "금융 불안 언급 자체는 완화 쪽이지만, '별도 도구로 대응'이 같이 나오면 금리와는 무관하다는 뜻이라 점수가 상쇄된다."
+  },
+  {
+   "id": "ai_q",
+   "cat": "fci",
+   "w": 0,
+   "key": "AI 투자 수익성 의문 인지(점수 없음)",
+   "re": [
+    "투자[^.]{0,30}(정당화|매출로)",
+    "AI[^.]{0,20}(수익성|거품|버블|급락)",
+    "AI (bubble|valuations?)",
+    "justif(y|ied) by (expected )?revenue"
+   ],
+   "note": "시장의 걱정을 '알고 있다'는 표시. 알면서도 인상 기조를 말하면 매파 신호가 더 강해진다(12/9 워시 회견)."
+  },
+  {
+   "id": "hike",
+   "cat": "policy",
+   "w": 3,
+   "key": "추가 인상·추가 긴축 시사",
+   "suppress": [
+    "cut"
+   ],
+   "re": [
+    "(추가 |추가적인 )?금리 ?인상(이|을)?[^.]{0,10}(필요|적절|가능성|시사|이어)",
+    "수차례 (추가 )?(금리 )?인상",
+    "추가 ?(긴축|인상)",
+    "(정책 ?기조|기조)(를)?[^.]{0,20}(추가 )?긴축",
+    "더 (공격적|적극적)인 (긴축|조치|인상)",
+    "(further|additional|more) (rate )?(hikes?|increases?|tightening|firming)",
+    "rais(e|ing) (interest )?rates",
+    "rate hikes?",
+    "긴축이 필요",
+    "금리를 올렸",
+    "인상했"
+   ],
+   "note": "방향 자체를 말한 가장 직접적인 신호. 누가 말했는지(평소 성향)와 같이 보라: 비둘기파의 인상 언급은 매파의 같은 말보다 훨씬 무겁다."
+  },
+  {
+   "id": "pace",
+   "cat": "policy",
+   "w": 0,
+   "key": "속도·폭 조절 단서(점수 없음)",
+   "re": [
+    "어느 정도",
+    "느리고 꾸준",
+    "점진적",
+    "천천히",
+    "\\(some\\)",
+    "\\bsome (additional|further)",
+    "gradual",
+    "slow and steady",
+    "measured pace"
+   ],
+   "note": "방향은 정해졌고 속도를 말하는 단계. '어느 정도'·'느리고 꾸준한'은 인상 폭을 줄이는 말이지 방향을 바꾸는 말이 아니다."
+  },
+  {
+   "id": "datadep",
+   "cat": "policy",
+   "w": 0,
+   "key": "데이터 의존(점수 없음)",
+   "re": [
+    "지표가 (판단|결정)",
+    "데이터(에)? ?(의존|따라)",
+    "지표(를|들을)? ?(보고|지켜)",
+    "data[- ]dependent",
+    "incoming data",
+    "meeting[- ]by[- ]meeting"
+   ],
+   "note": "중립 표현. 다만 직전 발언들이 한쪽으로 쏠려 있으면 '다음 지표가 확인해 주면 움직인다'는 뜻이 된다."
+  },
+  {
+   "id": "patient",
+   "cat": "policy",
+   "w": -1,
+   "key": "인내심·동결·관망",
+   "re": [
+    "인내심",
+    "동결",
+    "관망",
+    "기다릴",
+    "patient",
+    "patience",
+    "wait[- ]and[- ]see",
+    "on hold",
+    "hold steady",
+    "well positioned"
+   ],
+   "note": "2019년 1월 파월의 '인내심'이 인상→인하 전환의 첫 단어였다. 매파 위원 입에서 이 단어가 나오면 피벗 경계."
+  },
+  {
+   "id": "cut",
+   "cat": "policy",
+   "w": -3,
+   "key": "금리 인하·완화 시사",
+   "re": [
+    "(금리 ?)?인하(가|를|도)?[^.]{0,10}(필요|적절|가능|시사|검토|단행)",
+    "금리를 (내리|낮추)",
+    "완화(적)? ?(정책|기조)",
+    "rate cuts?",
+    "cut(ting)? rates",
+    "lower(ing)? (interest )?rates",
+    "policy easing",
+    "인하했",
+    "인하를 단행"
+   ],
+   "note": "방향 전환의 직접 신호."
+  },
+  {
+   "id": "restrictive",
+   "cat": "policy",
+   "w": -1,
+   "key": "이미 충분히 긴축적",
+   "re": [
+    "충분히 긴축적",
+    "이미 긴축적",
+    "sufficiently restrictive",
+    "(policy|stance) is (already |still )?restrictive",
+    "modestly restrictive"
+   ],
+   "note": "지금 금리로 충분하다 = 더 올릴 필요 없다는 논리."
+  },
+  {
+   "id": "rmp",
+   "cat": "tools",
+   "w": 0,
+   "key": "RMP·지준관리 매입·상설레포(QE 아님)",
+   "re": [
+    "RMP",
+    "지준 ?관리",
+    "준비금 ?관리",
+    "지급준비금",
+    "단기 ?국채 ?매입",
+    "상설 ?레포",
+    "SRF",
+    "재할인 ?창구",
+    "레포 ?(시장|금리)",
+    "reserve management",
+    "standing repo",
+    "discount window",
+    "bill purchases",
+    "ample reserves",
+    "지원 (수단|도구)(을|를)? ?(강화|보강)"
+   ],
+   "note": "초단기 자금시장의 '배관'을 관리하는 매입. 장기금리를 눌러 경기를 띄우는 양적완화(QE)와 목적이 다르다. 과거엔 이런 뉴스에 시장이 'QE'라며 환호했지만, 연준이 부양 의지가 없다는 걸 알기에 잠잠하다."
+  },
+  {
+   "id": "not_qe",
+   "cat": "tools",
+   "w": 1,
+   "key": "QE가 아니라고 선 긋기",
+   "suppress": [
+    "qe"
+   ],
+   "re": [
+    "(양적 ?완화|QE)(가|는|와는)? ?(아니|다르|구분)",
+    "not (QE|quantitative easing)",
+    "is not a change in the stance"
+   ],
+   "note": "유동성 공급이 통화정책 완화로 읽히지 않도록 미리 선을 긋는 말 = 긴축 기조 유지 의지."
+  },
+  {
+   "id": "qe",
+   "cat": "tools",
+   "w": -3,
+   "key": "양적완화·자산매입 확대",
+   "re": [
+    "양적 ?완화",
+    "\\bQE\\b",
+    "자산 ?매입(을)? ?(확대|재개)",
+    "대차대조표(를)? ?(확대|늘)",
+    "quantitative easing",
+    "large[- ]scale asset purchases",
+    "expand(ing)? the balance sheet"
+   ],
+   "note": "장기채를 사서 장기금리를 누르는 본격 부양. 지금 국면에서 나오면 정책 전환."
+  },
+  {
+   "id": "qt_stop",
+   "cat": "tools",
+   "w": -2,
+   "key": "양적긴축 중단·속도 조절",
+   "re": [
+    "양적 ?긴축(을)? ?(중단|종료|멈|속도 ?조절|축소)",
+    "QT ?(중단|종료|조기 종료)",
+    "(end|stop|slow|taper)(ing)? (QT|balance sheet runoff|quantitative tightening|runoff)"
+   ],
+   "note": "2019년 1~3월 연준이 대차대조표 축소 종료를 예고한 것이 '백기 투항'의 두 번째 단계였다.",
+   "suppress": [
+    "qt_more"
+   ]
+  },
+  {
+   "id": "qt_more",
+   "cat": "tools",
+   "w": 1,
+   "key": "대차대조표 축소 지속·확대",
+   "re": [
+    "대차대조표(를)? ?(축소|감축|줄)",
+    "shrink(ing)? the balance sheet",
+    "smaller balance sheet",
+    "balance sheet reduction"
+   ],
+   "note": "금리 외 수단으로도 긴축을 유지하겠다는 신호(워시 의장이 오래 주장해 온 방향)."
+  },
+  {
+   "id": "behind",
+   "cat": "self",
+   "w": 3,
+   "key": "대응이 늦었다는 반성·실수 인정",
+   "suppress": [
+    "transitory",
+    "patient"
+   ],
+   "re": [
+    "일시적(일 것|이라고)[^.]{0,10}(봤|생각했|판단)",
+    "과소평가",
+    "다르게 대응했을",
+    "대응(이|에)? ?(늦|뒤처)",
+    "뒤처(졌|질|져)",
+    "판단(이)? ?빗나",
+    "behind the curve",
+    "underestimat",
+    "in hindsight",
+    "would have (acted|responded) differently"
+   ],
+   "note": "정책 당국자가 '판단이 틀렸다'고 공개적으로 말하는 건 드문 일이다. 이 고백 뒤에는 늦은 만큼 더 세게 따라잡는 대응이 따라오는 경우가 많다(2022년 '일시적' 철회 후 75bp 연속 인상)."
+  },
+  {
+   "id": "fx",
+   "cat": "bok",
+   "w": 1,
+   "key": "환율 불안·원화 약세(한은)",
+   "re": [
+    "환율(이|은)? ?(불안|상승|급등|높)",
+    "원화 ?(약세|가치 하락)",
+    "외환시장 ?(불안|변동성)"
+   ],
+   "note": "한은은 연준과 달리 환율이 금리 결정의 큰 변수. 환율 불안 언급은 인하를 미루는 쪽."
+  },
+  {
+   "id": "house",
+   "cat": "bok",
+   "w": 1,
+   "key": "가계부채·집값(한은)",
+   "re": [
+    "가계 ?부채",
+    "집값",
+    "부동산 ?(가격|과열|시장 불안)",
+    "주택 ?가격"
+   ],
+   "note": "금융안정을 이유로 완화를 늦추는 한은의 단골 근거."
+  },
+  {
+   "id": "weakdom",
+   "cat": "bok",
+   "w": -1,
+   "key": "내수 부진·성장률 하향(한은)",
+   "re": [
+    "내수 ?(부진|위축|회복 지연)",
+    "성장률(을|이)? ?(하향|낮)",
+    "건설 ?투자 ?부진"
+   ],
+   "note": "경기 쪽 근거. 인하 논리."
+  },
+  {
+   "id": "lab_hawk",
+   "cat": "label",
+   "w": 1,
+   "key": "기사 '매파' 꼬리표",
+   "re": [
+    "매파",
+    "hawkish"
+   ],
+   "note": "기자의 분류. 본문 근거 단어보다 약하게 반영."
+  },
+  {
+   "id": "lab_dove",
+   "cat": "label",
+   "w": -1,
+   "key": "기사 '비둘기' 꼬리표",
+   "re": [
+    "비둘기",
+    "dovish"
+   ],
+   "note": "기자의 분류. 본문 근거 단어보다 약하게 반영."
+  }
+ ]
+}
