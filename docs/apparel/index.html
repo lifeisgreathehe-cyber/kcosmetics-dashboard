@@ -811,7 +811,7 @@ function renderInventory(c){
   const I=D.inventory, d=I&&I.companies&&I.companies[c.code];
   if(!(d&&d.quarters&&d.quarters.length)){
     if(charts['c-inv']){charts['c-inv'].destroy();delete charts['c-inv'];}
-    $('#inv-src').textContent=I?'이 회사는 DART 분기 재무제표에서 재고자산을 찾지 못했어요.':'DART 분기 재무제표 수집 후 표시돼요(매일 자동 수집).';return}
+    $('#inv-src').textContent=I&&Object.keys(I.companies||{}).length?'이 회사는 DART 분기 재무제표에서 재고자산을 찾지 못했어요.':'DART 분기 재무제표를 모으는 중이에요(매일 08:40 자동 수집, DART 하루 호출 한도 때문에 며칠에 걸쳐 채워질 수 있어요).';return}
   const s=S(), L=d.quarters, ratio=L.map((_,i)=>d.rev[i]&&d.inv[i]!=null&&d.rev[i]>0?+(d.inv[i]/d.rev[i]).toFixed(2):null);
   const lbl=i=>ratio[i]!=null&&(i===L.length-1||L[i].endsWith('Q4'));
   const plug={id:'invLbl',afterDatasetsDraw(ch){const m=ch.getDatasetMeta(2),x=ch.ctx;x.save();x.font='10px system-ui,sans-serif';x.textAlign='center';x.textBaseline='bottom';x.fillStyle=s[1];
