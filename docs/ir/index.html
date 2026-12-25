@@ -135,6 +135,25 @@ table.src td.n{font-family:var(--font-mono);text-align:right;white-space:nowrap}
 .ok{color:var(--host)} .ng{color:var(--today)}
 .tw{overflow-x:auto}
 .empty{color:var(--ink-3);font-size:13.5px;padding:18px;text-align:center;background:var(--panel);border:1px dashed var(--line);border-radius:12px}
+.nmb{all:unset;cursor:pointer;font-weight:inherit;border-bottom:1px dashed var(--ink-3)}
+.nmb:hover,.nmb:focus-visible{color:var(--accent);border-bottom-color:var(--accent)}
+.irb{display:inline-block;font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:0 5px;margin-left:6px;vertical-align:1px;background:var(--accent-soft)}
+.det .btns a.irm{border-color:var(--accent);color:var(--accent)}
+#irdlg{border:1px solid var(--line);border-radius:14px;padding:0;width:min(760px,96vw);max-height:90vh;background:var(--panel);color:var(--ink)}
+#irdlg::backdrop{background:rgba(0,0,0,.35)}
+#irdlg .dh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+#irdlg .dh h3{margin:0;font-size:17px}
+#irdlg .dh .x{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:14px}
+#irdlg .db{padding:12px 16px 16px}
+.doc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.doc.hit{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.doc .t{font-weight:600;font-size:14px;margin:2px 0 6px;overflow-wrap:anywhere}
+.doc .m{font-size:12px;color:var(--ink-3);font-family:var(--font-mono)}
+.doc .m b{font-family:var(--font-sans,inherit);color:var(--accent);margin-left:6px}
+.doc .a{display:flex;flex-wrap:wrap;gap:6px}
+.doc .a a,.doc .a button{font-size:12.5px;text-decoration:none;border:1px solid var(--line);border-radius:7px;padding:4px 10px;background:var(--panel);color:inherit;cursor:pointer}
+.doc .a a.p{border-color:var(--accent);background:var(--accent-soft)}
+.doc iframe{width:100%;height:62vh;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--ink-2);margin:8px 0}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 </style>
@@ -166,7 +185,7 @@ table.src td.n{font-family:var(--font-mono);text-align:right;white-space:nowrap}
   <div id="clusters"></div>
 
   <h2 id="listh">다가오는 일정</h2>
-  <p class="sub">일정을 누르면 펼쳐집니다. 원문은 펼친 안의 버튼으로 엽니다.</p>
+  <p class="sub">일정을 누르면 펼쳐집니다. <b>회사 이름</b>을 누르면 그 회사의 IR 자료(발표자료 PDF)가 열립니다.</p>
   <div id="list"></div>
 
   <h2>정보원</h2>
@@ -188,7 +207,10 @@ const addD=(s,n)=>{const d=dObj(s);d.setUTCDate(d.getUTCDate()+n);return d.toISO
 const wd=s=>WD[dObj(s).getUTCDay()];
 const hostNorm=h=>h.replace(/\(주\)|주식회사|\s+외$|\s*외\s*\d*개?사?$/g,'').replace(/\s+/g,'').replace(/^JP모건|^제이피모간|^J\.?P\.?Morgan|^JPMorgan/i,'JP Morgan').replace(/^한국IR협의회|^한국 IR 협의회/,'한국IR협의회').replace(/^코넥스 협회/,'코넥스협회').trim();
 
-fetch('data/ir_events.json?'+Date.now()).then(r=>r.json()).then(j=>{D=j; init()}).catch(e=>{$('meta').textContent='데이터를 불러오지 못했습니다: '+e});
+let DOCS={};
+Promise.all([fetch('data/ir_events.json?'+Date.now()).then(r=>r.json()),
+  fetch('data/ir_docs.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}))])
+ .then(([j,dj])=>{D=j; DOCS=(dj&&dj.companies)||{}; init()}).catch(e=>{$('meta').textContent='데이터를 불러오지 못했습니다: '+e});
 
 function init(){
   const T=kst();
@@ -200,7 +222,7 @@ function init(){
   $('chbar').innerHTML=['ONLINE','ONSITE','HYBRID','HOSTED','UNKNOWN'].map(c=>`<button class="tg" data-ch="${c}" aria-pressed="true"><i class="dot ${c}"></i>${CH[c]}</button>`).join('')+`<button class="tg" id="pastbtn" aria-pressed="${st.past}">지난 일정</button>`;
   $('chbar').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const c=b.dataset.ch; st.ch.has(c)?st.ch.delete(c):st.ch.add(c); b.setAttribute('aria-pressed',st.ch.has(c)); render()});
   $('pastbtn').onclick=()=>{st.past=!st.past; $('pastbtn').setAttribute('aria-pressed',st.past); try{localStorage.setItem('irdash',JSON.stringify({past:st.past}))}catch(e){} render()};
-  $('legend').innerHTML=['ONLINE','ONSITE','HYBRID','HOSTED'].map(c=>`<span><i class="dot ${c}"></i>${CH[c]}</span>`).join('')+'<span><b>굵게</b> = 업종 대시보드 분석 기업</span>';
+  $('legend').innerHTML=['ONLINE','ONSITE','HYBRID','HOSTED'].map(c=>`<span><i class="dot ${c}"></i>${CH[c]}</span>`).join('')+'<span><b>굵게</b> = 업종 대시보드 분석 기업</span><span><span class="irb" style="margin:0">IR자료</span> 회사 이름을 누르면 IR 자료</span>';
   const kinds=[...new Set(D.events.map(e=>e.kind||'OTHER'))];
   $('fkind').innerHTML='<option value="">전체</option>'+kinds.map(k=>`<option value="${k}">${KIND[k]||k}</option>`).join('');
   const srcs=(D.sources||[]).filter(s=>s.count>0);
@@ -257,7 +279,7 @@ function renderCal(F){
     for(let i=0;i<7;i++){const d=addD(ws,i), L=(by[d]||[]).sort(ord);
       const cls=['cell',d.slice(0,7)!==st.ym?'out':'',i===0?'sun':'',d===T?'today':''].join(' ');
       h+=`<div class="${cls}" data-d="${d}"><span class="dn">${+d.slice(8)}</span>`+
-        L.slice(0,3).map(e=>`<div class="ev ${e.ch} ${e.ind!=null?'cov':''}" data-id="${esc(e.id)}" title="${esc(e.corp+' '+(e.start||'')+' · '+e.H.join(', '))}"><i class="dot ${e.ch}"></i><span>${esc(e.corp)}</span></div>`).join('')+
+        L.slice(0,3).map(e=>`<div class="ev ${e.ch} ${e.ind!=null?'cov':''}" data-id="${esc(e.id)}" data-irco="${esc(e.code||'')}" data-irnm="${esc(e.corp)}" data-ird="${e.date}" data-irid="${esc(e.id)}" title="${esc(e.corp+' '+(e.start||'')+' · '+e.H.join(', '))} — 누르면 IR 자료"><i class="dot ${e.ch}"></i><span>${esc(e.corp)}</span></div>`).join('')+
         (L.length>3?`<div class="more">외 ${L.length-3}건</div>`:'')+(L.length?`<div class="cnt">${L.length}</div>`:'')+'</div>';}
     h+='</div>';
   }
@@ -280,9 +302,38 @@ function renderClusters(F){
     const times=v.map(e=>e.start).filter(Boolean), cd=v.some(e=>e.kind==='CORP_DAY');
     const ven=[...new Set(v.map(e=>e.venue).filter(Boolean))].slice(0,2).join(' / ');
     return `<div class="card"><div class="cl-h"><b>${d} (${wd(d)})</b><strong>${esc(h)}</strong><span class="pill ${cd?'cd':''}">${cd?'콥데이':'묶음'}</span><span class="meta">${new Set(v.map(e=>e.corp)).size}사${times.length?` · ${times[0]} ~ ${times[times.length-1]}`:''}</span></div>${ven?`<div class="ven">${esc(ven)}</div>`:''}
-      <div class="cl-m">${v.map(e=>`<div data-d="${e.date}" data-id="${esc(e.id)}"><span>${e.start||'—'}</span>${e.ind!=null?'<b>':''}${esc(e.corp)}${e.ind!=null?'</b>':''} <small class="cd">${e.code||''}</small></div>`).join('')}</div></div>`}).join('')+(cl.length>60?`<p class="sub">외 ${cl.length-60}건은 주최측 필터로 보세요.</p>`:''):'<div class="empty">조건에 맞는 묶음 일정이 없습니다.</div>';
+      <div class="cl-m">${v.map(e=>`<div data-d="${e.date}" data-id="${esc(e.id)}"><span>${e.start||'—'}</span>${nmBtn(e,(e.ind!=null?'<b>':'')+esc(e.corp)+(e.ind!=null?'</b>':''))}${irBadge(e)} <small class="cd">${e.code||''}</small></div>`).join('')}</div></div>`}).join('')+(cl.length>60?`<p class="sub">외 ${cl.length-60}건은 주최측 필터로 보세요.</p>`:''):'<div class="empty">조건에 맞는 묶음 일정이 없습니다.</div>';
   $('clusters').querySelectorAll('.cl-m div').forEach(x=>x.onclick=()=>openDay(x.dataset.d,x.dataset.id));
 }
+const hasDocs=c=>!!(c&&DOCS[c]&&DOCS[c].length);
+const nmBtn=(e,inner)=>`<button type="button" class="nmb" data-irco="${esc(e.code||'')}" data-irnm="${esc(e.corp)}" data-ird="${e.date}" data-irid="${esc(e.id)}" title="IR 자료 보기">${inner}</button>`;
+const irBadge=e=>hasDocs(e.code)?'<span class="irb">IR자료</span>':'';
+function openDocs(code,name,date,id){
+  const L=(code&&DOCS[code])||[], ev=id&&D.events.find(x=>x.id===id);
+  const lo=date?addD(date,-7):'', hi=date?addD(date,3):'';
+  let h=`<div class="dh"><h3>${esc(name)} <small class="meta">${esc(code)}</small></h3><button class="x" onclick="document.getElementById('irdlg').close()">닫기 ✕</button></div><div class="db">`;
+  if(L.length){
+    h+=`<p class="sub">IRGO에 올라온 회사 IR 자료(발표자료) 최근 ${L.length}건입니다.${date?` 일정(${date}) 7일 전~3일 뒤 자료는 테두리로 표시했습니다.`:''}</p>`;
+    h+=L.map((d,i)=>{const hit=date&&d.date>=lo&&d.date<=hi;
+      return `<div class="doc ${hit?'hit':''}"><div class="m">${esc(d.date)} · ${esc(d.kind||'IR자료')}${hit?'<b>이 일정의 IR 자료</b>':''}</div><div class="t">${esc(d.title)}</div><div class="a">${d.pdf?`<a class="p" href="${esc(d.pdf)}" target="_blank" rel="noopener">PDF 열기</a><button type="button" data-pv="${i}">여기서 보기</button>`:''}${d.page?`<a href="${esc(d.page)}" target="_blank" rel="noopener">IRGO 페이지</a>`:''}</div><div class="pv"></div></div>`}).join('');
+  } else h+=`<div class="empty">아직 모아 둔 IR 자료가 없습니다. 발표자료는 보통 IR 당일이나 직전에 올라오며, 하루 두 번 확인해 자동으로 붙습니다.</div>`;
+  const ext=[];
+  (ev?.src||[]).filter(s=>s.url).forEach(s=>ext.push(`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(srcBadge(s))} 원문</a>`));
+  if(code){ext.push(`<a href="https://m.irgo.co.kr/IR-COMP/${esc(code)}" target="_blank" rel="noopener">IRGO 회사 페이지</a>`);
+    ext.push(`<a href="https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain" target="_blank" rel="noopener">KIND IR 자료실</a>`);}
+  if(id) ext.unshift(`<a href="#" data-jump="1">이 일정 자세히 보기</a>`);
+  if(ext.length) h+=`<p class="sub" style="margin-top:14px">다른 곳에서 찾기</p><div class="doc"><div class="a">${ext.join('')}</div></div>`;
+  h+='</div>';
+  const dlg=$('irdlg'); dlg.innerHTML=h;
+  dlg.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const d=L[+b.dataset.pv], box=b.closest('.doc').querySelector('.pv');
+    if(box.innerHTML){box.innerHTML='';b.textContent='여기서 보기';return;}
+    box.innerHTML=`<iframe src="${esc(d.pdf)}" title="${esc(d.title)}" loading="lazy"></iframe><div class="meta">화면에 안 보이면 'PDF 열기'를 누르세요(휴대폰 브라우저는 미리보기를 막는 경우가 많습니다).</div>`; b.textContent='미리보기 닫기';});
+  const j=dlg.querySelector('[data-jump]'); if(j) j.onclick=ev=>{ev.preventDefault(); dlg.close(); openDay(date,id);};
+  dlg.showModal(); dlg.scrollTop=0;
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-irco]'); if(!b) return; ev.preventDefault(); ev.stopPropagation();
+  openDocs(b.dataset.irco,b.dataset.irnm,b.dataset.ird,b.dataset.irid);},true);
+document.addEventListener('click',ev=>{const dlg=$('irdlg'); if(ev.target===dlg) dlg.close();});
 function srcBadge(s){const m=(D.sources||[]).find(x=>x.id===s.s); return m?m.short||m.name:s.s}
 function renderList(F){
   const T=kst(), L=F.filter(e=>st.past||e.date>=T).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:ord(a,b));
@@ -297,11 +348,11 @@ function renderList(F){
     const links=(e.src||[]).filter(s=>s.url).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(srcBadge(s))} 원문</a>`).join('');
     const naver=e.code?`<a href="https://m.stock.naver.com/domestic/stock/${e.code}/total" target="_blank" rel="noopener">네이버 시세</a>`:'';
     const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
-    h+=`<details class="it" data-id="${esc(e.id)}"><summary><span class="ar">▶</span><span class="vb ${e.ch}"></span><div><span class="nm">${esc(e.corp)}</span><span class="cd">${e.code||''}</span><span class="tm">${tm}</span>
+    h+=`<details class="it" data-id="${esc(e.id)}"><summary><span class="ar">▶</span><span class="vb ${e.ch}"></span><div><span class="nm">${nmBtn(e,esc(e.corp))}</span>${irBadge(e)}<span class="cd">${e.code||''}</span><span class="tm">${tm}</span>
       <div class="hosts">${e.H.filter(x=>x!=='(미기재)').map(x=>`<span>${esc(x)}</span>`).join('')}${e.kind&&e.kind!=='SINGLE'?`<span>${KIND[e.kind]||e.kind}</span>`:''}</div>${e.venue?`<div class="ven">${esc(e.venue)}</div>`:''}</div>
       <div class="rt"><span class="chb ${e.ch}">${e.ch==='HOSTED'?'주최측 특정':CH[e.ch]||'미상'}</span><span class="srcs">${(e.src||[]).map(s=>`<span class="sb">${esc(srcBadge(s))}</span>`).join('')}</span></div></summary>
       <div class="det"><dl>${row('일시',e.date+' '+tm)}${row('장소',e.venue)}${row('방법',e.how)}${row('대상',e.target)}${row('목적',e.purpose)}${row('내용',e.content)}${row('주최·후원',(e.hosts||[]).join(', '))}${row('공시일',e.disc)}${row('정보원',(e.src||[]).map(srcBadge).join(', '))}</dl>
-      <div class="btns">${indL}${links}${naver}</div></div></details>`;
+      <div class="btns">${indL}${e.code?`<a class="irm" href="#" data-irco="${esc(e.code)}" data-irnm="${esc(e.corp)}" data-ird="${e.date}" data-irid="${esc(e.id)}">IR 자료${hasDocs(e.code)?` ${DOCS[e.code].length}건`:''}</a>`:''}${links}${naver}</div></div></details>`;
   });
   if(L.length>MAX) h+=`<p class="sub">외 ${L.length-MAX}건은 필터나 검색으로 좁혀 보세요.</p>`;
   $('list').innerHTML=h;
@@ -310,5 +361,6 @@ function renderSources(){
   $('srcs').innerHTML='<tr><th>정보원</th><th>상태</th><th style="text-align:right">일정</th><th>가져오는 내용</th></tr>'+(D.sources||[]).map(s=>`<tr><td>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</td><td class="${s.ok?'ok':'ng'}">${s.ok?'정상':'실패'}${s.fetched?`<br><small class="meta">${esc(s.fetched)}</small>`:''}</td><td class="n">${(s.count||0).toLocaleString()}</td><td>${esc(s.note||'')}</td></tr>`).join('');
 }
 </script>
+<dialog id="irdlg" aria-label="IR 자료"></dialog>
 </body>
 </html>
