@@ -32,7 +32,7 @@ jobs:
             case "$t" in
               listing) python -u scripts/universe/listing.py || true; git add raw/universe ;;
               dart-*) i="${t#dart-}"; python -u scripts/update.py --industry "$i" --only dart || true; git add docs raw ;;
-              dartnew-*) i="${t#dartnew-}"; timeout 19500 python -u scripts/update.py --industry "$i" --only dart --new-only || true; git add docs raw ;;
+              dartnew-*) i="${t#dartnew-}"; DART_Q_YEARS=4 timeout 19800 python -u scripts/update.py --industry "$i" --only dart --new-only || true; git add docs raw ;;
               gaps-*) i="${t#gaps-}"; python -u scripts/update.py --industry "$i" --only dart --gaps || true; git add docs raw ;;
               quotes-*) i="${t#quotes-}"; timeout 600 python -u scripts/update.py --industry "$i" --only quotes || true; git add docs ;;
               hist-*) i="${t#hist-}"; timeout 1200 python -u scripts/update.py --industry "$i" --only stock_hist || true; git add docs ;;
