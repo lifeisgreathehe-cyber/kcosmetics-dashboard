@@ -57,12 +57,18 @@ def get(path, params, raw=False):
 
 
 def corp_codes(key):
+    """DART corpCode.xml(zip). 실패하면(오류 응답·일시 차단) 수주공시 수집기가 저장해 둔 raw/orders/corp_codes.json을 쓴다."""
     b = get("corpCode.xml", {"crtfc_key": key}, raw=True)
-    if not b:
-        return {}
-    root = ET.fromstring(zipfile.ZipFile(io.BytesIO(b)).read("CORPCODE.xml"))
-    return {(el.findtext("stock_code") or "").strip(): el.findtext("corp_code") for el in root.iter("list")
-            if (el.findtext("stock_code") or "").strip()}
+    if b and b[:2] == b"PK":
+        z = zipfile.ZipFile(io.BytesIO(b))
+        root = ET.fromstring(z.read(z.namelist()[0]))
+        m = {(el.findtext("stock_code") or "").strip(): el.findtext("corp_code") for el in root.iter("list")
+             if (el.findtext("stock_code") or "").strip()}
+        if m:
+            return m
+    print("corpCode 응답이 zip이 아님:", (b or b"")[:120].decode("utf-8", "replace").replace(key, "***"))
+    p = os.path.join(ROOT, "raw", "orders", "corp_codes.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
 
 
 def pick(rows, ids, names):
