@@ -1,95 +1,68 @@
 name: 데이터 자동 갱신
 
+# 업종마다 별도 작업(matrix)으로 돌리고, 작업마다 자기 업종 데이터만 커밋해요.
+# 예전에는 한 작업에서 모든 업종을 차례로 돌려(합계 8시간 이상) 3시간 제한에 걸려
+# 음식료 이후 업종과 마지막 커밋 단계가 실행되지 못했어요.
 on:
   schedule:
     - cron: "0 0 * * 1"   # 매주 월요일 09:00 KST
     - cron: "0 0 16 * *"  # 매월 16일 09:00 KST (관세청 월간 확정치 공개 이후)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      industry:
+        description: "업종 하나만 (food, semi … 화장품은 cosmetics, 비우면 전체)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-data
+  group: update-data-${{ inputs.industry || 'all' }}
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        ind: ${{ fromJSON(inputs.industry && format('["{0}"]', inputs.industry) || '["cosmetics","semi","chem","battery","food","apparel","logistics","auto","steel","bio","construction","ship","energy","internet","finance"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 데이터 수집
+      - name: ${{ matrix.ind }} 데이터 수집
         # DART는 해외 IP에서 느리거나 막혀 사용자 PC에서 수집해요(--only dart). 여기서는 KOSIS·관세청·주가만.
-        timeout-minutes: 40
+        timeout-minutes: 100
         continue-on-error: true
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update.py
-      - name: 반도체 데이터 수집
-        timeout-minutes: 60
-        continue-on-error: true
-        env:
-          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update.py --industry semi
-      - name: 화학·정유 데이터 수집
-        timeout-minutes: 60
-        continue-on-error: true
-        env:
-          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update.py --industry chem
-      - name: 2차전지 데이터 수집
-        timeout-minutes: 60
-        continue-on-error: true
-        env:
-          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update.py --industry battery
-      - name: 음식료 데이터 수집
-        timeout-minutes: 60
-        continue-on-error: true
-        env:
-          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update.py --industry food
-      - name: 의류 데이터 수집
-        timeout-minutes: 60
-        continue-on-error: true
-        env:
-          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update.py --industry apparel
-      - name: 물류·운송 데이터 수집
-        timeout-minutes: 30
-        continue-on-error: true
-        env:
-          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python scripts/update.py --industry logistics
-      - name: 자동차·철강 데이터 수집
-        timeout-minutes: 60
-        continue-on-error: true
-        env:
-          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: for ind in auto steel bio construction ship energy internet finance; do [ -f "config/$ind/companies.json" ] && (python scripts/update.py --industry "$ind" || true); done; true
+          IND: ${{ matrix.ind }}
+        run: |
+          if [ "$IND" = "cosmetics" ]; then python scripts/update.py
+          elif [ -f "config/$IND/companies.json" ]; then python scripts/update.py --industry "$IND"
+          else echo "config/$IND 없음, 건너뜀"; fi
       - name: 변경분 커밋
+        env:
+          IND: ${{ matrix.ind }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data docs/semi/data raw/semi docs/chem/data raw/chem docs/battery/data raw/battery docs/food/data raw/food docs/apparel/data raw/apparel docs/logistics/data
-          git add docs/auto/data raw/auto docs/steel/data raw/steel 2>/dev/null || true
-          for ind in bio construction ship energy internet finance; do [ -d "docs/$ind/data" ] && git add "docs/$ind/data"; [ -d "raw/$ind" ] && git add "raw/$ind"; done; true
-          git add raw/customs_cache.json 2>/dev/null || true
+          if [ "$IND" = "cosmetics" ]; then
+            git add docs/data 2>/dev/null || true
+            git add raw/customs_cache.json 2>/dev/null || true
+          else
+            [ -d "docs/$IND/data" ] && git add "docs/$IND/data"
+            [ -d "raw/$IND" ] && git add "raw/$IND"
+          fi
           if git diff --cached --quiet; then
             echo "변경 없음"
           else
-            git commit -m "data: 자동 갱신 $(date -u +%Y-%m-%d)"
-            for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+            git commit -m "data: 자동 갱신 $IND $(date -u +%Y-%m-%d)"
+            for i in 1 2 3 4 5; do git pull --rebase --autostash -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep $((i * 7)); done
           fi
