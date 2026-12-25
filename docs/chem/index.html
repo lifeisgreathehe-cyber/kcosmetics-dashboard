@@ -241,13 +241,18 @@ details.sd > div p{margin:0 0 6px}
         <div class="vc-scroll"><div class="vc" id="vc"><svg class="vc-lines" id="vc-lines" aria-hidden="true"></svg></div></div>
         <div class="vc-detail" id="vc-detail" aria-live="polite"></div>
       </div>
-      <div class="card full">
+      <div class="card full" id="sp-card">
         <div class="row"><div><h2>제품 − 원재료 스프레드</h2><p class="sub" id="sp-sub"></p></div><div class="segs"><select id="sp-sel" aria-label="스프레드 선택"></select><select id="sp-range" aria-label="기간"><option value="120">10년</option><option value="60">5년</option><option value="0">전체</option></select></div></div>
         <div class="chart tall"><canvas id="c-sp" role="img" aria-label="제품과 원재료 스프레드 추이"></canvas></div>
         <div class="src" id="sp-src"></div>
       </div>
-      <div class="card full">
-        <div class="row"><div><h2>과거 이익과 스프레드의 관계</h2><p class="sub">분기 평균 스프레드(선)와 회사의 영업이익률(막대). 상관계수가 1에 가까울수록 스프레드가 이익을 잘 설명해요.</p></div><select id="pr-sel" aria-label="회사·스프레드 선택"></select></div>
+      <div class="card full" id="rank-card">
+        <h2>이번 분기 스프레드 · 추정 이익이 좋은 회사</h2><p class="sub" id="rank-sub"></p>
+        <div class="tbl"><table id="rank-tbl"></table></div>
+        <p class="src" id="rank-src"></p>
+      </div>
+      <div class="card full" id="pr-card">
+        <div class="row"><div><h2>과거 이익과 스프레드의 관계</h2><p class="sub">분기 평균 스프레드(선)와 회사의 영업이익률(막대), 요인 모델 추정치(점선). 아래에 이익률을 움직인 요인과 그 크기를 나눠 보여 줘요.</p></div><select id="pr-sel" aria-label="회사·스프레드 선택"></select></div>
         <div class="chart tall"><canvas id="c-pr" role="img" aria-label="분기 스프레드와 영업이익률"></canvas></div>
         <div class="pr-stats" id="pr-stats"></div>
       </div>
@@ -831,12 +836,12 @@ function renderChain(){
   ss.onchange=()=>drawSpread(ss.value); $('#sp-range').onchange=()=>drawSpread(ss.value);
   const ps=$('#pr-sel'); const pairs=[]; vc.spreads.forEach(sp=>(sp.companies||[]).forEach(c=>pairs.push([c,sp.id])));
   // 같은 회사 안에서는 실제 영업이익률과 가장 잘 맞는(전년비 상관이 큰) 스프레드를 먼저(cost_check.json)
-  const fit=(c,id)=>{const k=D.cost_check&&D.cost_check.industries&&D.cost_check.industries.chem&&D.cost_check.industries.chem[c];const r=k&&k.rows.find(r=>r.key==='sp:'+id&&r.margin===k.margin);return r&&r.r_yoy!=null?r.r_yoy:-9};
+  const fit=(c,id)=>{const m=FAC(c,id);if(m&&m.useful)return m.r2;const k=D.cost_check&&D.cost_check.industries&&D.cost_check.industries.chem&&D.cost_check.industries.chem[c];const r=k&&k.rows.find(r=>r.key==='sp:'+id&&r.margin===k.margin);return r&&r.r_yoy!=null?r.r_yoy-1:-9};
   const firstIdx={};pairs.forEach((p,i)=>{if(firstIdx[p[0]]==null)firstIdx[p[0]]=i});
   pairs.sort((a,b)=>firstIdx[a[0]]-firstIdx[b[0]]||fit(b[0],b[1])-fit(a[0],a[1]));
-  ps.innerHTML=pairs.map(([c,id])=>{const f=fit(c,id);return `<option value="${c}|${id}">${nm[c]||c} · ${vc.spreads.find(x=>x.id===id).name}${f>-9?` (실제 이익과 상관 ${f.toFixed(2)})`:''}</option>`}).join('');
+  ps.innerHTML=pairs.map(([c,id])=>{const m=FAC(c,id);return `<option value="${c}|${id}">${nm[c]||c} · ${vc.spreads.find(x=>x.id===id).name}${m&&m.useful?` (요인 모델 설명력 ${Math.round(m.r2*100)}%)`:''}</option>`}).join('');
   ps.onchange=()=>drawProfit(...ps.value.split('|'));
-  drawSpread(ss.value); if(pairs.length)drawProfit(...pairs[0]);
+  drawSpread(ss.value); renderRank(pairs); if(pairs.length)drawProfit(...pairs[0]);
   renderSD(); selNode(vcSel||'ethylene',true);
 }
 function vcLines(){
@@ -880,7 +885,7 @@ function extNote(S0,sp){
   return ` 관세청 확정치는 ${lastM}까지예요(매달 15일께 전월치 공개). 이 스프레드의 구성 품목 중 ${(sp.formula.concat(sp.minus)).filter(f=>!(D.market_recent&&D.market_recent.series&&D.market_recent.series[f.item])).map(f=>f.item).join('·')}은(는) 대응하는 공개 선물이 없어 최근 달 추정을 붙이지 않았어요.`;
 }
 function drawSpread(id){
-  const vc=D.valuechain, sp=vc.spreads.find(x=>x.id===id); resetCanvas('c-sp','#v-chain .card:nth-child(2)');
+  const vc=D.valuechain, sp=vc.spreads.find(x=>x.id===id); resetCanvas('c-sp','#sp-card');
   $('#sp-sub').textContent=`${sp.name} · ${sp.unit}${sp.note?' · '+sp.note:''}`;
   const S0=spreadSeries(sp), s=S();
   if(!S0){empty('c-sp',NODATA);$('#sp-src').textContent=vc.price_source;return}
@@ -908,8 +913,62 @@ function spCompare(code){
   if(rs.length<2)return '';
   return `<p class="pr-read"><b>어느 스프레드가 실제 이익에 가장 가까운가</b> · 전년 같은 분기 대비 변화끼리 비교(0~3분기 시차 중 최적): ${rs.map((r,i)=>`${i===0?'<b>':''}${r.label} r ${r.r_yoy.toFixed(2)}(${r.lag?r.lag+'분기 선행':'같은 분기'}, 수준 상관 ${r.r_lvl==null?'–':r.r_lvl.toFixed(2)}, 방향 적중 ${r.hit==null?'–':Math.round(r.hit*100)+'%'})${i===0?'</b>':''}`).join(' · ')}. 목록 맨 위(굵게)를 기본으로 보여 줘요.</p>`;
 }
+const FAC=(c,id)=>{const f=D.cost_check&&D.cost_check.factors&&D.cost_check.factors.chem;return f&&f[c]&&f[c][id]||null};
+const qPrev=(k,n=1)=>{let y=+k.slice(0,4),q=+k.slice(5)-n;while(q<1){q+=4;y--}return y+'Q'+q};
+const curQ=()=>{const d=new Date();return d.getFullYear()+'Q'+(Math.floor(d.getMonth()/3)+1)};
+// 요인 모델로 한 분기 영업이익률 추정: 스프레드·제품가는 화면 계산값(선물 연장 포함), 환율은 계산 시점 값
+function facEst(m,S0,k){
+  if(!m||!m.useful||!S0)return null;
+  const qs=qAvg(S0.months,S0.v), qp=qAvg(S0.months,S0.pr), pr=m.pred.find(p=>p.q===k);
+  const x={S:qs[k],S1:qs[qPrev(k)],dP:qp[k]&&qp[qPrev(k)]?(qp[k]/qp[qPrev(k)]-1)*100:null};
+  let y=m.intercept;const c={};
+  for(const f of m.factors){let v=x[f.k];if(v==null&&pr&&pr.x&&pr.x[f.k]!=null)v=pr.x[f.k];if(v==null&&f.k.startsWith('X'))v=null;if(v==null)return null;y+=f.coef*v;c[f.k]=f.coef*(v-f.mean)}
+  return {y,c,x};
+}
+const facWord=k=>({S:'같은 분기 스프레드',S1:'직전 분기 스프레드',dP:'제품 가격 변화',FX:'환율 변화'}[k]||k);
+function renderRank(pairs){
+  const vc=D.valuechain, nm=CONAME(), K=curQ(), box=$('#rank-tbl'); if(!box)return;
+  const cos={};((D.companies&&D.companies.companies)||[]).forEach(c=>cos[c.code]=c);
+  const best={};
+  pairs.forEach(([c,id])=>{const m=FAC(c,id);const sc=m&&m.useful?m.r2:-1;if(!best[c]||sc>best[c].sc)best[c]={id,sc,m}});
+  const rows=Object.entries(best).map(([c,b])=>{
+    const sp=vc.spreads.find(x=>x.id===b.id), S0=spreadSeries(sp); if(!S0)return null;
+    const qs=qAvg(S0.months,S0.v), hist=Object.keys(qs).sort().filter(k=>k<K).slice(-40).map(k=>qs[k]);
+    const cur=qs[K], prv=qs[qPrev(K)];
+    const pct=cur==null||!hist.length?null:Math.round(hist.filter(v=>v<=cur).length/hist.length*100);
+    const Q=(cos[c]||{}).quarterly||{}, qe=Object.keys(Q).sort().filter(k=>Q[k]&&Q[k].rev), lq=qe[qe.length-1];
+    const lm=lq?Q[lq].op/Q[lq].rev*100:null;
+    const e=facEst(b.m,S0,K);
+    const partial=S0.months.filter(m=>m.slice(0,4)+'Q'+Math.ceil(+m.slice(5,7)/3)===K).length;
+    return {c,sp,cur,prv,pct,lq,lm,e,m:b.m,partial,ext:S0.ext&&S0.months.slice(S0.nA).some(m=>m.slice(0,4)+'Q'+Math.ceil(+m.slice(5,7)/3)===K)};
+  }).filter(Boolean);
+  rows.sort((a,b)=>(b.e?b.e.y:-99)-(a.e?a.e.y:-99)||(b.pct??-1)-(a.pct??-1));
+  const tone=v=>v==null?'':v>=0?'color:var(--up)':'color:var(--down)';
+  const pos=p=>p==null?'–':p>=70?`<b style="color:var(--up)">상위 ${101-p}%</b>`:p<=30?`<span style="color:var(--down)">하위 ${p}%</span>`:`중간(${p}%)`;
+  box.innerHTML=`<thead><tr><th class="l">회사</th><th class="l">이익과 가장 맞는 스프레드</th><th>${K} 스프레드</th><th>직전 분기 대비</th><th>최근 10년 중 위치</th><th>마지막 실적 영업이익률</th><th>${K} 추정 영업이익률</th><th class="l">추정을 움직인 요인</th></tr></thead><tbody>`+
+   rows.map(r=>{const d=r.cur!=null&&r.prv?((r.cur-r.prv)/Math.abs(r.prv)*100):null;
+     const top=r.e?Object.entries(r.e.c).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2).map(([k,v])=>`${facWord(k)} ${v>=0?'+':''}${v.toFixed(1)}%p`).join(', '):'';
+     return `<tr data-pair="${r.c}|${r.sp.id}" style="cursor:pointer"><td class="l"><b>${nm[r.c]||r.c}</b></td><td class="l">${r.sp.name}</td><td>${r.cur==null?'–':fmt(r.cur)}${r.ext?'<sup title="관세청 확정치 이후는 선물 변화율로 추정">*</sup>':''}</td><td style="${tone(d)}">${d==null?'–':(d>=0?'+':'')+d.toFixed(0)+'%'}</td><td>${pos(r.pct)}</td><td>${r.lm==null?'–':fmt(r.lm,1)+'%'} <small>${r.lq||''}</small></td><td style="${tone(r.e&&r.e.y)}">${r.e?'<b>'+fmt(r.e.y,1)+'%</b>'+(r.lm!=null?` <small>(${r.e.y-r.lm>=0?'+':''}${(r.e.y-r.lm).toFixed(1)}%p)</small>`:''):'<small>모델 약함</small>'}</td><td class="l"><small>${top}</small></td></tr>`}).join('')+'</tbody>';
+  box.querySelectorAll('tr[data-pair]').forEach(tr=>tr.onclick=()=>{const v=tr.dataset.pair;$('#pr-sel').value=v;drawProfit(...v.split('|'));$('#pr-card').scrollIntoView({behavior:'smooth',block:'start'})});
+  const mo=[...new Set(rows.map(r=>r.partial))];
+  $('#rank-sub').innerHTML=`진행 중인 ${K} 기준으로 회사마다 실제 영업이익률을 가장 잘 설명하는 스프레드를 골라, 요인 모델(스프레드·원료 시차·제품 가격 변화·환율)로 이번 분기 영업이익률을 추정해 높은 순서로 놓았어요. 모델이 약한 회사는 스프레드의 10년 중 위치 순이에요. 줄을 누르면 아래 차트가 그 회사로 바뀌어요.`;
+  $('#rank-src').innerHTML=`${K} 스프레드는 지금까지 들어온 달의 평균이에요(관세청 확정치 ${D.customs_exports.months.slice(-1)[0]}까지, *는 그 뒤 중국 선물 변화율로 연장한 값). 추정치는 과거 관계를 그대로 적용한 값이라 일회성 손익·재고평가·자회사 실적은 빠져요. 계산: scripts/costcheck/factors.py (${D.cost_check.updated} 갱신, 매일 자동).`;
+}
+function factorBox(code,id,qk,lastE){
+  const m=FAC(code,id), sp=D.valuechain.spreads.find(x=>x.id===id), nm=CONAME();
+  const ins=sp.insight&&sp.insight[code]?`<p class="pr-read" style="border-left:3px solid var(--accent,#c2410c);padding-left:8px">${sp.insight[code]}</p>`:'';
+  if(!m)return ins;
+  if(!m.useful)return ins+`<p class="pr-read"><b>요인 분해</b> · 스프레드·원료 시차·제품 가격 변화·환율을 모두 시험했지만, 어떤 조합도 평균값만 쓸 때보다 분기 영업이익률을 잘 맞히지 못했어요(교차검증 오차 ${m.loo}%p vs ${m.loo_base}%p). 이 회사 이익은 이 스프레드가 아닌 다른 사업이 좌우한다고 봐야 해요.</p>`;
+  const h=m.hist[m.hist.length-1];
+  const rows=m.factors.map(f=>{const per=f.per==null?'':`${f.unit} 오르면 ${f.per>=0?'+':''}${f.per.toFixed(1)}%p`;return `<tr><td class="l">${f.name}</td><td>${Math.round(f.share*100)}%</td><td>${per}</td><td>±${f.sd_pp.toFixed(1)}%p</td><td style="color:${h.c[f.k]>=0?'var(--up)':'var(--down)'}">${h.c[f.k]>=0?'+':''}${h.c[f.k].toFixed(1)}%p</td></tr>`}).join('');
+  const gap=(m.r2-m.r2_spread)*100;
+  return ins+`<div class="pr-read" style="margin-top:6px"><b>${nm[code]||code} 영업이익률을 움직인 요인과 크기</b> (${m.hist[0].q}~${m.last}, ${m.n}개 분기)
+    <p style="margin:4px 0">스프레드 하나만 쓰면 이익률 변동의 <b>${Math.round(m.r2_spread*100)}%</b>를 설명하고, 아래 요인을 함께 쓰면 <b>${Math.round(m.r2*100)}%</b>를 설명해요${gap>=5?` (+${gap.toFixed(0)}%p)`:''}. 한 분기씩 빼고 맞혀 본 오차는 ${m.loo}%p로, 평균값만 쓸 때(${m.loo_base}%p)보다 작아요. 나머지 ${100-Math.round(m.r2*100)}%는 일회성 손익·자회사·다른 제품 몫이에요.</p>
+    <div class="tbl"><table><thead><tr><th class="l">요인</th><th>설명력 몫</th><th>민감도</th><th>보통 흔들림(1표준편차)</th><th>${h.q} 기여(평균 대비)</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="sub" style="margin:4px 0 0">설명력 몫은 모델 설명력을 요인별로 공정하게 나눈 값(샤플리)이에요. 기여는 그 분기 요인 값이 기간 평균에서 벗어난 만큼 이익률을 더하거나 뺀 크기예요. ${h.q} 실제 ${fmt(h.y,1)}% = 기간 평균 ${fmt(m.ybar,1)}% + 요인 기여 합 + 설명 안 된 몫(${fmt(h.y-h.fit,1)}%p).</p></div>`;
+}
 function drawProfit(code,id){
-  const vc=D.valuechain, sp=vc.spreads.find(x=>x.id===id), nm=CONAME(); resetCanvas('c-pr','#v-chain .card:nth-child(3)');
+  const vc=D.valuechain, sp=vc.spreads.find(x=>x.id===id), nm=CONAME(); resetCanvas('c-pr','#pr-card');
   const co=((D.companies&&D.companies.companies)||[]).find(c=>c.code===code); const S0=spreadSeries(sp);
   if(!co){empty('c-pr','회사 실적이 없어요.');return}
   const Q=co.quarterly||{}, qe=Object.keys(Q).sort();
@@ -926,10 +985,13 @@ function drawProfit(code,id){
   // 회귀식
   const pick=lag=>{const a=[],b=[];qk.forEach((k,i)=>{const j=i-lag;if(j<0)return;const x=SPQ[j],y=mg[i];if(x!=null&&y!=null){a.push(x);b.push(y)}});return corr(a,b)};
   const c0=S0?pick(0):null,c1=S0?pick(1):null; const best=c1&&c0&&Math.abs(c1.r)>Math.abs(c0.r)+0.05?{...c1,lag:1}:c0?{...c0,lag:0}:null;
-  const useEst=best&&Math.abs(best.r)>=0.4;
-  const pred=qk.map((k,i)=>{if(i<=lastE||!useEst)return null;const x=SPQ[i-best.lag];return x==null?null:+(best.icpt+best.slope*x).toFixed(1)});
+  const FM=FAC(code,id), useFac=!!(FM&&FM.useful&&S0);
+  const useEst=useFac||(best&&Math.abs(best.r)>=0.4);
+  const pred=qk.map((k,i)=>{if(i<=lastE||!useEst)return null;if(useFac){const e=facEst(FM,S0,k);return e?+e.y.toFixed(1):null}const x=SPQ[i-best.lag];return x==null?null:+(best.icpt+best.slope*x).toFixed(1)});
+  const fitLine=useFac?qk.map((k,i)=>{const h=FM.hist.find(x=>x.q===k);return h?h.fit:(pred[i]!=null?pred[i]:null)}):null;
   const ds=[{type:'bar',label:'영업이익률(%)',data:mg,backgroundColor:mg.map(v=>v<0?css('--down'):s[2]),yAxisID:'y',order:2}];
-  if(pred.some(v=>v!=null))ds.push({type:'bar',label:'추정 영업이익률(회귀, 실적 미발표)',data:pred,backgroundColor:'transparent',borderColor:s[2],borderWidth:1.5,borderDash:[4,3],yAxisID:'y',order:3,grouped:false});
+  if(fitLine)ds.push(line('요인 모델 추정 영업이익률',fitLine,css('--ink-2'),{yAxisID:'y',order:0,borderDash:[3,3],borderWidth:1.5,pointRadius:0}));
+  if(pred.some(v=>v!=null))ds.push({type:'bar',label:useFac?'추정 영업이익률(요인 모델, 실적 미발표)':'추정 영업이익률(회귀, 실적 미발표)',data:pred,backgroundColor:'transparent',borderColor:s[2],borderWidth:1.5,borderDash:[4,3],yAxisID:'y',order:3,grouped:false});
   const nAq=qk.findIndex(k=>estQ.has(k)&&!(qs[k]!=null&&S0.months.some((m,i)=>!S0.est[i]&&qk2(m)===k)));
   if(S0)ds.push(line(sp.name+' (분기 평균)',SPQ,s[0],{yAxisID:'y2',order:1,pointRadius:qk.map(k=>estQ.has(k)?3.5:2),pointStyle:qk.map(k=>estQ.has(k)?'rectRot':'circle'),segment:{borderDash:ctx=>estQ.has(qk[ctx.p1DataIndex])?[5,4]:undefined}}));
   draw('c-pr',{data:{labels:qk,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
@@ -944,11 +1006,11 @@ function drawProfit(code,id){
   const st=Math.abs(best.r)>=0.7?'강한':Math.abs(best.r)>=0.4?'중간 정도의':'약한';
   const spE=SPQ[lastE], avgSp=SPQ.slice(0,lastE+1).filter(v=>v!=null).reduce((x,y,_,a)=>x+y/a.length,0);
   const after=qk.slice(lastE+1).map((k,j)=>({k,v:SPQ[lastE+1+j],p:pred[lastE+1+j]})).filter(o=>o.v!=null);
-  const afterTxt=after.length?` <b>실적이 아직 안 나온 ${after.map(o=>o.k).join('·')}</b>의 스프레드는 ${after.map(o=>`${o.k} ${fmt(o.v)}달러/톤(${o.v>=spE?'+':''}${spE?((o.v/spE-1)*100).toFixed(0):'–'}% vs ${qk[lastE]})`).join(', ')}${partQ.length?` — ${partQ.join('·')}는 분기 중간까지의 값`:''}.${useEst&&after.some(o=>o.p!=null)?` 회귀식대로라면 영업이익률은 ${after.filter(o=>o.p!=null).map(o=>`${o.k} 약 ${fmt(o.p,1)}%`).join(', ')}로 추정돼요(점선 막대, 실적 발표 시 실제치로 교체). 재고평가·환율·일회성 손익은 반영되지 않아요.`:` 상관이 약해 이 스프레드만으로 영업이익률을 추정하지 않았어요.`}`:'';
+  const afterTxt=after.length?` <b>실적이 아직 안 나온 ${after.map(o=>o.k).join('·')}</b>의 스프레드는 ${after.map(o=>`${o.k} ${fmt(o.v)}달러/톤(${o.v>=spE?'+':''}${spE?((o.v/spE-1)*100).toFixed(0):'–'}% vs ${qk[lastE]})`).join(', ')}${partQ.length?` — ${partQ.join('·')}는 분기 중간까지의 값`:''}.${useEst&&after.some(o=>o.p!=null)?` ${useFac?'요인 모델':'회귀식'}대로라면 영업이익률은 ${after.filter(o=>o.p!=null).map(o=>`${o.k} 약 ${fmt(o.p,1)}%`).join(', ')}로 추정돼요(점선 막대, 실적 발표 시 실제치로 교체). 재고평가·환율·일회성 손익은 반영되지 않아요.`:` 상관이 약해 이 스프레드만으로 영업이익률을 추정하지 않았어요.`}`:'';
   box.innerHTML=`<div class="kpi"><div class="l">상관계수 (같은 분기)</div><div class="v">${c0?c0.r.toFixed(2):'–'}</div><div class="s">${c0?c0.n:0}개 분기</div></div>
    <div class="kpi"><div class="l">상관계수 (스프레드 1분기 선행)</div><div class="v">${c1?c1.r.toFixed(2):'–'}</div><div class="s">원료 재고 시차(래깅) 반영</div></div>
    <div class="kpi"><div class="l">스프레드 100달러당 영업이익률</div><div class="v">${(best.slope*100>0?'+':'')+(best.slope*100).toFixed(1)}%p</div><div class="s">${best.lag?'1분기 선행':'같은 분기'} 기준 회귀 기울기</div></div>
-   <p class="pr-read">${nm[code]||code}의 영업이익률은 ${sp.name}와 ${st} 관계예요(r=${best.r.toFixed(2)}${best.lag?', 스프레드가 1분기 먼저 움직임':''}). 마지막 실적 분기(${qk[lastE]}) 스프레드는 ${fmt(spE)}달러/톤으로 기간 평균 ${fmt(avgSp)}달러/톤${spE>=avgSp?'보다 높았어요':'보다 낮았어요'}.${afterTxt} ${Math.abs(best.r)<0.4?'상관이 약한 건 이 회사 이익에 다른 사업(자회사·다른 제품)이 크게 섞여 있거나 환율·재고 손익 영향이 크다는 뜻이에요.':''}</p>${spCompare(code)}`;
+   <p class="pr-read">${nm[code]||code}의 영업이익률은 ${sp.name}와 ${st} 관계예요(r=${best.r.toFixed(2)}${best.lag?', 스프레드가 1분기 먼저 움직임':''}). 마지막 실적 분기(${qk[lastE]}) 스프레드는 ${fmt(spE)}달러/톤으로 기간 평균 ${fmt(avgSp)}달러/톤${spE>=avgSp?'보다 높았어요':'보다 낮았어요'}.${afterTxt} ${Math.abs(best.r)<0.4&&!useFac?'상관이 약한 건 이 회사 이익에 다른 사업(자회사·다른 제품)이 크게 섞여 있거나 환율·재고 손익 영향이 크다는 뜻이에요.':''}</p>${factorBox(code,id,qk,lastE)}${spCompare(code)}`;
 }
 function renderSD(){
   const vc=D.valuechain, Y=['2026','2027','2028','2029'];
