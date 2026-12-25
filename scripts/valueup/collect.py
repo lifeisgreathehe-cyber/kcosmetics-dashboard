@@ -49,7 +49,7 @@ RAW = ROOT / "raw" / "valueup"
 KST = H.KST
 NOW = dt.datetime.now(KST)
 TODAY = NOW.date()
-DART_V = 1
+DART_V = 1  # 캐시 형식 버전
 STOP_STATUS = ("010", "011", "012", "020", "901")
 
 
