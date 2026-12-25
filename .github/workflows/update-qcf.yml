@@ -1,0 +1,33 @@
+name: update-qcf
+# 모든 업종 대시보드의 분기 현금흐름(영업현금흐름·CAPEX·감가상각비)을 OpenDART에서 모은다 (scripts/qcf.py, 2026-12-25).
+# 처음 며칠은 최신 분기부터 과거 4년치를 하루 6,000회 호출 안에서 채우고, 이후엔 새 보고서만 받는다.
+on:
+  schedule:
+    - cron: "40 22 * * *"   # 매일 07:40 KST
+  workflow_dispatch:
+    inputs:
+      max_calls: {description: "이번 실행 최대 호출 수", required: false, default: "6000"}
+      industry: {description: "업종만 (semi, chem … 비우면 전체)", required: false, default: ""}
+permissions: {contents: write}
+concurrency: {group: qcf, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: collect
+        env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          MAX="${{ inputs.max_calls }}"; IND="${{ inputs.industry }}"
+          python scripts/qcf.py --max-calls "${MAX:-6000}" ${IND:+--industry "$IND"}
+      - name: commit
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add raw/qcf docs/data/qcf.json docs/*/data/qcf.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "data: 분기 현금흐름 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((i*5)); done
