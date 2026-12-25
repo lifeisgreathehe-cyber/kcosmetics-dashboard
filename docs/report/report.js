@@ -950,20 +950,27 @@ function bindAssume() {
 function saveOv() { try { localStorage.setItem('report-ov-' + S.d.code, JSON.stringify(S.ov)); } catch (e) { /* 저장 불가 */ } }
 function loadOv(code) { try { return JSON.parse(localStorage.getItem('report-ov-' + code) || '{}') || {}; } catch (e) { return {}; } }
 
+// 12/25 채진 요청: 매출·이익이 전년(분기는 전년 같은 분기)보다 늘면 붉은색, 줄면 파란색
+function yc(v, p, s, lab) {
+  if (!isNum(v) || !isNum(p) || v === p) return s;
+  const r = p !== 0 ? (v - p) / Math.abs(p) * 100 : null;
+  return `<span class="${v > p ? 'gu' : 'gd'}" title="${lab} 대비 ${r == null ? '' : (r >= 0 ? '+' : '') + r.toFixed(1) + '%'}">${s}</span>`;
+}
 function annualTable(d, M) {
   const R = M.rows, A = d.annual || {}, ys = M.allY.filter(y => y >= M.FY - 9);
   const g = (y, k) => (A[y] || {})[k];
+  const P = (y, k) => R[y - 1] ? R[y - 1][k] : null;
   const rows = [
-    ['매출액', y => eok(R[y].rev)],
+    ['매출액', y => yc(R[y].rev, P(y, 'rev'), eok(R[y].rev), '전년')],
     ['매출원가', y => eok(isNum(g(y, 'cogs')) ? g(y, 'cogs') : (isNum(R[y].gp) ? R[y].rev - R[y].gp : null)), 'ind'],
-    ['매출총이익', y => eok(R[y].gp)],
+    ['매출총이익', y => yc(R[y].gp, P(y, 'gp'), eok(R[y].gp), '전년')],
     ['매출총이익률', y => pct(R[y].gpm), 'ind'],
     ['판매비와관리비', y => eok(isNum(R[y].gp) ? R[y].gp - R[y].op : null)],
-    ['영업이익', y => eok(R[y].op)],
+    ['영업이익', y => yc(R[y].op, P(y, 'op'), eok(R[y].op), '전년')],
     ['영업이익률', y => pct(R[y].opm), 'ind'],
     ['세전이익', y => eok(g(y, 'pretax'))],
-    ['당기순이익', y => eok(g(y, 'ni_total'))],
-    ['지배주주 순이익', y => eok(R[y].ni)],
+    ['당기순이익', y => yc(g(y, 'ni_total'), g(y - 1, 'ni_total'), eok(g(y, 'ni_total')), '전년')],
+    ['지배주주 순이익', y => yc(R[y].ni, P(y, 'ni'), eok(R[y].ni), '전년')],
     ['EPS(원)', y => won(R[y].eps)],
     ['DPS(원)', y => won(R[y].dps)],
     ['주가(연말, 추정은 현재)', y => won(R[y].price)],
@@ -974,16 +981,19 @@ function annualTable(d, M) {
   ];
   const ef = ys.findIndex(y => R[y].est);
   return table(['억원', ...ys.map(y => yl(M, y))], rows.map(([n, f, c]) => ({ cls: c || '', c: [n, ...ys.map(f)] })), { estFrom: ef < 0 ? null : ef + 1 }) +
-    `<div class="note">주1) DART 연결 사업보고서${d.restated ? '. 연도 값은 다음 해 보고서의 재작성 전기 금액 우선' : ' (재작성 전기 금액은 PC 추가 수집 후 반영)'}. 주2) ROIC = 영업이익×(1−24.2%) ÷ 평균 투하자본(자본총계 + 순차입금). 과거 PER은 연말 종가, 추정 연도는 현재 주가. 주3) EPS는 현재 주식수 기준.</div>`;
+    `<div class="note">주1) DART 연결 사업보고서${d.restated ? '. 연도 값은 다음 해 보고서의 재작성 전기 금액 우선' : ' (재작성 전기 금액은 PC 추가 수집 후 반영)'}. 주2) ROIC = 영업이익×(1−24.2%) ÷ 평균 투하자본(자본총계 + 순차입금). 과거 PER은 연말 종가, 추정 연도는 현재 주가. 주3) EPS는 현재 주식수 기준. 붉은색 = 전년보다 증가, 파란색 = 감소(매출액·매출총이익·영업이익·순이익).</div>`;
 }
 function quarterTable(d) {
   const Q = d.quarterly || {}, ks = Object.keys(Q).sort().slice(-12);
   if (!ks.length) return wait('분기 자료가 없습니다.');
   const r = (n, f, c) => ({ cls: c || '', c: [n, ...ks.map(f)] });
+  const py = k => Q[`${+k.slice(0, 4) - 1}${k.slice(4)}`] || {};
+  const Y = (k, m) => yc(Q[k][m], py(k)[m], eok(Q[k][m]), '전년 같은 분기');
   return table(['억원', ...ks], [
-    r('매출액', k => eok(Q[k].rev)), r('매출원가', k => eok(isNum(Q[k].gp) ? Q[k].rev - Q[k].gp : null), 'ind'), r('매출총이익', k => eok(Q[k].gp)),
+    r('매출액', k => Y(k, 'rev')), r('매출원가', k => eok(isNum(Q[k].gp) ? Q[k].rev - Q[k].gp : null), 'ind'), r('매출총이익', k => Y(k, 'gp')),
     r('매출총이익률', k => pct(Q[k].rev && isNum(Q[k].gp) ? Q[k].gp / Q[k].rev : null), 'ind'), r('판매비와관리비', k => eok(isNum(Q[k].gp) ? Q[k].gp - Q[k].op : null)),
-    r('영업이익', k => eok(Q[k].op)), r('영업이익률', k => pct(Q[k].rev ? Q[k].op / Q[k].rev : null), 'ind'), r('지배주주 순이익', k => eok(Q[k].ni))]);
+    r('영업이익', k => Y(k, 'op')), r('영업이익률', k => pct(Q[k].rev ? Q[k].op / Q[k].rev : null), 'ind'), r('지배주주 순이익', k => Y(k, 'ni'))]) +
+    `<div class="note">붉은색 = 전년 같은 분기보다 증가, 파란색 = 감소(매출액·매출총이익·영업이익·순이익).</div>`;
 }
 function bsTable(d, hy) {
   const A = d.annual || {}, ys = hy.filter(y => isNum((A[y] || {}).assets));
