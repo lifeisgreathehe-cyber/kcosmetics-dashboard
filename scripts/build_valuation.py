@@ -658,6 +658,15 @@ def main(industry="cosmetics"):
     except Exception as e:  # noqa: BLE001
         import traceback; traceback.print_exc()
         print("altval 실패:", e)
+    try:
+        # 서준식식 채권형 주식 기대수익률(5단계) + 1~5년 성장률 근거 → data/seojunsik.json (12/7·12/13 채진 요청). 적정가는 그대로.
+        import sys as _s
+        _s.path.insert(0, os.path.join(ROOT, "scripts"))
+        import seojunsik
+        seojunsik.apply(cos, out, cfg, ROOT, dd)
+    except Exception as e:  # noqa: BLE001
+        import traceback; traceback.print_exc()
+        print("seojunsik 실패:", e)
     out["companies"] = {c["code"]: out["companies"][c["code"]] for c in cos.get("companies", [])
                         if c["code"] in out["companies"]}
     with open(P(*dd, "valuation.json"), "w", encoding="utf-8") as f:
