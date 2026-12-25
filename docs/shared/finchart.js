@@ -20,7 +20,7 @@
 (function () {
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const RANGES = [['12', '3년'], ['20', '5년'], ['40', '10년'], ['all', '전체']];
-  const ST = { range: '20', view: 'stack', mode: 'ttm' };  // 회사를 바꿔도 유지
+  const ST = { range: '20', view: 'stack', mode: 'q' };  // 회사를 바꿔도 유지 · 실적 기준 기본값은 분기 단독(채진 요청)
   const HIDDEN = new Set();
   const YW = 52;                // 모든 패널 y축 폭 동일 → 세로 정렬
   const TH_E = 0.05, TH_P = 0.10; // 방향 판정 문턱: 이익 ±5%, 주가 ±10%
@@ -409,7 +409,7 @@
       const v = vals.filter(x => x != null && isFinite(x));
       if (!v.length) return {};
       let lo = Math.min(...v), hi = Math.max(...v);
-      if (logOk && lo > 0 && hi / lo > 5) return { type: 'logarithmic', min: lo / 1.08, max: hi * 1.08 };
+      if (logOk && lo > 0) return { type: 'logarithmic', min: lo / 1.08, max: hi * 1.08 };
       const pad = (hi - lo || Math.abs(hi) || 1) * 0.08;
       return { type: 'linear', beginAtZero: false, suggestedMin: lo >= 0 ? Math.max(0, lo - pad) : lo - pad, suggestedMax: hi <= 0 ? Math.min(0, hi + pad) : hi + pad };
     };
@@ -435,7 +435,7 @@
           right += ` <span class="fc-mc" title="시가총액은 ${V.price_date || '최근'} 주가 기준, PER은 시가총액 ÷ 최근 4개 분기 ${NI} 합">· 시총 ${eok(V.mcap / 100)} · PER ${per}</span>`;
         }
       }
-      return `<div class="fc-pt"><span class="t">${names[p.k]} <span>· ${p.k === 'px' ? '월말 종가, 원' : unitTxt + ', 억원'}</span></span><span class="v">${right}</span></div>
+      return `<div class="fc-pt"><span class="t">${names[p.k]} <span>· ${p.k === 'px' ? '월말 종가, 원, 로그 눈금' : unitTxt + ', 억원'}</span></span><span class="v">${right}</span></div>
         <div class="fc-c" style="height:${(p.k === 'px' ? H.px : H.f) + (i === panels.length - 1 ? 18 : 0)}px"><canvas data-i="${i}"${p.k === 'px' ? ' data-px="1"' : ''} aria-label="${names[p.k]} 추이"></canvas></div>`;
     }).join('');
     if (!panels.length) body.innerHTML = '<p class="fc-note">그릴 데이터가 없어요.</p>';

@@ -1,0 +1,248 @@
+{
+ "title": "방산·항공우주",
+ "index_name": "방산·항공우주 업종 시총가중",
+ "groups": [
+  "수요·물량",
+  "공급·재고",
+  "해외 동종·선행 시장",
+  "거시·금융"
+ ],
+ "intro": "방산 실적은 '수출 계약 → 수주잔고 → 생산 → 인도(통관) → 매출' 순서로 움직이고, 주가는 계약 소식과 유럽·중동 재무장 기대를 먼저 반영해요. 항공기 부품은 보잉·에어버스 생산 대수를 따라가요. 아래 지표를 업종 주가와 시차를 두고 맞춰 본 결과예요.",
+ "series": [
+  {
+   "id": "exp",
+   "name": "방산·항공우주 수출액(합계)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "total"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청 품목별 수출입실적",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "무기·탄약·전차·항공기·부품 수출 합계예요. 방산 체계업체 수출 매출이 통관 시점에 잡혀요.",
+   "read": "인도가 몰리는 달에 튀므로 12개월 합계 전년비로 봐요.",
+   "sign": 1,
+   "ma": 12
+  },
+  {
+   "id": "exp_tank",
+   "name": "전차·장갑차 수출액",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.전차·장갑차"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청(HS 8710)",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "현대로템 K2, 한화에어로스페이스 레드백 수출이에요.",
+   "read": "폴란드 인도 물량에 따라 크게 출렁여요.",
+   "sign": 1,
+   "ma": 12
+  },
+  {
+   "id": "exp_arms",
+   "name": "군용 무기 수출액(자주포·다연장)",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.군용 무기(자주포·다연장)"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청(HS 9301)",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "한화에어로스페이스 K9·천무 수출이에요.",
+   "read": "분기 실적과 거의 동행해요.",
+   "sign": 1,
+   "ma": 12
+  },
+  {
+   "id": "exp_air",
+   "name": "항공기·우주선 수출액",
+   "group": "수요·물량",
+   "unit": "백만 달러",
+   "src": {
+    "file": "customs_exports.json",
+    "path": "series.항공기·우주선"
+   },
+   "tf": "yoy",
+   "pub_lag": 0.5,
+   "source": "관세청(HS 8802)",
+   "url": "https://www.data.go.kr/data/15100475/openapi.do",
+   "why": "KAI FA-50·KT-1 완제기와 위성 수출이에요.",
+   "read": "인도 대수가 적어 한 달에 몰려요.",
+   "sign": 1,
+   "ma": 12
+  },
+  {
+   "id": "arms_ship",
+   "name": "무기 및 총포탄 출하지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "arms_index.json",
+    "path": "series.출하"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "국내 무기·탄약 공장의 출하예요.",
+   "read": "출하가 늘면 체계업체 매출 인식이 늘어요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "aero_ship",
+   "name": "항공기·우주선 및 부품 출하지수",
+   "group": "수요·물량",
+   "unit": "2020=100",
+   "src": {
+    "file": "aero_index.json",
+    "path": "series.출하"
+   },
+   "tf": "yoy",
+   "pub_lag": 1.0,
+   "source": "국가데이터처 광업제조업동향조사",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "KAI 완제기와 항공기 부품 출하예요.",
+   "read": "항공기 부품 그룹과 같이 봐요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "arms_ratio",
+   "name": "무기 재고÷출하",
+   "group": "공급·재고",
+   "unit": "배",
+   "src": {
+    "calc": "ratio",
+    "a": {
+     "file": "arms_index.json",
+     "path": "series.재고"
+    },
+    "b": {
+     "file": "arms_index.json",
+     "path": "series.출하"
+    }
+   },
+   "tf": "diff12",
+   "pub_lag": 1.0,
+   "source": "국가데이터처(계산)",
+   "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001",
+   "why": "방산은 인도 직전 완성품이 재고로 쌓여요.",
+   "read": "재고율이 오른 뒤 출하가 급증하면 인도 시점이 온 신호예요.",
+   "sign": -1,
+   "ma": 3
+  },
+  {
+   "id": "ita",
+   "name": "미국 항공우주·방산 ETF(ITA)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:ITA"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/ITA",
+   "why": "록히드·RTX·GD·보잉 등 미국 방산·항공 업종 기대예요.",
+   "read": "글로벌 방산 심리를 보여줘요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "rhm",
+   "name": "라인메탈 주가(유럽 재무장)",
+   "group": "해외 동종·선행 시장",
+   "unit": "유로",
+   "src": {
+    "market": "yahoo:RHM.DE"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/RHM.DE",
+   "why": "유럽 재무장 수혜의 대표주예요. K방산 수출 기대와 같이 움직여요.",
+   "read": "라인메탈이 꺾이면 유럽 재무장 기대가 식는다는 신호예요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "ba",
+   "name": "보잉 주가(민항기 생산)",
+   "group": "해외 동종·선행 시장",
+   "unit": "달러",
+   "src": {
+    "market": "yahoo:BA"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BA",
+   "why": "보잉 증산 기대예요. 아스트·하이즈·켄코아 같은 기체 부품사의 선행 지표예요.",
+   "read": "보잉 주가가 오르면 증산 기대가 커진 것이에요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "usd",
+   "name": "원·달러 환율",
+   "group": "거시·금융",
+   "unit": "원",
+   "src": {
+    "market": "yahoo:KRW=X"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/KRW=X",
+   "why": "방산 수출 계약과 항공기 부품 매출이 달러 기준이에요.",
+   "read": "원화 약세면 수출 이익이 늘어요(한화에어로스페이스 3분기 환율로 이익 약 10% 감소).",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "pln",
+   "name": "즐로티·원 환율(폴란드)",
+   "group": "거시·금융",
+   "unit": "원",
+   "src": {
+    "market": "yahoo:PLNKRW=X"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/PLNKRW=X",
+   "why": "폴란드 계약 일부는 즐로티·현지 생산 기준이에요.",
+   "read": "즐로티 약세는 폴란드 매출의 원화 환산을 줄여요.",
+   "sign": 1,
+   "ma": 3
+  },
+  {
+   "id": "kospi",
+   "name": "코스피",
+   "group": "거시·금융",
+   "unit": "포인트",
+   "src": {
+    "market": "yahoo:^KS11"
+   },
+   "tf": "yoy",
+   "pub_lag": 0,
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EKS11",
+   "why": "시장 전체 흐름이에요.",
+   "read": "방산이 시장과 따로 움직이는지 봐요.",
+   "sign": 1,
+   "ma": 3
+  }
+ ]
+}
