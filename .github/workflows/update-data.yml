@@ -22,14 +22,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  list:
+    # 업종 목록: 고정 7개 + 업종 등록부(scripts/industries.py, loop=true)가 있으면 그 목록, 없으면 기존 목록
+    runs-on: ubuntu-latest
+    outputs:
+      inds: ${{ steps.l.outputs.inds }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          ONE: ${{ inputs.industry }}
+        run: |
+          if [ -n "$ONE" ]; then L="$ONE"
+          else
+            if [ -f scripts/industries.py ]; then LOOP=$(python3 scripts/industries.py)
+            else LOOP="auto steel bio construction ship energy internet finance paper"; fi
+            L="cosmetics semi chem battery food apparel logistics $LOOP"
+          fi
+          echo "inds=$(python3 -c 'import json,sys;print(json.dumps(sys.argv[1:]))' $L)" >> "$GITHUB_OUTPUT"
   update:
+    needs: list
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
-        ind: ${{ fromJSON(inputs.industry && format('["{0}"]', inputs.industry) || '["cosmetics","semi","chem","battery","food","apparel","logistics","auto","steel","bio","construction","ship","energy","internet","finance"]') }}
+        ind: ${{ fromJSON(needs.list.outputs.inds) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
