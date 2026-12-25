@@ -166,7 +166,7 @@ td.l,th.l{text-align:left}
         <div class="src" id="sig5-src"></div>
       </div>
       <div class="card full">
-        <h2>⑥ 서울 기온 — 해마다 얼마나 달랐나</h2><p class="sub" id="tmp-sub">월평균 기온(℃), 최근 5년과 올해 · 왼쪽은 해마다 같은 달끼리 겹쳐 본 것, 오른쪽은 최근 24개월이 평년(직전 10년 같은 달 평균)보다 얼마나 따뜻했는지예요(진한 막대가 10~2월 아우터 시즌). 늦가을·겨울이 따뜻하면 아우터(패딩·코트) 판매가 줄어요.</p>
+        <h2>⑥ 전국 평균 기온 — 해마다 얼마나 달랐나</h2><p class="sub" id="tmp-sub">전국 18개 도시 평균 월평균 기온(℃, 다 지난 달만), 최근 5년과 올해 · 왼쪽은 해마다 같은 달끼리 겹쳐 본 것, 오른쪽은 최근 24개월이 평년(직전 10년 같은 달 평균)보다 얼마나 따뜻했는지예요(진한 막대가 10~2월 아우터 시즌). 늦가을·겨울이 따뜻하면 아우터(패딩·코트) 판매가 줄어요.</p>
         <div class="grid" style="gap:12px"><div class="chart" style="height:300px"><canvas id="c-tmp1"></canvas></div><div class="chart" style="height:300px"><canvas id="c-tmp2"></canvas></div></div>
         <div class="tbl" id="tmp-tbl"></div>
         <div class="src" id="tmp-src"></div>
@@ -243,6 +243,8 @@ td.l,th.l{text-align:left}
       <div class="card full"><h2>연간 실적 추이 (최근 10년)</h2><p class="sub">단위: 억원 · 지표마다 따로 그린 꺾은선 · 오른쪽 위는 최근 연도 값과 전년 대비</p><div id="ml-a"></div></div>
       <div class="card full"><h2>연간 실적표</h2><p class="sub">단위: 억원, 괄호는 전년 대비 증감률</p><div class="tbl" id="t-annual"></div></div>
       <div class="card full"><h2>최근 20개 분기 실적 추이</h2><p class="sub">단위: 억원 · 지표마다 따로 그린 꺾은선 · 오른쪽 위는 최근 분기 값과 전년 같은 분기 대비</p><div id="ml-q"></div></div>
+      <div class="card" id="inv-card" style="max-width:640px"><h2>분기 매출액 · 재고자산 · 재고/매출 비율</h2><p class="sub" id="inv-sub">막대: 분기 매출액·분기말 재고자산(억원) · 선: 재고자산 ÷ 분기 매출액(배, 오른쪽 축) · 재고가 매출보다 빨리 늘면(선 상승) 할인 판매·재고 손실 위험 신호예요</p>
+        <div class="chart" style="height:760px"><canvas id="c-inv" role="img" aria-label="분기 매출액과 재고자산"></canvas></div><div class="src" id="inv-src"></div></div>
       <div class="card full"><h2>분기 실적표 (YoY)</h2><p class="sub">단위: 억원, 괄호는 전년 같은 분기 대비 증감률</p><div class="tbl" id="t-quarter"></div></div>
       <div class="card full"><h2>최근 20개 분기 TTM 추이 (최근 4개 분기 합) · 주가 · 매출액 · 영업이익 · <span class="ni-l">지배주주순이익</span></h2><p class="sub" id="ttm-sub">단위: 억원</p><div class="chart" style="height:1190px"><canvas id="c-ttm"></canvas></div></div>
     </div>
@@ -324,7 +326,7 @@ const line=(label,data,color,extra={})=>Object.assign({type:'line',label,data,bo
 
 let D={};
 async function loadAll(){
-  const names=['meta','production_index','textile_index','retail_index','online_fashion','news_exports','customs_exports','customs_by_country','companies','valuation','reviews','quotes','deep','cycle','news','stock_hist','ir','ir_web','signals'];
+  const names=['meta','production_index','textile_index','retail_index','online_fashion','news_exports','customs_exports','customs_by_country','companies','valuation','reviews','quotes','deep','cycle','news','stock_hist','ir','ir_web','signals','inventory'];
   const res=await Promise.all(names.map(n=>J(n+'.json')));
   names.forEach((n,i)=>D[n]=res[i]);
 }
@@ -537,7 +539,7 @@ function renderSignals(){
     if(nm.length) notes.push(`나프타 ${nm.find((m,i)=>X[nk].imp_price[i]!=null)?.slice(0,4)||nm[0].slice(0,4)}년~`);
   } else empty('c-sig5','관세청·FRED 수집 후 표시돼요.');
   if(notes.length) $('#sig-sub').textContent=`위 진단의 신호들을 공개 통계로 그려 봤어요. 20년치가 있는 지표는 20년, 없는 지표는 받을 수 있는 가장 긴 기간을 보여줘요 (${notes.join(' · ')}).`;
-  renderTemp(G.seoul_temp,SD.updated);
+  renderTemp(G.kr_temp||G.seoul_temp,SD.updated);
 }
 function renderTemp(T,upd){
   if(!(T&&T.months&&T.months.length)){empty('c-tmp1','기상청 자료 수집 후 표시돼요(매일 자동 수집).');empty('c-tmp2','');return}
@@ -801,8 +803,31 @@ function selectCo(code){
   $('#t-quarter').innerHTML=qs.length?finTable(qs,Q,prevQ):'<p class="sub">데이터 없음</p>';
   if(window.QMult&&qs.length)QMult.render($('#t-quarter'),qs,Q,{v:VAL(c.code),eok,niLabel:NI,price:D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code]});
   if(window.Orders)Orders.render(c.code);
+  renderInventory(c);
   if(window.Dividend)Dividend.render($('#t-annual'),c.code,{price:VAL(c.code).price});
   if(window.TTMChart)TTMChart.render(document.getElementById('c-ttm'),c.quarterly,{niLabel:NI,subEl:$('#ttm-sub'),n:20,price:D.stock_hist&&D.stock_hist.series&&D.stock_hist.series[c.code]});
+}
+function renderInventory(c){
+  const I=D.inventory, d=I&&I.companies&&I.companies[c.code];
+  if(!(d&&d.quarters&&d.quarters.length)){
+    if(charts['c-inv']){charts['c-inv'].destroy();delete charts['c-inv'];}
+    $('#inv-src').textContent=I&&Object.keys(I.companies||{}).length?'이 회사는 DART 분기 재무제표에서 재고자산을 찾지 못했어요.':'DART 분기 재무제표를 모으는 중이에요(매일 08:40 자동 수집, DART 하루 호출 한도 때문에 며칠에 걸쳐 채워질 수 있어요).';return}
+  const s=S(), L=d.quarters, ratio=L.map((_,i)=>d.rev[i]&&d.inv[i]!=null&&d.rev[i]>0?+(d.inv[i]/d.rev[i]).toFixed(2):null);
+  const lbl=i=>ratio[i]!=null&&(i===L.length-1||L[i].endsWith('Q4'));
+  const plug={id:'invLbl',afterDatasetsDraw(ch){const m=ch.getDatasetMeta(2),x=ch.ctx;x.save();x.font='10px system-ui,sans-serif';x.textAlign='center';x.textBaseline='bottom';x.fillStyle=s[1];
+    m.data.forEach((pt,i)=>{if(lbl(i))x.fillText(ratio[i].toFixed(2),pt.x,pt.y-5)});x.restore()}};
+  draw('c-inv',{type:'bar',data:{labels:L,datasets:[
+    bar('분기 매출액',d.rev,s[0]+'cc',{yAxisID:'y',order:2,maxBarThickness:9,borderRadius:1}),
+    bar('재고자산(분기말)',d.inv,s[2]+'cc',{yAxisID:'y',order:2,maxBarThickness:9,borderRadius:1}),
+    line('재고/매출(배)',ratio,s[1],{yAxisID:'y1',order:0,borderWidth:2,pointRadius:2,tension:.2})]},
+    options:baseOpts({plugins:{legend:{position:'top',labels:{color:css('--ink-2'),boxWidth:10,usePointStyle:true}},
+      tooltip:{callbacks:{label:x=>x.datasetIndex===2?`재고/매출 ${fmt(x.raw,2)}배`:`${x.dataset.label}: ${fmt(x.raw)}억원`,
+        footer:it=>{const i=it[0].dataIndex,p=i-4;const g=(a)=>a[i]!=null&&a[p]?((a[i]/a[p]-1)*100):null;return p>=0?`전년 같은 분기 대비 매출 ${pct(g(d.rev))} · 재고 ${pct(g(d.inv))}`:''}}}},
+      scales:{x:{ticks:{color:css('--ink-3'),maxRotation:0,autoSkip:false,font:{size:10.5},callback(v){const q=this.getLabelForValue(v);return q.endsWith('Q1')&&(+q.slice(0,4))%2===1?q.slice(0,4):null}},grid:{display:false}},
+        y:{position:'left',ticks:{color:css('--ink-3'),callback:v=>fmt(v)},grid:{color:css('--line')},border:{display:false},title:{display:true,text:'억원',color:css('--ink-3')}},
+        y1:{position:'right',ticks:{color:s[1],callback:v=>v.toFixed(1)+'배'},grid:{display:false},border:{display:false}}}}),plugins:[plug]});
+  $('#inv-sub').innerHTML=`${L[0]} ~ ${L[L.length-1]} · ${d.basis} 기준 · 막대: 분기 매출액·분기말 재고자산(억원) · 선: 재고자산 ÷ 분기 매출액(배, 오른쪽 축, 숫자는 매년 4분기와 최근 분기) · 재고가 매출보다 빨리 늘면(선 상승) 할인 판매·재고 손실 위험 신호예요`;
+  $('#inv-src').innerHTML=`출처: ${I.source} · 수집 ${I.updated} · OpenDART 재무제표 API는 2015년부터라 2010~2014년은 제공되지 않아요`;
 }
 function renderCompanies(){
   CO=D.companies; if(!CO) return;

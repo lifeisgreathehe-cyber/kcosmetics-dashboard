@@ -215,23 +215,20 @@ def update_news_hist(backfill=0):
 
 # ---------------------------------------------------------------- 증권사 리포트 제목 누적(실적 기대 대비 판단용)
 def naver_research_page(code, page):
-    """네이버 금융 리서치 > 종목분석 목록: 날짜·제목·증권사·PDF. 제목('어닝 쇼크', '기대치 상회' 등)으로 실적이 기대 대비 어땠는지 읽는다."""
-    html = get("https://finance.naver.com/research/company_list.naver",
-               {"searchType": "itemCode", "itemCode": code, "page": page}, enc="euc-kr")
+    """네이버페이 증권 리서치 > 종목분석 목록: 날짜·제목·증권사·링크. 제목('어닝 쇼크', '기대치 상회' 등)으로 실적이 기대 대비 어땠는지 읽는다.
+    2026-12 finance.naver.com/research가 stock.naver.com으로 옮겨져 옛 목록은 리다이렉트만 돌려줌 → 새 사이트 공개 JSON(키 불필요).
+    한 페이지 50건(page는 1부터)."""
+    d = json.loads(get("https://stock.naver.com/api/stockSecurity/researches/v2/company",
+                       {"itemCodes": code, "size": 50, "index": page - 1}))
     out = []
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S):
-        a = re.search(r'<a href="(company_read\.naver\?nid=\d+[^"]*)"[^>]*>(.*?)</a>', tr, re.S)
-        dm = re.search(r'class="date"[^>]*>\s*(\d{2})\.(\d{2})\.(\d{2})', tr)
-        if not a or not dm:
+    for a in (d or {}).get("items") or []:
+        if not a.get("title") or not a.get("writeDate"):
             continue
-        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
-        broker = re.sub(r"<[^>]+>|\s+", " ", tds[2]).strip() if len(tds) > 2 else ""
-        pdf = re.search(r'href="(https?://[^"]+\.pdf)"', tr)
-        title = re.sub(r"<[^>]+>", "", a.group(2)).strip()
+        title = a["title"].strip()
         for x, y in (("&quot;", '"'), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&#39;", "'")):
             title = title.replace(x, y)
-        out.append({"date": f"20{dm.group(1)}-{dm.group(2)}-{dm.group(3)}", "title": title, "office": broker,
-                    "url": pdf.group(1) if pdf else "https://finance.naver.com/research/" + a.group(1).replace("&amp;", "&")})
+        out.append({"date": a["writeDate"], "title": title, "office": a.get("brokerName") or "",
+                    "url": f"https://stock.naver.com/research/company/{a.get('nid')}"})
     return out
 
 
@@ -263,7 +260,7 @@ def update_research(pages=1):
                 if not g:
                     break
                 got += g
-                if len(g) < 30:
+                if len(g) < 50:
                     break
                 time.sleep(0.15)
             old = hist.get(code) or []

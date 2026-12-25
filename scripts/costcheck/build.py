@@ -10,7 +10,10 @@
   스프레드·판가(sign +1): 부호 반대로 동일. sign 0: |r| ≥ 0.3이면 방향만 기록.
 사용: python scripts/costcheck/build.py
 """
-import json, math, pathlib, statistics
+import json, math, pathlib, statistics, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import factors as FA  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
@@ -119,7 +122,7 @@ def r2(x):
     return None if x is None else round(x, 2)
 
 
-def spread_series(vc, cu, sp, extra_prices):
+def spread_series(vc, cu, sp, extra_prices, product=False):
     """index.html spreadSeries()와 같은 계산(관세청 단가×1000, 앞뒤 6개월 중앙값 0.5~2배 밖은 제외). 국제가격(extra)은 그대로."""
     months = cu["months"]
 
@@ -142,7 +145,12 @@ def spread_series(vc, cu, sp, extra_prices):
             out.append(v * 1000 if md and 0.5 < v / md < 2 else None)
         return out
 
+    if product == "item":  # 단일 품목 가격(요인 분석의 추가 요인)
+        p = price(sp["item"], sp["side"])
+        return quarterly(months, p) if p else None
     parts = [(f, 1) for f in sp["formula"]] + [(f, -1) for f in sp["minus"]]
+    if product:  # 제품 쪽만(가격 변화율 = 재고 효과 요인)
+        parts = [(f, 1) for f in sp["formula"]]
     P = [price(f["item"], f["side"]) for f, _ in parts]
     if any(p is None for p in P):
         return None
@@ -220,6 +228,25 @@ def main():
                 q = spread_series(vc, cu, sp, extra)
                 if q:
                     spreads[sp["id"]] = (sp, q)
+            mk = J("travel/data/market.json") or {}
+            fxq = quarterly(mk["months"], mk["series"]["원/달러"]) if mk.get("series", {}).get("원/달러") else {}
+            fac = res.setdefault("factors", {}).setdefault(ind, {})
+            for co in L:
+                _, opm = margins(co)
+                if len(opm) < 16:
+                    continue
+                for sid, (sp, q) in spreads.items():
+                    if co["code"] not in (sp.get("companies") or []):
+                        continue
+                    P = spread_series(vc, cu, sp, extra, product=True) or {}
+                    ex = {}
+                    for lab, item, side in sp.get("factors") or []:
+                        xq = spread_series(vc, cu, {"item": item, "side": side}, extra, product="item")
+                        if xq:
+                            ex[lab] = xq
+                    a = FA.analyze(opm, q, P, fxq, ex)
+                    if a:
+                        fac.setdefault(co["code"], {})[sid] = a
         for co in L:
             code = co["code"]
             keys = []
@@ -274,7 +301,8 @@ def main():
                                  "slope": r2(j["slope"]),
                                  "lags": [{"L": s["L"], "r_yoy": r2(s["r_yoy"]), "r_lvl": r2(s["r_lvl"])} for s in st]})
             if rows:
-                mk = "gp" if any(r["margin"] == "gp" for r in rows) else "op"
+                # 영업이익률 기준(채진 11/30: 매출총이익률이 아니라 영업이익률과 비교). 영업이익이 없을 때만 매출총이익률.
+                mk = "op" if any(r["margin"] == "op" for r in rows) else "gp"
                 main_rows = [r for r in rows if r["margin"] == mk and r["r_yoy"] is not None]
                 main_rows.sort(key=lambda r: -abs(r["r_yoy"]))
                 best = next((r for r in main_rows if r["verdict"] != "반대"), None)
