@@ -594,6 +594,13 @@ def main(industry="cosmetics"):
                       **({"cycle": cy} if cy else {}),
                       "net_cash_added": nc}
         out["companies"][code] = rec
+    try:  # 바이오 밖 업종의 사건 성공 확률 가중 가치(scripts/pipeline_ext.py)
+        import sys as _s
+        _s.path.insert(0, os.path.join(ROOT, "scripts"))
+        import pipeline_ext
+        pipeline_ext.merge(cfg, industry)
+    except Exception as e:  # noqa: BLE001
+        print("pipeline_ext 건너뜀:", e)
     if any((v or {}).get("pipeline") or (v or {}).get("platform") for v in (cfg.get("companies") or {}).values()):
         # 신약 파이프라인 위험조정 가치(rNPV): 회사 가정에 pipeline이 있으면(바이오) scripts/rnpv.py
         import sys as _s
