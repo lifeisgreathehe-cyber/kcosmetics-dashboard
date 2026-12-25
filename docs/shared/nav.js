@@ -9,6 +9,8 @@
   if(!window.__gcLoaded){const st=document.createElement('script');st.src=root+'shared/stats.js';st.async=true;document.head.appendChild(st);}
   // 사업 구조 한눈에 보기(기업 설명 보강, 12/11): 회사 선택 상자가 있는 대시보드면 자동 로드
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__bizLoaded){const b=document.createElement('script');b.src=root+'shared/biz.js';document.head.appendChild(b);}});
+  // 회사 화면 배치·투자 판단 한눈에·현금흐름 행(12/25): 같은 방식으로 자동 로드
+  document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coLayout){const b=document.createElement('script');b.src=root+'shared/colayout.js';document.head.appendChild(b);}});
   const el=document.getElementById('dash-nav'); if(!el) return;
   el.innerHTML=L.map(([p,n])=>{const cur=here.endsWith('/'+p)&&(p||!/\/(semi|chem|battery|food|apparel|logistics|auto|steel|travel|bio|construction|ship|energy|internet|finance|backtest|report|ir|picks|upside50|fed)\/$/.test(here));
     return cur?`<b>${n}</b>`:`<a href="${root}${p}" data-p="${p}" style="color:var(--accent)">${n}</a>`}).join(' · ');
