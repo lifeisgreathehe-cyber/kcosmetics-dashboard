@@ -77,7 +77,14 @@
 .fc-pt .v{font-family:var(--font-mono,ui-monospace,monospace);font-size:12.5px;color:var(--ink)}
 .fc-pt .v .up{color:var(--up)}.fc-pt .v .down{color:var(--down)}
 .fc-c{position:relative}
-.fc-body.tall{max-width:680px;margin:0 auto}
+.fc-main{display:grid;grid-template-columns:minmax(0,auto) minmax(200px,250px);gap:14px 22px;align-items:start;justify-content:start}
+.fc-main .fc-kpis{grid-template-columns:minmax(0,1fr);margin:30px 0 0}
+.fc-body{min-width:0}
+.fc-body.tall{display:grid;grid-template-columns:repeat(2,minmax(0,453px));gap:4px 22px;justify-content:start}
+.fc-cell{min-width:0}
+.fc-cell .fc-pt{margin-top:6px}
+@media (max-width:1180px){.fc-main{grid-template-columns:minmax(0,1fr)}.fc-main .fc-kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0;order:-1}}
+@media (max-width:760px){.fc-body.tall{grid-template-columns:minmax(0,1fr)}}
 .fc-note{font-size:11.5px;color:var(--ink-3);margin:6px 0 0;line-height:1.55}
 .fc-tbl{margin-top:10px;font-size:12.5px}
 .fc-tbl summary{cursor:pointer;color:var(--ink-2)}
@@ -275,10 +282,9 @@
     const key = ek && pqn.length ? `<div class="fc-key"><span><i style="background:${tint('--up', 0.28)}"></i>실적↑ 주가↓ (기회 후보)</span><span><i style="background:${tint('--down', 0.28)}"></i>실적↓ 주가↑ (주의)</span><span class="n">직전 1년 대비 ${ek === 'op' ? '영업이익' : ek === 'ni' ? NI : '매출'}(4분기 합) ±${TH_E * 100}%·주가 ±${TH_P * 100}% 넘게 엇갈린 분기${anySig ? '' : ' · 이 기간엔 없어요'}</span></div>` : '';
     el.innerHTML = `
       ${sigHtml}
-      <div class="fc-kpis">${tiles}</div>
       <div class="fc-ctl">${seg('보기', [['stack', '나란히 보기'], ['index', '겹쳐 보기']], ST.view)}${ST.view === 'stack' ? seg('실적 기준', [['ttm', '4분기 합'], ['q', '분기']], ST.mode) : ''}${seg('기간', opts, ST.range)}</div>
       ${key}
-      <div class="fc-body"></div>
+      <div class="fc-main"><div class="fc-body"></div><div class="fc-kpis">${tiles}</div></div>
       ${TE.length ? '<div class="fc-turns"></div>' : ''}
       <p class="fc-note">주가: ${o.source || '월말 종가(수정주가)'} · 실적: 분기 ${qkeys[0] || '–'}~${qkeys[qkeys.length - 1] || '–'}. 4분기 합은 계절성을 없앤 1년치 실적이에요. 주가는 1주 가격이라 유상증자·자사주 소각처럼 주식 수가 바뀌면 이익 변화와 차이가 날 수 있어요. 방향 신호는 판단 보조용이며 매수·매도 추천이 아니에요.</p>
       <details class="fc-tbl"><summary>표로 보기</summary><div class="w"><table><thead><tr><th>분기</th><th>분기 말 주가(원)</th><th>매출액</th><th>영업이익</th><th>${NI}</th><th>매출 4분기 합</th><th>영업이익 4분기 합</th><th>${NI} 4분기 합</th><th>방향</th></tr></thead><tbody>
@@ -300,9 +306,11 @@
     const group = { idx: null };
     const xScale = show => ({
       type: 'linear', min: -0.5, max: axis.length - 0.5, grid: { display: false }, border: { color: grid },
-      afterBuildTicks: sc => { sc.ticks = axis.map((n, i) => ({ value: i })).filter(t => labels[t.value].endsWith('Q1') && (+labels[t.value].slice(0, 4)) % step === 0); },
-      ticks: { display: show, color: ink3, maxRotation: 0, autoSkip: false, font: { size: 11 },
-        callback: v => { const l = labels[Math.round(v)]; return l ? (narrow ? "'" + l.slice(2, 4) : l.slice(0, 4)) : ''; } }
+      // 12/25 채진 요청: 칸마다 아래에 분기 표시(2×2로 놓여도 어느 분기인지 읽히게)
+      afterBuildTicks: sc => { const qs = axis.length <= 12 ? 1 : axis.length <= 24 ? 2 : axis.length <= 44 ? 4 : 8;
+        sc.ticks = axis.map((n, i) => ({ value: i })).filter(t => { const n = axis[t.value]; return qs < 4 ? (axis.length - 1 - t.value) % qs === 0 : labels[t.value].endsWith('Q1') && (Math.floor(n / 4) % (qs / 4) === 0); }); },
+      ticks: { display: show, color: ink3, maxRotation: 0, autoSkip: false, font: { size: 10 },
+        callback: v => { const l = labels[Math.round(v)]; return l ? "'" + l.slice(2) : ''; } }
     });
     const shade = {
       id: 'fcShade',
@@ -419,7 +427,8 @@
     if (ST.view === 'index') return drawIndex();
 
     // ---- 나란히 보기: 세로로 긴 패널
-    const H = narrow ? { px: 300, f: 240 } : { px: 440, f: 340 };
+    // 12/25 채진 요청(12/6·12/14): 세로 4칸 → 2×2, 칸 크기는 가로세로 비율 그대로 2/3(680×440·340 → 453×293·227)
+    const H = narrow ? { px: 300, f: 240 } : { px: 293, f: 227 };
     const panels = [];
     if (PM.length) panels.push({ k: 'px', data: PM.filter(p => XM(p) >= -0.7).map(p => ({ x: XM(p), y: p.v, m: p.m })) });
     fields.forEach(f => panels.push({ k: f, data: axis.map((n, i) => ({ x: i, y: ser(n, f) })).filter(p => p.y != null) }));
@@ -435,8 +444,9 @@
           right += ` <span class="fc-mc" title="시가총액은 ${V.price_date || '최근'} 주가 기준, PER은 시가총액 ÷ 최근 4개 분기 ${NI} 합">· 시총 ${eok(V.mcap / 100)} · PER ${per}</span>`;
         }
       }
-      return `<div class="fc-pt"><span class="t">${names[p.k]} <span>· ${p.k === 'px' ? '월말 종가, 원, 로그 눈금' : unitTxt + ', 억원'}</span></span><span class="v">${right}</span></div>
-        <div class="fc-c" style="height:${(p.k === 'px' ? H.px : H.f) + (i === panels.length - 1 ? 18 : 0)}px"><canvas data-i="${i}"${p.k === 'px' ? ' data-px="1"' : ''} aria-label="${names[p.k]} 추이"></canvas></div>`;
+      const rowH = narrow ? (p.k === 'px' ? H.px : H.f) : (i < 2 ? H.px : H.f);
+      return `<div class="fc-cell"><div class="fc-pt"><span class="t">${names[p.k]} <span>· ${p.k === 'px' ? '월말 종가, 원, 로그 눈금' : unitTxt + ', 억원'}</span></span><span class="v">${right}</span></div>
+        <div class="fc-c" style="height:${rowH + 18}px"><canvas data-i="${i}"${p.k === 'px' ? ' data-px="1"' : ''} aria-label="${names[p.k]} 추이"></canvas></div></div>`;
     }).join('');
     if (!panels.length) body.innerHTML = '<p class="fc-note">그릴 데이터가 없어요.</p>';
     const zero = { id: 'fcZero', beforeDatasetsDraw(ch) { const y = ch.scales.y; if (y.type !== 'linear' || y.min > 0 || y.max < 0) return; const c = ch.ctx, p = y.getPixelForValue(0); c.save(); c.strokeStyle = ink3; c.lineWidth = 1; c.beginPath(); c.moveTo(ch.chartArea.left, p); c.lineTo(ch.chartArea.right, p); c.stroke(); c.restore(); } };
@@ -475,7 +485,7 @@
               } } } },
           onClick: (ev, act, ch) => pick(ch, ev),
           scales: {
-            x: xScale(last),
+            x: xScale(true),
             y: Object.assign({ position: 'left', afterFit: sc => { sc.width = YW; }, grid: { color: grid }, border: { display: false },
               ticks: { color: ink3, font: { size: 10.5 }, maxTicksLimit: 5, callback: v => isP ? fmt(v) : tickEok(v) } }, ys,
               ys.type === 'logarithmic' ? { afterBuildTicks: logTicks, ticks: { color: ink3, font: { size: 10.5 }, autoSkip: false, callback: v => fmt(v) } } : {})

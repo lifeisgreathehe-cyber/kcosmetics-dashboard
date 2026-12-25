@@ -102,9 +102,9 @@
       ${oneoff.length?`<p style="font-size:13.5px;margin:8px 0 4px"><b>영업 밖(순이익) 요인:</b> ${oneoff.map(x=>`${x.q} 순이익 ${eok(x.ni)} (영업이익 ${eok(x.op)}로 보면 예상보다 ${sg(x.gap)})`).join(' · ')}. 과징금·손상차손·지분법·환차손익·자산 매각 같은 일회성인지 확인이 필요해요.</p>`:''}
       ${ev.length?`<details style="margin:6px 0"><summary style="cursor:pointer;font-size:13px">이 기간 실적 관련 뉴스·리포트 제목 ${ev.length}건</summary><ul style="margin:4px 0 0 18px;font-size:13px">${ev.map(x=>`<li>${esc(x.d)} ${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)} <span class="sub">${esc(x.o)}</span></li>`).join('')}</ul></details>`:''}`;
     return `<h4 style="margin:14px 0 4px">${NUM[i]||''} ${p.q0} → ${p.q1}${p.open?' (진행 중)':''}: 영업이익(최근 4개 분기 합) ${eok(p.op0)} → ${eok(p.op1)} <span style="${col(ch)}">${sg(ch)}</span><span style="font-weight:400;font-size:13px">${pxLine(p)}</span></h4>
-      ${st?p.story.map(storyBox).join(''):verBox(p)}
-      <div class="chart" style="height:340px;margin:6px 0"><canvas id="c-bridge-w"></canvas></div>
-      ${st?`<details style="margin:4px 0 8px"><summary style="cursor:pointer;font-size:13px">숫자로 쪼갠 분해·지표 상관 보기</summary>${nums}${p.ver&&p.ver.length?verBox(p):''}</details>`:nums}`;
+      <div class="br-2"><div><div class="chart" style="height:300px;margin:6px 0"><canvas id="c-bridge-w"></canvas></div>
+      ${st?`<details style="margin:4px 0 8px"><summary style="cursor:pointer;font-size:13px">숫자로 쪼갠 분해·지표 상관 보기</summary>${nums}${p.ver&&p.ver.length?verBox(p):''}</details>`:''}</div>
+      <div class="br-txt">${st?p.story.map(storyBox).join(''):verBox(p)+nums}</div></div>`;
   }
 
   function sensHtml(r){
@@ -161,6 +161,10 @@
     drawW(p);
   }
 
+  // 12/25 채진 요청(12/6): 차트 가로를 절반으로 줄이고 오른쪽에 설명을 놓아 공간을 효율적으로
+  if(!document.getElementById('br-css')){const st=document.createElement('style');st.id='br-css';
+    st.textContent='.br-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:start}.br-2 .br-txt{min-width:0}.br-2 .br-txt>div:first-child,.br-2 .br-txt>p:first-child{margin-top:6px!important}@media(max-width:900px){.br-2{grid-template-columns:minmax(0,1fr)}}';
+    document.head.appendChild(st);}
   async function render(code){
     const r=await J(code); if(code!==cur) return;
     let box=$('#co-bridge');
@@ -176,9 +180,9 @@
     const nm=($('#co-select')&&$('#co-select').selectedOptions[0]&&$('#co-select').selectedOptions[0].textContent)||code;
     box.innerHTML=`<h2>실적이 오르내린 이유 — 국면별 원인 분해</h2>
       <p class="sub">최근 4개 분기 합 영업이익이 10% 넘게(또는 매출의 0.5% 넘게) 방향을 바꾼 지점으로 국면을 나눴어요. 차트의 띠나 아래 버튼을 누르면 그 국면의 원인이 열려요. 국면마다 무엇이 이익을 움직였는지(수요·가격·원가·인수 등)를 증권사 리포트·사업보고서·기사로 확인해 설명하고, 그 시기 주가가 어떻게 반응했는지와 흐름이 이어질지를 적었어요. 막대 차트는 영업이익 변화를 물량·판가·원가·판관비로 쪼갠 숫자예요. ✔ 표시는 자료로 확인한 국면이에요.</p>
-      ${summary(r)}
-      <div class="chart" style="height:420px"><canvas id="c-bridge"></canvas></div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px">${big.map((p,i)=>`<button class="bp" data-i="${i}" style="border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:transparent;color:var(--ink);cursor:pointer;font-size:12.5px">${NUM[i]||''} ${p.q0}→${p.q1} <span style="${col(p.op1-p.op0)}">${sg(p.op1-p.op0)}</span>${(p.ver&&p.ver.length)||(p.story&&p.story.length)?' ✔':''}</button>`).join('')}</div>
+      <div class="br-2"><div><div class="chart" style="height:340px"><canvas id="c-bridge"></canvas></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px">${big.map((p,i)=>`<button class="bp" data-i="${i}" style="border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:transparent;color:var(--ink);cursor:pointer;font-size:12.5px">${NUM[i]||''} ${p.q0}→${p.q1} <span style="${col(p.op1-p.op0)}">${sg(p.op1-p.op0)}</span>${(p.ver&&p.ver.length)||(p.story&&p.story.length)?' ✔':''}</button>`).join('')}</div></div>
+      <div class="br-txt">${summary(r)}</div></div>
       <div id="bridge-phase"></div>
       ${sensHtml(r)}
       ${r.segments?`<h4 style="margin:16px 0 4px">사업부별로 보면</h4><div style="font-size:13.5px;line-height:1.7">${r.segments.map(x=>`<p style="margin:0 0 6px"><b>${esc(x.h)}</b>: ${esc(x.p)}</p>`).join('')}</div>`:''}
