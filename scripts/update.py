@@ -1234,6 +1234,23 @@ def update_stock_hist():
         cc = json.loads((CONFIG / "companies.json").read_text("utf-8"))
         cc = cc["companies"] if isinstance(cc, dict) else cc
         codes = [[c["code"], c["name"]] for c in cc]
+    elif codes == "all+holdings":  # 지주회사: 회사 전체 + 보유 상장 지분(월말 할인율 이력용, docs/holdco/data/holdings.json)
+        cc = json.loads((CONFIG / "companies.json").read_text("utf-8"))
+        cc = cc["companies"] if isinstance(cc, dict) else cc
+        codes = [[c["code"], c["name"]] for c in cc]
+        seen = {c for c, _ in codes}
+        try:
+            hj = json.loads((DATA / "holdings.json").read_text("utf-8")).get("companies", {})
+        except Exception:  # noqa: BLE001
+            hj = {}
+        for h in hj.values():
+            for row in (h.get("listed_all") or []):
+                if row[0] not in seen:
+                    seen.add(row[0])
+                    codes.append([row[0], row[0]])
+    cfgj = json.loads(p.read_text("utf-8"))
+    long_codes = set(cfgj.get("long", []))  # 20년 이상 장기 이력이 필요한 종목(예: 업종 사이클 비교용 삼성전자)
+    long_from = cfgj.get("long_from", "2005-01")
     out = {}
     for code, name in codes:
         rows = []
@@ -1258,6 +1275,25 @@ def update_stock_hist():
                         rows.append((dt.datetime.fromtimestamp(t, KST).strftime("%Y-%m"), round(c)))
             except Exception as e:  # noqa: BLE001
                 log("월봉 요청 실패(야후):", code, e)
+        if rows and code in long_codes and min(r[0] for r in rows) > long_from:
+            # 네이버 월봉은 약 10년치만 줘서, 더 오래된 달은 야후 월봉(max)을 겹치는 달 비율로 맞춰 앞에 붙인다
+            try:
+                j = _get_json(YAHOO + f"{code}.KS", {"range": "max", "interval": "1mo"})
+                res = j["chart"]["result"][0]
+                cl = res["indicators"]["quote"][0]["close"]
+                y = {}
+                for t, c in zip(res["timestamp"], cl):
+                    if c:
+                        y[dt.datetime.fromtimestamp(t, KST).strftime("%Y-%m")] = c
+                nv = dict(rows)
+                ov = [m for m in sorted(nv)[:12] if m in y and nv[m] and y[m]]
+                if ov:
+                    k = sum(nv[m] / y[m] for m in ov) / len(ov)
+                    first = min(nv)
+                    rows = [(m, round(v * k)) for m, v in y.items() if long_from <= m < first] + rows
+                    log("월봉 장기 보강(야후):", name, len(ov), "개월 겹침, 배율", round(k, 4))
+            except Exception as e:  # noqa: BLE001
+                log("월봉 장기 보강 실패:", code, e)
         if rows:
             d = dict(rows)
             ms = sorted(d)

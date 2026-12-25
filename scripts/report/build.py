@@ -264,6 +264,12 @@ def main():
             for k, val_ in d.items():
                 if not k.startswith("_") and val_ is not None:
                     base[k] = val_
+        prof = jload(ROOT / "raw" / "profile" / f"{code}.json") or {}
+        for y, d in (prof.get("cf") or {}).items():   # scripts/profile/collect.py(Actions, OpenDART 현금흐름표): 빈 칸만 채운다
+            if y in annual:
+                for k in ("ocf", "capex", "capex_intang", "buyback", "div_paid", "dep", "amort", "inv_re"):
+                    if annual[y].get(k) is None and d.get(k) is not None:
+                        annual[y][k] = d[k]
         price = (q or {}).get("price") or (v or {}).get("price")
         peers = [p for p in peers_pool.get(ind, []) if p["group"] == c.get("group") and p["code"] != code]
         if len(peers) < 4:
