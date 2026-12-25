@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "method": "방산·항공우주 사이클을 반영한 내재가치예요. ① 정상 이익(E1): 최근 1년 순이익이 아니라 회사별로 '수주잔고가 평균 속도로 매출이 되는 해'의 지배주주순이익을 썼어요. 방산은 수출 계약(폴란드 K2·K9, 중동 천궁-II)이 인도되는 해에 이익이 몰리고, 인도 시점이 한 분기만 밀려도 분기 이익이 반 토막 나요(한화에어로스페이스 2026년 3분기). 그래서 수주잔고(현재 4사 합계 약 100조원) ÷ 연 매출로 몇 년치 일감이 있는지와 수출 비중(이익률이 내수의 2~3배)을 보고 정했어요. ② 지금 이익이 정상보다 높거나 낮은 부분은 수주잔고가 소화되는 1~3년만 이어진다고 보고 현재가치만 더하거나 빼요. ③ 성장률(g)은 유럽·중동 재무장, 국방비 증가, 우주 산업처럼 구조적인 부분만 반영해요. ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인해요. 체계업체가 받은 선수금(계약부채)은 납품 대금이라 순현금에 더하지 않았어요. 적자인 우주·항공 부품 회사는 정상 이익을 잡을 수 없어 회복 확률을 가중한 자산가치(대체 적정가)로 봐요.",
  "terminal_growth": 2.0,
  "asof": "2026-12-17",
@@ -738,21 +738,21 @@
     "scenarios": {
      "bear": {
       "g": 0,
-      "value": 2358739,
-      "per_share": 24198,
-      "upside": -76.6
+      "value": 2393234,
+      "per_share": 24552,
+      "upside": -76.3
      },
      "base": {
       "g": 10.0,
-      "value": 3815399,
-      "per_share": 39142,
-      "upside": -62.2
+      "value": 3897531,
+      "per_share": 39985,
+      "upside": -61.4
      },
      "bull": {
       "g": 15.0,
-      "value": 4827565,
-      "per_share": 49526,
-      "upside": -52.1
+      "value": 4966368,
+      "per_share": 50950,
+      "upside": -50.8
      }
     },
     "c_T": 0.789,
@@ -777,7 +777,153 @@
       "bull": []
      }
     },
-    "net_cash_added": 0
+    "net_cash_added": 0,
+    "scenarios_ex_pipeline": {
+     "bear": {
+      "g": 0,
+      "value": 2358739,
+      "per_share": 24198,
+      "upside": -76.6
+     },
+     "base": {
+      "g": 10.0,
+      "value": 3815399,
+      "per_share": 39142,
+      "upside": -62.2
+     },
+     "bull": {
+      "g": 15.0,
+      "value": 4827565,
+      "per_share": 49526,
+      "upside": -52.1
+     }
+    },
+    "pipeline_added": 82132
+   },
+   "rnpv": {
+    "mode": "add",
+    "r": 11.0,
+    "assets": [
+     {
+      "name": "KF-21 첫 수출",
+      "ind": "KF-21 전투기 해외 판매",
+      "phase": "2상",
+      "pos": 0.35,
+      "peak": 8000,
+      "share": 0.1,
+      "launch": 2029,
+      "ms": null,
+      "note": "수출 40대가량을 6~8년에 걸쳐 인도한다고 보고 연 매출 8,000억원(1대 약 1,000억원대 가정), 영업이익률 10%. 국내 양산은 이미 이익 전망에 들어 있어요.",
+      "value": 82132,
+      "stage": "수출 협상",
+      "next_pos": 0.85,
+      "status": "진행",
+      "trial": "체계개발 완료(2026-07), 공군 2032년까지 약 120대. 인도네시아는 국내 생산을 포기하고 직구매로 전환 검토, 필리핀은 FA-50 24대 운용 경험으로 긍정적이지만 미국 등과 경쟁, 사우디는 블록3(5세대급) 요구, UAE는 신흥 후보.",
+      "readout": "첫 수출 계약(인도네시아 직구매·필리핀 다목적 전투기 사업·중동).",
+      "rd": "2027-06",
+      "rd_est": true,
+      "mkt": "수출 물량·금액 공개 수치는 없어요. 기사들은 각 나라 요구(기술 이전·스텔스 성능·금융 지원)를 맞출 수 있는지에 달렸다고 봐요.",
+      "comps": [
+       "미국 F-16V·F-35",
+       "프랑스 라팔",
+       "스웨덴 그리펜",
+       "중국 J-10C"
+      ],
+      "views": [
+       [
+        "아시아경제(2026-07-22)",
+        "수출 전망은 불확실, 나라별 요구 충족 능력에 달림",
+        "https://view.asiae.co.kr/en/article/2026072209151686038"
+       ],
+       [
+        "다음/세계일보(2026-07-03)",
+        "필리핀에 20대 제안, 기체값 70% 금융 지원 카드",
+        "https://v.daum.net/v/20260703112926248"
+       ]
+      ],
+      "take": "수출 40대가량을 6~8년에 걸쳐 인도한다고 보고 연 매출 8,000억원(1대 약 1,000억원대 가정), 영업이익률 10%. 국내 양산은 이미 이익 전망에 들어 있어요.",
+      "pos_note": "35%: 후보국은 여럿이지만 계약 직전 단계인 곳이 없어요. 첫 계약이 나오면 85%로 올려요.",
+      "src": [
+       [
+        "아시아경제 2026-07-22",
+        "https://view.asiae.co.kr/en/article/2026072209151686038"
+       ]
+      ],
+      "kw": [
+       "KF-21",
+       "수출"
+      ],
+      "checked": "2026-12-25"
+     }
+    ],
+    "platform": 0,
+    "platform_note": "",
+    "burn": null,
+    "burn_years": 4,
+    "burn_pv": 0,
+    "note": "정상 이익 2,800억원: 2027년 매출 5조원 × 영업이익률 7% × 세후 78% ≈ 2,730억원. 최근 4개 분기 순이익(약 1,600억원)은 양산 전환 초기 비용과 영업외 손실로 낮아요.",
+    "scenarios": {
+     "bear": {
+      "pipeline": 34495,
+      "value": 2393234,
+      "per_share": 24552,
+      "upside": -76.3
+     },
+     "base": {
+      "pipeline": 82132,
+      "value": 3897531,
+      "per_share": 39985,
+      "upside": -61.4
+     },
+     "bull": {
+      "pipeline": 138803,
+      "value": 4966368,
+      "per_share": 50950,
+      "upside": -50.8
+     }
+    },
+    "binary": {
+     "assets": [
+      {
+       "name": "KF-21 첫 수출",
+       "phase": "2상",
+       "pos": 0.35,
+       "next_pos": 0.85,
+       "rd": "2027-06",
+       "readout": "첫 수출 계약(인도네시아 직구매·필리핀 다목적 전투기 사업·중동).",
+       "fail": {
+        "value": 3815399,
+        "per_share": 39142,
+        "upside": -62.2
+       },
+       "next": {
+        "value": 4014862,
+        "per_share": 41188,
+        "upside": -60.2
+       },
+       "approve": {
+        "value": 4050061,
+        "per_share": 41550,
+        "upside": -59.9
+       }
+      }
+     ],
+     "base": {
+      "value": 3897531,
+      "per_share": 39985,
+      "upside": -61.4
+     },
+     "all_fail": {
+      "value": 3815399,
+      "per_share": 39142,
+      "upside": -62.2
+     },
+     "all_approve": {
+      "value": 4050061,
+      "per_share": 41550,
+      "upside": -59.9
+     }
+    }
    },
    "quant": {
     "pos": "하강기",
@@ -805,20 +951,20 @@
      "base": 0.45,
      "bull": 0.15
     },
-    "weighted": 3384560,
-    "weighted_ps": 34722,
-    "weighted_upside": -66.5,
+    "weighted": 3456138,
+    "weighted_ps": 35457,
+    "weighted_upside": -65.7,
     "stress": {
      "E": 82561,
      "margin": 2.0,
      "g": 0,
-     "value": 2086294,
-     "per_share": 21403,
+     "value": 2120789,
+     "per_share": 21757,
      "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 2.0% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 21403,
-    "max_loss": 79.3,
-    "up_bull": -52.1,
+    "down_ps": 21757,
+    "max_loss": 79.0,
+    "up_bull": -50.8,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
@@ -832,8 +978,8 @@
      }
     },
     "mos": 50,
-    "buy_ps": 17361,
-    "buy_gap": -83.2,
+    "buy_ps": 17728,
+    "buy_gap": -82.9,
     "implied_margin": 18.4,
     "base_margin": 7.0,
     "hist_margin": [
@@ -843,7 +989,7 @@
     ],
     "verdict": "낙관 시나리오도 넘는 가격",
     "tone": "neg",
-    "note": "지금 주가가 맞으려면 이익이 연 10.0%씩 늘면서 순이익률 18.4%가 이어져야 해요(과거 -11.3%~9.0%, 평균 4.1%, 이 리포트의 정상 이익 가정 7.0%). 과거 최고보다 높은 수익성을 이미 가격에 넣은 상태라, 좋은 소식이 나와도 '예상대로'일 뿐이고 실망하면 하락폭이 커요. 사이클이 좋은 쪽에 있는데 가격도 좋은 수익성을 전제해, 남들과 같은 낙관에 올라타는 위치예요. 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 79% 손실, 낙관 시나리오면 -52%로 손익 구조는 '불리'예요."
+    "note": "지금 주가가 맞으려면 이익이 연 10.0%씩 늘면서 순이익률 18.4%가 이어져야 해요(과거 -11.3%~9.0%, 평균 4.1%, 이 리포트의 정상 이익 가정 7.0%). 과거 최고보다 높은 수익성을 이미 가격에 넣은 상태라, 좋은 소식이 나와도 '예상대로'일 뿐이고 실망하면 하락폭이 커요. 사이클이 좋은 쪽에 있는데 가격도 좋은 수익성을 전제해, 남들과 같은 낙관에 올라타는 위치예요. 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 79% 손실, 낙관 시나리오면 -51%로 손익 구조는 '불리'예요."
    },
    "metrics": {
     "q": "2026Q3",
@@ -970,82 +1116,82 @@
        "E_T": 280000,
        "E1": 280000,
        "g": 0.0,
-       "V0": 2358739,
-       "up": -76.6,
-       "per": 9.0,
-       "pipeline": false,
-       "per_fv": 9.9,
+       "V0": 2393234,
+       "up": -76.3,
+       "per": null,
+       "pipeline": true,
+       "per_fv": null,
        "capped": false,
        "stress": true,
        "stress_cut": 272446,
        "how": "불황 2016~2025 중 두 번째로 나쁜 해의 순이익률 2.0% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)",
        "excess": 0,
        "nc": 0,
-       "value": 2509901,
+       "value": 2564205,
        "cash": 770000,
        "cash_fv": 930871,
        "div": 0,
-       "value_ps": 25749,
+       "value_ps": 26306,
        "cash_ps": 9550,
        "div_ps": 0,
-       "ret": -19.4,
-       "ret_fv": -18.1,
+       "ret": -19.1,
+       "ret_fv": -17.9,
        "ret_old": -16.6
       },
       "base": {
        "E_T": 409948,
        "E1": 280000,
        "g": 10.0,
-       "V0": 3815399,
-       "up": -62.2,
-       "per": 11.9,
-       "pipeline": false,
-       "per_fv": 11.9,
+       "V0": 3897531,
+       "up": -61.4,
+       "per": null,
+       "pipeline": true,
+       "per_fv": null,
        "capped": false,
        "stress": false,
        "stress_cut": 0,
        "how": "",
        "excess": 0,
        "nc": 0,
-       "value": 4889194,
+       "value": 5018490,
        "cash": 940185,
        "cash_fv": 1117155,
        "div": 0,
-       "value_ps": 50158,
+       "value_ps": 51485,
        "cash_ps": 11461,
        "div_ps": 0,
-       "ret": -9.9,
-       "ret_fv": -9.9,
+       "ret": -9.5,
+       "ret_fv": -9.5,
        "ret_old": -3.1
       },
       "bull": {
        "E_T": 489722,
        "E1": 280000,
        "g": 15.0,
-       "V0": 4827565,
-       "up": -52.1,
-       "per": 13.0,
-       "pipeline": false,
-       "per_fv": 13.0,
+       "V0": 4966368,
+       "up": -50.8,
+       "per": null,
+       "pipeline": true,
+       "per_fv": null,
        "capped": false,
        "stress": false,
        "stress_cut": 0,
        "how": "",
        "excess": 0,
        "nc": 0,
-       "value": 6375808,
+       "value": 6594317,
        "cash": 1038327,
        "cash_fv": 1223932,
        "div": 0,
-       "value_ps": 65409,
+       "value_ps": 67651,
        "cash_ps": 12556,
        "div_ps": 0,
-       "ret": -5.5,
-       "ret_fv": -5.5,
+       "ret": -5.0,
+       "ret_fv": -5.0,
        "ret_old": 3.9
       }
      },
-     "weighted": -13.0,
+     "weighted": -12.7,
      "weights": {
       "bear": 0.4,
       "base": 0.45,
@@ -1054,9 +1200,9 @@
      "r": 9.5
     },
     "plan": {
-     "start_ps": 39142,
-     "add_ps": 17361,
-     "trim_ps": 49526,
+     "start_ps": 39985,
+     "add_ps": 17728,
+     "trim_ps": 50950,
      "price": 103500,
      "zone": "비중 축소 구간"
     },
@@ -11110,31 +11256,31 @@
    {
     "industry": "cosmetics",
     "n": 44,
-    "median_upside": 3.6,
-    "share_above": 50,
+    "median_upside": 4.0,
+    "share_above": 48,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "semi",
     "n": 111,
-    "median_upside": -37.9,
-    "share_above": 70,
+    "median_upside": -39.6,
+    "share_above": 72,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "chem",
     "n": 54,
-    "median_upside": -0.9,
-    "share_above": 50,
+    "median_upside": -5.0,
+    "share_above": 54,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "battery",
-    "n": 66,
-    "median_upside": -55.7,
+    "n": 65,
+    "median_upside": -51.7,
     "share_above": 86,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -11142,15 +11288,15 @@
    {
     "industry": "apparel",
     "n": 32,
-    "median_upside": 7.9,
-    "share_above": 44,
+    "median_upside": -2.1,
+    "share_above": 50,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "food",
     "n": 48,
-    "median_upside": 18.1,
+    "median_upside": 15.8,
     "share_above": 46,
     "label": "다소 차가움",
     "shift": 0
@@ -11158,15 +11304,15 @@
    {
     "industry": "logistics",
     "n": 25,
-    "median_upside": 7.4,
-    "share_above": 48,
+    "median_upside": -0.2,
+    "share_above": 52,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "auto",
     "n": 55,
-    "median_upside": 47.7,
+    "median_upside": 44.6,
     "share_above": 35,
     "label": "냉각(비관 쪽)",
     "shift": -1
@@ -11174,47 +11320,47 @@
    {
     "industry": "steel",
     "n": 71,
-    "median_upside": -21.5,
-    "share_above": 63,
+    "median_upside": -23.6,
+    "share_above": 68,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "bio",
     "n": 65,
-    "median_upside": -29.2,
-    "share_above": 62,
+    "median_upside": -26.3,
+    "share_above": 63,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "construction",
     "n": 64,
-    "median_upside": 0.9,
-    "share_above": 50,
+    "median_upside": -3.8,
+    "share_above": 53,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "ship",
     "n": 33,
-    "median_upside": -48.4,
-    "share_above": 91,
+    "median_upside": -49.4,
+    "share_above": 94,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "energy",
     "n": 89,
-    "median_upside": -43.0,
-    "share_above": 71,
+    "median_upside": -43.8,
+    "share_above": 72,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "internet",
     "n": 69,
-    "median_upside": -19.6,
+    "median_upside": -22.6,
     "share_above": 64,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -11222,18 +11368,18 @@
    {
     "industry": "finance",
     "n": 75,
-    "median_upside": -17.8,
-    "share_above": 56,
+    "median_upside": -19.2,
+    "share_above": 57,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "travel",
     "n": 22,
-    "median_upside": -13.3,
+    "median_upside": -19.1,
     "share_above": 64,
-    "label": "다소 뜨거움",
-    "shift": 0
+    "label": "과열(낙관 쪽)",
+    "shift": 1
    }
   ],
   "weights": {

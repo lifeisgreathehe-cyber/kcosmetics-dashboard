@@ -206,7 +206,7 @@ tr.cfx td{background:rgba(127,127,127,.045)}
   function sideBySide(card){
     if(!card) return;
     card.querySelectorAll('table').forEach(t=>{
-      if(t.closest('.sbs,.rv2,.ml-grid,.fc-tbl,.dv-g,details,.biz-card')) return;
+      if(t.closest('.sbs,.rv2,.ml-grid,.fc-tbl,.dv-g,details,.biz-card,.sjs-card')) return;
       const cols=(t.tHead&&t.tHead.rows[0]?t.tHead.rows[0].cells.length:(t.rows[0]?t.rows[0].cells.length:0));
       if(cols<2||cols>5) return;
       let wrap=t; while(wrap.parentElement&&wrap.parentElement!==card&&wrap.parentElement.children.length===1) wrap=wrap.parentElement;
