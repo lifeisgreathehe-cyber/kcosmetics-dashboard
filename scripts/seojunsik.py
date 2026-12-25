@@ -118,6 +118,9 @@ def sjs_one(rec, co, divs, series, cfg_c, root=None, code=None):
         return None
     pbr = mcap / equity
     bps = price / pbr
+    if pbr > 30 or pbr < 0.05:
+        # 외화 공시(달러 자본)·자본잠식 직전처럼 자기자본 단위나 크기가 시세와 맞지 않으면 책 방법이 의미가 없어요
+        return {"bps": round(bps), "pbr": round(pbr, 2), "skip": f"PBR이 {pbr:.1f}배로 계산 범위를 벗어나(자기자본 단위 확인 필요) 계산하지 않았어요"}
     eq = equity_actual(root, code) if root and code else {}
     est = len(eq) < 4
     if est:
@@ -130,6 +133,8 @@ def sjs_one(rec, co, divs, series, cfg_c, root=None, code=None):
     roe_w = (last3[2] * 3 + last3[1] * 2 + last3[0]) / 6  # 최근 3년 가중평균(3:2:1)
     d = rec.get("dcf") or {}
     roe_n = d.get("roe_norm")  # 정상 이익 ÷ 현재 자기자본(사이클 보정 ROE)
+    if roe_n is not None and not (-50 < roe_n <= 60):
+        roe_n = None  # 단위 오류 등으로 비정상인 값은 쓰지 않아요
     c = d.get("c")
 
     def er(roe, pbr_end=1.0):
@@ -183,7 +188,9 @@ def sjs_one(rec, co, divs, series, cfg_c, root=None, code=None):
         main = norm  # ROE가 들쭉날쭉하면 최근 3년 평균보다 정상 이익 기준 ROE가 미래를 더 잘 나타냄
     adj = er(roe_n if use_norm else roe_w, min(pbr_hist, 3.0)) if pbr_hist and main else None  # 책의 PBR 보정(10년 뒤 과거 평균 PBR)
     e = main["er"] if main else None
-    verdict = None if e is None else ("매수 구간(목표 15% 이상)" if e >= TARGET else
+    if main and main["roe"] <= 0:
+        e = None  # 책: 적자 회사는 장부가치가 줄어들어 채권형 주식이 아니에요 — 기대수익률을 내지 않아요
+    verdict = "계산 안 함(추정 ROE 0% 이하, 책의 채권형 주식이 아님)" if e is None else ("매수 구간(목표 15% 이상)" if e >= TARGET else
                                       "보유 구간(10~15%)" if e >= SELL else "매도 검토 구간(시장 기대수익률 10% 미만)")
     if verdict and fit <= 1:
         verdict += " · 책 조건 미충족, 참고용"
