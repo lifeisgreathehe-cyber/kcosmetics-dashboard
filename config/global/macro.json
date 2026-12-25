@@ -1,0 +1,52 @@
+{
+  "_note": "국가별 대표 지수(야후 일봉 → 월말)와 거시지표(FRED). kind: level=수준(로그 축·전년비로 선후행 판정), rate=금리·비율(선형 축·12개월 변화폭으로 판정). inv=true면 오를수록 주가에 부정적이라고 보고 부호를 뒤집어 해석.",
+  "regions": {
+    "US": {"name": "미국", "ccy": "USD", "main": "^GSPC",
+      "indices": [["^GSPC", "S&P 500"], ["^IXIC", "나스닥 종합"], ["^DJI", "다우존스 산업평균"]],
+      "macro": [
+        ["DGS10", "미국 10년물 국채금리(%)", "rate"],
+        ["FEDFUNDS", "미국 기준금리(연방기금, %)", "rate"],
+        ["T10Y2Y", "장단기 금리차 10년-2년(%p)", "rate"],
+        ["BAA10Y", "회사채(Baa) 신용스프레드(%p)", "rate", true],
+        ["CPIAUCSL", "미국 소비자물가지수", "level"],
+        ["UNRATE", "미국 실업률(%)", "rate", true],
+        ["INDPRO", "미국 산업생산지수", "level"],
+        ["M2SL", "미국 M2 통화량", "level"],
+        ["CP", "미국 기업이익(세후, 분기)", "level"],
+        ["UMCSENT", "미시간대 소비자심리", "level"],
+        ["DTWEXBGS", "달러 지수(광의, 무역가중)", "level", true]
+      ]},
+    "JP": {"name": "일본", "ccy": "JPY", "main": "^N225",
+      "indices": [["^N225", "닛케이 225"]],
+      "macro": [
+        ["EXJPUS", "엔/달러 환율(엔)", "level"],
+        ["IRLTLT01JPM156N", "일본 10년물 국채금리(%)", "rate"],
+        ["LRUN64TTJPM156S", "일본 실업률(%)", "rate", true],
+        ["JPNPROINDMISMEI", "일본 산업생산지수", "level"],
+        ["JPNCPIALLMINMEI", "일본 소비자물가지수", "level"],
+        ["DGS10", "미국 10년물 국채금리(%)", "rate"]
+      ]},
+    "CN": {"name": "중국", "ccy": "CNY", "main": "000001.SS",
+      "indices": [["000001.SS", "상하이 종합"], ["^HSI", "홍콩 항셍"], ["000300.SS", "CSI 300"]],
+      "macro": [
+        ["EXCHUS", "위안/달러 환율(위안)", "level", true],
+        ["XTEXVA01CNM667S", "중국 수출액(달러)", "level"],
+        ["IR3TIB01CNM156N", "중국 3개월 은행간 금리(%)", "rate", true],
+        ["CPALTT01CNM659N", "중국 소비자물가 상승률(%)", "rate"],
+        ["PCOPPUSDM", "구리 가격(달러/톤)", "level"],
+        ["MYAGM2CNM189N", "중국 M2 통화량", "level"]
+      ]},
+    "EU": {"name": "유럽", "ccy": "EUR", "main": "^GDAXI",
+      "indices": [["^GDAXI", "독일 DAX"], ["^STOXX50E", "유로 스톡스 50"], ["^FTSE", "영국 FTSE 100"], ["^FCHI", "프랑스 CAC 40"]],
+      "macro": [
+        ["IRLTLT01DEM156N", "독일 10년물 국채금리(%)", "rate"],
+        ["ECBDFR", "ECB 예금금리(%)", "rate"],
+        ["EXUSEU", "달러/유로 환율(달러)", "level"],
+        ["CP0000EZ19M086NEST", "유로존 소비자물가지수", "level"],
+        ["DEUPROINDMISMEI", "독일 산업생산지수", "level"],
+        ["LRHUTTTTEZM156S", "유로존 실업률(%)", "rate", true],
+        ["POILBREUSDM", "브렌트유(달러/배럴)", "level", true]
+      ]}
+  },
+  "krw": [["EXKOUS", "원/달러 환율(원, 월평균)"]]
+}
