@@ -12,6 +12,7 @@
    → raw/valueup/naver.json
 
 2) --dart : OpenDART (키는 환경변수 DART_API_KEY, 키가 들어간 URL·값은 절대 출력하지 않는다)
+     (실행 순서: B단계 먼저 예산 70%까지, 남은 예산으로 A단계)
      A단계(전 종목)   최근 정기보고서 연결 재무상태표(없으면 별도) → 현금·금융상품·차입금·자본
      B단계(후보만)    별도 재무상태표·최근 3개 사업연도 별도 순이익(상증법 순손익가치), 최대주주 현황,
                       임원 현황(출생연월 → 오너 나이), 주식 총수(자기주식), 2024.5 이후 거래소·주요사항 공시
@@ -369,48 +370,14 @@ def run_dart(budget, minutes, force_codes, max_age):
 
     t0 = time.time()
     done_a = done_b = 0
-    # A단계: 재무상태표가 없거나 오래된 회사 전부(시가총액 작은 회사도) → B단계: 후보만, PBR 낮은 순
-    todo_a = [c for c in stocks if c in cm and (c in force_codes or age_days((store.get(c) or {}).get("a_at")) >= max_age
-                                                  or (store.get(c) or {}).get("v") != DART_V)]
-    todo_a.sort(key=lambda c: (c not in force_codes, prio(c)))
-    log(f"[dart] A단계 대상 {len(todo_a)}곳")
-    for c in todo_a:
-        if dart.calls >= budget * 0.45 or time.time() - t0 > minutes * 60 * 0.45 or dart.stop:
-            break
-        yy, rc, rows = latest_fs(dart, cm[c], "CFS")
-        if rows is None:
-            continue
-        div = "CFS"
-        if not rows:
-            yy, rc, rows = latest_fs(dart, cm[c], "OFS")
-            div = "OFS"
-            if rows is None:
-                continue
-        e = store.setdefault(c, {})
-        e["v"] = DART_V
-        e["a_at"] = NOW.isoformat(timespec="seconds")
-        if rows:
-            b = parse_bs(rows) or {}
-            b.update({"period": f"{yy}/{rc}", "div": div, **{k: v for k, v in parse_is(rows).items()}})
-            e["a"] = b
-        else:
-            e["a"] = {"none": True}
-        done_a += 1
-        if done_a % 100 == 0:
-            log(f"  A {done_a}/{len(todo_a)} (호출 {dart.calls}, {time.time() - t0:.0f}s)")
-            save(RAW / "dart.json", store)
-    save(RAW / "dart.json", store)
-    if dart.stop:
-        log(f"[dart] 중단: {dart.stop}")
-        return
-
+    # B단계(후보: 오너·나이·공시·부동산)를 먼저 — PBR 낮은 순. 남은 몫(30%+)으로 A단계(전 종목 재무상태표)
     todo_b = [c for c in stocks if c in cm and is_cand(c) and
               (c in force_codes or age_days((store.get(c) or {}).get("b_at")) >= max_age)]
     todo_b.sort(key=lambda c: (c not in force_codes, prio(c)))
     log(f"[dart] B단계 대상 {len(todo_b)}곳 (후보 {sum(1 for c in stocks if c in cm and is_cand(c))}곳)")
     for c in todo_b:
-        if dart.calls >= budget or time.time() - t0 > minutes * 60 or dart.stop:
-            log("[dart] 예산 소진, 다음 실행에서 이어서")
+        if dart.calls >= budget * 0.7 or time.time() - t0 > minutes * 60 * 0.7 or dart.stop:
+            log("[dart] B단계 몫(70%) 소진, 다음 실행에서 이어서")
             break
         corp = cm[c]
         e = store.setdefault(c, {})
@@ -445,6 +412,39 @@ def run_dart(budget, minutes, force_codes, max_age):
         if done_b % 50 == 0:
             log(f"  B {done_b}/{len(todo_b)} (호출 {dart.calls}, {time.time() - t0:.0f}s)")
             save(RAW / "dart.json", store)
+    save(RAW / "dart.json", store)
+    # A단계: 재무상태표가 없거나 오래된 회사 전부(시가총액 작은 회사도) → B단계: 후보만, PBR 낮은 순
+    todo_a = [c for c in stocks if c in cm and (c in force_codes or age_days((store.get(c) or {}).get("a_at")) >= max_age
+                                                  or (store.get(c) or {}).get("v") != DART_V)]
+    todo_a.sort(key=lambda c: (c not in force_codes, prio(c)))
+    log(f"[dart] A단계 대상 {len(todo_a)}곳")
+    for c in todo_a:
+        if dart.calls >= budget or time.time() - t0 > minutes * 60 or dart.stop:
+            break
+        yy, rc, rows = latest_fs(dart, cm[c], "CFS")
+        if rows is None:
+            continue
+        div = "CFS"
+        if not rows:
+            yy, rc, rows = latest_fs(dart, cm[c], "OFS")
+            div = "OFS"
+            if rows is None:
+                continue
+        e = store.setdefault(c, {})
+        e["v"] = DART_V
+        e["a_at"] = NOW.isoformat(timespec="seconds")
+        if rows:
+            b = parse_bs(rows) or {}
+            b.update({"period": f"{yy}/{rc}", "div": div, **{k: v for k, v in parse_is(rows).items()}})
+            e["a"] = b
+        else:
+            e["a"] = {"none": True}
+        done_a += 1
+        if done_a % 100 == 0:
+            log(f"  A {done_a}/{len(todo_a)} (호출 {dart.calls}, {time.time() - t0:.0f}s)")
+            save(RAW / "dart.json", store)
+    save(RAW / "dart.json", store)
+
     save(RAW / "dart.json", store)
     if dart.stop:
         log(f"[dart] 중단: {dart.stop}")

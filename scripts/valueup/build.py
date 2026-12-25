@@ -200,6 +200,8 @@ def main():
         price = s.get("price")
         e = dart.get(c) or {}
         a, ofs, fy = e.get("a") or {}, e.get("ofs") or {}, e.get("ofs_fy") or {}
+        if (not a or a.get("none")) and ofs:
+            a = {**ofs, "div": "OFS"}   # A단계 전이면 별도 재무상태표로 대신
         ow = owners(e.get("owners"))
         shares_fb = (mc * 1e8 / price) if mc and price else None
         shares, tre_pct = treasury(e.get("owners"), shares_fb)
