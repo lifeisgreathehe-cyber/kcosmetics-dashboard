@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24",
+"updated": "2026-11-29",
 "companies": [
 {
 "code": "000720",
@@ -6075,10 +6075,10 @@
 "ni": 47563
 },
 "2022Q4": {
-"rev": null,
-"gp": null,
-"op": null,
-"ni": null
+"rev": -964614,
+"gp": -93196,
+"op": -26538,
+"ni": 8898
 },
 "2023Q1": {
 "rev": 586613,
@@ -19035,8 +19035,11 @@
 "common": 95747357,
 "common_issued": 95856065
 },
-"fin_ccy": "USD",
-"fin_ccy_from": "2023"
+"fin_ccy": {
+"ccy": "USD",
+"converted": true,
+"note": "USD 공시 → 연평균 환율로 원화 환산(config/fx.json)"
+}
 },
 {
 "code": "041440",

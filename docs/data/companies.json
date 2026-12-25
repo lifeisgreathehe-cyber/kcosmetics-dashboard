@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-24",
+"updated": "2026-11-29",
 "companies": [
 {
 "code": "090430",
@@ -9596,7 +9596,11 @@
 "name": "잉글우드랩",
 "group": "ODM·OEM",
 "market": "KOSDAQ",
-"fin_ccy": "USD",
+"fin_ccy": {
+"ccy": "USD",
+"converted": true,
+"note": "USD 공시 → 연평균 환율로 원화 환산(config/fx.json)"
+},
 "annual": {
 "2016": {
 "rev": 78914,
