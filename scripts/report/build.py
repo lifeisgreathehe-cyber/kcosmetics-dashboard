@@ -312,5 +312,21 @@ def main():
     return 0
 
 
+def research_in_actions():
+    """기업분석 리포트 재생성 워크플로(update-report.yml, 하루 3회)에서만 증권사 리포트 목록도 받는다.
+    (워크플로 파일을 고치지 않고 붙이기 위해 여기서 부름. 컨센서스 워크플로는 이미 40분 넘게 걸려 제외.
+    네트워크를 쓰는 건 이 함수뿐이고 build 본체는 그대로 네트워크 없이 동작.)"""
+    import os
+    import subprocess
+    if "update-report.yml" not in os.environ.get("GITHUB_WORKFLOW_REF", "") or "--no-research" in sys.argv:
+        return
+    try:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("fetch_research.py")), "--budget", "8"], timeout=10 * 60, check=False)
+    except Exception as e:  # noqa: BLE001
+        print("[research] 건너뜀:", type(e).__name__)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    research_in_actions()
+    sys.exit(rc)
