@@ -242,6 +242,8 @@ def part_prices():
         jsave(os.path.join(OUT, 'px', safe(c['id']) + '.json'),
               {'id': c['id'], 'ccy': ccy, 'm': monthly(pts), 'w': weekly(pts), 'ma': monthly(pts, 2)})
         time.sleep(0.35)
+    ids = {c['id'] for c in jload(os.path.join(CFG, 'companies.json'))['companies']}
+    quotes = {k: v for k, v in quotes.items() if k in ids}  # 목록에서 빠진 종목 정리
     quotes['_asof'] = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     jsave(os.path.join(OUT, 'quotes.json'), quotes)
     log('quotes', len(quotes) - 1)
@@ -440,13 +442,16 @@ def gnews(q, hl, gl, n=5):
 
 
 def part_news():
-    news = {'_asof': TODAY.isoformat()}
+    news = jload(os.path.join(OUT, 'news.json'), {}) or {}  # 일부만 받을 때도 나머지 회사 뉴스는 유지
+    news['_asof'] = TODAY.isoformat()
     for c in companies():
         ko = gnews(f'"{c["name_ko"]}"', 'ko', 'KR', 4)
         en_name = c.get('name') or c['id']
         en = gnews(f'"{en_name}" stock', 'en-US', 'US', 4)
         news[c['id']] = sorted(ko + en, key=lambda x: x['d'], reverse=True)
         time.sleep(0.6)
+    ids = {c['id'] for c in jload(os.path.join(CFG, 'companies.json'))['companies']}
+    news = {k: v for k, v in news.items() if k in ids or k == '_asof'}
     jsave(os.path.join(OUT, 'news.json'), news)
     log('news', len(news) - 1)
 

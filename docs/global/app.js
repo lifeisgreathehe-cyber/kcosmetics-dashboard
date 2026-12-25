@@ -14,7 +14,7 @@ function big(v){ if(v==null||!isFinite(v)) return '–'; const a=Math.abs(v), s=
   if(a>=1e8) return s+Math.round(a/1e8).toLocaleString('ko-KR')+'억';
   if(a>=1e4) return s+Math.round(a/1e4).toLocaleString('ko-KR')+'만';
   return s+a.toLocaleString('ko-KR',{maximumFractionDigits:2}); }
-const logt=f=>v=>{const m=v/Math.pow(10,Math.floor(Math.log10(Math.abs(v))+1e-9));return [1,2,5].some(k=>Math.abs(m-k)<1e-6)?f(v):'';};
+const logt=f=>v=>{const m=v/Math.pow(10,Math.floor(Math.log10(Math.abs(v))+1e-9));return [1,2,3,5,7].some(k=>Math.abs(m-k)<1e-6)?f(v):'';};
 const cname=c=>CCY[c]||c||'';
 const money=(v,c)=>v==null?'–':big(v)+' '+cname(c);
 const krw=v=>v==null||!isFinite(v)?'':'≈ '+big(v)+'원';
@@ -143,7 +143,7 @@ function barCfg(labels,data,label,color,fmt){ return {type:'bar',data:{labels,da
 async function selectCo(id){ const r=D.rows.find(x=>x.id===id); if(!r) return; state.co=id; $('#gco-select').value=id;
   const fx=r.ffx, fc=r.fccy;
   $('#g-name').textContent=`${r.name_ko} (${r.name})`;
-  $('#g-meta').innerHTML=`${REG[r.region]} · ${esc(r.country||'')} · ${esc(r.sector)} · 티커 ${esc(r.id)} · 거래 통화 ${esc(cname(r.ccy))}${r.fccy&&r.fccy!==r.ccy?` · 재무 보고 통화 ${esc(cname(r.fccy))}`:''} · 재무 갱신 ${esc(r.fetched||'–')}${r.sa?` · <a href="https://stockanalysis.com/${esc(r.sa)}/" target="_blank" rel="noopener">원자료</a>`:''}`;
+  $('#g-meta').innerHTML=`${REG[r.region]}${r.country?' · '+esc(r.country):''} · ${esc(r.sector)} · 티커 ${esc(r.id)} · 거래 통화 ${esc(cname(r.ccy))}${r.fccy&&r.fccy!==r.ccy?` · 재무 보고 통화 ${esc(cname(r.fccy))}`:''} · 재무 갱신 ${esc(r.fetched||'–')}${r.sa?` · <a href="https://stockanalysis.com/${esc(r.sa)}/" target="_blank" rel="noopener">원자료</a>`:''}`;
   const K=(l,v,s,c='')=>`<div class="kpi"><div class="l">${l}</div><div class="v ${c}">${v}</div><div class="s">${s||''}</div></div>`;
   $('#g-kpis').innerHTML=[
     K('주가',`${px(r.price,r.ccy)}<small>${esc(cname(r.ccy))}</small>`,`${r.price_krw?Math.round(r.price_krw).toLocaleString('ko-KR')+'원':''} · 오늘 <span class="${cls(r.chg)}">${spct(r.chg,2)}</span>`),

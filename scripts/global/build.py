@@ -69,7 +69,7 @@ def build_company(c, rec, q, fx):
     tccy = (q or {}).get('ccy') or fccy
     price = (q or {}).get('p') or rec.get('price')
     mcap = S(rec, 'marketcap')
-    shares = S(rec, 'sharesout')
+    shares = S(rec, 'sharesout') or S(rec, 'sharesOutClass') or (mcap / price if mcap and price else None)
     rev_t, ni_t = S(rec, 'revenue'), S(rec, 'netinc')  # 최근 4분기, 거래 통화 기준
     out = {k: c.get(k) for k in ('id', 'name_ko', 'name', 'region', 'sector')}
     out.update({'name': c.get('name') or rec.get('nameFull') or c['id'], 'nameFull': rec.get('nameFull'),
@@ -123,10 +123,11 @@ def build_company(c, rec, q, fx):
         pool = margins[-5:] + ([m_ttm] if m_ttm is not None else [])
         m_med = stt.median(pool)
         g_hist = cagr(arev[0], arev[-1], len(arev) - 1) if len(arev) >= 3 else None
-        structural = (len(margins) >= 3 and all(b >= a for a, b in zip(margins[-3:], margins[-2:])) and (g_hist or 0) > 0.15)
+        structural = (len(margins) >= 3 and all(b >= a for a, b in zip(margins[-3:], margins[-2:])) and (g_hist or 0) > 0.15
+                      and all(b > a for a, b in zip(arev, arev[1:])))  # 매출이 한 해도 줄지 않아야(메모리 반도체 같은 경기순환주 제외)
         m_norm = (m_med + m_ttm) / 2 if structural and m_ttm is not None else m_med
         if structural:
-            note.append('최근 3년 매출이 연 15% 넘게 늘며 이익률도 계속 올라 구조적 성장으로 보고, 정상화 이익률을 중앙값과 최근값의 평균으로 잡음')
+            note.append('매출이 해마다 늘고(연평균 15% 이상) 이익률도 계속 올라 구조적 성장으로 보고, 정상화 이익률을 중앙값과 최근값의 평균으로 잡음')
         g_parts = [x for x in (g_hist, out['rev3y']) if x is not None]
         g = sum(g_parts) / len(g_parts) if g_parts else 0.03
         g = min(max(g, 0.0), 0.12)
