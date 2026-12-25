@@ -6,7 +6,7 @@ const [LEX,OFF,REM,FW,AUTO]=await Promise.all(['data/lexicon.json','data/officia
 const CUES=LEX.cues.map(c=>({...c,rx:c.re.map(r=>new RegExp(r,'i'))}));
 const O={};OFF.officials.forEach(o=>O[o.id]=o);
 const TODAY=new Date().toISOString().slice(0,10);
-const WIN=60, W_AUTO=0.4, PRIOR=1;
+const WIN=360, W_AUTO=0.4, PRIOR=1;
 const SPEAK=/\b(says?|said|warns?|sees|expects?|signals?|argues?|urges?|calls for|backs|favors|remarks|speech|interview)\b|말했|밝혔|발언|강조|시사|언급|전망했|주장|경고|["“”‘’']/i;
 
 // ---------- 점수 ----------
@@ -101,7 +101,7 @@ function overview(){
     ['가격 전가·기대 심리','기대 인플레 안정',['passthru','expect_up'],['expect_ok'],'전가·심리 확산'],
     ['경기 체력','글로벌 둔화·무역분쟁',['strong','absorb','demand'],['weak'],'견조·감당 가능'],
     ['정책 방향 언어','"인내심" → 인하 시사',['hike','behind','upside'],['patient','cut','restrictive'],'추가 긴축·반성']];
-  $('#chk').innerHTML='<div class="h">항목</div><div class="h">2018~19년(피벗)</div><div class="h">지금(최근 60일 발언 수: 긴축 근거 vs 완화 근거)</div>'+rows.map(([n,then,hk,dv,lab])=>{
+  $('#chk').innerHTML='<div class="h">항목</div><div class="h">2018~19년(피벗)</div><div class="h">지금(최근 360일 발언 수: 긴축 근거 vs 완화 근거)</div>'+rows.map(([n,then,hk,dv,lab])=>{
     const a=cnt(hk),b=cnt(dv),diff=a>b*1.5&&a>=2,st=diff?`<span class="st hawk">다르다 · ${lab}</span>`:a>b?`<span class="st hawk">다소 다르다</span>`:b>a?`<span class="st dove">2019년과 비슷해지는 중</span>`:`<span class="st mid">판단 보류</span>`;
     return `<div><b>${n}</b></div><div>${then}</div><div>${st}<br><span class="src">긴축 근거 ${a}건 vs 완화 근거 ${b}건${last(hk)?' · 최근: '+last(hk):''}</span></div>`;}).join('');
   // 피벗 경로
@@ -124,7 +124,7 @@ function pathSVG(A,B){
   return `<div class="tbl">${s}</svg></div>`;
 }
 function heat(){
-  const months=[];const d=new Date(TODAY);for(let i=5;i>=0;i--){const m=new Date(d.getFullYear(),d.getMonth()-i,1);months.push(m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0'));}
+  const months=[];const d=new Date(TODAY);for(let i=11;i>=0;i--){const m=new Date(d.getFullYear(),d.getMonth()-i,1);months.push(m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0'));}
   const cell=(id,m)=>{const rs=ALL.filter(r=>r.who===id&&r.w>0&&r.date.startsWith(m)&&(r.kind==='c'||r.sc.hits.length));const w=rs.reduce((a,r)=>a+r.w,0);return w?{v:rs.reduce((a,r)=>a+r.w*r.sc.s,0)/w,n:rs.length}:null;};
   const bg=v=>{const a=Math.min(1,Math.abs(v)/4)*0.85;return v>0?`rgba(192,57,43,${a})`:`rgba(42,120,214,${a})`;};
   const order=OFF.officials.slice().sort((a,b)=>(ST[b.id].idx??-9)-(ST[a.id].idx??-9));
@@ -135,13 +135,13 @@ function heat(){
 // ---------- 위원별 ----------
 function members(){
   const rows=OFF.officials.slice().sort((a,b)=>(ST[b.id].idx??-9)-(ST[a.id].idx??-9));
-  $('#mtable').innerHTML=`<table><thead><tr><th class="l">위원</th><th class="l">직책</th><th>투표권</th><th>평소 성향</th><th>최근 60일 지수</th><th>이동 폭</th><th>발언 수(큐레이션)</th><th class="l">가장 최근</th></tr></thead><tbody>`+rows.map(o=>{const s=ST[o.id];const lr=ALL.find(r=>r.who===o.id);
+  $('#mtable').innerHTML=`<table><thead><tr><th class="l">위원</th><th class="l">직책</th><th>투표권</th><th>평소 성향</th><th>최근 360일 지수</th><th>이동 폭</th><th>발언 수(큐레이션)</th><th class="l">가장 최근</th></tr></thead><tbody>`+rows.map(o=>{const s=ST[o.id];const lr=ALL.find(r=>r.who===o.id);
     return `<tr class="row" data-who="${o.id}"><td class="l"><b>${esc(o.name)}</b></td><td class="l">${esc(o.role)}</td><td>${o.v26?'2026':''}${o.v26&&o.v27?' · ':''}${o.v27?'2027':''}</td><td class="num ${cls(o.base)}">${sgn(o.base)}</td><td class="num ${cls(s.idx)}"><b>${sgn(s.idx)}</b></td><td class="num ${cls(s.shift)}">${s.shift==null?'–':(s.shift>0?'▲ ':'▼ ')+sgn(s.shift)}</td><td class="num">${s.n}${s.nc?` (${s.nc})`:''}</td><td class="l src">${lr?lr.date:''}</td></tr>`;}).join('')+'</tbody></table>';
   $('#mtable').querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>member(tr.dataset.who));
 }
 function member(id){
   const o=O[id],s=ST[id];$('#mname').textContent=o.name+' · '+o.role;
-  $('#msub').innerHTML=`평소 성향 <b class="${cls(o.base)}">${sgn(o.base)}</b> · 최근 60일 지수 <b class="${cls(s.idx)}">${sgn(s.idx)}</b> · 이동 폭 <b class="${cls(s.shift)}">${sgn(s.shift)}</b> · ${o.v26?'2026 투표권':''} ${o.v27?'2027 투표권':''}`;
+  $('#msub').innerHTML=`평소 성향 <b class="${cls(o.base)}">${sgn(o.base)}</b> · 최근 360일 지수 <b class="${cls(s.idx)}">${sgn(s.idx)}</b> · 이동 폭 <b class="${cls(s.shift)}">${sgn(s.shift)}</b> · ${o.v26?'2026 투표권':''} ${o.v27?'2027 투표권':''}`;
   const rs=ALL.filter(r=>r.who===id);
   $('#mchart').innerHTML=timeSVG(rs.filter(r=>r.w>0&&(r.kind==='c'||r.sc.hits.length)).slice().reverse());
   $('#mlist').innerHTML=rs.slice(0,40).map(r=>remarkHTML(r,{notes:r.kind==='c'})).join('')||'<p class="src">수집된 발언이 없습니다.</p>';

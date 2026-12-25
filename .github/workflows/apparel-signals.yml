@@ -8,6 +8,7 @@ on:
     branches: [main]   # PR 브랜치에 데이터 커밋이 쌓이지 않게(main에서만 실행)
     paths:
       - scripts/apparel/signals.py
+      - scripts/apparel/inventory.py
       - config/apparel/kosis.json
       - config/apparel/customs.json
       - .github/workflows/apparel-signals.yml
@@ -29,10 +30,14 @@ jobs:
         run: python scripts/update.py --industry apparel --only customs || true
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-      - name: FRED (환율·면화·미국 의류 재고·관세) + 서울 기온(기상청)
+      - name: FRED (환율·면화·미국 의류 재고·관세) + 전국·서울 기온
         run: python scripts/apparel/signals.py
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - name: DART 기업별 분기 매출액·재고자산(2015~)
+        run: python scripts/apparel/inventory.py || true
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add docs/apparel/data raw/apparel || true

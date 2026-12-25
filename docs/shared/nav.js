@@ -9,6 +9,11 @@
   if(!window.__gcLoaded){const st=document.createElement('script');st.src=root+'shared/stats.js';st.async=true;document.head.appendChild(st);}
   // 사업 구조 한눈에 보기(기업 설명 보강, 12/11): 회사 선택 상자가 있는 대시보드면 자동 로드
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__bizLoaded){const b=document.createElement('script');b.src=root+'shared/biz.js';document.head.appendChild(b);}});
+  // 회사 화면 배치·투자 판단 한눈에·현금흐름 행(12/25): 같은 방식으로 자동 로드
+  document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coLayout){const b=document.createElement('script');b.src=root+'shared/colayout.js';document.head.appendChild(b);}});
+  document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coProfile){const b=document.createElement('script');b.src=root+'shared/profile.js?v=20261225';document.head.appendChild(b);}});
+  // 서준식식 채권형 주식 기대수익률 + 1~5년 성장률 근거(12/25): 같은 방식으로 자동 로드
+  document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__sjsLoaded){const b=document.createElement('script');b.src=root+'shared/seojunsik.js';document.head.appendChild(b);}});
   const el=document.getElementById('dash-nav'); if(!el) return;
   // 새 업종은 config/industries.json(업종 등록부)에 한 줄만 추가하면 메뉴에 붙는다(Pages는 docs만 배포하므로 GitHub 원본에서 읽음)
   const TOOLS=['backtest/','report/','ir/','picks/','upside50/','fed/'];

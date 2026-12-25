@@ -117,6 +117,7 @@ td.l,th.l{text-align:left}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 .newsread{list-style:none;padding-left:0}.newsread li{border-top:1px solid var(--line);padding:10px 0}.newsread li p{font-size:14px;color:var(--ink-2)}
 .irt td{vertical-align:top;font-size:13px;line-height:1.5;min-width:90px}.irt td:nth-child(2),.irt td:nth-child(4){min-width:200px}.irlist{margin:6px 0 0;padding-left:18px}.irlist li{margin:3px 0;font-size:13px}
+@media(max-width:1100px){#exp-parts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -139,6 +140,8 @@ td.l,th.l{text-align:left}
       <div class="card full">
         <div class="row"><div><h2>월별 에너지 기자재 수출액</h2><p class="sub" id="exp-sub"></p></div><div class="segs" role="group" aria-label="기간 선택" id="exp-range"></div></div>
         <div class="chart" id="exp-wrap"><canvas id="c-exp" aria-label="월별 에너지 기자재 수출액 차트" role="img"></canvas></div>
+        <h3 style="margin:16px 0 4px;font-size:15px">세부 품목별 추이</h3><p class="sub" style="margin:0 0 6px">막대 = 월 수출액, 선 = 최근 12개월 평균(계절·일회성 큰 선적을 걸러 흐름을 보여 줘요) · 오른쪽 위는 최근 12개월 합과 1년 전 대비 · 품목마다 눈금이 달라요</p>
+        <div id="exp-parts" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px"></div>
         <div class="tbl" id="exp-tbl"></div>
         <div class="src" id="exp-src"></div>
       </div>
@@ -267,7 +270,7 @@ td.l,th.l{text-align:left}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../shared/finchart.js"></script>
-<script src="../shared/deepcheck.js"></script>
+<script src="../shared/deepcheck.js"></script><script src="../shared/pipeline.js"></script>
 <script src="../shared/ttmchart.js"></script>
 <script src="../shared/qmult.js"></script>
 <script src="../shared/metriclines.js"></script>
@@ -359,6 +362,19 @@ function renderExports(){
     draw('c-exp',{type:'bar',data:{labels:L,datasets:keys.map((k,i)=>bar(k,X.series[k].slice(from).map(v=>v==null?null:v/100),s[i],{stack:'x'}))},
       options:baseOpts({plugins:{legend:legend(),tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.raw,2)}억$`,footer:it=>{const i=from+it[0].dataIndex;return `합계 ${fmt(X.total[i]/100,1)}억$ (YoY ${pct(ys(X.total,i))})`}}}},
         scales:{x:{stacked:true,ticks:{color:css('--ink-3'),maxRotation:0,autoSkipPadding:12},grid:{display:false}},y:{stacked:true,ticks:{color:css('--ink-3'),callback:v=>v+'억$'},grid:{color:css('--line')},border:{display:false}}}})});
+    // 세부 품목별 추이(12/25, 채진 12/14 요청): 품목마다 작은 차트
+    const ma=(v,i)=>{const a=v.slice(Math.max(0,i-11),i+1).filter(x=>x!=null);return i>=11&&a.length>=10?a.reduce((t,x)=>t+x,0)/a.length:null};
+    const s12=(v,i)=>{if(i<11)return null;const a=v.slice(i-11,i+1);return a.every(x=>x!=null)?a.reduce((t,x)=>t+x,0):null};
+    const nAll=X.months.length-1;
+    $('#exp-parts').innerHTML=keys.map((k,i)=>{const v=X.series[k],a=s12(v,nAll),b=s12(v,nAll-12),y=a!=null&&b?(a/b-1)*100:null;
+      return `<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px 4px;min-width:0"><div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;flex-wrap:wrap"><b style="font-size:13px">${k}</b><span style="font-size:11px;color:var(--ink-3)">12개월 ${a==null?'–':fmt(a/100,1)+'억$'} <span class="${cls(y)}">${y==null?'':pct(y)}</span></span></div><div style="position:relative;height:150px"><canvas id="exp-p${i}"></canvas></div></div>`}).join('');
+    keys.forEach((k,i)=>{const v=X.series[k],c=s[i%s.length];
+      draw('exp-p'+i,{type:'bar',data:{labels:L,datasets:[
+        {type:'line',label:'12개월 평균',data:L.map((m,j)=>{const x=ma(v,from+j);return x==null?null:x/100}),borderColor:c,backgroundColor:c,borderWidth:2,pointRadius:0,tension:.25,spanGaps:true},
+        {type:'bar',label:'월 수출',data:v.slice(from).map(x=>x==null?null:x/100),backgroundColor:c+'55',borderWidth:0}]},
+        options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c2=>`${c2.dataset.label}: ${fmt(c2.raw,2)}억$`}}},
+          scales:{x:{ticks:{color:css('--ink-3'),maxRotation:0,autoSkip:true,maxTicksLimit:4,font:{size:9.5},callback:function(t){const l=this.getLabelForValue(t);return "'"+l.slice(2,4)}},grid:{display:false}},
+            y:{beginAtZero:true,ticks:{color:css('--ink-3'),maxTicksLimit:4,font:{size:9.5}},grid:{color:css('--line')},border:{display:false}}}}})});
     $('#exp-sub').textContent=`${L[0]} ~ ${L[L.length-1]} · 단위: 억 달러 · ${X.source||''}`;
     const last=L.slice(-13);
     $('#exp-tbl').innerHTML=`<table><thead><tr><th>월</th>${last.map(m=>`<th>${m.slice(2)}</th>`).join('')}</tr></thead><tbody>

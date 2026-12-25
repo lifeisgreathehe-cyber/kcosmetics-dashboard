@@ -68,6 +68,16 @@ nav.tabs a:focus-visible,button:focus-visible,select:focus-visible,tr:focus-visi
 .vc button.chip{background:none;cursor:pointer;font:inherit;font-size:11.5px}
 .vc button.chip:hover,.vc button.chip:focus-visible{border-color:var(--accent);color:var(--ink)}
 .vc .end{font-size:12px;color:var(--ink-2)}
+.vc .chip.vcw,.chip.vcw{border-color:var(--accent);color:var(--accent);font-weight:700;background:var(--accent-soft)}
+.vc .chip.vcn,.chip.vcn{border-color:var(--accent);color:var(--ink);font-weight:600}
+.corelist{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.corelist .cc{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.corelist .cc h3{font-size:15px;margin:0 0 4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.corelist .cc h3 button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
+.corelist .cc .meta{font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.corelist .cc p{font-size:13px;margin:4px 0;max-width:none}
+.corelist .cc b{color:var(--ink-2)}
+
 @media (max-width:900px){.vc{grid-template-columns:1fr}.vc .st:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-15px}}
 .mpt td,.mpt th{text-align:right}.mpt td:first-child,.mpt th:first-child{text-align:left}
 
@@ -177,9 +187,18 @@ td.l,th.l{text-align:left}
         <div class="src" id="mp-src"></div>
       </div>
       <div class="card full" id="vc-card">
-        <h2>반도체 밸류체인 지도</h2><p class="sub">대시보드에 있는 129개사를 반도체가 만들어지는 순서대로 놓았어요. 회사 이름을 누르면 그 회사 분석으로 이동해요. 이름 위에 올리면 주력 제품이 보여요.</p>
+        <h2>반도체 밸류체인 지도</h2><p class="sub">대시보드에 있는 회사를 반도체가 만들어지는 순서대로 놓았어요. 회사 이름을 누르면 그 회사 분석으로 이동해요. 이름 위에 올리면 주력 제품과 해자가 보여요.</p>
+        <p class="sub" id="vc-legend"><span class="chip vcw">★ 회사명</span> 경쟁력(해자) 넓음 · <span class="chip vcn">회사명</span> 해자 좁지만 뚜렷함(점유율 1위·기술 선도 등) · 나머지는 해자가 약하거나 확인 중. 심층분석의 해자 점수(0~4)를 기준으로 자동 표시돼요.</p>
         <div class="vc" id="vc"></div>
         <div class="src">회사 분류는 대시보드 업종 분류와 회사별 사업 내용(사업보고서·심층분석)을 기준으로 했어요.</div>
+      </div>
+      <div class="card full" id="core-card">
+        <h2>핵심기업 · 1~2년 뒤 삼성전자·SK하이닉스 설비투자(capex) 확대 때 수혜가 큰 소부장</h2>
+        <p class="sub" id="core-sub"></p>
+        <div class="rv" id="core-how"></div>
+        <div class="tbl" style="margin:10px 0 14px"><table id="core-table"></table></div>
+        <div class="corelist" id="core-list"></div>
+        <div class="src">선별 기준과 이유는 Claude가 회사별 심층분석(제품·경쟁·고객·해자·피셔 15문항)과 최근 뉴스·IR을 종합해 작성했어요. 해자 점수·피셔 점수·괴리율은 매일 자동 갱신돼요. 투자 권유가 아니라 공부용 목록이에요.</div>
       </div>
       <div class="card full">
         <h2>숫자로 보는 최근 동향</h2><p class="sub">기사·보도자료에서 수치화할 수 있는 항목. 카드를 누르면 원문이 열려요.</p>
@@ -204,6 +223,13 @@ td.l,th.l{text-align:left}
         <h2>출하 − 재고 순환</h2><p class="sub">출하지수 증감률에서 재고지수 증감률을 뺀 값(%p, 전년 동월 대비). 플러스면 재고가 줄며 경기가 좋아지는 국면이에요.</p>
         <div class="chart"><canvas id="c-cyc"></canvas></div>
         <div class="src" id="cyc-src"></div>
+      </div>
+      <div class="card full" id="cs-card">
+        <h2>출하 − 재고 순환과 삼성전자 주가 (최근 20년)</h2><p class="sub">막대(왼쪽 축): 출하지수 증감률 − 재고지수 증감률(%p, 전년 동월 대비) · 선(오른쪽 축): 삼성전자 월말 주가(원, 수정주가). 20년 동안 주가가 10배 넘게 움직여서 로그 눈금이 기본이에요. 로그 눈금에서는 같은 높이가 같은 등락률이라 2008년과 2024년의 출렁임을 공평하게 비교할 수 있어요.</p>
+        <div class="segs" role="group" aria-label="주가 눈금" id="cs-scale" style="margin:6px 0"></div>
+        <div class="chart" style="height:900px"><canvas id="c-cs" aria-label="출하 재고 순환과 삼성전자 주가 20년 비교 차트" role="img"></canvas></div>
+        <p class="sub" id="cs-note"></p>
+        <div class="src" id="cs-src"></div>
       </div>
       <div class="card">
         <h2>반도체 수출물가지수</h2><p class="sub">달러 기준, 2020=100 · 메모리 가격 흐름을 가장 빨리 보여주는 공식 통계</p>
@@ -251,6 +277,11 @@ td.l,th.l{text-align:left}
       <div class="segs" role="group" aria-label="업종 필터" id="val-filter"></div></div>
       <div class="chart" id="val-chart-wrap" style="height:520px"><canvas id="c-val"></canvas></div></div>
     <div style="height:16px"></div>
+    <div class="card"><div class="row"><div><h2>밸류에이션 비교표</h2><p class="sub">반도체 관련 전 회사의 PER·영업이익률·ROE·PBR을 한 표에서 비교해요. 4분기는 최근 4개 분기 합계(TTM), 연환산은 가장 최근 분기 ×4예요. 열 제목을 누르면 정렬돼요. 적자는 정렬 때 맨 아래로 가요.</p></div>
+      <div class="segs" role="group" aria-label="업종 필터" id="vc2-filter"></div></div>
+      <div class="tbl"><table id="vc2-table"></table></div>
+      <p class="sub" style="margin-top:8px">PER(연환산)이 PER(4분기)보다 훨씬 낮으면 최근 분기 이익이 빠르게 늘고 있다는 뜻이에요. 메모리처럼 사이클이 큰 업종은 호황 분기 ×4가 정상 이익보다 크게 부풀려질 수 있어서, 적정가는 이 숫자가 아니라 정상화 이익으로 계산해요.</p></div>
+    <div style="height:16px"></div>
     <div class="card"><h2>밸류에이션 요약</h2><p class="sub">단위: 억원, 원 · TTM은 최근 4개 분기 합계 · 열 제목을 누르면 정렬돼요</p><div class="tbl"><table id="val-table"></table></div></div>
     <div style="height:16px"></div>
     <div class="card"><h2>계산 방법</h2><div class="rv" id="val-method"></div></div>
@@ -275,7 +306,7 @@ td.l,th.l{text-align:left}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../shared/finchart.js"></script>
-<script src="../shared/deepcheck.js"></script>
+<script src="../shared/deepcheck.js"></script><script src="../shared/pipeline.js"></script>
 <script src="../shared/ttmchart.js"></script>
 <script src="../shared/qmult.js"></script>
 <script src="../shared/metriclines.js"></script>
@@ -455,6 +486,112 @@ function renderMemPrices(){
   $('#mp-src').textContent=`출처: ${mp.source} · ${mp.updated}까지 · 매달 말 새 가격이 나오면 갱신해요`;
 }
 
+
+/* 출하−재고 순환 vs 삼성전자 주가 (20년) */
+let csLog=true;
+function renderCycStock(){
+  const pi=D.production_index, sh=D.stock_hist&&D.stock_hist.series&&D.stock_hist.series['005930'];
+  if(!pi||!pi.series||!pi.series['출하']){empty('c-cs','KOSIS 수집 후 표시돼요.');return}
+  const s=S(), Sh=pi.series['출하'], In=pi.series['재고'], n=pi.months.length;
+  const from=Math.max(12,n-240), L=pi.months.slice(from);
+  const G=L.map((_,j)=>{const a=ys(Sh,from+j),b=ys(In,from+j);return a==null||b==null?null:+(a-b).toFixed(1)});
+  const pm=sh?Object.fromEntries(sh.months.map((m,i)=>[m,sh.close[i]])):{};
+  const P=L.map(m=>pm[m]??null);
+  $('#cs-scale').innerHTML=['로그 눈금','일반 눈금'].map((t,i)=>`<button type="button" class="seg${(i===0)===csLog?' on':''}" data-i="${i}" aria-pressed="${(i===0)===csLog}">${t}</button>`).join('');
+  $('#cs-scale').querySelectorAll('button').forEach(b=>b.onclick=()=>{csLog=b.dataset.i==='0';renderCycStock()});
+  const up=css('--up'), dn=css('--down');
+  draw('c-cs',{type:'bar',data:{labels:L,datasets:[
+    bar('출하−재고 순환(%p, 왼쪽)',G,G.map(v=>v==null?up:(v>=0?up:dn)+'aa'),{yAxisID:'y',order:2,maxBarThickness:6}),
+    line('삼성전자 주가(오른쪽)',P,s[2],{yAxisID:'y2',order:1,borderWidth:2,type:'line'})]},
+    options:baseOpts({interaction:{mode:'index',intersect:false},
+      scales:{x:{ticks:{color:css('--ink-3'),maxRotation:0,autoSkipPadding:16,font:{size:11},callback:function(v){const m=this.getLabelForValue(v);return m&&m.endsWith('-01')?m.slice(0,4):''}},grid:{display:false}},
+        y:{position:'left',ticks:{color:css('--ink-3'),callback:v=>v+'%p'},grid:{color:ctx=>ctx.tick.value===0?css('--ink-3'):css('--line')},border:{display:false}},
+        y2:{type:csLog?'logarithmic':'linear',position:'right',grid:{display:false},border:{display:false},ticks:{color:css('--ink-3'),font:{size:11},callback:v=>{if(!csLog)return fmt(v,0);const l=Math.log10(v);return Math.abs(l-Math.round(l))<1e-9||[2,5].includes(+(v/10**Math.floor(l)).toFixed(3))?fmt(v,0):''}}}},
+      plugins:{legend:{position:'bottom',labels:{color:css('--ink-2'),boxWidth:10,usePointStyle:true}},
+        tooltip:{callbacks:{label:c=>c.dataset.yAxisID==='y2'?`삼성전자: ${c.raw==null?'–':fmt(c.raw,0)+'원'}`:`출하−재고: ${c.raw==null?'–':(c.raw>0?'+':'')+c.raw+'%p'}`}}}})});
+  // 선행·후행: 순환 지표와 주가 1년 등락률의 상관계수를 -12~+12개월 시차로 계산
+  let note='';
+  if(sh){
+    const R=L.map((m,i)=>{const a=P[i],b=P[i-12];return a&&b?(a/b-1)*100:null});
+    const corr=k=>{const pr=[];for(let i=0;i<L.length;i++){const j=i+k;if(j<0||j>=L.length)continue;if(G[i]!=null&&R[j]!=null)pr.push([G[i],R[j]])}
+      if(pr.length<36)return null;const n=pr.length,mx=pr.reduce((t,p)=>t+p[0],0)/n,my=pr.reduce((t,p)=>t+p[1],0)/n;
+      return pr.reduce((t,p)=>t+(p[0]-mx)*(p[1]-my),0)/Math.sqrt(pr.reduce((t,p)=>t+(p[0]-mx)**2,0)*pr.reduce((t,p)=>t+(p[1]-my)**2,0))};
+    const cs=[];for(let k=-12;k<=12;k++){const r=corr(k);if(r!=null)cs.push([k,r])}
+    if(cs.length){const best=cs.reduce((a,b)=>b[1]>a[1]?b:a), r0=(cs.find(x=>x[0]===0)||[0,null])[1];
+      const lead=best[0]<0?`주가가 순환 지표보다 약 ${-best[0]}개월 먼저 움직였어요(주가가 선행)`:best[0]>0?`순환 지표가 주가보다 약 ${best[0]}개월 먼저 움직였어요(순환 지표가 선행)`:'두 지표가 거의 같은 달에 움직였어요(동행)';
+      const last=G.filter(v=>v!=null).slice(-1)[0], prev=G.filter(v=>v!=null).slice(-4)[0];
+      note=`${L[0].slice(0,4)}년 이후 ${L.length}개월 기준, 같은 달 상관계수는 ${r0==null?'–':r0.toFixed(2)}이고 가장 잘 맞는 시차에서는 ${best[1].toFixed(2)}예요. ${lead}. 읽는 법: 막대가 마이너스에서 플러스로 돌아설 때(재고가 줄기 시작할 때) 주가 바닥이 자주 나왔고, 막대가 크게 플러스인 상태에서 줄어들기 시작하면 주가 고점을 의심해 볼 신호예요. 최근 값은 ${last>0?'+':''}${last}%p로 3개월 전(${prev>0?'+':''}${prev}%p)보다 ${last>prev?'높아졌어요':'낮아졌어요'}.`}
+  } else note='삼성전자 장기 주가 이력을 받는 중이에요. 평일 오후 자동 수집 뒤 선이 나타나요.';
+  $('#cs-note').textContent=note;
+  $('#cs-src').textContent=`출처: ${pi.source} · ${pi.updated||''} / ${sh?D.stock_hist.source+' (2016년 이전은 야후 월봉을 같은 배율로 이어 붙임)':''}`;
+}
+
+/* ---------------- 핵심기업 ---------------- */
+const CORE_HOW=`<h4>어떻게 골랐나요</h4><ul>
+<li><b>① 해자(경쟁력):</b> 심층분석 해자 점수 3점 이상(4점 만점)만 남겼어요. 세계 점유율 1위, 독점 기술·특허, 고객 공정 인증 같은 '쉽게 바뀌지 않는 이유'가 있어야 해요. 공정 인증만 있고 경쟁 장비사로 바꿀 수 있는 회사(원익IPS·테스·유진테크·주성엔지니어링 등)는 증설 수혜는 크지만 가격 협상력이 약해 이번 목록에서는 뺐어요.</li>
+<li><b>② capex 연결고리:</b> 메모리 증설(D램·HBM·낸드 라인 증설, 전환 투자)과 직접 연결된 제품이어야 해요. 장비는 투자가 집행될 때, 소모품·테스트·세정은 새 라인이 돌아가기 시작한 뒤 오래 매출이 나요.</li>
+<li><b>③ 시점:</b> 2026년은 메모리 호황으로 이익이 급증했고, 업계는 삼성전자 평택, SK하이닉스 용인 클러스터 같은 신규 팹이 2027~2028년에 본격적으로 장비를 채운다고 봐요. 장비는 팹 가동 6~12개월 전, 소모품은 가동 후 매출이 붙어요.</li>
+<li><b>④ 위험 점검:</b> 각 회사의 경쟁 위협(하이브리드 본더 전환, 특허 만료, 중국 국산화)과 현재 주가가 이미 반영한 기대(괴리율)를 함께 적었어요. 괴리율이 크게 마이너스면 좋은 회사라도 기대가 이미 주가에 많이 들어간 상태예요.</li></ul>`;
+const CORE=[
+ {n:'한미반도체',k:'후공정 장비',w:'장비(HBM 증설 시점)',moat:'HBM을 12~16단으로 쌓는 TC본더에서 SK하이닉스 물량 대부분과 마이크론 물량을 공급해 온 세계 1위권이에요. 수천 개 범프를 몇 마이크로미터 오차로 붙이는 열·압력 제어 노하우와, 고객 HBM 라인에 이미 인증된 설비라는 점이 진입장벽이에요.',capex:'HBM 증설은 메모리 capex 중 가장 빠르게 늘어나는 항목이에요. 라인 증설·세대 전환(HBM4·HBM4E)마다 본더를 새로 사야 해서 투자액에 거의 비례해 매출이 늘어요.',risk:'HBM4E 이후 하이브리드 본딩으로 넘어가면 경쟁 구도가 바뀌어요(한화세미텍·BESI·ASMPT). SK하이닉스 하이브리드 본더 최종 발주처가 가장 큰 변수예요.'},
+ {n:'HPSP',k:'전공정 장비',w:'장비(선단 공정 전환)',moat:'반도체용 고압 수소 어닐링 장비를 사실상 혼자 공급해 왔어요. 고압 수소를 안전하게 다루는 설계와 특허가 진입장벽이고, 영업이익률이 매우 높아요.',capex:'D램 1b·1c 같은 미세 공정과 파운드리 선단 공정에서 쓰는 장비라 증설뿐 아니라 공정 전환 투자 때도 수요가 생겨요.',risk:'경쟁 장비 개발·특허 분쟁과 주요 특허 만료가 위험이에요. 고객 수가 적어 한 고객의 투자 미룸에 민감해요.'},
+ {n:'피에스케이',k:'전공정 장비',w:'장비(증설·전환)',moat:'감광액을 걷어내는 PR 스트립 장비 세계 점유율 1위예요. 설치된 장비가 많아 부품·서비스 매출이 꾸준하고, 국내외 메모리·파운드리 고객에 모두 들어가 있어요.',capex:'노광·식각 공정이 늘수록 스트립 횟수도 늘어서 라인 증설에 비례해 장비가 필요해요. 드라이클린·하드마스크 스트립 같은 신제품이 고객을 넓히고 있어요.',risk:'중국 매출 비중이 커서 미국 규제와 중국 투자 둔화의 영향을 받아요.'},
+ {n:'이오테크닉스',k:'후공정·검사 장비',w:'장비(후공정·HBM)',moat:'반도체 레이저 마커 세계 1위이고, 레이저 원천 기술을 자체 보유해요. 레이저 그루빙·어닐링·HBM용 레이저 디본딩 등 신장비로 넓히고 있어요.',capex:'메모리·HBM 생산량이 늘면 마킹·절단 장비가 늘어나고, 선단 공정의 레이저 어닐링은 전공정 투자에 붙어요.',risk:'신장비가 고객 양산 인증을 늦게 받으면 성장이 지연돼요. 범용 마커는 사이클 영향이 커요.'},
+ {n:'파크시스템스',k:'전공정 장비',w:'장비(계측, 꾸준)',moat:'원자현미경(AFM) 세계 1위예요. 나노 단위 표면을 비접촉으로 재는 기술로, 산업용 AFM에서 경쟁사가 거의 없어요.',capex:'선단 공정·HBM·하이브리드 본딩처럼 표면 평탄도가 중요해질수록 계측 장비가 라인마다 더 들어가요. 메모리 외에 파운드리·디스플레이·연구소 고객이 넓어 사이클 영향이 상대적으로 작아요.',risk:'주가가 높은 성장 기대를 반영하고 있어 성장 둔화 때 주가 변동이 커요.'},
+ {n:'케이씨텍',k:'전공정 장비',w:'장비+소재',moat:'웨이퍼를 평평하게 깎는 CMP 장비와 그 장비에 쓰는 슬러리(연마액)를 함께 공급해요. 장비와 소재를 묶어 공정 레시피에 들어가 있어 바꾸기 어려워요.',capex:'증설 때 CMP 장비가, 가동 뒤에는 슬러리가 계속 팔려 두 번 수혜를 받아요. HBM·적층 공정에서 CMP 단계가 늘고 있어요.',risk:'삼성전자 의존도가 높아 삼성 투자 일정에 민감해요.'},
+ {n:'티씨케이',k:'소재·부품',w:'소모품(가동률 연동)',moat:'식각 장비 안에서 웨이퍼를 둘러싸는 SiC(탄화규소) 링 세계 1위예요. 소재 합성부터 가공까지 자체로 해서 품질과 원가가 강점이에요.',capex:'식각 공정이 늘고 가동률이 오르면 교체 주기가 빨라져요. 새 라인이 생기면 장비 대수만큼 소모품 수요가 영구히 늘어요.',risk:'국내외 경쟁사의 SiC 링 진입으로 가격 압박이 생길 수 있어요.'},
+ {n:'솔브레인',k:'소재·부품',w:'소재(생산량 연동)',moat:'고순도 불산 식각액을 국내 메모리 고객에 대량 공급하고, 증착 전구체도 만들어요. 고객 공정 인증과 국산화 정책이 해자예요.',capex:'웨이퍼 투입량이 늘수록 식각액 사용량이 비례해서 늘어요. 3D 낸드 고단화로 식각 단계가 많아지는 것도 수혜예요.',risk:'범용 약품은 단가 협상 압력이 있고, 2차전지 등 다른 사업 부진이 섞여 있어요.'},
+ {n:'에스앤에스텍',k:'소재·부품',w:'소재(신규 공정 진입)',moat:'포토마스크의 원판인 블랭크마스크를 국산화한 회사예요. 고객 인증까지 시간이 오래 걸려 한 번 들어가면 오래 써요. EUV용 블랭크마스크·펠리클을 개발 중이에요.',capex:'신규 라인과 미세 공정 전환 때마다 새 마스크가 필요해요. EUV 레이어가 늘면 단가가 높은 제품 비중이 커져요.',risk:'EUV 제품의 양산 인증이 늦어지면 기대가 꺾일 수 있어요. 일본 업체가 기술 선두예요.'},
+ {n:'리노공업',k:'테스트 부품',w:'테스트(신제품·생산량)',moat:'테스트용 핀(리노핀)과 IC 소켓을 고객 칩마다 맞춤 제작해 빠르게 납품해요. 영업이익률이 매우 높고 고객이 전 세계 팹리스·칩 회사라 바꾸기 어려워요.',capex:'칩 생산량과 신제품 수가 늘면 테스트 소켓이 늘어요. 메모리 capex보다 AI·모바일 신제품 출시 영향이 더 커서 메모리 사이클 완충 역할을 해요.',risk:'스마트폰 신제품 수요에 민감하고, 이미 높은 기대가 주가에 반영돼 있어요.'},
+ {n:'ISC',k:'테스트 부품',w:'테스트(생산량)',moat:'실리콘 러버 테스트 소켓 세계 1위예요. 미세 피치·고발열 AI 칩 테스트에서 기술력이 높고 글로벌 칩 회사 인증을 갖고 있어요.',capex:'AI 칩·HBM 생산이 늘면 테스트 소켓 교체 수요가 바로 늘어요. 후공정 테스트 장비로도 넓히고 있어요.',risk:'고객의 테스트 방식 변경과 경쟁 소켓 업체의 가격 공세가 위험이에요.'},
+ {n:'코미코',k:'소재·부품',w:'서비스(가동률 연동)',moat:'장비 부품을 세정·코팅하는 서비스를 국내외 공장 옆에서 제공해요. 고객 인증과 해외 거점(미국·중국·대만 등)이 진입장벽이에요.',capex:'새 팹이 가동되면 그 팹 장비 부품을 계속 세정·코팅해야 해서 가동 이후 매출이 오래 이어져요.',risk:'모회사 미코의 합병 추진 등 지배구조 변화와 전환사채 희석을 지켜봐야 해요.'},
+ {n:'월덱스',k:'소재·부품',w:'소모품(가동률 연동)',moat:'식각 장비에 들어가는 실리콘·쿼츠 소모성 부품(캐소드·링)을 장비사 인증을 받아 공급해요.',capex:'식각 장비 대수와 가동률에 비례해 교체 수요가 생겨요.',risk:'소모품 경쟁이 치열해 단가 압박이 있고, 규모가 작아 실적 변동이 커요.'},
+ {n:'피에스케이홀딩스',k:'후공정·검사 장비',w:'장비(HBM·패키징)',moat:'첨단 패키징용 디스컴·리플로우 장비에서 글로벌 고객 인증을 가진 회사예요. 패키징 공정 노하우가 진입장벽이에요.',capex:'HBM과 2.5D 패키징 증설이 바로 장비 수요로 이어져요.',risk:'패키징 장비는 고객 투자 타이밍에 따라 분기 실적 변동이 커요.'}
+];
+function renderCore(){
+  if(!D.companies)return;const cos=D.companies.companies, deep=(D.deep&&D.deep.companies)||{}, byN=Object.fromEntries(cos.map(c=>[c.name,c]));
+  const rows=CORE.map(x=>({...x,c:byN[x.n]})).filter(x=>x.c);
+  $('#core-sub').textContent=`${rows.length}개사 · 해자 점수 3점 이상 + 메모리 증설과 직접 연결된 제품 · 표 아래 카드에 선별 이유를 자세히 적었어요`;
+  $('#core-how').innerHTML=CORE_HOW;
+  const tr=rows.map(x=>{const dp=deep[x.c.code]||{},m=dp.moat||{},v=VAL(x.c.code),b=v.dcf&&v.dcf.scenarios&&v.dcf.scenarios.base;
+    return `<tr data-code="${x.c.code}" tabindex="0" style="cursor:pointer"><td class="l">${x.n}</td><td>${x.k}</td><td>${x.w}</td><td>${m.grade||'–'} ${m.score!=null?`(${m.score}/4)`:''}</td><td class="num">${dp.fisher_score!=null?dp.fisher_score+'/32':'–'}</td><td class="num">${fmt(v.price)}</td><td class="num">${ratio(v.per,1,'배')}</td><td class="num">${b?fmt(b.per_share):'–'}</td><td class="num ${b?cls(b.upside):''}">${b?pct(b.upside):'–'}</td></tr>`}).join('');
+  $('#core-table').innerHTML=`<thead><tr><th class="l">회사</th><th>분야</th><th>수혜 형태·시점</th><th>해자</th><th>피셔</th><th>주가</th><th>PER(TTM)</th><th>적정주가</th><th>괴리율</th></tr></thead><tbody>${tr}</tbody>`;
+  $('#core-list').innerHTML=rows.map(x=>`<div class="cc"><h3><button type="button" data-code="${x.c.code}">${x.n}</button><span class="pill">${x.k}</span><span class="pill">${x.w}</span></h3>
+    <p><b>해자 · 왜 경쟁력이 강한가:</b> ${x.moat}</p><p><b>capex 수혜 경로:</b> ${x.capex}</p><p><b>위험 · 지켜볼 점:</b> ${x.risk}</p></div>`).join('');
+  const go=code=>{cur=code;location.hash='#companies';setTimeout(()=>{selectCo(code);document.getElementById('co-review').scrollIntoView({block:'start'})},50)};
+  $('#core-table').querySelectorAll('tr[data-code]').forEach(t=>{t.onclick=()=>go(t.dataset.code);t.onkeydown=e=>{if(e.key==='Enter')go(t.dataset.code)}});
+  $('#core-list').querySelectorAll('button[data-code]').forEach(b=>b.onclick=()=>go(b.dataset.code));
+}
+
+/* ---------------- 밸류에이션 비교표 ---------------- */
+let vc2Sort=['per4',1], vc2grp='전체';
+function renderValCompare(){
+  if(!D.companies)return;const cos=D.companies.companies;
+  const groups=['전체',...new Set(cos.map(c=>c.group))];
+  $('#vc2-filter').innerHTML=groups.map(g=>`<button class="seg" aria-pressed="${g===vc2grp}" data-g="${g}">${g}</button>`).join('');
+  $('#vc2-filter').querySelectorAll('button').forEach(b=>b.onclick=()=>{vc2grp=b.dataset.g;renderValCompare()});
+  const M=c=>{const ks=Object.keys(c.quarterly||{}).sort(), v=VAL(c.code);if(!ks.length)return null;
+    const lq=ks[ks.length-1], a=c.quarterly[lq]||{}, l4=ks.slice(-4).map(k=>c.quarterly[k]||{});
+    const sum=f=>l4.length===4&&l4.every(x=>x[f]!=null)?l4.reduce((t,x)=>t+x[f],0):null;
+    const r4=sum('rev'),o4=sum('op'),n4=sum('ni'), mc=v.mcap, eq=v.equity!=null&&v.equity>0?v.equity:null; // 백만원
+    const pos=(x,y)=>x!=null&&y!=null&&y>0?x/y:null;
+    return {q:lq,mcap:mc,
+      per4:v.per!=null?v.per:(n4!=null&&n4<=0?Infinity:pos(mc,n4)),
+      perq:a.ni!=null?(a.ni<=0?Infinity:pos(mc,a.ni*4)):null,
+      opm4:r4>0&&Math.abs(o4/r4)<=1?o4/r4*100:null, opmq:a.rev>0&&Math.abs(a.op/a.rev)<=1?a.op/a.rev*100:null, // 지주사처럼 매출이 거의 없는 회사는 영업이익률 생략
+      roe4:v.roe!=null?v.roe:(n4!=null&&eq?n4/eq*100:null),
+      roeq:a.ni!=null&&eq?a.ni*4/eq*100:null, pbr:v.pbr}};
+  const data=cos.filter(c=>vc2grp==='전체'||c.group===vc2grp).map(c=>({c,m:M(c)})).filter(x=>x.m);
+  const G={name:x=>x.c.name,q:x=>x.m.q,mcap:x=>x.m.mcap,per4:x=>x.m.per4===Infinity?null:x.m.per4,perq:x=>x.m.perq===Infinity?null:x.m.perq,opm4:x=>x.m.opm4,opmq:x=>x.m.opmq,roe4:x=>x.m.roe4,roeq:x=>x.m.roeq,pbr:x=>x.m.pbr};
+  const rows=sortRows(data,vc2Sort,G);
+  const P=v=>v==null?'–':v===Infinity?'<span class="down">적자</span>':v.toFixed(1)+'배';
+  const R=v=>v==null||!isFinite(v)?'–':`<span class="${v<0?'down':''}">${v.toFixed(1)}%</span>`;
+  const th=(k,t,num=1)=>`<th class="sort${k==='name'?' l':''}" data-k="${k}" ${num?'data-num="1"':''} title="눌러서 정렬" aria-sort="${vc2Sort&&vc2Sort[0]===k?(vc2Sort[1]>0?'ascending':'descending'):'none'}">${t}<span class="sarr">${vc2Sort&&vc2Sort[0]===k?(vc2Sort[1]>0?'▲':'▼'):'↕'}</span></th>`;
+  $('#vc2-table').innerHTML=`<thead><tr><th colspan="3"></th><th colspan="2" class="grp">PER</th><th colspan="2" class="grp">영업이익률</th><th colspan="2" class="grp">ROE</th><th></th></tr>
+   <tr>${th('name','회사',0)}${th('q','최근 분기',0)}${th('mcap','시가총액(억)')}${th('per4','4분기')}${th('perq','최근 분기 연환산')}${th('opm4','4분기')}${th('opmq','최근 분기')}${th('roe4','4분기')}${th('roeq','최근 분기 연환산')}${th('pbr','PBR')}</tr></thead><tbody>${rows.map(x=>`<tr data-code="${x.c.code}" tabindex="0" style="cursor:pointer"><td class="l">${x.c.name} <span class="pill">${x.c.group}</span>${fisherTag(x.c.code)}</td><td>${x.m.q}</td><td class="num">${fmt(eok(x.m.mcap))}</td><td class="num">${P(x.m.per4)}</td><td class="num">${P(x.m.perq)}</td><td class="num">${R(x.m.opm4)}</td><td class="num">${R(x.m.opmq)}</td><td class="num">${R(x.m.roe4)}</td><td class="num">${R(x.m.roeq)}</td><td class="num">${ratio(x.m.pbr,2,'배')}</td></tr>`).join('')}</tbody>`;
+  bindSort($('#vc2-table'),()=>vc2Sort,v=>{vc2Sort=v;renderValCompare()});
+  $('#vc2-table').querySelectorAll('tbody tr').forEach(tr=>{const go=()=>{cur=tr.dataset.code;location.hash='#companies';setTimeout(()=>{selectCo(cur);document.getElementById('co-detail').scrollIntoView({block:'start'})},50)};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
+}
 /* ---------------- 밸류체인 ---------------- */
 const VC=[
  {h:'① 설계',p:'칩의 회로를 그리는 단계예요. 공장 없이 설계만 하는 팹리스와, 설계 부품(IP)·설계 대행(디자인하우스) 회사가 있어요.',bx:[
@@ -479,7 +616,7 @@ const VC=[
 function renderValueChain(){
   if(!D.companies)return;const cos=D.companies.companies, deep=(D.deep&&D.deep.companies)||{}, byN=Object.fromEntries(cos.map(c=>[c.name,c]));
   const used=new Set();
-  const chip=c=>{used.add(c.code);const t=deep[c.code]?.explain?.title||c.group;return `<button type="button" class="chip" data-code="${c.code}" title="${t}">${c.name}</button>`};
+  const chip=c=>{used.add(c.code);const dp=deep[c.code]||{},m=dp.moat||{},sc=m.score??0,t=(dp.explain?.title||c.group)+(m.grade?` · 해자 ${m.grade}(${sc}/4)${(m.sources||[]).length?': '+m.sources.join(', '):''}`:'');const k=sc>=4?' vcw':sc>=3?' vcn':'';return `<button type="button" class="chip${k}" data-code="${c.code}" title="${t}">${sc>=4?'★ ':''}${c.name}</button>`};
   const pick=b=>b.n?b.n.map(n=>byN[n]).filter(Boolean):cos.filter(c=>c.group===b.g&&!(b.not||[]).includes(c.name));
   $('#vc').innerHTML=VC.map(st=>`<div class="st"><h3>${st.h}</h3><p>${st.p}</p>${st.bx.map(b=>`<div class="bx${b.core?' core':''}"><h4>${b.h}</h4>${b.end?`<div class="end">${b.end}</div>`:pick(b).map(chip).join('')}</div>`).join('')}</div>`).join('');
   const miss=cos.filter(c=>!used.has(c.code));
@@ -519,6 +656,7 @@ function renderIndustry(){
       options:baseOpts({plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw>0?'+':''}${c.raw}%p`,footer:it=>{const i=from2+it[0].dataIndex;return `출하 ${pct(ys(Sh,i))} · 재고 ${pct(ys(In,i))}`}}}},
         scales:{x:{ticks:{color:css('--ink-3'),maxRotation:0,autoSkipPadding:12},grid:{display:false}},y:{ticks:{color:css('--ink-3')},grid:{color:ctx=>ctx.tick.value===0?css('--ink-3'):css('--line')},border:{display:false}}}})});
     src('#cyc-src',pi);
+    renderCycStock();
   } else {empty('c-pi','KOSIS 수집 후 표시돼요.');empty('c-cyc','KOSIS 수집 후 표시돼요.');}
   const px=D.export_price;
   if(px&&px.series){
@@ -843,9 +981,9 @@ function show(){
   document.querySelectorAll('[data-viewpanel]').forEach(p=>p.hidden=p.dataset.viewpanel!==view);
   document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===view?'page':'false'));
   if(!rendered[view]){rendered[view]=1;
-    if(view==='industry'){renderKPIs();renderExports();renderMemPrices();renderValueChain();renderIndustry();}
+    if(view==='industry'){renderKPIs();renderExports();renderMemPrices();renderValueChain();renderCore();renderIndustry();}
     if(view==='companies')renderCompanies();
-    if(view==='valuation')renderValuation();
+    if(view==='valuation'){renderValCompare();renderValuation();}
     if(view==='sources')renderSources();}
 }
 function rerender(){Object.keys(rendered).forEach(k=>delete rendered[k]);show();}
