@@ -187,6 +187,12 @@ td.l,th.l{text-align:left}
         <div class="chart"><canvas id="c-cam"></canvas></div>
         <div class="src" id="cam-src"></div>
       </div>
+      <div class="card full">
+        <div class="row"><div><h2>대표 브랜드 품목 수출: 참치캔(동원 고추참치)·만두(CJ 비비고)·김치</h2><p class="sub" id="brand-sub"></p></div><div class="segs" role="group" aria-label="품목 선택" id="brand-pick"></div></div>
+        <div class="chart" id="brand-wrap"><canvas id="c-brand" aria-label="참치캔·만두·김치 월별 수출 차트" role="img"></canvas></div>
+        <div class="tbl" id="brand-tbl"></div>
+        <p class="src">관세청은 브랜드별 수출을 공개하지 않아, 브랜드가 속한 품목(HS 코드) 전체를 대신 보여줘요. 참치캔 = HS 1604.14(참치 조제품, 동원F&B 고추참치·사조 참치 포함), 만두 = HS 1902.20(속을 채운 파스타, CJ 비비고 만두가 대부분), 김치 = HS 2005.99-1000(종가·비비고 김치 포함). 비비고 만두는 미국·유럽·일본 현지 공장 생산분이 많아 한국 수출 통계에는 일부만 잡혀요. <span id="brand-src"></span></p>
+      </div>
       <div class="card">
         <h2>곡물·원당·육류 수입액</h2><p class="sub">최근 36개월, 단위: 억 달러 · 밀, 옥수수, 대두, 원당, 돼지고기, 쇠고기</p>
         <div class="chart"><canvas id="c-raw"></canvas></div>
@@ -348,6 +354,36 @@ function renderCycle(){
 }
 let expRange=120;
 let expItem='라면';
+let brandItem='참치캔(참치 조제품)';
+function renderBrand(){
+  const cu=D.customs_exports, X=cu&&cu.extra||{};
+  const keys=['참치캔(참치 조제품)','만두(속을 채운 파스타)','김치'].filter(k=>X[k]&&X[k].exports&&X[k].exports.some(v=>v));
+  if(!keys.length){empty('c-brand','다음 관세청 수집(매주 월요일·매월 16일) 때 데이터가 채워져요.');$('#brand-sub').textContent='';return}
+  if(!keys.includes(brandItem)) brandItem=keys[0];
+  const short=k=>k.replace(/\(.*\)/,'');
+  $('#brand-pick').innerHTML=keys.map(k=>`<button class="seg" aria-pressed="${k===brandItem}" data-k="${k}">${short(k)}</button>`).join('');
+  $('#brand-pick').querySelectorAll('button').forEach(b=>b.onclick=()=>{brandItem=b.dataset.k;renderBrand()});
+  const a=X[brandItem].exports, pr=X[brandItem].exp_price||[], n=cu.months.length, from=expRange?Math.max(0,n-expRange):0, s=S();
+  const yo=a.map((v,i)=>ys(a,i));
+  draw('c-brand',{type:'bar',data:{labels:cu.months.slice(from),datasets:[
+      bar('월 수출(백만$)',a.slice(from),s[keys.indexOf(brandItem)+3],{yAxisID:'y',order:3}),
+      line('전년 동월 대비(%)',yo.slice(from),css('--accent'),{yAxisID:'y2',order:1,borderWidth:1.5}),
+      line('수출 단가($/kg)',pr.slice(from),css('--ink-2'),{yAxisID:'y3',order:2,borderDash:[4,3],hidden:true})]},
+    options:baseOpts({scales:{x:{ticks:{color:css('--ink-3'),maxRotation:0,autoSkipPadding:10,font:{size:11}},grid:{display:false}},
+      y:{position:'left',title:{display:true,text:'백만 달러',color:css('--ink-3')},ticks:{color:css('--ink-3')},grid:{color:css('--line')},border:{display:false}},
+      y2:{position:'right',title:{display:true,text:'YoY %',color:css('--ink-3')},ticks:{color:css('--ink-3'),callback:v=>v+'%'},grid:{display:false},border:{display:false}},
+      y3:{display:false}},
+      plugins:{legend:{position:'bottom',labels:{color:css('--ink-2'),boxWidth:10,usePointStyle:true}},
+        tooltip:{callbacks:{label:c=>c.dataset.yAxisID==='y2'?`${c.dataset.label}: ${pct(c.raw)}`:c.dataset.yAxisID==='y3'?`${c.dataset.label}: $${fmt(c.raw,2)}`:`${c.dataset.label}: ${fmt(c.raw,1)}`}}}})});
+  const L=n-1, t12=a.slice(-12).reduce((p,v)=>p+(v||0),0), p12=a.slice(-24,-12).reduce((p,v)=>p+(v||0),0);
+  $('#brand-sub').textContent=`${cu.months[from]} ~ ${cu.months[L]} · ${short(brandItem)} 월별 수출액(막대)과 전년 동월 대비(선) · 최근 12개월 ${fmt(t12,0)}백만 달러(${pct(yoy(t12,p12))}) · 단가 선은 범례를 눌러 켜요`;
+  const last=cu.months.slice(-13);
+  $('#brand-tbl').innerHTML=`<table><thead><tr><th>${short(brandItem)}</th>${last.map(m=>`<th>${m.slice(2)}</th>`).join('')}</tr></thead><tbody>
+    <tr><td>수출(백만$)</td>${last.map(m=>`<td class="num">${fmt(a[cu.months.indexOf(m)],1)}</td>`).join('')}</tr>
+    <tr><td>YoY</td>${last.map(m=>{const y=ys(a,cu.months.indexOf(m));return `<td class="num ${cls(y)}">${pct(y)}</td>`}).join('')}</tr>
+    ${pr.length?`<tr><td>단가($/kg)</td>${last.map(m=>`<td class="num">${fmt(pr[cu.months.indexOf(m)],2)}</td>`).join('')}</tr>`:''}</tbody></table>`;
+  $('#brand-src').textContent=`출처: 관세청 품목별 수출입실적 · 수집 ${cu.updated||''}`;
+}
 function renderItem(){
   const cu=D.customs_exports; if(!cu||!cu.series) return;
   const order=[RAMEN,'과자·빵','소스·조미료','김','음료','소주 등 증류주','맥주','아이스크림','커피조제품','인삼'];
@@ -390,7 +426,7 @@ function renderExports(){
     const labels=cu.months.slice(from);
     const R=[[36,'3년'],[120,'10년'],[0,'전체']];
     $('#exp-range').innerHTML=R.map(([v,l])=>`<button class="seg" aria-pressed="${v===expRange}" data-v="${v}">${l}</button>`).join('');
-    $('#exp-range').querySelectorAll('button').forEach(b=>b.onclick=()=>{expRange=+b.dataset.v;renderExports();renderItem()});
+    $('#exp-range').querySelectorAll('button').forEach(b=>b.onclick=()=>{expRange=+b.dataset.v;renderExports();renderItem();renderBrand()});
     const order=[RAMEN,'과자·빵','소스·조미료','김','음료','소주 등 증류주','맥주','아이스크림','커피조제품','인삼'];
     const keys=order.filter(k=>cu.series[k]).concat(Object.keys(cu.series).filter(k=>!order.includes(k)));
     const ds=keys.map((k,i)=>bar(k,cu.series[k].slice(from).map(v=>v==null?null:v/100),s[i%8],{stack:'a'}));
@@ -816,7 +852,7 @@ function show(){
   document.querySelectorAll('[data-viewpanel]').forEach(p=>p.hidden=p.dataset.viewpanel!==view);
   document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.view===view?'page':'false'));
   if(!rendered[view]){rendered[view]=1;
-    if(view==='industry'){renderKPIs();renderCycle();renderExports();renderItem();renderIndustry();}
+    if(view==='industry'){renderKPIs();renderCycle();renderExports();renderItem();renderBrand();renderIndustry();}
     if(view==='companies')renderCompanies();
     if(view==='valuation')renderValuation();
     if(view==='sources')renderSources();}
