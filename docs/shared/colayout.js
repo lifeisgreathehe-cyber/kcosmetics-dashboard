@@ -61,11 +61,13 @@ tr.cfx td{background:rgba(127,127,127,.045)}
   document.head.appendChild(css);
 
   // ---------- 1) 카드 순서
-  const ORDER=['head','sum','fc','at','al','qt','ql','br','rv','nav','val','dc','pg','div','ord','ir','biz','other','ttm','cost'];
+  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','rv','bm','cfa','px','nav','val','dc','peer','pg','div','ord','ir','who','biz','other','ttm','cost'];
   function key(c,head){
     if(c===head) return 'head';
     const id=c.id, h2=c.querySelector('h2'), h=h2?h2.textContent.trim():'';
     if(id==='co-sum') return 'sum';
+    if(id==='co-op1') return 'op1'; if(id==='co-rq') return 'rq'; if(id==='co-bm') return 'bm'; if(id==='co-cfa') return 'cfa';
+    if(id==='co-px') return 'px'; if(id==='co-peer') return 'peer'; if(id==='co-who') return 'who';   // profile.js(한섬 리포트식 카드)
     if(id==='co-fc'||h.startsWith('실적 한눈에')) return 'fc';
     if(h.startsWith('연간 실적표')) return 'at';
     if(h.startsWith('연간 실적 추이')||/^연간 (매출액|영업이익)/.test(h)) return 'al';
@@ -171,7 +173,7 @@ tr.cfx td{background:rgba(127,127,127,.045)}
     const rvHead=head3?head3.textContent.replace(tone?tone.textContent:'','').trim():'';
     const items=rv?[...rv.querySelectorAll('.nread > div, .newsread > li')].slice(0,3).map(d=>{const a=d.querySelector('.nt a, a'), t=d.querySelector('.tone'), dt=d.querySelector('.nh .sub, .sub');
       return a?`<li>${t?`<span class="tone ${[...t.classList].includes('pos')?'pos':[...t.classList].includes('neg')?'neg':''}">${esc(t.textContent)}</span>`:''}<a href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.textContent.trim())}</a> <span class="sub" style="font-size:11px">${esc(dt?dt.textContent.trim():'')}</span></li>`:''}).join(''):'';
-    const jump=[['fc','실적 한눈에'],['at','실적표'],['al','연간 추이'],['br','오르내린 이유'],['rv','리뷰·뉴스'],['val','내재가치'],['dc','추가 점검'],['div','배당'],['biz','사업 설명']].filter(([k])=>cardOf(k));
+    const jump=[['op1','한 장 요약'],['fc','실적 한눈에'],['at','실적표'],['al','연간 추이'],['br','오르내린 이유'],['rv','리뷰·뉴스'],['val','내재가치'],['dc','추가 점검'],['div','배당'],['bm','비즈니스 모델'],['cfa','현금·환원'],['px','20년 주가'],['peer','경쟁사 비교'],['who','어떤 회사'],['biz','사업 설명']].filter(([k])=>cardOf(k));
     box.innerHTML=`<h2>투자 판단 한눈에</h2><p class="sub">최근 실적이 어느 쪽으로 가고 있는지, 지금 가격이 적정가 대비 어디인지를 먼저 보여 줘요 · 자세한 근거는 아래 칸에 있어요</p>
       <div class="cs-v ${vd[2]}"><span class="chip">${esc(vd[0])}</span>${vd[1]}<br><span style="font-size:12.5px;color:var(--ink-2)">${why}</span></div>
       <div class="cs-k">${tiles}</div>
