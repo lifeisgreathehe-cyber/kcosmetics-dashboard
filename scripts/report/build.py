@@ -264,6 +264,12 @@ def main():
             for k, val_ in d.items():
                 if not k.startswith("_") and val_ is not None:
                     base[k] = val_
+        prof = jload(ROOT / "raw" / "profile" / f"{code}.json") or {}
+        for y, d in (prof.get("cf") or {}).items():   # scripts/profile/collect.py(Actions, OpenDART 현금흐름표): 빈 칸만 채운다
+            if y in annual:
+                for k in ("ocf", "capex", "capex_intang", "buyback", "div_paid", "dep", "amort", "inv_re"):
+                    if annual[y].get(k) is None and d.get(k) is not None:
+                        annual[y][k] = d[k]
         price = (q or {}).get("price") or (v or {}).get("price")
         peers = [p for p in peers_pool.get(ind, []) if p["group"] == c.get("group") and p["code"] != code]
         if len(peers) < 4:
@@ -306,5 +312,21 @@ def main():
     return 0
 
 
+def research_in_actions():
+    """기업분석 리포트 재생성 워크플로(update-report.yml, 하루 3회)에서만 증권사 리포트 목록도 받는다.
+    (워크플로 파일을 고치지 않고 붙이기 위해 여기서 부름. 컨센서스 워크플로는 이미 40분 넘게 걸려 제외.
+    네트워크를 쓰는 건 이 함수뿐이고 build 본체는 그대로 네트워크 없이 동작.)"""
+    import os
+    import subprocess
+    if "update-report.yml" not in os.environ.get("GITHUB_WORKFLOW_REF", "") or "--no-research" in sys.argv:
+        return
+    try:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("fetch_research.py")), "--budget", "8"], timeout=10 * 60, check=False)
+    except Exception as e:  # noqa: BLE001
+        print("[research] 건너뜀:", type(e).__name__)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    research_in_actions()
+    sys.exit(rc)

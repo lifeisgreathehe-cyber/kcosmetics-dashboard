@@ -1,0 +1,2085 @@
+{
+"_note": "해외 주식 대시보드 종목 목록. region US/JP/CN/EU, yahoo=야후 티커. sa(stockanalysis 경로)는 fetch.py가 자동으로 찾아 raw/global/sa_paths.json에 저장.",
+"companies": [
+{
+"id": "AAPL",
+"yahoo": "AAPL",
+"name_ko": "애플",
+"name": "",
+"region": "US",
+"sector": "IT·하드웨어"
+},
+{
+"id": "MSFT",
+"yahoo": "MSFT",
+"name_ko": "마이크로소프트",
+"name": "",
+"region": "US",
+"sector": "소프트웨어"
+},
+{
+"id": "NVDA",
+"yahoo": "NVDA",
+"name_ko": "엔비디아",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "AMZN",
+"yahoo": "AMZN",
+"name_ko": "아마존",
+"name": "",
+"region": "US",
+"sector": "유통·클라우드"
+},
+{
+"id": "GOOGL",
+"yahoo": "GOOGL",
+"name_ko": "알파벳(구글)",
+"name": "",
+"region": "US",
+"sector": "인터넷"
+},
+{
+"id": "META",
+"yahoo": "META",
+"name_ko": "메타",
+"name": "",
+"region": "US",
+"sector": "인터넷"
+},
+{
+"id": "AVGO",
+"yahoo": "AVGO",
+"name_ko": "브로드컴",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "TSLA",
+"yahoo": "TSLA",
+"name_ko": "테슬라",
+"name": "",
+"region": "US",
+"sector": "자동차"
+},
+{
+"id": "BRK-B",
+"yahoo": "BRK-B",
+"name_ko": "버크셔 해서웨이",
+"name": "",
+"region": "US",
+"sector": "금융·지주"
+},
+{
+"id": "LLY",
+"yahoo": "LLY",
+"name_ko": "일라이 릴리",
+"name": "",
+"region": "US",
+"sector": "제약"
+},
+{
+"id": "JPM",
+"yahoo": "JPM",
+"name_ko": "JP모건체이스",
+"name": "",
+"region": "US",
+"sector": "은행"
+},
+{
+"id": "V",
+"yahoo": "V",
+"name_ko": "비자",
+"name": "",
+"region": "US",
+"sector": "결제"
+},
+{
+"id": "WMT",
+"yahoo": "WMT",
+"name_ko": "월마트",
+"name": "",
+"region": "US",
+"sector": "유통"
+},
+{
+"id": "ORCL",
+"yahoo": "ORCL",
+"name_ko": "오라클",
+"name": "",
+"region": "US",
+"sector": "소프트웨어"
+},
+{
+"id": "MA",
+"yahoo": "MA",
+"name_ko": "마스터카드",
+"name": "",
+"region": "US",
+"sector": "결제"
+},
+{
+"id": "XOM",
+"yahoo": "XOM",
+"name_ko": "엑슨모빌",
+"name": "",
+"region": "US",
+"sector": "에너지"
+},
+{
+"id": "NFLX",
+"yahoo": "NFLX",
+"name_ko": "넷플릭스",
+"name": "",
+"region": "US",
+"sector": "미디어"
+},
+{
+"id": "COST",
+"yahoo": "COST",
+"name_ko": "코스트코",
+"name": "",
+"region": "US",
+"sector": "유통"
+},
+{
+"id": "JNJ",
+"yahoo": "JNJ",
+"name_ko": "존슨앤드존슨",
+"name": "",
+"region": "US",
+"sector": "제약·의료기기"
+},
+{
+"id": "HD",
+"yahoo": "HD",
+"name_ko": "홈디포",
+"name": "",
+"region": "US",
+"sector": "유통"
+},
+{
+"id": "PG",
+"yahoo": "PG",
+"name_ko": "P&G",
+"name": "",
+"region": "US",
+"sector": "생활소비재"
+},
+{
+"id": "ABBV",
+"yahoo": "ABBV",
+"name_ko": "애브비",
+"name": "",
+"region": "US",
+"sector": "제약"
+},
+{
+"id": "BAC",
+"yahoo": "BAC",
+"name_ko": "뱅크오브아메리카",
+"name": "",
+"region": "US",
+"sector": "은행"
+},
+{
+"id": "PLTR",
+"yahoo": "PLTR",
+"name_ko": "팔란티어",
+"name": "",
+"region": "US",
+"sector": "소프트웨어"
+},
+{
+"id": "KO",
+"yahoo": "KO",
+"name_ko": "코카콜라",
+"name": "",
+"region": "US",
+"sector": "음식료"
+},
+{
+"id": "UNH",
+"yahoo": "UNH",
+"name_ko": "유나이티드헬스",
+"name": "",
+"region": "US",
+"sector": "헬스케어"
+},
+{
+"id": "CVX",
+"yahoo": "CVX",
+"name_ko": "셰브론",
+"name": "",
+"region": "US",
+"sector": "에너지"
+},
+{
+"id": "CSCO",
+"yahoo": "CSCO",
+"name_ko": "시스코",
+"name": "",
+"region": "US",
+"sector": "통신장비"
+},
+{
+"id": "GE",
+"yahoo": "GE",
+"name_ko": "GE 에어로스페이스",
+"name": "",
+"region": "US",
+"sector": "항공우주"
+},
+{
+"id": "AMD",
+"yahoo": "AMD",
+"name_ko": "AMD",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "IBM",
+"yahoo": "IBM",
+"name_ko": "IBM",
+"name": "",
+"region": "US",
+"sector": "IT서비스"
+},
+{
+"id": "WFC",
+"yahoo": "WFC",
+"name_ko": "웰스파고",
+"name": "",
+"region": "US",
+"sector": "은행"
+},
+{
+"id": "PM",
+"yahoo": "PM",
+"name_ko": "필립모리스",
+"name": "",
+"region": "US",
+"sector": "담배"
+},
+{
+"id": "CRM",
+"yahoo": "CRM",
+"name_ko": "세일즈포스",
+"name": "",
+"region": "US",
+"sector": "소프트웨어"
+},
+{
+"id": "MS",
+"yahoo": "MS",
+"name_ko": "모건스탠리",
+"name": "",
+"region": "US",
+"sector": "증권"
+},
+{
+"id": "GS",
+"yahoo": "GS",
+"name_ko": "골드만삭스",
+"name": "",
+"region": "US",
+"sector": "증권"
+},
+{
+"id": "ABT",
+"yahoo": "ABT",
+"name_ko": "애보트",
+"name": "",
+"region": "US",
+"sector": "의료기기"
+},
+{
+"id": "AXP",
+"yahoo": "AXP",
+"name_ko": "아메리칸 익스프레스",
+"name": "",
+"region": "US",
+"sector": "카드"
+},
+{
+"id": "MCD",
+"yahoo": "MCD",
+"name_ko": "맥도날드",
+"name": "",
+"region": "US",
+"sector": "외식"
+},
+{
+"id": "LIN",
+"yahoo": "LIN",
+"name_ko": "린데",
+"name": "",
+"region": "US",
+"sector": "화학"
+},
+{
+"id": "INTU",
+"yahoo": "INTU",
+"name_ko": "인튜이트",
+"name": "",
+"region": "US",
+"sector": "소프트웨어"
+},
+{
+"id": "T",
+"yahoo": "T",
+"name_ko": "AT&T",
+"name": "",
+"region": "US",
+"sector": "통신"
+},
+{
+"id": "MRK",
+"yahoo": "MRK",
+"name_ko": "머크",
+"name": "",
+"region": "US",
+"sector": "제약"
+},
+{
+"id": "DIS",
+"yahoo": "DIS",
+"name_ko": "디즈니",
+"name": "",
+"region": "US",
+"sector": "미디어"
+},
+{
+"id": "NOW",
+"yahoo": "NOW",
+"name_ko": "서비스나우",
+"name": "",
+"region": "US",
+"sector": "소프트웨어"
+},
+{
+"id": "RTX",
+"yahoo": "RTX",
+"name_ko": "RTX",
+"name": "",
+"region": "US",
+"sector": "방산"
+},
+{
+"id": "CAT",
+"yahoo": "CAT",
+"name_ko": "캐터필러",
+"name": "",
+"region": "US",
+"sector": "기계"
+},
+{
+"id": "PEP",
+"yahoo": "PEP",
+"name_ko": "펩시코",
+"name": "",
+"region": "US",
+"sector": "음식료"
+},
+{
+"id": "VZ",
+"yahoo": "VZ",
+"name_ko": "버라이즌",
+"name": "",
+"region": "US",
+"sector": "통신"
+},
+{
+"id": "UBER",
+"yahoo": "UBER",
+"name_ko": "우버",
+"name": "",
+"region": "US",
+"sector": "플랫폼"
+},
+{
+"id": "TMO",
+"yahoo": "TMO",
+"name_ko": "써모피셔",
+"name": "",
+"region": "US",
+"sector": "생명과학"
+},
+{
+"id": "BKNG",
+"yahoo": "BKNG",
+"name_ko": "부킹홀딩스",
+"name": "",
+"region": "US",
+"sector": "여행"
+},
+{
+"id": "QCOM",
+"yahoo": "QCOM",
+"name_ko": "퀄컴",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "ISRG",
+"yahoo": "ISRG",
+"name_ko": "인튜이티브 서지컬",
+"name": "",
+"region": "US",
+"sector": "의료기기"
+},
+{
+"id": "BLK",
+"yahoo": "BLK",
+"name_ko": "블랙록",
+"name": "",
+"region": "US",
+"sector": "자산운용"
+},
+{
+"id": "SCHW",
+"yahoo": "SCHW",
+"name_ko": "찰스 슈왑",
+"name": "",
+"region": "US",
+"sector": "증권"
+},
+{
+"id": "C",
+"yahoo": "C",
+"name_ko": "씨티그룹",
+"name": "",
+"region": "US",
+"sector": "은행"
+},
+{
+"id": "TXN",
+"yahoo": "TXN",
+"name_ko": "텍사스 인스트루먼트",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "AMGN",
+"yahoo": "AMGN",
+"name_ko": "암젠",
+"name": "",
+"region": "US",
+"sector": "바이오"
+},
+{
+"id": "ADBE",
+"yahoo": "ADBE",
+"name_ko": "어도비",
+"name": "",
+"region": "US",
+"sector": "소프트웨어"
+},
+{
+"id": "SPGI",
+"yahoo": "SPGI",
+"name_ko": "S&P 글로벌",
+"name": "",
+"region": "US",
+"sector": "금융정보"
+},
+{
+"id": "BA",
+"yahoo": "BA",
+"name_ko": "보잉",
+"name": "",
+"region": "US",
+"sector": "항공우주"
+},
+{
+"id": "PGR",
+"yahoo": "PGR",
+"name_ko": "프로그레시브",
+"name": "",
+"region": "US",
+"sector": "보험"
+},
+{
+"id": "AMAT",
+"yahoo": "AMAT",
+"name_ko": "어플라이드 머티리얼즈",
+"name": "",
+"region": "US",
+"sector": "반도체장비"
+},
+{
+"id": "NEE",
+"yahoo": "NEE",
+"name_ko": "넥스트에라 에너지",
+"name": "",
+"region": "US",
+"sector": "전력"
+},
+{
+"id": "HON",
+"yahoo": "HON",
+"name_ko": "하니웰",
+"name": "",
+"region": "US",
+"sector": "산업재"
+},
+{
+"id": "LOW",
+"yahoo": "LOW",
+"name_ko": "로우스",
+"name": "",
+"region": "US",
+"sector": "유통"
+},
+{
+"id": "SYK",
+"yahoo": "SYK",
+"name_ko": "스트라이커",
+"name": "",
+"region": "US",
+"sector": "의료기기"
+},
+{
+"id": "BSX",
+"yahoo": "BSX",
+"name_ko": "보스턴 사이언티픽",
+"name": "",
+"region": "US",
+"sector": "의료기기"
+},
+{
+"id": "DHR",
+"yahoo": "DHR",
+"name_ko": "다나허",
+"name": "",
+"region": "US",
+"sector": "생명과학"
+},
+{
+"id": "PFE",
+"yahoo": "PFE",
+"name_ko": "화이자",
+"name": "",
+"region": "US",
+"sector": "제약"
+},
+{
+"id": "UNP",
+"yahoo": "UNP",
+"name_ko": "유니언 퍼시픽",
+"name": "",
+"region": "US",
+"sector": "철도"
+},
+{
+"id": "GILD",
+"yahoo": "GILD",
+"name_ko": "길리어드",
+"name": "",
+"region": "US",
+"sector": "바이오"
+},
+{
+"id": "TJX",
+"yahoo": "TJX",
+"name_ko": "TJX",
+"name": "",
+"region": "US",
+"sector": "유통"
+},
+{
+"id": "MU",
+"yahoo": "MU",
+"name_ko": "마이크론",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "LRCX",
+"yahoo": "LRCX",
+"name_ko": "램리서치",
+"name": "",
+"region": "US",
+"sector": "반도체장비"
+},
+{
+"id": "ADP",
+"yahoo": "ADP",
+"name_ko": "ADP",
+"name": "",
+"region": "US",
+"sector": "IT서비스"
+},
+{
+"id": "KLAC",
+"yahoo": "KLAC",
+"name_ko": "KLA",
+"name": "",
+"region": "US",
+"sector": "반도체장비"
+},
+{
+"id": "PANW",
+"yahoo": "PANW",
+"name_ko": "팔로알토 네트웍스",
+"name": "",
+"region": "US",
+"sector": "보안"
+},
+{
+"id": "ANET",
+"yahoo": "ANET",
+"name_ko": "아리스타 네트웍스",
+"name": "",
+"region": "US",
+"sector": "통신장비"
+},
+{
+"id": "DE",
+"yahoo": "DE",
+"name_ko": "디어",
+"name": "",
+"region": "US",
+"sector": "기계"
+},
+{
+"id": "COP",
+"yahoo": "COP",
+"name_ko": "코노코필립스",
+"name": "",
+"region": "US",
+"sector": "에너지"
+},
+{
+"id": "CMCSA",
+"yahoo": "CMCSA",
+"name_ko": "컴캐스트",
+"name": "",
+"region": "US",
+"sector": "미디어·통신"
+},
+{
+"id": "MDT",
+"yahoo": "MDT",
+"name_ko": "메드트로닉",
+"name": "",
+"region": "US",
+"sector": "의료기기"
+},
+{
+"id": "LMT",
+"yahoo": "LMT",
+"name_ko": "록히드 마틴",
+"name": "",
+"region": "US",
+"sector": "방산"
+},
+{
+"id": "INTC",
+"yahoo": "INTC",
+"name_ko": "인텔",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "NKE",
+"yahoo": "NKE",
+"name_ko": "나이키",
+"name": "",
+"region": "US",
+"sector": "의류"
+},
+{
+"id": "SBUX",
+"yahoo": "SBUX",
+"name_ko": "스타벅스",
+"name": "",
+"region": "US",
+"sector": "외식"
+},
+{
+"id": "MMM",
+"yahoo": "MMM",
+"name_ko": "3M",
+"name": "",
+"region": "US",
+"sector": "산업재"
+},
+{
+"id": "TRV",
+"yahoo": "TRV",
+"name_ko": "트래블러스",
+"name": "",
+"region": "US",
+"sector": "보험"
+},
+{
+"id": "SHW",
+"yahoo": "SHW",
+"name_ko": "셔윈윌리엄스",
+"name": "",
+"region": "US",
+"sector": "화학"
+},
+{
+"id": "CRWD",
+"yahoo": "CRWD",
+"name_ko": "크라우드스트라이크",
+"name": "",
+"region": "US",
+"sector": "보안"
+},
+{
+"id": "ADI",
+"yahoo": "ADI",
+"name_ko": "아날로그 디바이스",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "CVS",
+"yahoo": "CVS",
+"name_ko": "CVS 헬스",
+"name": "",
+"region": "US",
+"sector": "헬스케어"
+},
+{
+"id": "MO",
+"yahoo": "MO",
+"name_ko": "알트리아",
+"name": "",
+"region": "US",
+"sector": "담배"
+},
+{
+"id": "UPS",
+"yahoo": "UPS",
+"name_ko": "UPS",
+"name": "",
+"region": "US",
+"sector": "물류"
+},
+{
+"id": "APP",
+"yahoo": "APP",
+"name_ko": "앱러빈",
+"name": "",
+"region": "US",
+"sector": "소프트웨어"
+},
+{
+"id": "MRVL",
+"yahoo": "MRVL",
+"name_ko": "마벨 테크놀로지",
+"name": "",
+"region": "US",
+"sector": "반도체"
+},
+{
+"id": "CEG",
+"yahoo": "CEG",
+"name_ko": "컨스털레이션 에너지",
+"name": "",
+"region": "US",
+"sector": "전력"
+},
+{
+"id": "VRTX",
+"yahoo": "VRTX",
+"name_ko": "버텍스",
+"name": "",
+"region": "US",
+"sector": "바이오"
+},
+{
+"id": "7203.T",
+"yahoo": "7203.T",
+"name_ko": "도요타자동차",
+"name": "Toyota Motor",
+"region": "JP",
+"sector": "자동차"
+},
+{
+"id": "6758.T",
+"yahoo": "6758.T",
+"name_ko": "소니그룹",
+"name": "Sony Group",
+"region": "JP",
+"sector": "전자·엔터"
+},
+{
+"id": "8306.T",
+"yahoo": "8306.T",
+"name_ko": "미쓰비시UFJ금융",
+"name": "Mitsubishi UFJ",
+"region": "JP",
+"sector": "은행"
+},
+{
+"id": "6501.T",
+"yahoo": "6501.T",
+"name_ko": "히타치",
+"name": "Hitachi",
+"region": "JP",
+"sector": "전기·IT"
+},
+{
+"id": "9983.T",
+"yahoo": "9983.T",
+"name_ko": "패스트리테일링(유니클로)",
+"name": "Fast Retailing",
+"region": "JP",
+"sector": "의류"
+},
+{
+"id": "9984.T",
+"yahoo": "9984.T",
+"name_ko": "소프트뱅크그룹",
+"name": "SoftBank Group",
+"region": "JP",
+"sector": "투자·지주"
+},
+{
+"id": "6861.T",
+"yahoo": "6861.T",
+"name_ko": "키엔스",
+"name": "Keyence",
+"region": "JP",
+"sector": "기계·센서"
+},
+{
+"id": "8035.T",
+"yahoo": "8035.T",
+"name_ko": "도쿄일렉트론",
+"name": "Tokyo Electron",
+"region": "JP",
+"sector": "반도체장비"
+},
+{
+"id": "6098.T",
+"yahoo": "6098.T",
+"name_ko": "리크루트",
+"name": "Recruit Holdings",
+"region": "JP",
+"sector": "인터넷·인력"
+},
+{
+"id": "8316.T",
+"yahoo": "8316.T",
+"name_ko": "미쓰이스미토모금융",
+"name": "Sumitomo Mitsui FG",
+"region": "JP",
+"sector": "은행"
+},
+{
+"id": "8058.T",
+"yahoo": "8058.T",
+"name_ko": "미쓰비시상사",
+"name": "Mitsubishi Corp",
+"region": "JP",
+"sector": "종합상사"
+},
+{
+"id": "8411.T",
+"yahoo": "8411.T",
+"name_ko": "미즈호금융",
+"name": "Mizuho FG",
+"region": "JP",
+"sector": "은행"
+},
+{
+"id": "7974.T",
+"yahoo": "7974.T",
+"name_ko": "닌텐도",
+"name": "Nintendo",
+"region": "JP",
+"sector": "게임"
+},
+{
+"id": "8766.T",
+"yahoo": "8766.T",
+"name_ko": "도쿄해상",
+"name": "Tokio Marine",
+"region": "JP",
+"sector": "보험"
+},
+{
+"id": "7011.T",
+"yahoo": "7011.T",
+"name_ko": "미쓰비시중공업",
+"name": "Mitsubishi Heavy",
+"region": "JP",
+"sector": "방산·중공업"
+},
+{
+"id": "8001.T",
+"yahoo": "8001.T",
+"name_ko": "이토추상사",
+"name": "Itochu",
+"region": "JP",
+"sector": "종합상사"
+},
+{
+"id": "8031.T",
+"yahoo": "8031.T",
+"name_ko": "미쓰이물산",
+"name": "Mitsui & Co",
+"region": "JP",
+"sector": "종합상사"
+},
+{
+"id": "6857.T",
+"yahoo": "6857.T",
+"name_ko": "어드반테스트",
+"name": "Advantest",
+"region": "JP",
+"sector": "반도체장비"
+},
+{
+"id": "4063.T",
+"yahoo": "4063.T",
+"name_ko": "신에쓰화학",
+"name": "Shin-Etsu Chemical",
+"region": "JP",
+"sector": "화학·소재"
+},
+{
+"id": "9433.T",
+"yahoo": "9433.T",
+"name_ko": "KDDI",
+"name": "KDDI",
+"region": "JP",
+"sector": "통신"
+},
+{
+"id": "9432.T",
+"yahoo": "9432.T",
+"name_ko": "NTT",
+"name": "NTT",
+"region": "JP",
+"sector": "통신"
+},
+{
+"id": "4568.T",
+"yahoo": "4568.T",
+"name_ko": "다이이찌산쿄",
+"name": "Daiichi Sankyo",
+"region": "JP",
+"sector": "제약"
+},
+{
+"id": "4519.T",
+"yahoo": "4519.T",
+"name_ko": "주가이제약",
+"name": "Chugai Pharma",
+"region": "JP",
+"sector": "제약"
+},
+{
+"id": "4502.T",
+"yahoo": "4502.T",
+"name_ko": "다케다제약",
+"name": "Takeda",
+"region": "JP",
+"sector": "제약"
+},
+{
+"id": "7267.T",
+"yahoo": "7267.T",
+"name_ko": "혼다",
+"name": "Honda Motor",
+"region": "JP",
+"sector": "자동차"
+},
+{
+"id": "6702.T",
+"yahoo": "6702.T",
+"name_ko": "후지쯔",
+"name": "Fujitsu",
+"region": "JP",
+"sector": "IT서비스"
+},
+{
+"id": "7741.T",
+"yahoo": "7741.T",
+"name_ko": "호야",
+"name": "Hoya",
+"region": "JP",
+"sector": "광학·소재"
+},
+{
+"id": "6367.T",
+"yahoo": "6367.T",
+"name_ko": "다이킨공업",
+"name": "Daikin",
+"region": "JP",
+"sector": "공조"
+},
+{
+"id": "9434.T",
+"yahoo": "9434.T",
+"name_ko": "소프트뱅크(통신)",
+"name": "SoftBank Corp",
+"region": "JP",
+"sector": "통신"
+},
+{
+"id": "3382.T",
+"yahoo": "3382.T",
+"name_ko": "세븐앤아이",
+"name": "Seven & i",
+"region": "JP",
+"sector": "유통"
+},
+{
+"id": "0700.HK",
+"yahoo": "0700.HK",
+"name_ko": "텐센트",
+"name": "Tencent",
+"region": "CN",
+"sector": "인터넷·게임"
+},
+{
+"id": "9988.HK",
+"yahoo": "9988.HK",
+"name_ko": "알리바바",
+"name": "Alibaba",
+"region": "CN",
+"sector": "인터넷·유통"
+},
+{
+"id": "600519.SS",
+"yahoo": "600519.SS",
+"name_ko": "구이저우마오타이",
+"name": "Kweichow Moutai",
+"region": "CN",
+"sector": "주류"
+},
+{
+"id": "300750.SZ",
+"yahoo": "300750.SZ",
+"name_ko": "CATL(닝더스다이)",
+"name": "CATL",
+"region": "CN",
+"sector": "2차전지"
+},
+{
+"id": "1398.HK",
+"yahoo": "1398.HK",
+"name_ko": "공상은행",
+"name": "ICBC",
+"region": "CN",
+"sector": "은행"
+},
+{
+"id": "0939.HK",
+"yahoo": "0939.HK",
+"name_ko": "건설은행",
+"name": "China Construction Bank",
+"region": "CN",
+"sector": "은행"
+},
+{
+"id": "1288.HK",
+"yahoo": "1288.HK",
+"name_ko": "농업은행",
+"name": "Agricultural Bank of China",
+"region": "CN",
+"sector": "은행"
+},
+{
+"id": "3988.HK",
+"yahoo": "3988.HK",
+"name_ko": "중국은행",
+"name": "Bank of China",
+"region": "CN",
+"sector": "은행"
+},
+{
+"id": "0857.HK",
+"yahoo": "0857.HK",
+"name_ko": "페트로차이나",
+"name": "PetroChina",
+"region": "CN",
+"sector": "에너지"
+},
+{
+"id": "0941.HK",
+"yahoo": "0941.HK",
+"name_ko": "차이나모바일",
+"name": "China Mobile",
+"region": "CN",
+"sector": "통신"
+},
+{
+"id": "1810.HK",
+"yahoo": "1810.HK",
+"name_ko": "샤오미",
+"name": "Xiaomi",
+"region": "CN",
+"sector": "전자·전기차"
+},
+{
+"id": "3690.HK",
+"yahoo": "3690.HK",
+"name_ko": "메이퇀",
+"name": "Meituan",
+"region": "CN",
+"sector": "인터넷"
+},
+{
+"id": "1211.HK",
+"yahoo": "1211.HK",
+"name_ko": "BYD",
+"name": "BYD",
+"region": "CN",
+"sector": "자동차·전지"
+},
+{
+"id": "601318.SS",
+"yahoo": "601318.SS",
+"name_ko": "핑안보험",
+"name": "Ping An",
+"region": "CN",
+"sector": "보험"
+},
+{
+"id": "600036.SS",
+"yahoo": "600036.SS",
+"name_ko": "초상은행",
+"name": "China Merchants Bank",
+"region": "CN",
+"sector": "은행"
+},
+{
+"id": "9618.HK",
+"yahoo": "9618.HK",
+"name_ko": "징둥닷컴",
+"name": "JD.com",
+"region": "CN",
+"sector": "유통"
+},
+{
+"id": "9999.HK",
+"yahoo": "9999.HK",
+"name_ko": "넷이즈",
+"name": "NetEase",
+"region": "CN",
+"sector": "게임"
+},
+{
+"id": "9888.HK",
+"yahoo": "9888.HK",
+"name_ko": "바이두",
+"name": "Baidu",
+"region": "CN",
+"sector": "인터넷·AI"
+},
+{
+"id": "1088.HK",
+"yahoo": "1088.HK",
+"name_ko": "중국신화에너지",
+"name": "China Shenhua",
+"region": "CN",
+"sector": "석탄·전력"
+},
+{
+"id": "000858.SZ",
+"yahoo": "000858.SZ",
+"name_ko": "우량예",
+"name": "Wuliangye",
+"region": "CN",
+"sector": "주류"
+},
+{
+"id": "000333.SZ",
+"yahoo": "000333.SZ",
+"name_ko": "메이디그룹",
+"name": "Midea Group",
+"region": "CN",
+"sector": "가전"
+},
+{
+"id": "601899.SS",
+"yahoo": "601899.SS",
+"name_ko": "쯔진광업",
+"name": "Zijin Mining",
+"region": "CN",
+"sector": "비철금속"
+},
+{
+"id": "0883.HK",
+"yahoo": "0883.HK",
+"name_ko": "중국해양석유(CNOOC)",
+"name": "CNOOC",
+"region": "CN",
+"sector": "에너지"
+},
+{
+"id": "0386.HK",
+"yahoo": "0386.HK",
+"name_ko": "시노펙",
+"name": "Sinopec",
+"region": "CN",
+"sector": "정유"
+},
+{
+"id": "600900.SS",
+"yahoo": "600900.SS",
+"name_ko": "창장전력",
+"name": "China Yangtze Power",
+"region": "CN",
+"sector": "전력"
+},
+{
+"id": "600276.SS",
+"yahoo": "600276.SS",
+"name_ko": "헝루이제약",
+"name": "Jiangsu Hengrui",
+"region": "CN",
+"sector": "제약"
+},
+{
+"id": "002475.SZ",
+"yahoo": "002475.SZ",
+"name_ko": "럭스쉐어",
+"name": "Luxshare",
+"region": "CN",
+"sector": "전자부품"
+},
+{
+"id": "9992.HK",
+"yahoo": "9992.HK",
+"name_ko": "팝마트",
+"name": "Pop Mart",
+"region": "CN",
+"sector": "소비재"
+},
+{
+"id": "2628.HK",
+"yahoo": "2628.HK",
+"name_ko": "중국인수보험",
+"name": "China Life",
+"region": "CN",
+"sector": "보험"
+},
+{
+"id": "0981.HK",
+"yahoo": "0981.HK",
+"name_ko": "SMIC",
+"name": "SMIC",
+"region": "CN",
+"sector": "반도체"
+},
+{
+"id": "ASML.AS",
+"yahoo": "ASML.AS",
+"name_ko": "ASML",
+"name": "ASML",
+"region": "EU",
+"sector": "반도체장비"
+},
+{
+"id": "SAP.DE",
+"yahoo": "SAP.DE",
+"name_ko": "SAP",
+"name": "SAP",
+"region": "EU",
+"sector": "소프트웨어"
+},
+{
+"id": "NOVO-B.CO",
+"yahoo": "NOVO-B.CO",
+"name_ko": "노보 노디스크",
+"name": "Novo Nordisk",
+"region": "EU",
+"sector": "제약"
+},
+{
+"id": "MC.PA",
+"yahoo": "MC.PA",
+"name_ko": "LVMH",
+"name": "LVMH",
+"region": "EU",
+"sector": "명품"
+},
+{
+"id": "NESN.SW",
+"yahoo": "NESN.SW",
+"name_ko": "네슬레",
+"name": "Nestle",
+"region": "EU",
+"sector": "음식료"
+},
+{
+"id": "ROG.SW",
+"yahoo": "ROG.SW",
+"name_ko": "로슈",
+"name": "Roche",
+"region": "EU",
+"sector": "제약"
+},
+{
+"id": "AZN.L",
+"yahoo": "AZN.L",
+"name_ko": "아스트라제네카",
+"name": "AstraZeneca",
+"region": "EU",
+"sector": "제약"
+},
+{
+"id": "NOVN.SW",
+"yahoo": "NOVN.SW",
+"name_ko": "노바티스",
+"name": "Novartis",
+"region": "EU",
+"sector": "제약"
+},
+{
+"id": "SHEL.L",
+"yahoo": "SHEL.L",
+"name_ko": "셸",
+"name": "Shell",
+"region": "EU",
+"sector": "에너지"
+},
+{
+"id": "HSBA.L",
+"yahoo": "HSBA.L",
+"name_ko": "HSBC",
+"name": "HSBC",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "SIE.DE",
+"yahoo": "SIE.DE",
+"name_ko": "지멘스",
+"name": "Siemens",
+"region": "EU",
+"sector": "산업재"
+},
+{
+"id": "RMS.PA",
+"yahoo": "RMS.PA",
+"name_ko": "에르메스",
+"name": "Hermes",
+"region": "EU",
+"sector": "명품"
+},
+{
+"id": "OR.PA",
+"yahoo": "OR.PA",
+"name_ko": "로레알",
+"name": "L'Oreal",
+"region": "EU",
+"sector": "화장품"
+},
+{
+"id": "TTE.PA",
+"yahoo": "TTE.PA",
+"name_ko": "토탈에너지스",
+"name": "TotalEnergies",
+"region": "EU",
+"sector": "에너지"
+},
+{
+"id": "SU.PA",
+"yahoo": "SU.PA",
+"name_ko": "슈나이더 일렉트릭",
+"name": "Schneider Electric",
+"region": "EU",
+"sector": "전력기기"
+},
+{
+"id": "ALV.DE",
+"yahoo": "ALV.DE",
+"name_ko": "알리안츠",
+"name": "Allianz",
+"region": "EU",
+"sector": "보험"
+},
+{
+"id": "ULVR.L",
+"yahoo": "ULVR.L",
+"name_ko": "유니레버",
+"name": "Unilever",
+"region": "EU",
+"sector": "생활소비재"
+},
+{
+"id": "DTE.DE",
+"yahoo": "DTE.DE",
+"name_ko": "도이치텔레콤",
+"name": "Deutsche Telekom",
+"region": "EU",
+"sector": "통신"
+},
+{
+"id": "AIR.PA",
+"yahoo": "AIR.PA",
+"name_ko": "에어버스",
+"name": "Airbus",
+"region": "EU",
+"sector": "항공우주"
+},
+{
+"id": "SAN.PA",
+"yahoo": "SAN.PA",
+"name_ko": "사노피",
+"name": "Sanofi",
+"region": "EU",
+"sector": "제약"
+},
+{
+"id": "SAF.PA",
+"yahoo": "SAF.PA",
+"name_ko": "사프란",
+"name": "Safran",
+"region": "EU",
+"sector": "항공우주"
+},
+{
+"id": "SAN.MC",
+"yahoo": "SAN.MC",
+"name_ko": "산탄데르",
+"name": "Banco Santander",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "UBSG.SW",
+"yahoo": "UBSG.SW",
+"name_ko": "UBS",
+"name": "UBS",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "RHM.DE",
+"yahoo": "RHM.DE",
+"name_ko": "라인메탈",
+"name": "Rheinmetall",
+"region": "EU",
+"sector": "방산"
+},
+{
+"id": "IBE.MC",
+"yahoo": "IBE.MC",
+"name_ko": "이베르드롤라",
+"name": "Iberdrola",
+"region": "EU",
+"sector": "전력"
+},
+{
+"id": "ENR.DE",
+"yahoo": "ENR.DE",
+"name_ko": "지멘스 에너지",
+"name": "Siemens Energy",
+"region": "EU",
+"sector": "전력기기"
+},
+{
+"id": "MUV2.DE",
+"yahoo": "MUV2.DE",
+"name_ko": "뮌헨재보험",
+"name": "Munich Re",
+"region": "EU",
+"sector": "보험"
+},
+{
+"id": "BNP.PA",
+"yahoo": "BNP.PA",
+"name_ko": "BNP파리바",
+"name": "BNP Paribas",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "RR.L",
+"yahoo": "RR.L",
+"name_ko": "롤스로이스",
+"name": "Rolls-Royce",
+"region": "EU",
+"sector": "항공우주"
+},
+{
+"id": "ISP.MI",
+"yahoo": "ISP.MI",
+"name_ko": "인테사 산파올로",
+"name": "Intesa Sanpaolo",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "UCG.MI",
+"yahoo": "UCG.MI",
+"name_ko": "유니크레디트",
+"name": "UniCredit",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "CFR.SW",
+"yahoo": "CFR.SW",
+"name_ko": "리치몬트",
+"name": "Richemont",
+"region": "EU",
+"sector": "명품"
+},
+{
+"id": "ZURN.SW",
+"yahoo": "ZURN.SW",
+"name_ko": "취리히보험",
+"name": "Zurich Insurance",
+"region": "EU",
+"sector": "보험"
+},
+{
+"id": "PRX.AS",
+"yahoo": "PRX.AS",
+"name_ko": "프로서스",
+"name": "Prosus",
+"region": "EU",
+"sector": "인터넷·투자"
+},
+{
+"id": "EL.PA",
+"yahoo": "EL.PA",
+"name_ko": "에실로룩소티카",
+"name": "EssilorLuxottica",
+"region": "EU",
+"sector": "안경·의료기기"
+},
+{
+"id": "BP.L",
+"yahoo": "BP.L",
+"name_ko": "BP",
+"name": "BP",
+"region": "EU",
+"sector": "에너지"
+},
+{
+"id": "GSK.L",
+"yahoo": "GSK.L",
+"name_ko": "GSK",
+"name": "GSK",
+"region": "EU",
+"sector": "제약"
+},
+{
+"id": "DGE.L",
+"yahoo": "DGE.L",
+"name_ko": "디아지오",
+"name": "Diageo",
+"region": "EU",
+"sector": "주류"
+},
+{
+"id": "BATS.L",
+"yahoo": "BATS.L",
+"name_ko": "브리티시 아메리칸 토바코",
+"name": "British American Tobacco",
+"region": "EU",
+"sector": "담배"
+},
+{
+"id": "REL.L",
+"yahoo": "REL.L",
+"name_ko": "렐엑스",
+"name": "RELX",
+"region": "EU",
+"sector": "정보서비스"
+},
+{
+"id": "RIO.L",
+"yahoo": "RIO.L",
+"name_ko": "리오틴토",
+"name": "Rio Tinto",
+"region": "EU",
+"sector": "광업"
+},
+{
+"id": "LSEG.L",
+"yahoo": "LSEG.L",
+"name_ko": "런던증권거래소그룹",
+"name": "LSEG",
+"region": "EU",
+"sector": "금융정보"
+},
+{
+"id": "ABBN.SW",
+"yahoo": "ABBN.SW",
+"name_ko": "ABB",
+"name": "ABB",
+"region": "EU",
+"sector": "전력기기"
+},
+{
+"id": "ITX.MC",
+"yahoo": "ITX.MC",
+"name_ko": "인디텍스(자라)",
+"name": "Inditex",
+"region": "EU",
+"sector": "의류"
+},
+{
+"id": "ENEL.MI",
+"yahoo": "ENEL.MI",
+"name_ko": "에넬",
+"name": "Enel",
+"region": "EU",
+"sector": "전력"
+},
+{
+"id": "CS.PA",
+"yahoo": "CS.PA",
+"name_ko": "악사",
+"name": "AXA",
+"region": "EU",
+"sector": "보험"
+},
+{
+"id": "INGA.AS",
+"yahoo": "INGA.AS",
+"name_ko": "ING",
+"name": "ING Groep",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "RACE.MI",
+"yahoo": "RACE.MI",
+"name_ko": "페라리",
+"name": "Ferrari",
+"region": "EU",
+"sector": "자동차"
+},
+{
+"id": "ATCO-A.ST",
+"yahoo": "ATCO-A.ST",
+"name_ko": "아틀라스콥코",
+"name": "Atlas Copco",
+"region": "EU",
+"sector": "기계"
+},
+{
+"id": "INVE-A.ST",
+"yahoo": "INVE-A.ST",
+"name_ko": "인베스터AB",
+"name": "Investor AB",
+"region": "EU",
+"sector": "지주"
+},
+{
+"id": "ABI.BR",
+"yahoo": "ABI.BR",
+"name_ko": "AB인베브",
+"name": "AB InBev",
+"region": "EU",
+"sector": "주류"
+},
+{
+"id": "DBK.DE",
+"yahoo": "DBK.DE",
+"name_ko": "도이치뱅크",
+"name": "Deutsche Bank",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "MBG.DE",
+"yahoo": "MBG.DE",
+"name_ko": "메르세데스-벤츠",
+"name": "Mercedes-Benz",
+"region": "EU",
+"sector": "자동차"
+},
+{
+"id": "BMW.DE",
+"yahoo": "BMW.DE",
+"name_ko": "BMW",
+"name": "BMW",
+"region": "EU",
+"sector": "자동차"
+},
+{
+"id": "VOW3.DE",
+"yahoo": "VOW3.DE",
+"name_ko": "폭스바겐",
+"name": "Volkswagen",
+"region": "EU",
+"sector": "자동차"
+},
+{
+"id": "BAS.DE",
+"yahoo": "BAS.DE",
+"name_ko": "BASF",
+"name": "BASF",
+"region": "EU",
+"sector": "화학"
+},
+{
+"id": "BAYN.DE",
+"yahoo": "BAYN.DE",
+"name_ko": "바이엘",
+"name": "Bayer",
+"region": "EU",
+"sector": "제약·농화학"
+},
+{
+"id": "ADS.DE",
+"yahoo": "ADS.DE",
+"name_ko": "아디다스",
+"name": "adidas",
+"region": "EU",
+"sector": "의류"
+},
+{
+"id": "IFX.DE",
+"yahoo": "IFX.DE",
+"name_ko": "인피니언",
+"name": "Infineon",
+"region": "EU",
+"sector": "반도체"
+},
+{
+"id": "DB1.DE",
+"yahoo": "DB1.DE",
+"name_ko": "도이체뵈르제",
+"name": "Deutsche Boerse",
+"region": "EU",
+"sector": "거래소"
+},
+{
+"id": "DG.PA",
+"yahoo": "DG.PA",
+"name_ko": "뱅시",
+"name": "Vinci",
+"region": "EU",
+"sector": "건설"
+},
+{
+"id": "BN.PA",
+"yahoo": "BN.PA",
+"name_ko": "다논",
+"name": "Danone",
+"region": "EU",
+"sector": "음식료"
+},
+{
+"id": "AI.PA",
+"yahoo": "AI.PA",
+"name_ko": "에어리퀴드",
+"name": "Air Liquide",
+"region": "EU",
+"sector": "화학"
+},
+{
+"id": "SGO.PA",
+"yahoo": "SGO.PA",
+"name_ko": "생고뱅",
+"name": "Saint-Gobain",
+"region": "EU",
+"sector": "건자재"
+},
+{
+"id": "STLAM.MI",
+"yahoo": "STLAM.MI",
+"name_ko": "스텔란티스",
+"name": "Stellantis",
+"region": "EU",
+"sector": "자동차"
+},
+{
+"id": "BBVA.MC",
+"yahoo": "BBVA.MC",
+"name_ko": "BBVA",
+"name": "BBVA",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "BARC.L",
+"yahoo": "BARC.L",
+"name_ko": "바클레이즈",
+"name": "Barclays",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "LLOY.L",
+"yahoo": "LLOY.L",
+"name_ko": "로이즈뱅킹그룹",
+"name": "Lloyds Banking",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "NG.L",
+"yahoo": "NG.L",
+"name_ko": "내셔널그리드",
+"name": "National Grid",
+"region": "EU",
+"sector": "전력"
+},
+{
+"id": "BA.L",
+"yahoo": "BA.L",
+"name_ko": "BAE시스템즈",
+"name": "BAE Systems",
+"region": "EU",
+"sector": "방산"
+},
+{
+"id": "GLEN.L",
+"yahoo": "GLEN.L",
+"name_ko": "글렌코어",
+"name": "Glencore",
+"region": "EU",
+"sector": "광업·트레이딩"
+},
+{
+"id": "CPG.L",
+"yahoo": "CPG.L",
+"name_ko": "컴패스그룹",
+"name": "Compass Group",
+"region": "EU",
+"sector": "급식"
+},
+{
+"id": "HLN.L",
+"yahoo": "HLN.L",
+"name_ko": "헤일리온",
+"name": "Haleon",
+"region": "EU",
+"sector": "소비자헬스"
+},
+{
+"id": "RKT.L",
+"yahoo": "RKT.L",
+"name_ko": "레킷",
+"name": "Reckitt",
+"region": "EU",
+"sector": "생활소비재"
+},
+{
+"id": "LONN.SW",
+"yahoo": "LONN.SW",
+"name_ko": "론자",
+"name": "Lonza",
+"region": "EU",
+"sector": "바이오CDMO"
+},
+{
+"id": "HOLN.SW",
+"yahoo": "HOLN.SW",
+"name_ko": "홀심",
+"name": "Holcim",
+"region": "EU",
+"sector": "건자재"
+},
+{
+"id": "SREN.SW",
+"yahoo": "SREN.SW",
+"name_ko": "스위스리",
+"name": "Swiss Re",
+"region": "EU",
+"sector": "보험"
+},
+{
+"id": "SIKA.SW",
+"yahoo": "SIKA.SW",
+"name_ko": "시카",
+"name": "Sika",
+"region": "EU",
+"sector": "건자재"
+},
+{
+"id": "ALC.SW",
+"yahoo": "ALC.SW",
+"name_ko": "알콘",
+"name": "Alcon",
+"region": "EU",
+"sector": "의료기기"
+},
+{
+"id": "EQNR.OL",
+"yahoo": "EQNR.OL",
+"name_ko": "에퀴노르",
+"name": "Equinor",
+"region": "EU",
+"sector": "에너지"
+},
+{
+"id": "DNB.OL",
+"yahoo": "DNB.OL",
+"name_ko": "DNB",
+"name": "DNB Bank",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "DSV.CO",
+"yahoo": "DSV.CO",
+"name_ko": "DSV",
+"name": "DSV",
+"region": "EU",
+"sector": "물류"
+},
+{
+"id": "VWS.CO",
+"yahoo": "VWS.CO",
+"name_ko": "베스타스",
+"name": "Vestas",
+"region": "EU",
+"sector": "풍력"
+},
+{
+"id": "MAERSK-B.CO",
+"yahoo": "MAERSK-B.CO",
+"name_ko": "머스크",
+"name": "A.P. Moller-Maersk",
+"region": "EU",
+"sector": "해운"
+},
+{
+"id": "NDA-FI.HE",
+"yahoo": "NDA-FI.HE",
+"name_ko": "노르데아",
+"name": "Nordea",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "NOKIA.HE",
+"yahoo": "NOKIA.HE",
+"name_ko": "노키아",
+"name": "Nokia",
+"region": "EU",
+"sector": "통신장비"
+},
+{
+"id": "VOLV-B.ST",
+"yahoo": "VOLV-B.ST",
+"name_ko": "볼보",
+"name": "Volvo",
+"region": "EU",
+"sector": "상용차"
+},
+{
+"id": "ERIC-B.ST",
+"yahoo": "ERIC-B.ST",
+"name_ko": "에릭슨",
+"name": "Ericsson",
+"region": "EU",
+"sector": "통신장비"
+},
+{
+"id": "ADYEN.AS",
+"yahoo": "ADYEN.AS",
+"name_ko": "아디옌",
+"name": "Adyen",
+"region": "EU",
+"sector": "결제"
+},
+{
+"id": "WKL.AS",
+"yahoo": "WKL.AS",
+"name_ko": "볼터스클루버",
+"name": "Wolters Kluwer",
+"region": "EU",
+"sector": "정보서비스"
+},
+{
+"id": "HEIA.AS",
+"yahoo": "HEIA.AS",
+"name_ko": "하이네켄",
+"name": "Heineken",
+"region": "EU",
+"sector": "주류"
+},
+{
+"id": "G.MI",
+"yahoo": "G.MI",
+"name_ko": "제네랄리",
+"name": "Generali",
+"region": "EU",
+"sector": "보험"
+},
+{
+"id": "ENI.MI",
+"yahoo": "ENI.MI",
+"name_ko": "에니",
+"name": "Eni",
+"region": "EU",
+"sector": "에너지"
+},
+{
+"id": "LDO.MI",
+"yahoo": "LDO.MI",
+"name_ko": "레오나르도",
+"name": "Leonardo",
+"region": "EU",
+"sector": "방산"
+},
+{
+"id": "CABK.MC",
+"yahoo": "CABK.MC",
+"name_ko": "카이샤뱅크",
+"name": "CaixaBank",
+"region": "EU",
+"sector": "은행"
+},
+{
+"id": "KER.PA",
+"yahoo": "KER.PA",
+"name_ko": "케링",
+"name": "Kering",
+"region": "EU",
+"sector": "명품"
+},
+{
+"id": "DSY.PA",
+"yahoo": "DSY.PA",
+"name_ko": "다쏘시스템",
+"name": "Dassault Systemes",
+"region": "EU",
+"sector": "소프트웨어"
+},
+{
+"id": "HO.PA",
+"yahoo": "HO.PA",
+"name_ko": "탈레스",
+"name": "Thales",
+"region": "EU",
+"sector": "방산"
+},
+{
+"id": "ORA.PA",
+"yahoo": "ORA.PA",
+"name_ko": "오랑주",
+"name": "Orange",
+"region": "EU",
+"sector": "통신"
+},
+{
+"id": "EOAN.DE",
+"yahoo": "EOAN.DE",
+"name_ko": "E.ON",
+"name": "E.ON",
+"region": "EU",
+"sector": "전력"
+}
+]
+}
