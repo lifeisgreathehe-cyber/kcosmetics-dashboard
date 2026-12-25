@@ -11,8 +11,11 @@
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__bizLoaded){const b=document.createElement('script');b.src=root+'shared/biz.js';document.head.appendChild(b);}});
   // 회사 화면 배치·투자 판단 한눈에·현금흐름 행(12/25): 같은 방식으로 자동 로드
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coLayout){const b=document.createElement('script');b.src=root+'shared/colayout.js';document.head.appendChild(b);}});
+  document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coProfile){const b=document.createElement('script');b.src=root+'shared/profile.js?v=20261225';document.head.appendChild(b);}});
   // 서준식식 채권형 주식 기대수익률 + 1~5년 성장률 근거(12/25): 같은 방식으로 자동 로드
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__sjsLoaded){const b=document.createElement('script');b.src=root+'shared/seojunsik.js';document.head.appendChild(b);}});
+  // 증권사 리포트 목록·원문 열기(12/25, 12/7 요청 재실행): 같은 방식으로 자동 로드
+  document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__rsLoaded){const b=document.createElement('script');b.src=root+'shared/research.js';document.head.appendChild(b);}});
   const el=document.getElementById('dash-nav'); if(!el) return;
   el.innerHTML=L.map(([p,n])=>{const cur=here.endsWith('/'+p)&&(p||!/\/(semi|chem|battery|food|apparel|logistics|auto|steel|travel|bio|construction|ship|energy|internet|finance|backtest|report|ir|picks|upside50|fed|global)\/$/.test(here));
     return cur?`<b>${n}</b>`:`<a href="${root}${p}" data-p="${p}" style="color:var(--accent)">${n}</a>`}).join(' · ');

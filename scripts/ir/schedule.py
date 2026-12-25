@@ -757,6 +757,12 @@ def main():
     log(f"완료: 일정 {len(events)}건 (예정 {up}건) → {OUT.relative_to(ROOT)}")
     for m in srcs:
         log(f"  {m['name']}: {m.get('count', 0)}건 {'정상' if m.get('ok') else '실패'} {m.get('msg', '')}")
+    if not ONLY:   # 전체 실행 때 회사별 IR 자료(발표 PDF) 목록도 갱신
+        import subprocess
+        try:
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "ir" / "materials.py")], timeout=1800, check=False)
+        except Exception as ex:  # noqa: BLE001
+            log("  IR 자료 갱신 실패:", redact(ex))
 
 
 if __name__ == "__main__":
