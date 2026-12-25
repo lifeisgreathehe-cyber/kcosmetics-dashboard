@@ -227,6 +227,65 @@ def seoul_temp():
                 months=months, values=[vals[m] for m in months])
 
 
+KCACHE = os.path.join(ROOT, "raw", "apparel", "kr_temp_cache.json")
+# 전국 평균 기온: 기상청 전국 평균(주요 관측소 평균)과 같은 방식으로, 전국에 고르게 퍼진 18개 도시 일평균 기온을 단순 평균
+KR_CITIES = [("서울", 37.57, 126.97), ("인천", 37.46, 126.71), ("수원", 37.26, 127.03), ("춘천", 37.88, 127.73),
+             ("강릉", 37.75, 128.89), ("청주", 36.64, 127.49), ("대전", 36.35, 127.38), ("안동", 36.57, 128.73),
+             ("전주", 35.82, 127.15), ("대구", 35.87, 128.60), ("포항", 36.02, 129.34), ("광주", 35.16, 126.85),
+             ("목포", 34.81, 126.39), ("울산", 35.54, 129.31), ("부산", 35.18, 129.08), ("창원", 35.23, 128.68),
+             ("여수", 34.74, 127.74), ("제주", 33.51, 126.53)]
+
+
+def kr_temp():
+    """전국 18개 도시 평균 월평균 기온(완결된 달만). 지난 연도는 캐시."""
+    import calendar
+    cache = {}
+    if os.path.exists(KCACHE):
+        try:
+            cache = json.load(open(KCACHE, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            cache = {}
+    today = dt.date.today()
+    lat = ",".join(str(c[1]) for c in KR_CITIES)
+    lon = ",".join(str(c[2]) for c in KR_CITIES)
+    for y in range(TEMP_START, today.year + 1):
+        ys = str(y)
+        if ys in cache and y < today.year - 1 and len(cache[ys]) == 12:
+            continue
+        e = min(dt.date(y, 12, 31), today - dt.timedelta(days=1))
+        txt = get(f"https://archive-api.open-meteo.com/v1/archive?latitude={lat}&longitude={lon}&start_date={y}-01-01&end_date={e.isoformat()}"
+                  "&daily=temperature_2m_mean&timezone=Asia%2FSeoul")
+        try:
+            js = json.loads(txt)
+            js = js if isinstance(js, list) else [js]
+        except Exception:  # noqa: BLE001
+            print("Open-Meteo 응답 이상:", y, (txt or "")[:150])
+            continue
+        day = {}
+        for loc in js:
+            d = loc.get("daily") or {}
+            for tday, v in zip(d.get("time", []), d.get("temperature_2m_mean", [])):
+                if v is not None:
+                    day.setdefault(tday, []).append(v)
+        mon = {}
+        for tday, vs in day.items():
+            if len(vs) >= len(KR_CITIES) - 2:  # 거의 모든 도시 값이 있는 날만
+                mon.setdefault(tday[:7], []).append(sum(vs) / len(vs))
+        # 완결된 달만(달의 모든 날이 있어야 함) — 진행 중인 달을 넣으면 전년 대비가 크게 왜곡됨
+        cache[ys] = {m: round(sum(v) / len(v), 2) for m, v in mon.items()
+                     if len(v) >= calendar.monthrange(int(m[:4]), int(m[5:]))[1]}
+        time.sleep(1)
+    os.makedirs(os.path.dirname(KCACHE), exist_ok=True)
+    json.dump(cache, open(KCACHE, "w", encoding="utf-8"), ensure_ascii=False)
+    vals = {m: v for c in cache.values() for m, v in c.items()}
+    months = sorted(vals)
+    if not months:
+        return None
+    return dict(title="전국 평균 기온(월평균)", unit="℃",
+                source=f"Open-Meteo 재분석(ERA5) 전국 {len(KR_CITIES)}개 도시({'·'.join(c[0] for c in KR_CITIES)}) 일평균 기온의 평균, 완결된 달만",
+                url="https://open-meteo.com/en/docs/historical-weather-api", months=months, values=[vals[m] for m in months])
+
+
 def monthly(rows):
     return {"months": [d[:7] for d, _ in rows], "values": [round(v, 4) for _, v in rows]}
 
@@ -277,6 +336,15 @@ def main():
                            source="미국 재무부 월간재정보고서(관세 수입) ÷ 인구조사국 상품 수입액, 월",
                            url="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/",
                            months=ms, values=tot) if ms else None)
+    try:
+        kt = kr_temp()
+    except Exception as e:  # noqa: BLE001
+        print("전국 기온 실패:", e)
+        kt = None
+    if kt:
+        S["kr_temp"] = kt
+    elif "kr_temp" in old:
+        S["kr_temp"] = old["kr_temp"]
     try:
         tp = seoul_temp()
     except Exception as e:  # noqa: BLE001
