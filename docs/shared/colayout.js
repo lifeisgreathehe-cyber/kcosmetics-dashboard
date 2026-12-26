@@ -61,12 +61,13 @@ tr.cfx td{background:rgba(127,127,127,.045)}
   document.head.appendChild(css);
 
   // ---------- 1) 카드 순서
-  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','rv','rs','bm','cfa','px','nav','val','dc','peer','pg','div','ord','ir','who','biz','other','ttm','cost'];
+  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','rv','rs','bm','an','cfa','px','nav','val','dc','peer','pg','div','ord','ir','who','biz','other','ttm','cost'];
   function key(c,head){
     if(c===head) return 'head';
     const id=c.id, h2=c.querySelector('h2'), h=h2?h2.textContent.trim():'';
     if(id==='co-sum') return 'sum';
     if(id==='co-op1') return 'op1'; if(id==='co-rq') return 'rq'; if(id==='co-bm') return 'bm'; if(id==='co-cfa') return 'cfa';
+    if(id&&id.startsWith('co-an-')) return 'an';   // anatomy.js(넥센타이어 리포트식 회사 해부)
     if(id==='co-px') return 'px'; if(id==='co-peer') return 'peer'; if(id==='co-who') return 'who';   // profile.js(한섬 리포트식 카드)
     if(id==='co-fc'||h.startsWith('실적 한눈에')) return 'fc';
     if(h.startsWith('연간 실적표')) return 'at';
