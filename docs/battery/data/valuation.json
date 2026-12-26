@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "method": "내재가치 가정. E1=정상화 지배순이익(억원, 사이클 평균적인 해 기준), g=1~5년차 연평균 성장률 시나리오(%), 6~10년차는 2%로 선형 수렴, r=자기자본비용(%), c=이익 대비 주주잉여현금흐름 전환율(증설 부담이 큰 회사일수록 낮음). 2차전지는 전기차 보급 속도·리튬 가격·미국 보조금에 따라 이익이 크게 출렁이므로 최근 1년 실적이 아니라 회사별 사이클 위치를 판단한 정상화 이익을 쓰는 것이 원칙. 순현금(순차입)은 주주가치에 더하고(빼고) 그 이자 효과(세후 2%)는 이익에서 제외.",
  "terminal_growth": 2.0,
  "asof": "2026-11-08",
@@ -47964,19 +47964,19 @@
     "shift": 1
    },
    {
-    "industry": "apparel",
-    "n": 32,
-    "median_upside": -2.1,
-    "share_above": 50,
-    "label": "중간",
-    "shift": 0
-   },
-   {
     "industry": "food",
     "n": 48,
     "median_upside": 15.8,
     "share_above": 46,
     "label": "다소 차가움",
+    "shift": 0
+   },
+   {
+    "industry": "apparel",
+    "n": 32,
+    "median_upside": -2.1,
+    "share_above": 50,
+    "label": "중간",
     "shift": 0
    },
    {
@@ -48048,6 +48048,54 @@
     "n": 75,
     "median_upside": -19.2,
     "share_above": 57,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "electronics",
+    "n": 113,
+    "median_upside": -21.2,
+    "share_above": 55,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "telecom",
+    "n": 42,
+    "median_upside": -34.1,
+    "share_above": 67,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "defense",
+    "n": 12,
+    "median_upside": -48.9,
+    "share_above": 83,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "machine",
+    "n": 39,
+    "median_upside": -12.2,
+    "share_above": 64,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "holdco",
+    "n": 75,
+    "median_upside": -12.4,
+    "share_above": 60,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "software",
+    "n": 96,
+    "median_upside": -28.6,
+    "share_above": 75,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
