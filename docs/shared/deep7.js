@@ -108,7 +108,7 @@
   const list=a=>a&&a.length?`<ul class="d7-l">${a.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>`:'';
 
   // ---------- 계산
-  const yrs=A=>Object.keys(A||{}).filter(y=>/^\d{4}$/.test(y)&&fin((A[y]||{}).rev)).sort();
+  const yrs=A=>Object.keys(A||{}).filter(y=>/^\d{4}$/.test(y)&&(fin((A[y]||{}).rev)||fin((A[y]||{}).op))).sort();   // 금융사는 매출 칸이 없어 영업이익으로도 인정
   const netDebt=a=>fin(a.debt)||fin(a.cash)?(a.debt||0)-((a.cash||0)+(a.st_fin||0)):null;
   const icOf=a=>fin(a.equity_total)?a.equity_total+(a.debt||0)+(a.lease||0)-(a.cash||0)-(a.st_fin||0):null;
   function fins(c){
@@ -135,6 +135,82 @@
     const r=sum('rev'),o=sum('op'); const lq=Q[qk[qk.length-1]]||{}, pq=Q[qk[qk.length-2]]||{};
     return {q:qk[qk.length-1],rev:r,op:o,opm:fin(r)&&r&&fin(o)?o/r*100:null,lqm:fin(lq.op)&&lq.rev?lq.op/lq.rev*100:null,pqm:fin(pq.op)&&pq.rev?pq.op/pq.rev*100:null};
   }
+
+  // ---------- 정성 원고 합치기: docs/qual(이 탭 전용) > 리포트 원고(config/report → report/data/c의 manual) > 기업 설명 원고(config/biz → data/biz.json)
+  //   매일 쌓이는 두 원고가 자동으로 들어오므로 원고가 늘수록 이 탭도 깊어진다. 칸마다 어느 원고에서 왔는지 _src에 남긴다.
+  function merge(Q,M,B){
+    const E=Object.assign({},Q), S={};
+    Object.keys(Q).forEach(k=>{if(!k.startsWith('_'))S[k]='q'});
+    const has=v=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length)&&!(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length);
+    const put=(k,v,src)=>{if(!has(E[k])&&has(v)){E[k]=v;S[k]=src}};
+    const sec=(M&&M.sections)||{}, cov=(M&&M.cover)||{};
+    const splitN=t=>String(t||'').split(/(?:^|\s+)(?=(?:\d\)|[①②③④⑤⑥⑦⑧⑨⑩])\s)/).map(x=>x.replace(/^(\d\)|[①②③④⑤⑥⑦⑧⑨⑩])\s*/,'').trim()).filter(Boolean);
+    const fromM={
+      overview:cov.overview, outlook:cov.outlook,
+      timeline:sec.history?String(sec.history).split(/\s+\/\s+/).map(x=>{const m=x.match(/^(\d{4}(?:[~.\/·]\d{1,4})?)\s+(.*)$/);return m?[m[1],m[2]]:['',x]}).filter(x=>x[1]):null,
+      governance:sec.alloc?[sec.alloc]:null,
+      strategy:sec.drivers_future?splitN(sec.drivers_future):null,
+      subsidiaries:sec.subs?{headers:['법인·사업장','역할·실적'],rows:splitN(sec.subs).map(x=>{const i=x.search(/[:：]/);return i>0&&i<40?[x.slice(0,i),x.slice(i+1).trim()]:['',x]})}:null,
+      competition:sec.competition,
+      catalysts:(M&&M.points||[]).map(x=>`<b>${x.h}:</b> ${x.body}`),
+      risks:(M&&M.risks||[]).map(x=>`<b>${x.h}:</b> ${x.body}`),
+      signals:(M&&M.points||[]).filter(x=>x.check).map(x=>`<b>${x.h}:</b> ${x.check}`),
+      judgment:cov.opinion||sec.judgment,
+      moat_text:sec.moat_sum,
+      essence_text:[sec.products?'<b>제품:</b> '+sec.products:'',sec.essence?'<b>이익을 정하는 변수:</b> '+sec.essence:'',sec.customers?'<b>고객:</b> '+sec.customers:'',sec.upstream?'<b>원재료·공급망:</b> '+sec.upstream:''].filter(Boolean)
+    };
+    const bsrc=B&&B.src||{};
+    const fromB=B?{
+      overview:B.summary,
+      essence:[B.chain?'<b>가치사슬:</b> '+B.chain:''].concat((B.products||[]).map(x=>`<b>${x.name}</b>${x.share?` (${x.share})`:''}: ${x.how||''}${x.customers?` · 고객: ${x.customers}`:''}`)).filter(Boolean),
+      moat:(B.moat||[]).map(x=>`<b>${x.title}:</b> ${(x.points||[]).join(' ')}`),
+      catalysts:(B.invest&&B.invest.pos)||null, risks:(B.invest&&B.invest.risk)||null,
+      signals:(B.checkpoints||[]).map(x=>`<b>${x.name}:</b> ${x.now||x.how||''}`),
+      swot:B.swot, caveats:B.caveats
+    }:{};
+    const MS='m', BS='b';
+    // 칸별 우선순위: 회사 개요·전망·연혁·전략·자회사·경쟁은 리포트 원고 먼저, 제품·해자·투자 포인트는 매일 쓰는 기업 설명 원고 먼저
+    ['overview','outlook','timeline','governance','strategy','subsidiaries','competition','judgment','moat_text'].forEach(k=>{put(k,fromM[k],MS);put(k,fromB[k],BS)});
+    ['essence','moat','catalysts','risks','signals','swot','caveats'].forEach(k=>{put(k,fromB[k],BS);put(k,fromM[k],MS)});
+    if(!has(E.essence)&&has(fromM.essence_text)) put('essence',fromM.essence_text,MS);
+    if(!has(E.moat)&&has(fromM.moat_text)) {E.moat=[fromM.moat_text];S.moat=MS}
+    const srcs=[];
+    if(M) (M.sources||[]).forEach(x=>srcs.push(['리포트 원고',x.u?`<b>${x.nm}</b>`:x.nm,`기업분석 리포트 원고(${M.asof||''})`,x.u]));
+    if(B) Object.values(bsrc).forEach(x=>srcs.push(['기업 설명 원고',x.t,`사업 구조 한눈에 보기(${B.asof||''})`,x.u]));
+    E._extraSrc=srcs;
+    E._src=S; E._lab={q:`이 탭 원고${Q.asof?' '+Q.asof:''}`,m:`리포트 원고${M&&M.asof?' '+M.asof:''}`,b:`기업 설명 원고${B&&B.asof?' '+B.asof:''}`};
+    return E;
+  }
+  // 사업보고서 본문에서 표 조각을 빼고 문장만 앞에서 n자까지
+  function prose(t,n){
+    const lines=String(t||'').split('\n').map(x=>x.trim()).filter(x=>x&&!x.includes('|')&&x.length>=25&&!/^[가-하]\.\s*\S{0,20}$/.test(x)&&!/^\(?단위/.test(x));
+    let out='';
+    for(const ln of lines){for(const sn of ln.replace(/^[가-하]\.\s*[^\s]+\s+[^\s]+\s*(?=\S)/,'').split(/(?<=다\.)\s+/)){if(sn.length<15)continue;if((out+sn).length>n)return out.trim();out+=sn+' '}}
+    return out.trim();
+  }
+  function fromDart(E,c){
+    const S=E._src||(E._src={}), b=c.biz||[], ds=c.dart_sections||{};
+    const ov=b.find(x=>x.k==='overview');
+    if(!E.overview&&ov){const t=prose(ov.text,420);if(t){E.overview=t;S.overview='d'}}
+    if(!(E.governance&&E.governance.length)&&ds.dividend){const t=prose(String(ds.dividend).replace(/^.*?배당정책에 관한 사항/,''),300);if(t){E.governance=['<b>배당 정책(사업보고서):</b> '+t];S.governance='d'}}
+    E._lab=Object.assign(E._lab||{},{d:`${ds.report_nm||'사업보고서'} 본문 발췌`});
+  }
+  // 원고가 하나도 없을 때 숫자로 만드는 촉매·리스크·확인 신호(라벨로 '숫자 기준 자동'이라고 밝힌다)
+  function autoPts(c,v,F){
+    const T=ttm(c)||{}, o10=avgN(F,'opm',10), r10=avgN(F,'roic',10), last=F.ys[F.ys.length-1], R=last?F.R[last]:{}, i5=avgN(F,'invr',5);
+    const nd=fin(v&&v.net_cash)?-v.net_cash:R.nd, op=fin(T.op)?T.op:R.op, ndop=fin(nd)&&op>0?nd/op:null;
+    const f3=F.ys.slice(-3).map(y=>F.R[y].fcf).filter(fin);
+    const pos=[],neg=[],sig=[];
+    if(fin(T.opm)&&fin(o10)){(T.opm<o10?pos:neg).push(T.opm<o10?`이익률 회복 여지: 최근 4분기 영업이익률 ${pc(T.opm)}가 10년 평균 ${pc(o10)}보다 낮아, 평균으로만 돌아와도 이익이 ${f0((o10/T.opm-1)*100)}% 늘어나는 구간이에요.`:`이익률이 평균보다 높은 구간: 최근 4분기 ${pc(T.opm)} vs 10년 평균 ${pc(o10)}. 업황이 꺾이면 이익이 평균 쪽으로 내려갈 수 있어요.`);
+      sig.push(`분기 영업이익률이 10년 평균 ${pc(o10)} 위에서 2개 분기 이상 유지(최근 분기 ${pc(T.lqm)})`);}
+    if(fin(r10)) (r10>=8?pos:neg).push(r10>=8?`평균 ROIC ${pc(r10)}로 자본비용(약 8%)을 넘어요.`:`평균 ROIC ${pc(r10)}로 자본비용(약 8%)에 못 미쳐요. 성장해도 주주 가치가 크게 늘지 않을 수 있어요.`);
+    if(fin(nd)) {if(nd<=0) pos.push(`순현금 ${eok(-nd)}원으로 재무 위험이 낮아요.`); else if(ndop!=null&&ndop>3) neg.push(`순차입금이 영업이익의 ${f1(ndop)}배(${eok(nd)}원)로 금리·업황 충격에 약해요.`);
+      sig.push(nd<=0?'순현금 유지와 주주환원(배당·자사주) 확대':`순차입금 ${eok(nd)}원이 줄어드는지(분기 재무상태표)`);}
+    if(f3.length){const neg3=f3.filter(x=>x<0).length;(neg3?neg:pos).push(neg3?`최근 3년 중 ${neg3}년 FCF 적자예요. 투자가 끝나야 현금이 남아요.`:`최근 3년 FCF가 모두 흑자예요(합 ${eok(f3.reduce((a,b)=>a+b,0))}원).`);if(neg3)sig.push('FCF 흑자 전환(영업현금흐름 > CAPEX)')}
+    if(fin(R.invr)&&fin(i5)&&R.invr>i5*1.15){neg.push(`재고/매출 ${pc(R.invr)}가 5년 평균 ${pc(i5)}보다 높아요. 재고 평가손실·할인 판매 위험을 봐야 해요.`);sig.push(`재고/매출이 5년 평균 ${pc(i5)} 아래로 내려오는지`)}
+    return {pos,neg,sig};
+  }
+  const from=(Q,k)=>Q._src&&Q._src[k]?`<p class="d7-n">출처: ${esc(Q._lab[Q._src[k]])}</p>`:'';
 
   // ---------- 3대 거장 자동 점수(원고가 없을 때). 각 항목은 [이름, 점수, 근거]
   const band=(x,cuts)=>{if(!fin(x))return 3;let s=1;cuts.forEach(c=>{if(x>=c)s++});return Math.max(1,Math.min(5,s))};
@@ -187,21 +263,29 @@
     const r10=avgN(F,'roic',10), price=(v&&v.price)||c.price, mc=(v&&(v.mcap_eff||v.mcap))||c.mcap;
     const dv=c.dividends||{}, dy=Object.keys(dv).sort().filter(y=>dv[y]&&fin(dv[y].dps)), ld=dy[dy.length-1];
     const k=(l,x,s2)=>`<div class="k"><div class="l">${l}</div><div class="x">${x}</div><div class="s">${s2||''}</div></div>`;
-    let h=`<p class="d7-lead">${Q.overview?rich(Q.overview):ex?`<b>${esc(ex.title)}</b> ${(ex.sections||[]).slice(0,2).map(x=>esc(x.p)).join(' ')}`:'회사 개요 원고가 아직 없어요.'}</p>
-    <div class="d7-k">${k('주가',f0(price)+'원',esc((v&&v.price_date)||c.price_time||''))}${k('시가총액',eok(mc)+'원','희석 반영 시총은 위 시총 타일 참고')}
+    let h=`<p class="d7-lead">${Q.overview?rich(Q.overview):ex?`<b>${esc(ex.title)}</b> ${(ex.sections||[]).slice(0,2).map(x=>esc(x.p)).join(' ')}`:'회사 개요 원고가 아직 없어요.'}</p>${from(Q,'overview')}
+    <div class="d7-k">${k('주가',fin(price)?f0(price)+'원':'–',esc((v&&v.price_date)||c.price_time||''))}${k('시가총액',fin(mc)?eok(mc)+'원':'–','희석 반영 시총은 위 시총 타일 참고')}
       ${k('순차입금',ndNow==null?'–':(ndNow<=0?'순현금 '+eok(-ndNow):eok(ndNow))+'원',(lt.period||'')+' · 리스부채 제외')}${k('평균 ROIC',pc(r10),'최근 최대 10년, 평균 투하자본')}
       ${k(`FCF(${last||''})`,fin(R.fcf)?eok(R.fcf)+'원':'–','영업현금흐름 − CAPEX')}${k('주당배당금',ld?f0(dv[ld].dps)+'원':'–',ld?`${ld}년${fin(dv[ld].payout)?' · 배당성향 '+pc(dv[ld].payout):''}`:'')}</div>`;
-    h+=`<div class="d7-2c"><div><h4>실적·산업 전망</h4><p class="d7-lead">${Q.outlook?rich(Q.outlook):ol?esc(ol.summary):'–'}</p>${Q.outlook&&Q.asof?`<p class="d7-n">원고 기준일 ${esc(Q.asof)} · ${esc(Q.source||'')}</p>`:''}</div>
-      <div><h4>지금 판단 ${dg&&dg.verdict?`<span class="d7-chip" style="color:var(--ink-2)">${esc(dg.verdict)}</span>`:''}</h4><p class="d7-lead">${dg?esc(dg.summary):'–'}</p>${opinion(v)}</div></div>`;
+    h+=`<div class="d7-2c"><div><h4>실적·산업 전망</h4><p class="d7-lead">${Q.outlook?rich(Q.outlook):ol&&ol.summary?esc(ol.summary):autoOutlook(c)}</p>${from(Q,'outlook')}</div>
+      <div><h4>지금 판단 ${dg&&dg.verdict?`<span class="d7-chip" style="color:var(--ink-2)">${esc(dg.verdict)}</span>`:''}</h4><p class="d7-lead">${dg?esc(dg.summary):''}${Q.judgment?(dg?'<br>':'')+rich(Q.judgment):''}${!dg&&!Q.judgment?'–':''}</p>${Q.judgment?from(Q,'judgment'):''}${opinion(v)}</div></div>`;
     // 주주 구성
     const ho=c.holders, m5=c.major5||[];
     h+=`<div class="d7-2c"><div><h4>최대주주와 특수관계인${ho&&ho.year?` (${ho.year}년말 사업보고서)`:''}</h4>`+(ho&&ho.list&&ho.list.length?tbl(['주주','관계','지분율'],ho.list.slice(0,8).map(x=>[esc(x.nm),esc(String(x.rel||'').replace(/\s+/g,' ')),pc(x.pct,2)]).concat([Object.assign(['<b>합계</b>','',`<b>${pc(ho.total,2)}</b>`],{_c:'sep'})])):'<p class="d7-n">주주 자료 없음</p>')
       +(Q.shareholder_note?`<p class="d7-n">${rich(Q.shareholder_note)}</p>`:'')+`</div><div><h4>최근 5% 이상 지분 변동</h4>`+(m5.length?tbl(['날짜','주주','지분율','변동','사유'],m5.slice(0,6).map(x=>Object.assign([esc(x.date),esc(x.nm),pc(x.pct,2),fin(x.chg)?(x.chg>=0?'+':'')+x.chg.toFixed(2)+'%p':'–',esc(x.reason||'')],{_w:[4]}))):'<p class="d7-n">최근 공시 없음</p>')+`</div></div>`;
     // 연혁·지배구조
     const dps=dy.slice(-6);
-    h+=`<div class="d7-2c"><div><h4>핵심 연혁</h4>${Q.timeline&&Q.timeline.length?tbl(['시기','사건'],Q.timeline.map(t=>Object.assign([esc(t[0]),rich(t[1])],{_w:[1]}))):`<p class="d7-n">연혁 원고가 아직 없어요.${c.dart_sections&&c.dart_sections.url?` <a href="${esc(c.dart_sections.url)}" target="_blank" rel="noopener">사업보고서 '회사의 연혁'</a>을 보세요.`:''}</p>`}</div>
-      <div><h4>지배구조·주주환원</h4>${list(Q.governance)}${dps.length?tbl(['연도'].concat(dps),[['주당배당금(원)'].concat(dps.map(y=>f0(dv[y].dps))),['배당성향'].concat(dps.map(y=>pc(dv[y].payout)))]):''}</div></div>`;
+    h+=`<div class="d7-2c"><div><h4>핵심 연혁</h4>${Q.timeline&&Q.timeline.length?tbl(['시기','사건'],Q.timeline.map(t=>Object.assign([esc(t[0]),rich(t[1])],{_w:[1]})))+from(Q,'timeline'):`<p class="d7-n">연혁 원고가 아직 없어요.${c.dart_sections&&c.dart_sections.url?` <a href="${esc(c.dart_sections.url)}" target="_blank" rel="noopener">사업보고서 '회사의 연혁'</a>을 보세요.`:''}</p>`}</div>
+      <div><h4>지배구조·주주환원</h4>${list(Q.governance)}${from(Q,'governance')}${dps.length?tbl(['연도'].concat(dps),[['주당배당금(원)'].concat(dps.map(y=>f0(dv[y].dps))),['배당성향'].concat(dps.map(y=>pc(dv[y].payout)))]):''}</div></div>`;
     return h;
+  }
+  function autoOutlook(c){
+    const Q=c.quarterly||{}, qk=Object.keys(Q).filter(k=>/^\d{4}Q[1-4]$/.test(k)).sort();
+    if(qk.length<8) return '전망 원고가 아직 없어요.';
+    const s4=(ks,m)=>{const x=ks.map(k=>(Q[k]||{})[m]);return x.every(fin)?x.reduce((a,b)=>a+b,0):null};
+    const a=qk.slice(-4), b=qk.slice(-8,-4), g=(x,y)=>fin(x)&&fin(y)&&y?(x-y)/Math.abs(y)*100:null;
+    const r=s4(a,'rev'),r0=s4(b,'rev'),o=s4(a,'op'),o0=s4(b,'op');
+    return `전망 원고가 아직 없어 숫자만 적어요. 최근 4분기(${a[0]}~${a[3]}) 매출 ${eok(r)}원(${sg(g(r,r0))}), 영업이익 ${eok(o)}원(${fin(o)&&fin(o0)&&o0>0&&o>0?sg(g(o,o0)):o0<=0&&o>0?'흑자 전환':o<0?'적자':'–'})이에요.`;
   }
   function opinion(v){
     const e=v&&v.lens&&v.lens.er5; if(!e||!e.sc||!e.sc.base) return '';
@@ -219,16 +303,16 @@
     const strat=Q.strategy&&Q.strategy.length?Q.strategy:(dp&&dp.outlook&&dp.outlook.upside||[]).map(x=>esc(x));
     const sub=Q.subsidiaries;
     const subsCard=document.getElementById('co-an-subs');
-    let h=`<div class="d7-2c"><div><h4>사업의 본질·원가 구조</h4>${ess.length?`<ul class="d7-l">${ess.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="d7-n">원고 없음</p>'}${!Q.essence&&fin(R.cogsr)?'<p class="d7-n">원가 비율은 DART 연결 손익(아래 \'손익과 비용 구조\' 카드와 같은 값)으로 계산했어요.</p>':''}</div>
-      <div><h4>성장 전략</h4>${strat.length?list(strat):'<p class="d7-n">원고 없음</p>'}</div></div>`;
+    let h=`<div class="d7-2c"><div><h4>사업의 본질·원가 구조</h4>${ess.length?`<ul class="d7-l">${ess.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="d7-n">원고 없음</p>'}${from(Q,'essence')}${!Q.essence&&fin(R.cogsr)?'<p class="d7-n">원가 비율은 DART 연결 손익(아래 \'손익과 비용 구조\' 카드와 같은 값)으로 계산했어요.</p>':''}</div>
+      <div><h4>성장 전략</h4>${strat.length?list(strat):'<p class="d7-n">원고 없음</p>'}${from(Q,'strategy')}</div></div>`;
     h+=`<h4>종속기업별 실적 분해</h4>`;
-    if(sub&&sub.rows&&sub.rows.length) h+=tbl(sub.headers||['법인','지분율','역할·비고'],sub.rows.map(r=>Object.assign(r.map((x,i)=>i===r.length-1?rich(x):esc(x)),{_w:[r.length-1]})))+(sub.note?`<p class="d7-n">${rich(sub.note)}</p>`:'');
+    if(sub&&sub.rows&&sub.rows.length) h+=tbl(sub.headers||['법인','지분율','역할·비고'],sub.rows.map(r=>Object.assign(r.map((x,i)=>i===r.length-1?rich(x):esc(x)),{_w:[r.length-1]})))+(sub.note?`<p class="d7-n">${rich(sub.note)}</p>`:'')+from(Q,'subsidiaries');
     h+=`<p class="d7-n">${subsCard&&!subsCard.hidden?'법인별 매출·순손익 숫자는 <a href="#co-an-subs" data-go="co-an-subs">아래 \'해외 법인·자회사 손익\' 카드</a>(DART 연결재무제표 주석)에 있어요.':'DART 종속기업 요약재무 자료가 들어오면 아래 \'해외 법인·자회사 손익\' 카드에 법인별 숫자가 나타나요.'}</p>`;
     return h;
   }
   function pIndustry(c,v,dp,Q,F){
     const P=v&&v.lens&&v.lens.peers, r10=avgN(F,'roic',10);
-    let h=`<p class="d7-lead">${dp&&dp.competition?esc(dp.competition):''}</p>`;
+    let h=`<p class="d7-lead">${Q.competition?rich(Q.competition):dp&&dp.competition?esc(dp.competition):''}</p>${Q.competition?from(Q,'competition'):''}`;
     if(P&&P.rows&&P.rows.length){
       const rows=P.rows.slice().sort((a,b)=>(b.mcap||0)-(a.mcap||0));
       h+=`<h4>동종 기업 비교 (${esc(P.group||'')} · 최근 4분기 기준)</h4>`+tbl(['회사','시가총액','매출','영업이익률','ROE','PER','PBR'],rows.map(r=>Object.assign([esc(r.name),eok(r.mcap),eok(r.rev),pc(r.opm),pc(r.roe),fin(r.per)?f1(r.per)+'배':'–',fin(r.pbr)?r.pbr.toFixed(2)+'배':'–'],{_c:r.self?'me':''})))
@@ -238,6 +322,8 @@
     const auto=fin(r10)?(r10>=12?'넓음':r10>=8?'좁음':'좁고 얕음'):null;
     h+=`<h4>해자(Moat) 판정 ${mo&&mo.grade?`<span class="d7-chip" style="color:var(--ink-2)">${esc(mo.grade)}</span>`:''}${auto?`<span class="d7-chip" style="color:${r10>=8?K().up:K().down}">숫자 기준 ${auto}</span>`:''}</h4>`;
     h+=Q.moat&&Q.moat.length?list(Q.moat):(mo?`<ul class="d7-l">${mo.sources&&mo.sources.length?`<li><b>해자 원천:</b> ${mo.sources.map(esc).join(', ')}</li>`:''}${mo.reason?`<li><b>판단 이유:</b> ${esc(mo.reason)}</li>`:''}</ul>`:'');
+    h+=from(Q,'moat');
+    const sw=Q.swot; if(sw&&(sw.s||sw.w)) h+=`<h4>SWOT</h4><div class="d7-2c"><div><b style="font-size:13px">강점</b>${list(sw.s)}<b style="font-size:13px">기회</b>${list(sw.o)}</div><div><b style="font-size:13px">약점</b>${list(sw.w)}<b style="font-size:13px">위협</b>${list(sw.t)}</div></div>${from(Q,'swot')}`;
     h+=`<p class="d7-n">숫자 기준: 평균 ROIC ${pc(r10)}가 자본비용(약 8%)보다 ${fin(r10)?(r10>=12?'넉넉히 높으면 넓음':r10>=8?'조금 높으면 좁음':'낮으면 좁고 얕음'):'–'}. 정성 판정과 다르면 이익률이 아직 경쟁력을 숫자로 보여 주지 못한다는 뜻이에요.</p>`;
     if(Q.special&&Q.special.title) h+=`<h4>${rich(Q.special.title)}</h4><p class="d7-lead">${rich(Q.special.html)}</p>`;
     return h;
@@ -304,29 +390,32 @@
         +`<div class="d7-2c"><div><div class="d7-ch" style="height:340px"><canvas data-c="sc"></canvas></div></div>`
         +sim(e,price,sh,Y5,code)+`</div>`;
     } else {
-      h+=`<h4>5년 기대수익률</h4><p class="d7-n">이 회사는 적자·자료 부족으로 5년 기대수익률 계산이 보류돼 있어요(대체 적정가는 내재가치 리포트 카드 참고). 아래 시뮬레이터로 직접 가정해 볼 수 있어요.</p>`+(price&&sh?`<div class="d7-2c"><div></div>${sim(null,price,sh,Y5,code,v)}</div>`:'');
+      h+=`<h4>5년 기대수익률</h4><p class="d7-n">이 회사는 적자·자료 부족으로 5년 기대수익률 계산이 보류돼 있어요(대체 적정가는 내재가치 리포트 카드 참고). 아래 시뮬레이터로 직접 가정해 볼 수 있어요.</p>`+(price&&sh?`<div class="d7-2c"><div></div>${sim(null,price,sh,Y5,code,{ttm:{ni:(()=>{const Qd=c.quarterly||{},k4=Object.keys(Qd).filter(k=>/^\d{4}Q[1-4]$/.test(k)).sort().slice(-4),x=k4.map(k=>(Qd[k]||{}).ni);return k4.length===4&&x.every(fin)?x.reduce((a,b)=>a+b,0):(v&&v.ttm&&v.ttm.ni)})()}})}</div>`:'');
     }
     // 촉매·리스크·신호
     const ol=dp&&dp.outlook||{};
-    const cat=Q.catalysts&&Q.catalysts.length?Q.catalysts:(ol.upside||[]).map(esc);
-    const rk=Q.risks&&Q.risks.length?Q.risks:(ol.risks||[]).map(esc);
-    const sgn=Q.signals&&Q.signals.length?Q.signals:(dg&&dg.check||[]).map(esc);
-    h+=`<div class="d7-2c"><div><h4>주가 촉매</h4>${cat.length?list(cat):'<p class="d7-n">원고 없음</p>'}</div><div><h4>핵심 리스크</h4>${rk.length?list(rk):'<p class="d7-n">원고 없음</p>'}</div></div>
-      <h4>비중 확대 확인 신호</h4>${sgn.length?list(sgn):'<p class="d7-n">원고 없음</p>'}`;
+    const cat=(Q.catalysts&&Q.catalysts.length?Q.catalysts:(ol.upside||[]).map(esc)).slice();
+    const rk=(Q.risks&&Q.risks.length?Q.risks:(ol.risks||[]).map(esc)).slice();
+    const sgn0=Q.signals&&Q.signals.length?Q.signals:(dg&&dg.check||[]).map(esc);
+    const AP=autoPts(c,v,F), AL='<p class="d7-n">출처: 공시 숫자로 자동 작성(원고가 생기면 원고로 바뀌어요)</p>';
+    const catA=!cat.length&&AP.pos.length, rkA=!rk.length&&AP.neg.length, sgA=!sgn0.length&&AP.sig.length;
+    if(catA) cat.push(...AP.pos.map(esc)); if(rkA) rk.push(...AP.neg.map(esc)); const sgn=sgA?AP.sig.map(esc):sgn0;
+    h+=`<div class="d7-2c"><div><h4>주가 촉매</h4>${cat.length?list(cat):'<p class="d7-n">원고 없음</p>'}${catA?AL:Q.catalysts?from(Q,'catalysts'):''}</div><div><h4>핵심 리스크</h4>${rk.length?list(rk):'<p class="d7-n">원고 없음</p>'}${rkA?AL:Q.risks?from(Q,'risks'):''}</div></div>
+      <h4>비중 확대 확인 신호</h4>${sgn.length?list(sgn):'<p class="d7-n">원고 없음</p>'}${sgA?AL:Q.signals?from(Q,'signals'):''}`;
     return h;
   }
   function sim(e,price,sh,Y5,code,v){
     const b=e&&e.sc.base;
     let eps0,per0,cash0,div0,adj=0;
     if(b){eps0=b.E_T*1e6/sh;per0=b.per;cash0=b.cash_ps;div0=b.div_ps;adj=fin(b.value_ps)?b.value_ps-eps0*per0:0;if(Math.abs(adj)<1)adj=0;}
-    else{const ni=v&&v.ttm&&v.ttm.ni;eps0=fin(ni)&&ni>0?ni*1e6/sh:price/10;per0=10;cash0=0;div0=0;}
+    else{const ni=v&&v.ttm&&v.ttm.ni;eps0=fin(ni)&&ni>0?ni*1e6/sh:0;per0=10;cash0=0;div0=0;}
     const epsMax=Math.max(eps0*3,price/3);
     const cashMax=Math.max(cash0*3,price*0.6);
     return `<div class="d7-box d7-sim" data-sim='${JSON.stringify({eps0,per0,cash0,div0,price,adj}).replace(/'/g,'&#39;')}'>
-      <b style="font-size:14px">직접 가정해 보기</b><p class="d7-n" style="margin-top:2px">${b?'처음 값은 기본 시나리오와 같아요. 움직이면 바로 다시 계산돼요.':'처음 값은 최근 4분기 EPS와 PER 10배예요.'}</p>
+      <b style="font-size:14px">직접 가정해 보기</b><p class="d7-n" style="margin-top:2px">${b?'처음 값은 기본 시나리오와 같아요. 움직이면 바로 다시 계산돼요.':(eps0>0?'처음 값은 최근 4분기 EPS(5년 동안 그대로라는 가정)와 PER 10배예요. 직접 움직여 보세요.':'최근 4분기가 적자라 EPS 0에서 시작해요. 회복 뒤 EPS를 직접 넣어 보세요.')}</p>
       <label><span>${Y5}년 예상 EPS</span><b data-o="eps"></b></label><input type="range" data-i="eps" min="0" max="${Math.round(epsMax)}" step="any" value="${eps0}">
       <label><span>목표 PER</span><b data-o="per"></b></label><input type="range" data-i="per" min="2" max="40" step="any" value="${per0}">
-      <label><span>5년 누적 배당·주주 현금(주당)</span><b data-o="cash"></b></label><input type="range" data-i="cash" min="0" max="${Math.round(cashMax)}" step="any" value="${cash0}">
+      <label><span>5년 누적 배당·주주 현금(주당${cash0<0?', 음수 = 투자가 이익보다 커서 현금이 빠져나감':''})</span><b data-o="cash"></b></label><input type="range" data-i="cash" min="${Math.min(0,Math.floor(cash0*2))}" max="${Math.round(cashMax)}" step="any" value="${cash0}">
       <div><button class="d7-btn" data-a="reset">기본값으로</button>${b?`<button class="d7-btn" data-a="div">실제 배당만(${f0(div0)}원)</button>`:''}</div>
       <div class="out"><div><span class="d7-n">${Y5}년 목표 주가</span><b data-o="tp"></b></div><div><span class="d7-n">5년 연환산 기대수익률</span><b data-o="cagr"></b></div></div>
       <p class="d7-n" data-o="note"></p></div>`;
@@ -385,6 +474,7 @@
   function pSrc(c,v,dp,Q,DQ,code){
     const rows=[];
     (Q.sources||[]).forEach(r=>rows.push(Object.assign([esc(r[0]),rich(r[1]),rich(r[2]||''),'정성 원고'],{_w:[1,2]})));
+    (Q._extraSrc||[]).forEach(r=>rows.push(Object.assign([esc(r[0]),r[3]&&/^https?:/.test(r[3])?`<a href="${esc(r[3])}" target="_blank" rel="noopener">${esc(String(r[1]).replace(/<[^>]+>/g,''))}</a>`:esc(String(r[1]).replace(/<[^>]+>/g,'')),esc(r[2]),'원고'],{_w:[1,2]})));
     const ds=c.dart_sections;
     if(ds&&ds.url) rows.push(Object.assign(['공시','<a href="'+esc(ds.url)+'" target="_blank" rel="noopener">'+esc(ds.report_nm||'사업보고서')+'</a>','연혁·주주·사업 내용','자동'],{_w:[1,2]}));
     (c.biz_src||[]).forEach(b=>{if(b.url&&(!ds||b.url!==ds.url)) rows.push(Object.assign(['공시',`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.nm)}</a>`,'분기 재무·사업 내용','자동'],{_w:[1,2]}))});
@@ -392,7 +482,7 @@
     rows.push(Object.assign(['시세',esc((v&&v.price_source)||'네이버 금융'),'현재가 '+esc((v&&v.price_date)||c.price_time||''),'자동'],{_w:[1,2]}));
     if(v&&v.lens) rows.push(Object.assign(['밸류에이션','적정가 모델(scripts/build_valuation.py)·리포트식 점검(scripts/lens.py)','정상 이익·할인율·5년 시나리오·민감도·이익률 충격','자동'],{_w:[1,2]}));
     if(dp) rows.push(Object.assign(['정성 해설','업종별 심층 원고(data/deep.json)','진단·해자·피셔 16문항·전망'+(DQ&&DQ.updated?' · '+esc(DQ.updated):''),'원고'],{_w:[1,2]}));
-    return `<h4>데이터 출처</h4>`+tbl(['구분','출처','내용','방식'],rows)+
+    return `<h4>데이터 출처</h4>`+tbl(['구분','출처','내용','방식'],rows)+(Q.caveats&&Q.caveats.length?`<h4>원문으로 확인하지 못한 부분</h4>${list(Q.caveats)}`:'')+
     `<h4>핵심 재무 가공 공식 (보수적 기준)</h4><ul class="d7-l">
       <li><b>순차입금:</b> 이자발생부채(차입금·사채, 리스부채 제외) − (현금성자산 + 단기금융상품). 회사 IR의 순차입금보다 엄격할 수 있어요.</li>
       <li><b>NOPLAT:</b> 영업이익 × (1 − 법인세율 24.2%, 법정 최고세율 근사). 유효세율은 해마다 크게 흔들려 참고 행으로만 보여요.</li>
@@ -402,7 +492,7 @@
       <li><b>적정가는 최근 1년 이익만 쓰지 않아요:</b> 사이클 평균(정상화) 이익과 일회성 손익 보정을 쓰고, 사이클 위치는 5번 탭에 표시해요.</li></ul>
      <h4>데이터 분리와 보안</h4><ul class="d7-l">
       <li><b>정량</b>(자동 수집): 각 대시보드 data/*.json과 report/data/c/<코드>.json. 이 탭은 읽기만 하고 수집 스크립트·워크플로는 그대로예요.</li>
-      <li><b>정성</b>(사람이 쓰는 원고): <code>docs/qual/${esc(code)}.json</code>${Q.code?` — 이 회사는 원고가 있어요(${esc(Q.asof||'')}).`:' — 이 회사는 아직 원고가 없어 deep.json 해설과 공시 숫자로 채웠어요.'} 형식은 <code>docs/qual/README.md</code>.</li>
+      <li><b>정성</b>(사람이 쓰는 원고): <code>docs/qual/${esc(code)}.json</code>${Q.code?` — 이 회사는 이 탭 전용 원고가 있어요(${esc(Q.asof||'')}).`:' — 이 탭 전용 원고는 없어요.'} 비어 있는 칸은 리포트 원고(config/report) → 기업 설명 원고(config/biz) → 업종 심층 해설(deep.json) 순서로 자동으로 채워요. 이 회사가 쓴 원고: ${['q','m','b'].filter(k=>Object.values(Q._src||{}).includes(k)).map(k=>esc(Q._lab[k])).join(', ')||'없음(심층 해설·공시 숫자만)'}. 형식은 <code>docs/qual/README.md</code>.</li>
       <li><b>보안:</b> 이 탭은 API 키를 쓰지 않고 외부 AI에 아무것도 보내지 않아요. 체크리스트 점수만 이 브라우저 localStorage에 저장돼요.</li></ul>`;
   }
 
@@ -444,12 +534,14 @@
   async function render(code){
     const my=++run;
     const det=$('#co-detail'); if(!det) return;
-    const [V,DP,c,QI]=await Promise.all([J('data/valuation.json?v='+H()),J('data/deep.json?v='+H()),J(ROOT+'report/data/c/'+code+'.json?v='+Math.floor(Date.now()/36e5)),J(ROOT+'qual/index.json?v='+H())]);
+    const [V,DP,c,QI,BZ]=await Promise.all([J('data/valuation.json?v='+H()),J('data/deep.json?v='+H()),J(ROOT+'report/data/c/'+code+'.json?v='+Math.floor(Date.now()/36e5)),J(ROOT+'qual/index.json?v='+H()),J('data/biz.json?v='+H())]);
     if(my!==run) return;
     const old=document.getElementById('co-d7');
     if(!c||!c.annual){if(old)old.hidden=true;return}
-    const Q=(QI&&(QI.codes||[]).includes(code)?await J(ROOT+'qual/'+code+'.json?v='+H()):null)||{};
+    const Q0=(QI&&(QI.codes||[]).includes(code)?await J(ROOT+'qual/'+code+'.json?v='+H()):null)||{};
+    const Q=merge(Q0,c.manual&&Object.keys(c.manual).length?c.manual:null,BZ&&BZ.companies&&BZ.companies[code]||null);
     if(my!==run) return;
+    fromDart(Q,c);
     const v=(V&&V.companies&&V.companies[code])||null;
     const dp=DP&&(DP.companies?DP.companies[code]:DP[code])||null;
     const F=fins(c);
@@ -459,7 +551,7 @@
     const P={ov:safe(pOverview,c,v,dp,Q,F),biz:safe(pBiz,c,v,dp,Q,F,code),ind:safe(pIndustry,c,v,dp,Q,F),fin:safe(pFin,c,v,dp,Q,F),val:safe(pVal,c,v,dp,Q,F,code),guru:pGuru(),src:safe(pSrc,c,v,dp,Q,DP,code)};
     let box=old; if(!box){box=document.createElement('div');box.className='card full';box.id='co-d7';det.appendChild(box);}
     box.hidden=false;
-    box.innerHTML=`<h2>7단계 심층 분석 — ${esc(c.name||code)}</h2><p class="sub">개요 → 사업 → 산업·해자 → 재무 → 사이클·밸류에이션 → 3대 거장 체크리스트 → 출처 순서로 한 회사를 끝까지 읽는 틀 · 숫자는 공시 자동 수집, 해석은 ${Q.code?`원고(${esc(Q.asof||'')})`:'업종 심층 원고'}</p>
+    box.innerHTML=`<h2>7단계 심층 분석 — ${esc(c.name||code)}</h2><p class="sub">개요 → 사업 → 산업·해자 → 재무 → 사이클·밸류에이션 → 3대 거장 체크리스트 → 출처 순서로 한 회사를 끝까지 읽는 틀 · 숫자는 공시 자동 수집, 해석은 ${['q','m','b'].filter(k=>Object.values(Q._src||{}).includes(k)).map(k=>esc(Q._lab[k])).concat(dp?['업종 심층 해설']:[]).join(' · ')||'공시 숫자만'}</p>
       <div class="d7-tabs">${TABS.map(([k2,n])=>`<button data-t="${k2}">${n}</button>`).join('')}</div>
       ${TABS.map(([k2])=>`<div class="d7-p" data-p="${k2}">${P[k2]}</div>`).join('')}`;
     box.querySelector('.d7-tabs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-t]');if(b)show(b.dataset.t)});
