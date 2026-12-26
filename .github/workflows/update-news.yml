@@ -11,7 +11,7 @@ permissions:
 # 12/26: 앞 실행이 끝나기 전에 다음 예약·수동 실행이 오면 앞 실행을 취소하던 설정(cancel-in-progress: true) 때문에
 # 50분 넘게 걸리는 실행이 거의 매번 중간에 취소됐다. 이제 앞 실행이 끝날 때까지 기다린다.
 concurrency:
-  group: update-news
+  group: update-news-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
