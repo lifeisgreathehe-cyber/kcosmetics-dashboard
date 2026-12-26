@@ -4,7 +4,7 @@
 
    카드
    #co-op1  한 장 요약   : 개요·전망·투자의견 + 지표 상자(시총·순현금·자사주·배당·10년 평균 ROIC/ROE·부채비율·PER·PBR·투자부동산)
-                         + 최근 5년 + 올해·내년 전망 요약표
+                         + 최근 10년 + 올해·내년 전망 요약표
    #co-rq   최근 실적     : 분기 매출 증가율(전년 같은 분기 대비)·영업이익률 막대, 다음 분기 컨센서스는 연한 색
    #co-bm   비즈니스 모델 : 10년 매출 구성(원고의 제품군 구성, 없으면 매출원가·판관비·영업이익) + 영업이익률(전망 음영)
    #co-cfa  현금흐름과 자본 배분 : 10년 영업현금흐름·CAPEX·FCF, 배당·자사주 매입과 순이익 대비 환원율
@@ -47,9 +47,10 @@
 .pf-kv td{padding:6px 4px;border-bottom:1px solid var(--line)}.pf-kv td:last-child{text-align:right;font-family:var(--font-mono,ui-monospace,monospace);white-space:nowrap}
 .pf-kv td small{display:block;font-family:inherit;font-size:10.5px;color:var(--ink-3);white-space:normal}
 .pf-kv tr.hl td{color:var(--down);font-weight:600}
-.pf-tbl{overflow-x:auto;margin-top:12px}.pf-tbl table{border-collapse:collapse;font-size:13px;min-width:640px;width:100%}
-.pf-tbl th,.pf-tbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.pf-tbl th:first-child,.pf-tbl td:first-child{text-align:left}
+.pf-tbl{overflow-x:auto;margin-top:12px;max-width:100%}.pf-tbl table{border-collapse:separate;border-spacing:0;font-size:13px;width:auto}
+.pf-tbl th,.pf-tbl td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.pf-tbl th:first-child,.pf-tbl td:first-child{text-align:left;position:sticky;left:0;z-index:1;background:var(--panel,var(--bg,#fff));padding-right:14px}
+.pf-peer table{width:100%}
 .pf-tbl thead th{border-bottom:2px solid var(--ink-2);color:var(--ink-2);font-weight:600}
 .pf-tbl .e{background:rgba(42,120,214,.07)}.pf-tbl .t{background:rgba(127,127,127,.09);font-weight:600}.pf-tbl td.sub1{padding-left:18px;color:var(--ink-2)}
 .pf-2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px}
@@ -228,7 +229,7 @@
     // 요약표
     const shares=v.shares||d.shares;
     const MC=monthsClose(px,sh,d,code);
-    const show=ys.slice(-5);
+    const show=ys.slice(-10);   // 채진 12/26: 최근 10년 + 맨 오른쪽 최근 4분기 합
     const cols=show.map(y=>({y,lab:y,a:A[y],r:R[y],e:false}));
     const ratio=median(show.slice(-3).map(y=>A[y]&&A[y].op>0?A[y].ni/A[y].op:null));
     const curY=new Date().getFullYear();
