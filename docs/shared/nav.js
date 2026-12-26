@@ -13,7 +13,7 @@
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coLayout){const b=document.createElement('script');b.src=root+'shared/colayout.js';document.head.appendChild(b);}});
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coProfile){const b=document.createElement('script');b.src=root+'shared/profile.js?v=20261226b';document.head.appendChild(b);}});
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coAnat){const b=document.createElement('script');b.src=root+'shared/anatomy.js?v=20261226c';document.head.appendChild(b);}});   // 넥센타이어 리포트식 회사 해부 카드(12/26)
-  document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coD7){const b=document.createElement('script');b.src=root+'shared/deep7.js?v=20261226c';document.head.appendChild(b);}});   // 7단계 심층 분석 탭(12/26, docs/qual 정성 원고 분리)
+  document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__coD7){const b=document.createElement('script');b.src=root+'shared/deep7.js?v=20261226d';document.head.appendChild(b);}});   // 7단계 심층 분석 탭(12/26, docs/qual 정성 원고 분리)
   // 서준식식 채권형 주식 기대수익률 + 1~5년 성장률 근거(12/25): 같은 방식으로 자동 로드
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__sjsLoaded){const b=document.createElement('script');b.src=root+'shared/seojunsik.js';document.head.appendChild(b);}});
   // 증권사 리포트 목록·원문 열기(12/25, 12/7 요청 재실행): 같은 방식으로 자동 로드

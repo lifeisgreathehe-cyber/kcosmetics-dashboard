@@ -24,6 +24,15 @@
   const C={};
   const J=u=>C[u]||(C[u]=fetch(u).then(r=>r.ok?r.json():null).catch(()=>null));
   const H=()=>Math.floor(Date.now()/6e5);
+  // 장중 실시간: update-quotes.yml이 10분마다 live-data 브랜치에 올리는 시세·적정가(같은 계산식) — 업종 화면 본문과 같은 출처
+  const SEG=(()=>{try{const b=new URL(ROOT||'./',location.href).pathname, r=location.pathname.slice(b.length).split('/')[0];return /^[a-z0-9_]+$/.test(r)?r+'/':''}catch(e){return ''}})();
+  const LIVE='https://raw.githubusercontent.com/lifeisgreathehe-cyber/kcosmetics-dashboard/live-data/'+SEG;
+  const JL=n=>fetch(LIVE+n+'?t='+Math.floor(Date.now()/12e4),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const tsOf=t=>{if(!t)return null;const m=String(t).match(/(\d{4})-?(\d{2})-?(\d{2})(?:[ T](\d{2}):(\d{2}))?/);if(!m)return null;return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]||'00'}:${m[5]||'00'}:00+09:00`).getTime()};
+  const ago=ms=>{const h=(Date.now()-ms)/36e5;return h<1?Math.max(1,Math.round(h*60))+'분 전':h<48?Math.round(h)+'시간 전':Math.round(h/24)+'일 전'};
+  // 오래된 값 표시: lim 시간보다 오래되면 붉은 '오래됨' 표시
+  const fresh=(label,t,lim,src)=>{const ms=tsOf(t);if(!ms)return `<span class="fr"><b>${label}</b> 기준 시각 없음${src?' · '+src:''}</span>`;
+    const old=(Date.now()-ms)/36e5>lim;return `<span class="fr${old?' old':''}"><b>${label}</b> ${String(t).slice(0,16)} (${ago(ms)})${src?' · '+src:''}${old?' · 오래됨':''}</span>`};
   const fin=x=>x!=null&&isFinite(x);
   const f0=n=>fin(n)?Math.round(n).toLocaleString('ko-KR'):'–';
   const f1=n=>fin(n)?(+n).toLocaleString('ko-KR',{maximumFractionDigits:1,minimumFractionDigits:1}):'–';
@@ -49,6 +58,8 @@
 #co-d7 .d7-2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 26px}
 #co-d7 .d7-2c>div{min-width:0}
 #co-d7 ul.d7-l{margin:0;padding-left:18px}#co-d7 ul.d7-l li{font-size:13.5px;line-height:1.65;margin:0 0 5px}
+#co-d7 .d7-fr{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin:2px 0 8px}#co-d7 .d7-fr .fr.old{color:var(--down,#c33);font-weight:600}
+#co-d7 .d7-btn{display:inline-block;font-size:12px;padding:3px 10px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--accent,#3b6fd8)}
 #co-d7 .d7-k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 4px}
 #co-d7 .d7-k .k{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);min-width:0}
 #co-d7 .d7-k .l{font-size:11.5px;color:var(--ink-2)}
@@ -178,7 +189,7 @@
     if(M) (M.sources||[]).forEach(x=>srcs.push(['리포트 원고',x.u?`<b>${x.nm}</b>`:x.nm,`기업분석 리포트 원고(${M.asof||''})`,x.u]));
     if(B) Object.values(bsrc).forEach(x=>srcs.push(['기업 설명 원고',x.t,`사업 구조 한눈에 보기(${B.asof||''})`,x.u]));
     E._extraSrc=srcs;
-    E._src=S; E._lab={q:`이 탭 원고${Q.asof?' '+Q.asof:''}`,m:`리포트 원고${M&&M.asof?' '+M.asof:''}`,b:`기업 설명 원고${B&&B.asof?' '+B.asof:''}`};
+    E._src=S; E._lab={q:`${Q.source?String(Q.source).split('·')[0].trim():'이 탭 원고'}${Q.asof?` (${Q.asof} 기준 — 글 속 숫자는 그날 값, 최신 숫자는 공시·시세 칸)`:''}`,m:`리포트 원고${M&&M.asof?' '+M.asof:''}`,b:`기업 설명 원고${B&&B.asof?' '+B.asof:''}`};
     return E;
   }
   // 사업보고서 본문에서 표 조각을 빼고 문장만 앞에서 n자까지
@@ -443,7 +454,7 @@
       O('eps').textContent=f0(eps)+'원';O('per').textContent=f1(per)+'배';O('cash').textContent=f0(cash)+'원';
       O('tp').textContent=f0(tp)+'원';O('cagr').textContent=fin(cg)?sg(cg):'–';O('cagr').style.color=fin(cg)?(cg>=0?K().up:K().down):'';
       O('note').innerHTML=`${P.adj?`목표 주가 = EPS × PER ${P.adj>0?'+':'−'} ${f0(Math.abs(P.adj))}원(${P.adj>0?'초과 순현금 등':'불황·조정 차감'}, 모델 고정값) · `:''}(${f0(tp)} + ${f0(cash)}) ÷ 현재가 ${f0(P.price)}원 = ${fin(tot/P.price)?(tot/P.price).toFixed(2):'–'}배 → 5년 연환산 ${fin(cg)?sg(cg):'–'}`;};
-    ['eps','per','cash'].forEach(k=>I(k).addEventListener('input',up));
+    ['eps','per','cash'].forEach(k=>I(k).addEventListener('input',()=>{root.dataset.touch='1';up()}));
     box.querySelector('[data-a="reset"]').addEventListener('click',()=>{I('eps').value=P.eps0;I('per').value=P.per0;I('cash').value=P.cash0;up()});
     const dv=box.querySelector('[data-a="div"]'); if(dv) dv.addEventListener('click',()=>{I('cash').value=P.div0;up()});
     up();
@@ -558,10 +569,33 @@
     return Object.assign({code,name:x.name},c||{},{annual:x.annual,quarterly:c&&qn(c.quarterly)>=qn(x.quarterly)?c.quarterly:(x.quarterly||{}),
       bs_latest:c&&bsOk(c.bs_latest)?c.bs_latest:(x.bs||{}),_pageFin:true});
   }
+  function lastQ(c){const k=Object.keys(c.quarterly||{}).filter(x=>/^\d{4}Q[1-4]$/.test(x)).sort();return k[k.length-1]||null}
+  // 분기말 + 법정 공시 기한(분기 45일, 4분기 90일) + 여유 15일이 지나도 다음 분기가 없으면 '오래됨'
+  function qStale(q){if(!q)return true;const y=+q.slice(0,4),n=+q.slice(5);const nx=n===4?[y+1,1]:[y,n+1];const end=new Date(Date.UTC(nx[0],nx[1]*3,0));const due=end.getTime()+((nx[1]===4)?105:60)*864e5;return Date.now()>due}
+  function freshStrip(c,v,NW,RS){
+    const q=lastQ(c);
+    return [fresh('시세',v&&v.price_date,72,v?(v._live?'장중 10분 갱신본':'종가 저장본')+(v.price_source?' '+v.price_source:''):'없음'),
+      `<span class="fr${qStale(q)?' old':''}"><b>실적</b> ${q?q.replace('Q',' ')+'분기':'없음'} (DART${c._pageFin?' · 업종 실적표':''})${qStale(q)?' · 다음 분기 공시가 늦음':''}</span>`,
+      fresh('뉴스 수집',NW&&NW.fetched,36,NW&&NW.source),
+      fresh('증권사 리포트 수집',RS&&RS.updated,48),
+      fresh('분석 데이터 조립',c.built,36,'공시 발췌·주주·배당')].join('');
+  }
+  function pNews(c,NWc,NW,RS,code){
+    const nm=c.name||code, q=encodeURIComponent(nm);
+    const items=(NWc||[]).slice().sort((a,b)=>String(b.date+(b.time||'')).localeCompare(String(a.date+(a.time||'')))).slice(0,8);
+    const rs=((RS&&RS.items)||[]).slice(0,4);
+    const safeUrl=u=>/^https:\/\//.test(u||'')?u:'#';
+    let h=`<h3>최신 뉴스·증권사 리포트</h3><div class="d7-fr">${fresh('뉴스 수집',NW&&NW.fetched,36,NW&&NW.source)}${fresh('리포트 수집',RS&&RS.updated,48,'네이버페이 증권 리서치')}</div>`;
+    h+=items.length?`<ul class="d7-l">${items.map(x=>`<li><span class="d7-n" style="display:inline">${esc(x.date||'')} ${esc(x.time||'')} · ${esc(x.office||'')}</span> <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.title||'')}</a></li>`).join('')}</ul>`:'<p class="d7-n">수집된 최근 뉴스가 없어요.</p>';
+    if(rs.length) h+=`<ul class="d7-l">${rs.map(x=>`<li><span class="d7-n" style="display:inline">${esc(x.d||'')} · ${esc(x.b||'')}${x.op?' · '+esc(x.op):''}${fin(x.tp)?' · 목표가 '+f0(x.tp)+'원':''}</span> ${x.pdf?`<a href="${esc(safeUrl(x.pdf))}" target="_blank" rel="noopener">${esc(x.t||'')}</a>`:esc(x.t||'')}</li>`).join('')}</ul>`;
+    h+=`<p class="d7-n">지금 이 순간의 결과는 아래 버튼으로 새 창에서 바로 열어요(키 없이 공식 검색 화면으로 연결).</p>
+      <a class="d7-btn" target="_blank" rel="noopener" href="https://search.naver.com/search.naver?where=news&sort=1&query=${q}">네이버 뉴스 최신순</a><a class="d7-btn" target="_blank" rel="noopener" href="https://news.google.com/search?q=${q}&hl=ko&gl=KR&ceid=KR:ko">구글 뉴스</a><a class="d7-btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}&tbs=qdr:w">구글 최근 1주</a><a class="d7-btn" target="_blank" rel="noopener" href="https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=${q}">DART 공시</a><a class="d7-btn" target="_blank" rel="noopener" href="https://m.stock.naver.com/domestic/stock/${encodeURIComponent(code)}/notice">네이버 종목 공시</a><a class="d7-btn" target="_blank" rel="noopener" href="https://m.stock.naver.com/domestic/stock/${encodeURIComponent(code)}/total">네이버 실시간 시세</a>`;
+    return h;
+  }
   async function render(code){
     const my=++run;
     const det=$('#co-detail'); if(!det) return;
-    let [V,DP,c,QI,BZ]=await Promise.all([J('data/valuation.json?v='+H()),J('data/deep.json?v='+H()),J(ROOT+'report/data/c/'+code+'.json?v='+Math.floor(Date.now()/36e5)),J(ROOT+'qual/index.json?v='+H()),J('data/biz.json?v='+H())]);
+    let [VL,NW,RS,V,DP,c,QI,BZ]=await Promise.all([JL('valuation.json'),J('data/news.json?v='+H()),J(ROOT+'report/data/research/'+code+'.json?v='+H()),J('data/valuation.json?v='+H()),J('data/deep.json?v='+H()),J(ROOT+'report/data/c/'+code+'.json?v='+Math.floor(Date.now()/36e5)),J(ROOT+'qual/index.json?v='+H()),J('data/biz.json?v='+H())]);
     if(my!==run) return;
     const old=document.getElementById('co-d7');
     c=await withPageFin(c,code);   // 리포트 수집본에 연간 실적이 비면 이 업종 화면의 실적표(data/companies.json)로 채움
@@ -571,16 +605,21 @@
     const Q=merge(Q0,c.manual&&Object.keys(c.manual).length?c.manual:null,BZ&&BZ.companies&&BZ.companies[code]||null);
     if(my!==run) return;
     fromDart(Q,c);
-    const v=(V&&V.companies&&V.companies[code])||null;
+    const vs=(V&&V.companies&&V.companies[code])||null, vl=(VL&&VL.companies&&VL.companies[code])||null;
+    // 실시간 사본과 저장본 중 시세 시각이 늦은 쪽(둘 다 같은 build_valuation 계산식)
+    const useLive=vl&&(!vs||String(vl.price_date||'')>=String(vs.price_date||''));
+    const v=useLive?vl:vs; if(v) v._live=!!useLive;
+    const NWc=(NW&&NW.companies&&NW.companies[code])||c.news||[];
     const dp=DP&&(DP.companies?DP.companies[code]:DP[code])||null;
     const F=fins(c);
     ctx={c,v,dp,Q,F,code};
     const safe=(f,...a)=>{try{return f(...a)}catch(e){console.warn('[deep7]',f.name,e);return '<p class="d7-n">이 부분을 그리지 못했어요.</p>'}};
     const G=gurusOf(c,v,dp,Q,F);
-    const P={ov:safe(pOverview,c,v,dp,Q,F),biz:safe(pBiz,c,v,dp,Q,F,code),ind:safe(pIndustry,c,v,dp,Q,F),fin:safe(pFin,c,v,dp,Q,F),val:safe(pVal,c,v,dp,Q,F,code),guru:pGuru(),src:safe(pSrc,c,v,dp,Q,DP,code)};
+    const P={ov:safe(pOverview,c,v,dp,Q,F)+safe(pNews,c,NWc,NW,RS,code),biz:safe(pBiz,c,v,dp,Q,F,code),ind:safe(pIndustry,c,v,dp,Q,F),fin:safe(pFin,c,v,dp,Q,F),val:safe(pVal,c,v,dp,Q,F,code),guru:pGuru(),src:safe(pSrc,c,v,dp,Q,DP,code)};
     let box=old; if(!box){box=document.createElement('div');box.className='card full';box.id='co-d7';det.appendChild(box);}
     box.hidden=false;
     box.innerHTML=`<h2>7단계 심층 분석 — ${esc(c.name||code)}</h2><p class="sub">개요 → 사업 → 산업·해자 → 재무 → 사이클·밸류에이션 → 3대 거장 체크리스트 → 출처 순서로 한 회사를 끝까지 읽는 틀 · 숫자는 공시 자동 수집, 해석은 ${['q','m','b'].filter(k=>Object.values(Q._src||{}).includes(k)).map(k=>esc(Q._lab[k])).concat(dp?['업종 심층 해설']:[]).join(' · ')||'공시 숫자만'}</p>
+      <div class="d7-fr">${safe(freshStrip,c,v,NW,RS)}</div>
       <div class="d7-tabs">${TABS.map(([k2,n])=>`<button data-t="${k2}">${n}</button>`).join('')}</div>
       ${TABS.map(([k2])=>`<div class="d7-p" data-p="${k2}">${P[k2]}</div>`).join('')}`;
     box.querySelector('.d7-tabs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-t]');if(b)show(b.dataset.t)});
@@ -600,6 +639,10 @@
     const sel=$('#co-select'); if(sel) sel.addEventListener('change',()=>setTimeout(()=>{cur=null;go()},250));
     new MutationObserver(()=>{if(!document.getElementById('co-d7')){cur=null;setTimeout(go,250)}}).observe(det,{childList:true});
     setInterval(()=>{const v=sel&&sel.value;if(v&&v!==cur&&window.Chart)tick()},1500);
+    // 5분마다 실시간 사본 확인: 이 회사 시세 시각이 바뀌었고 슬라이더를 만지는 중이 아니면 다시 그린다(PER·기대수익률·슬라이더 기준 주가 함께 갱신)
+    setInterval(async()=>{const box=document.getElementById('co-d7');if(!box||box.hidden||!ctx||document.hidden)return;
+      const VL=await JL('valuation.json'), vl=VL&&VL.companies&&VL.companies[ctx.code];
+      if(vl&&ctx.v&&String(vl.price_date||'')>String(ctx.v.price_date||'')&&!box.dataset.touch){cur=null;tick()}},3e5);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
