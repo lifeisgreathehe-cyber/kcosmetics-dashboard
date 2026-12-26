@@ -95,6 +95,29 @@ def main(ind, code):
         out += ["", "## 증권사 리포트 목록(본문 복사 금지, 요약·링크만)"]
         for r in R["items"][:15]:
             out.append(f"- {r.get('d')} {r.get('b')} 「{r.get('t')}」 {r.get('op', '')} 목표가 {r.get('tp', '')} — {r.get('lead', '')} {r.get('pdf', '')}")
+    # 다른 예약 원고 작업이 이미 조사한 내용(12/26: 같은 회사를 따로 조사하지 않게 함께 씀)
+    drv = jl(ROOT / f"config/drivers/{ind}/{code}.json")
+    if drv:
+        out += ["", "## 이익 동인 해설(config/drivers, 이미 조사됨)", f"- thesis: {drv.get('thesis', '')}", f"- now: {drv.get('now', '')}"]
+        for ph in drv.get("phases") or []:
+            out.append(f"- {ph.get('from')}~{ph.get('to')} {ph.get('title')}: {' → '.join(ph.get('chain') or [])} | 지속성: {ph.get('persist', '')}")
+        for s_ in (drv.get("src") or [])[:8]:
+            out.append(f"  - 출처 {s_.get('t')} {s_.get('u', '')}")
+    yc = (jl(ROOT / f"config/year_causes/{ind}.json", {}) or {}).get(code)
+    if yc:
+        out += ["", "## 연도별 실적 급변 원인(config/year_causes, 이미 조사됨)"]
+        for y, v in sorted((yc.items() if isinstance(yc, dict) else [])):
+            if isinstance(v, dict):
+                out.append(f"- {y}: {v.get('why', '')} {' / '.join(str(f) for f in (v.get('facts') or [])[:3])}")
+    rep = jl(ROOT / f"config/report/{code}.json")
+    if rep:
+        out += ["", "## 기업분석 리포트 원고(config/report, 이미 조사됨)", json.dumps({k: rep.get(k) for k in ("founding", "subs", "consensus", "summary", "biz", "moat") if rep.get(k)}, ensure_ascii=False)[:3000]]
+    dr = ((jl(D / "dart_reasons.json", {}) or {}).get("companies") or {}).get(code) or {}
+    if dr.get("reasons"):
+        out += ["", "## 회사가 DART에 쓴 실적 변동 사유"]
+        for y, v in sorted(dr["reasons"].items())[-5:]:
+            for z in v:
+                out.append(f"- {y}: {z.get('why', '')} {z.get('u', '')}")
     old = jl(ROOT / f"config/biz/{ind}/{code}.json")
     if old:
         out += ["", f"## 기존 biz 원고(asof {old.get('asof')}) — 깊이 기준(README) 미달 항목을 채워 다시 쓴다", json.dumps(old, ensure_ascii=False)[:4000]]
