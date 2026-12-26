@@ -40,7 +40,7 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           CODES: ${{ github.event.inputs.codes }}
           BUDGET: ${{ github.event.inputs.budget || '8000' }}
-        run: python scripts/valueup/collect.py --dart --budget "$BUDGET" --minutes 170 --codes "$CODES"
+        run: python scripts/valueup/collect.py --dart --budget "$BUDGET" --minutes 180 --codes "$CODES"
       - name: 점수·예외 계산
         run: python scripts/valueup/build.py
       - name: 반영
@@ -50,5 +50,6 @@ jobs:
           git add raw/valueup/dart.json docs/valueup/data/valueup.json docs/valueup/data/detail.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "data: 주가누르기 방지법 수혜주 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            git reset -q --hard HEAD   # 커밋하지 않는 캐시(raw/holdings/corp_codes.json 등) 변경은 버림 → pull --rebase 가능
             for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
           fi

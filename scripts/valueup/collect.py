@@ -50,6 +50,7 @@ KST = H.KST
 NOW = dt.datetime.now(KST)
 TODAY = NOW.date()
 DART_V = 1  # 캐시 형식 버전
+WORKERS = 5   # DART 동시 요청 수(분당 호출이 몰리지 않게 작게)
 STOP_STATUS = ("010", "011", "012", "020", "901")
 
 
@@ -375,30 +376,29 @@ def run_dart(budget, minutes, force_codes, max_age):
               (c in force_codes or age_days((store.get(c) or {}).get("b_at")) >= max_age)]
     todo_b.sort(key=lambda c: (c not in force_codes, prio(c)))
     log(f"[dart] B단계 대상 {len(todo_b)}곳 (후보 {sum(1 for c in stocks if c in cm and is_cand(c))}곳)")
-    for c in todo_b:
+    def b_one(c):
         if dart.calls >= budget * 0.7 or time.time() - t0 > minutes * 60 * 0.7 or dart.stop:
-            log("[dart] B단계 몫(70%) 소진, 다음 실행에서 이어서")
-            break
+            return False
         corp = cm[c]
-        e = store.setdefault(c, {})
+        e = dict(store.get(c) or {})
         yy, rc, rows = latest_fs(dart, corp, "OFS")
         if rows is None:
-            break
+            return False
         if rows:
             b = parse_bs(rows) or {}
             b.update({"period": f"{yy}/{rc}", **parse_is(rows)})
             e["ofs"] = b
         fy = annual_ofs(dart, corp)
         if fy is None:
-            break
+            return False
         e["ofs_fy"] = fy
         rl = report_lists(dart, corp)
         if rl is None:
-            break
+            return False
         e["owners"] = rl
         ds = disclosures(dart, corp)
         if ds is None:
-            break
+            return False
         e["disc"] = ds[:60]
         if c not in re_shared or not (re_shared.get(c) or {}).get("checked"):
             old = e.get("re") or {}
@@ -408,44 +408,58 @@ def run_dart(budget, minutes, force_codes, max_age):
                     r["checked"] = NOW.isoformat(timespec="seconds")
                     e["re"] = r
         e["b_at"] = NOW.isoformat(timespec="seconds")
-        done_b += 1
-        if done_b % 50 == 0:
-            log(f"  B {done_b}/{len(todo_b)} (호출 {dart.calls}, {time.time() - t0:.0f}s)")
-            save(RAW / "dart.json", store)
-    save(RAW / "dart.json", store)
+        store[c] = e
+        return True
+
+    with cf.ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        for ok in ex.map(b_one, todo_b):
+            if ok:
+                done_b += 1
+                if done_b % 50 == 0:
+                    log(f"  B {done_b}/{len(todo_b)} (호출 {dart.calls}, {time.time() - t0:.0f}s)")
+                    save(RAW / "dart.json", dict(store))
+    if done_b < len(todo_b):
+        log("[dart] B단계 몫(70%) 소진 또는 중단, 다음 실행에서 이어서")
+    save(RAW / "dart.json", dict(store))
     # A단계: 재무상태표가 없거나 오래된 회사 전부(시가총액 작은 회사도) → B단계: 후보만, PBR 낮은 순
     todo_a = [c for c in stocks if c in cm and (c in force_codes or age_days((store.get(c) or {}).get("a_at")) >= max_age
                                                   or (store.get(c) or {}).get("v") != DART_V)]
     todo_a.sort(key=lambda c: (c not in force_codes, prio(c)))
     log(f"[dart] A단계 대상 {len(todo_a)}곳")
-    for c in todo_a:
+    def a_one(c):
         if dart.calls >= budget or time.time() - t0 > minutes * 60 or dart.stop:
-            break
+            return False
         yy, rc, rows = latest_fs(dart, cm[c], "CFS")
         if rows is None:
-            continue
+            return False
         div = "CFS"
         if not rows:
             yy, rc, rows = latest_fs(dart, cm[c], "OFS")
             div = "OFS"
             if rows is None:
-                continue
-        e = store.setdefault(c, {})
+                return False
+        e = dict(store.get(c) or {})
         e["v"] = DART_V
         e["a_at"] = NOW.isoformat(timespec="seconds")
         if rows:
             b = parse_bs(rows) or {}
-            b.update({"period": f"{yy}/{rc}", "div": div, **{k: v for k, v in parse_is(rows).items()}})
+            b.update({"period": f"{yy}/{rc}", "div": div, **parse_is(rows)})
             e["a"] = b
         else:
             e["a"] = {"none": True}
-        done_a += 1
-        if done_a % 100 == 0:
-            log(f"  A {done_a}/{len(todo_a)} (호출 {dart.calls}, {time.time() - t0:.0f}s)")
-            save(RAW / "dart.json", store)
-    save(RAW / "dart.json", store)
+        store[c] = e
+        return True
 
-    save(RAW / "dart.json", store)
+    with cf.ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        for ok in ex.map(a_one, todo_a):
+            if ok:
+                done_a += 1
+                if done_a % 200 == 0:
+                    log(f"  A {done_a}/{len(todo_a)} (호출 {dart.calls}, {time.time() - t0:.0f}s)")
+                    save(RAW / "dart.json", dict(store))
+    save(RAW / "dart.json", dict(store))
+
+    save(RAW / "dart.json", dict(store))
     if dart.stop:
         log(f"[dart] 중단: {dart.stop}")
     log(f"[dart] A {done_a}곳 · B {done_b}곳 · 호출 {dart.calls}회 · {time.time() - t0:.0f}s")
