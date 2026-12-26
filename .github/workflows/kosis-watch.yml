@@ -1,0 +1,33 @@
+name: KOSIS 수집 점검
+
+# KOSIS 수집이 키 문제(인증 오류·한도 초과·차단)로 막히거나 3일 넘게 접속이 안 되면 GitHub 이슈를 열어 알려요.
+# 정상이면 아무것도 하지 않고, 정상으로 돌아오면 이슈를 닫아요. Claude를 쓰지 않아 비용이 들지 않아요.
+# KOSIS를 쓰는 수집(여행 10:30·의류 08:40·산업동향 18:10 매일, 전체 갱신 월요일 09:00 KST)이 다 끝난 밤에 확인해요.
+on:
+  schedule:
+    - cron: "20 13 * * *"   # 매일 22:20 KST
+  workflow_dispatch: {}
+
+permissions:
+  actions: read     # 다른 워크플로 실행 기록 읽기
+  issues: write     # 알림 이슈 열기·닫기
+  contents: read
+
+concurrency:
+  group: kosis-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: KOSIS 점검
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/kosis_watch.py
