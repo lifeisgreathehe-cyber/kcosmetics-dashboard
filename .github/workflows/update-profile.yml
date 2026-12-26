@@ -27,13 +27,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: DART 수집 (하루 호출 2,500건 상한, 30일 순환)
+      - name: DART 수집 (하루 호출 1,500건 상한(키 하루 한도 2만 건을 배당·빈칸·수주 수집과 나눠 씀), 30일 순환)
         if: github.event_name != 'push'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: |
           echo "::add-mask::$DART_API_KEY"
-          timeout 1800 python scripts/profile/collect.py --budget 2500 --max-age 30 || true
+          timeout 1800 python scripts/profile/collect.py --budget 1500 --max-age 30 || true
       - name: 20년 주봉 (하루 400곳, 14일 순환)
         if: github.event_name != 'push'
         run: timeout 900 python scripts/profile/longpx.py --max 400 --max-age 14 || true

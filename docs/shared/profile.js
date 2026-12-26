@@ -438,7 +438,10 @@
       maxGroup=tot&&fin(tot.pct)?tot.pct:rows.reduce((a,r)=>a+r[2],0);
     }
     const latest5={};m5.forEach(x=>{if(!latest5[x.nm]||x.date>latest5[x.nm].date)latest5[x.nm]=x});
-    const others=Object.values(latest5).filter(x=>!rows.some(r=>r[0]===x.nm)).sort((a,b)=>b.pct-a.pct);
+    const nn=t=>String(t||'').replace(/\(주\)|㈜|주식회사|\s/g,'');
+    const inGroup=new Set((HO&&HO.list||[]).map(r=>nn(r.nm)));
+    // 5% 공시는 보고자+특별관계자 합계라, 최대주주 그룹에 든 이름이면 이미 그룹 지분에 들어 있음(삼성물산 19.7% 중복 방지)
+    const others=Object.values(latest5).filter(x=>!inGroup.has(nn(x.nm))).sort((a,b)=>b.pct-a.pct);
     const sd=d.shares_dart||{};
     const trPct=T.length&&fin(T[0].end)&&sd.common_issued?T[0].end/sd.common_issued*100:null;
     const pie=[];
