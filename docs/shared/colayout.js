@@ -67,7 +67,7 @@ tr.cfx td{background:rgba(127,127,127,.045)}
 
   // ---------- 1) 카드 순서
   // 12/25 채진 요청: 사업보고서 요약 → IR 자료 분석 → 최근 4개 분기 리뷰 순서 (rs·an은 main에서 추가된 카드)
-  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','biz','ir','rv','rs','bm','an','cfa','px','nav','val','dc','peer','pg','div','ord','who','other','ttm','cost'];
+  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','d7','biz','ir','rv','rs','bm','an','cfa','px','nav','val','dc','peer','pg','div','ord','who','other','ttm','cost'];
   function key(c,head){
     if(c===head) return 'head';
     const id=c.id, h2=c.querySelector('h2'), h=h2?h2.textContent.trim():'';
@@ -82,6 +82,7 @@ tr.cfx td{background:rgba(127,127,127,.045)}
     if(h.includes('TTM 추이')) return 'ttm';
     if(/^최근 \d+개 분기 (실적 추이|매출액|영업이익)/.test(h)) return 'ql';
     if(id==='co-bridge') return 'br';
+    if(id==='co-d7') return 'd7';   // deep7.js(7단계 심층 분석 탭, 12/26)
     if(id==='co-review') return 'rv';
     if(id==='co-research') return 'rs';   // research.js(증권사 리포트)
     if(id==='co-nav') return 'nav';
