@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "method": "사이클을 반영한 내재가치예요. ① 정상 이익(E1): 최근 1년 순이익이 아니라 회사별 사이클 위치를 판단해 정한 '사이클 중간' 지배순이익이에요. DART 연간 실적이 들어오면 과거 순이익률 평균(최고·최저 해 제외) × 최근 매출로 구한 사이클 평균 이익을 회사별 비중(w)만큼 섞어요. ② 최근 4개 분기 순이익이 정상 이익보다 높거나 낮은 부분은 사이클 위치에 따라 1~3년만 이어진다고 보고 현재가치만 더하거나 빼요. ③ 성장률(g)은 구조적 성장만 반영해요. ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인하고 순현금은 더해요(지주사·비지배지분이 큰 회사는 제외). 순차입금은 빼지 않아요: 순이익에 이미 이자비용이 빠져 있어 또 빼면 부채를 두 번 반영하게 돼요.",
  "terminal_growth": 2.0,
  "asof": "2026-11-13",
@@ -33181,19 +33181,19 @@
     "shift": 1
    },
    {
-    "industry": "apparel",
-    "n": 32,
-    "median_upside": -2.1,
-    "share_above": 50,
-    "label": "중간",
-    "shift": 0
-   },
-   {
     "industry": "food",
     "n": 48,
     "median_upside": 15.8,
     "share_above": 46,
     "label": "다소 차가움",
+    "shift": 0
+   },
+   {
+    "industry": "apparel",
+    "n": 32,
+    "median_upside": -2.1,
+    "share_above": 50,
+    "label": "중간",
     "shift": 0
    },
    {
@@ -33265,6 +33265,54 @@
     "n": 75,
     "median_upside": -19.2,
     "share_above": 57,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "electronics",
+    "n": 113,
+    "median_upside": -21.2,
+    "share_above": 55,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "telecom",
+    "n": 42,
+    "median_upside": -34.1,
+    "share_above": 67,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "defense",
+    "n": 12,
+    "median_upside": -48.9,
+    "share_above": 83,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "machine",
+    "n": 39,
+    "median_upside": -12.2,
+    "share_above": 64,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "holdco",
+    "n": 75,
+    "median_upside": -12.4,
+    "share_above": 60,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "software",
+    "n": 96,
+    "median_upside": -28.6,
+    "share_above": 75,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },

@@ -1,0 +1,48 @@
+name: 회사 프로필 자료 수집 (주주·임원·자사주·현금흐름·밸류업 공시·20년 주가)
+
+# scripts/profile/collect.py: OpenDART(키는 Secrets, 로그에 URL 출력 안 함) → raw/profile
+# scripts/profile/longpx.py : 야후 파이낸스·네이버 주봉 → docs/report/data/px (키 없음)
+# scripts/profile/build.py  : raw/profile + config/profile 원고 → docs/report/data/prof
+on:
+  schedule:
+    - cron: "50 21 * * *"   # 매일 06:50 KST
+  push:
+    branches: [main]
+    paths: ["config/profile/**"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: DART 수집 (하루 호출 2,500건 상한, 30일 순환)
+        if: github.event_name != 'push'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: timeout 1800 python scripts/profile/collect.py --budget 2500 --max-age 30 || true
+      - name: 20년 주봉 (하루 400곳, 14일 순환)
+        if: github.event_name != 'push'
+        run: timeout 900 python scripts/profile/longpx.py --max 400 --max-age 14 || true
+      - name: 화면 자료 합치기
+        run: python scripts/profile/build.py
+      - name: main 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw/profile docs/report/data/prof docs/report/data/px 2>/dev/null || true
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "data: 회사 프로필 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+          fi

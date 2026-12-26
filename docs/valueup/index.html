@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주가누르기 방지법 수혜 종목 찾기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Myeongjo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f6f8; --panel:#ffffff; --ink:#17161c; --ink-2:#55525f; --ink-3:#8a8794;
+  --line:#e4e2ea; --accent:#7a2d5c; --accent-soft:#f3e7ef;
+  --up:#0f7a3a; --down:#c0392b;
+  --a1:#2a78d6; --a2:#eb6834; --a3:#1baf7a; --a4:#6250d6;
+  --font-display:"Nanum Myeongjo", "Noto Serif KR", Georgia, serif;
+  --font-body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141317; --panel:#1d1c21; --ink:#f0eef4; --ink-2:#c2bfcb; --ink-3:#8f8c99;
+  --line:#302e36; --accent:#e59ac6; --accent-soft:#3a2432; --up:#4cc47a; --down:#ef7a6c;
+  --a1:#3987e5; --a2:#d95926; --a3:#199e70; --a4:#9085e9; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141317; --panel:#1d1c21; --ink:#f0eef4; --ink-2:#c2bfcb; --ink-3:#8f8c99;
+  --line:#302e36; --accent:#e59ac6; --accent-soft:#3a2432; --up:#4cc47a; --down:#ef7a6c;
+  --a1:#3987e5; --a2:#d95926; --a3:#199e70; --a4:#9085e9; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font-body)}
+.wrap{max-width:1440px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+#dash-nav{font-size:12.5px;color:var(--ink-3);margin-bottom:14px;line-height:1.9}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-family:var(--font-body);font-weight:500;font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
+.meta{font-size:12.5px;color:var(--ink-3);text-align:right}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+nav.tabs a{padding:10px 16px;color:var(--ink-2);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+a:focus-visible,button:focus-visible,select:focus-visible,tr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .l{font-size:12.5px;color:var(--ink-2)} .kpi .v{font-family:var(--font-mono);font-weight:500;font-size:22px;margin:2px 0}
+.kpi .s{font-size:12px;color:var(--ink-3)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0;margin-bottom:16px}
+.card h2{font-size:16px;font-weight:600;margin:0 0 2px} .card .sub{font-size:12.5px;color:var(--ink-3);margin:0 0 10px}
+.note{font-size:13px;color:var(--ink-2);background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin-bottom:16px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}
+th{font-weight:500;color:var(--ink-2);font-size:12px;cursor:pointer;user-select:none} th.nos{cursor:default}
+th:first-child,td:first-child{text-align:left}
+td.l,th.l{text-align:left} td.num{font-family:var(--font-mono);font-size:12.5px}
+.pick td:nth-child(2){position:sticky;left:0;background:var(--panel);z-index:1}
+tbody tr.row{cursor:pointer} tbody tr.row:hover,tbody tr.sel{background:var(--accent-soft)}
+tbody tr.row:hover td:nth-child(2),tbody tr.sel td:nth-child(2){background:var(--accent-soft)}
+.up{color:var(--up)} .down{color:var(--down)}
+.pill{display:inline-block;font-size:11px;padding:0 7px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);margin-left:4px}
+.pd{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.2}
+.kpi .v.sm{font-size:15px;font-family:var(--font-body)}
+.tag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2);margin:1px 3px 1px 0;white-space:nowrap}
+.tag.red{color:var(--down);border-color:var(--down)} .tag.blue{color:var(--a1);border-color:var(--a1)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px;font-size:13px}
+.ctl input[type=number],.ctl input[type=search]{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.ctl input[type=number]{width:70px}
+select{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+td.co a{color:var(--ink);text-decoration:none;font-weight:600} td.co a:hover{color:var(--accent);text-decoration:underline}
+td.co .sub{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
+td.flags{white-space:normal;text-align:left;min-width:170px;max-width:260px}
+th[aria-sort] {color:var(--ink)}
+.muted{color:var(--ink-3);font-size:12.5px}
+@media (max-width:640px){ th,td{padding:6px 6px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="dash-nav"></div>
+  <style>
+  .sec{display:none} .sec.on{display:block}
+  .law h3{font-size:15px;margin:18px 0 6px} .law p,.law li{font-size:14px;color:var(--ink-2)} .law b{color:var(--ink)}
+  .law table td,.law table th{white-space:normal;text-align:left;vertical-align:top}
+  .presets button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:99px;padding:4px 12px;cursor:pointer}
+  .presets button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  #det{display:none} #det.on{display:block}
+  .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .dg .box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
+  .dg .box h4{margin:0 0 6px;font-size:13.5px}
+  .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:2px 0}
+  .kv span:last-child{font-family:var(--font-mono);font-size:12.5px;text-align:right}
+  .bar{display:inline-block;height:6px;border-radius:3px;background:var(--accent);vertical-align:middle;margin-left:4px}
+  .ex-y{color:var(--down);font-weight:600} .ex-n{color:var(--up)}
+  td.co{text-align:left} td.ow{text-align:left;white-space:normal;min-width:120px}
+  </style>
+  <header class="top">
+    <h1><small>상속세 및 증여세법 개정 · 자본시장 대전환위원회</small>주가누르기 방지법 수혜 종목 찾기</h1>
+    <div class="meta" id="meta">불러오는 중…</div>
+  </header>
+  <nav class="tabs" id="tabs">
+    <a data-t="pick" aria-current="page">수혜 후보 (전 종목)</a>
+    <a data-t="cash">시총 대비 현금 많은 기업</a>
+    <a data-t="law">법안 쉽게 보기</a>
+    <a data-t="method">찾는 방법·고려할 점</a>
+  </nav>
+
+  <section class="sec on" id="s-pick">
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <h2>전 종목 수혜 점수</h2>
+      <p class="sub">코스피·코스닥 보통주 전부(스팩 제외). 점수는 '법이 적용될 가능성 × 오너가 주가를 올릴 이유 × 실제 자산가치 × 돌려줄 여력'을 100점으로 합친 값이에요(방법은 '찾는 방법' 탭). 열 제목을 누르면 정렬, 행을 누르면 아래에 상세가 열려요.</p>
+      <div class="ctl presets" id="presets">
+        <button data-p="all">전체</button>
+        <button data-p="target" class="on">법 적용 후보(PBR&lt;0.8·예외 아님)</button>
+        <button data-p="chae">처음 요청 조건(PBR≤0.8·오너 60세↑·현금/부동산 많음)</button>
+        <button data-p="noplan">밸류업 미공시 후보</button>
+        <button data-p="kang">강성욱 3번(의지 있음)</button>
+      </div>
+      <div class="ctl">
+        <label>PBR ≤ <input type="number" id="f-pbr" step="0.1" placeholder="–"></label>
+        <label>오너 나이 ≥ <input type="number" id="f-age" step="5" placeholder="–"></label>
+        <label>(현금+부동산)/시총 ≥ <input type="number" id="f-cr" step="10" placeholder="–">%</label>
+        <label>시총 ≥ <input type="number" id="f-mc" step="100" placeholder="–">억</label>
+        <label>시장 <select id="f-mk"><option value="">전체</option><option value="P">코스피</option><option value="D">코스닥</option></select></label>
+        <label>업종 <select id="f-ind"><option value="">전체</option></select></label>
+        <label><input type="checkbox" id="f-nofin" checked> 금융·리츠 빼기</label>
+        <label><input type="search" id="f-q" placeholder="회사명·종목코드·오너"></label>
+      </div>
+      <div class="tbl"><table id="tbl" class="pick"></table></div>
+      <p class="muted" id="foot"></p>
+    </div>
+    <div class="card" id="det"></div>
+  </section>
+
+  <section class="sec" id="s-cash">
+    <div class="card">
+      <h2>시가총액 대비 현금성자산이 많은 기업 (전 종목)</h2>
+      <p class="sub">현금성자산 = 현금및현금성자산 + 단기금융상품·단기투자증권 등 유동 금융자산(최근 분기 연결 재무상태표, 없으면 별도). '넓게'는 장기금융상품·장기투자증권(관계·종속회사 지분 제외)까지 더한 값. 순현금 = 현금성자산 − 차입금·사채.</p>
+      <div class="ctl">
+        <label>기준 <select id="c-key"><option value="cmc">현금성자산/시총</option><option value="ncmc">순현금/시총</option><option value="cwmc">넓은 현금/시총</option><option value="crmc">(현금+부동산)/시총</option></select></label>
+        <label>≥ <input type="number" id="c-min" value="50" step="10">%</label>
+        <label>PBR ≤ <input type="number" id="c-pbr" step="0.1" placeholder="–"></label>
+        <label><input type="checkbox" id="c-nofin" checked> 금융·리츠 빼기</label>
+      </div>
+      <div class="tbl"><table id="ctbl" class="pick"></table></div>
+      <p class="muted" id="cfoot"></p>
+    </div>
+  </section>
+
+  <section class="sec law" id="s-law"><div class="card" id="law"></div></section>
+  <section class="sec law" id="s-method"><div class="card" id="method"></div></section>
+  <p class="muted">공시·시세로 계산한 참고용 추정이며 투자 권유가 아니에요. 법 시행령(업종 분류·주주환원 기준)은 2027년 1월쯤 나올 예정이라 그때 기준을 다시 맞춰요.</p>
+</div>
+<script src="../shared/nav.js"></script>
+<script src="law.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
