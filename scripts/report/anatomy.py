@@ -147,6 +147,47 @@ def period_table(seg, fy, want_amount=False):
     return {"unit": unit, "years": years, "rows": rows}
 
 
+def parse_share(t, fy):
+    """시장점유율 표(넥센 리포트 '경쟁 구도' 쪽): 기간 열 + % 값. 표가 설명 앞이나 뒤에 있어 앞뒤로 본다."""
+    out, seen = [], set()
+    for m in re.finditer(r"점유율", t):
+        a = max(0, m.start() - 700)
+        win = t[a: m.start() + 1000]
+        if len(re.findall(r"\|\s*[\d.]+\s*%", win)) < 2:
+            continue
+        for hm in re.finditer(r"\|\s*(제\s*\d+\s*(\(당\)|\(전\))?\s*기|(19|20)\d\d\s*년?|당\s*기)\s*\n?\s*\|", win):
+            st = a + hm.start()
+            if st in seen:
+                continue
+            prev = re.split(r"\s*\|\s*", t[max(0, st - 40): st].strip())[-1].strip()
+            if PERIOD.match(prev):   # 머리글 중간
+                continue
+            # 머리글 바로 앞의 '구분/제품' 셀부터
+            pre = t.rfind("\n", max(0, st - 120), st)
+            seg = t[(pre if pre > 0 else st): st + 1200]
+            tb = period_table(seg, fy)
+            seen.add(st)
+            if not tb:
+                continue
+            rows = [(p, v) for p, v in tb["rows"] if not re.search(r"연구개발|영업이익률|가동률|성장률|증가율|비용", " ".join(p)) and all(x is None or 0 <= x <= 100 for x in v) and any(x for x in v)]
+            pct = re.findall(r"\|\s*[\d.]+\s*%", seg[:900])
+            if len(rows) < 1 or len(pct) < len(tb["years"]):
+                continue
+            note = re.search(r"※\s*([^\n|]{5,160})", t[st: st + 700])
+            ctx = re.sub(r"\s+", " ", t[max(0, st - 160): st]).strip()
+            ctx = re.split(r"[.)\]]\s|\|", ctx)[-1][-60:].strip()
+            key = json.dumps(rows[:3])
+            if key in seen:
+                break
+            seen.add(key)
+            out.append({"years": tb["years"], "rows": [[" · ".join(p)[:40], v] for p, v in rows[:12]],
+                        "note": note.group(1).strip() if note else "", "ctx": ctx})
+            break
+        if len(out) >= 4:
+            break
+    return out or None
+
+
 TOTAL = re.compile(r"^(합\s*계|총\s*계|계|소\s*계|합계|Total)$|계$")
 
 
@@ -367,6 +408,12 @@ def parse(text, fy):
             v = None
         if v:
             r[k] = v
+    try:
+        sh = parse_share(t, fy)
+    except Exception:  # noqa: BLE001
+        sh = None
+    if sh:
+        r["share"] = sh
     return r
 
 
@@ -421,6 +468,9 @@ def merge(parsed):
             r = b["ratio"][i] if b.get("ratio") and i < len(b["ratio"]) else None
             if c is not None:
                 rd.setdefault(str(y), {"cost": c, "ratio": r})
+    sh = next((p["share"] for p in ps if p.get("share")), None)
+    if sh:
+        res["share"] = {"fy": next(p["fy"] for p in ps if p.get("share")), "tables": sh}
     if rd:
         res["rnd"] = {"unit": next(p["rnd"]["unit"] for p in ps if p.get("rnd")), "years": rd}
     return res

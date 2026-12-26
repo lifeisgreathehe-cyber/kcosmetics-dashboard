@@ -46,6 +46,7 @@
 .an-tbl{border-collapse:collapse;font-size:13px;margin-top:10px;width:100%}
 .an-tbl th,.an-tbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .an-tbl th:first-child,.an-tbl td:first-child{text-align:left}.an-tbl thead th{border-bottom:2px solid var(--ink-2);color:var(--ink-2);font-weight:600}
+.an-tbl td.an-why{white-space:normal;text-align:left;color:var(--ink-3);font-size:12px;min-width:180px}
 .an-ir{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px 22px;align-items:start;margin:12px 0 18px}
 .an-ir img{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
 .an-ir h4{margin:0 0 4px;font-size:14px}.an-ir p{margin:0 0 6px;font-size:13.5px;line-height:1.65}
@@ -325,9 +326,52 @@
       <p><a href="${esc(top.pdf)}#page=${f.p}" target="_blank" rel="noopener">IR 원문 ${f.p}쪽 열기 ↗</a></p></div></div>`).join('');
   }
 
+  // ---------- 8) 경쟁 구도와 이익률 격차(넥센 리포트 12~17쪽): 사업보고서 시장점유율 표 + 동종사 이익률 격차의 원인별 비교
+  const IND=(()=>{const m=location.pathname.match(/\/([a-z0-9]+)\/(?:index\.html)?$/);return m?m[1]:'cosmetics'})();
+  async function compete(code,a,d){
+    const PG=await J(ROOT+'shared/peergap/'+IND+'.json?v='+H());
+    const pairs=((PG&&PG.pairs)||[]).filter(p=>p.a===code||p.b===code).slice(0,2);
+    const sh=a.share&&a.share.tables||[];
+    if(!pairs.length&&!sh.length){hide('co-an-comp');return}
+    const body=card('co-an-comp','경쟁 구도와 경쟁사 대비 이익률 — 왜 차이가 나나','시장점유율은 사업보고서가 밝힌 표 · 이익률 격차는 같은 업종 회사와 비용 구조·설비·가격·수출 비중을 나란히 놓고 원인을 찾아요');
+    let h='';
+    if(sh.length){
+      h+=`<h4>시장점유율 (사업보고서 ${a.share.fy}년)</h4>`+sh.slice(0,3).map(t=>{const ys=t.years;return `<div style="overflow-x:auto"><table class="an-tbl"><tr><th>${esc(t.ctx&&!/^\d{4}/.test(t.ctx)?t.ctx:'구분')}</th>${ys.map(y=>`<th>${y}</th>`).join('')}</tr>${t.rows.map(([n,v])=>`<tr><td>${esc(n)}</td>${v.map(x=>`<td>${fin(x)?f1(x)+'%':'–'}</td>`).join('')}</tr>`).join('')}</table></div>${t.note?`<p class="an-cap">※ ${esc(t.note)}</p>`:''}`}).join('');
+      const t0=sh[0],r0=t0.rows[0];if(r0&&r0[1].length>=2){const v=r0[1],o=t0.years[0]>t0.years[t0.years.length-1];const nw=o?v[0]:v[v.length-1],ol=o?v[v.length-1]:v[0];
+        h=`<p class="an-lead">${esc(r0[0])} 점유율은 ${f1(ol)}%에서 ${f1(nw)}%로 ${nw>ol+0.3?'올라 경쟁에서 자리를 넓히고 있어요':nw<ol-0.3?'내려 경쟁사에 자리를 내주고 있어요':'거의 그대로예요'}. 점유율이 오르면서 이익률도 오르면 경쟁력, 점유율만 오르고 이익률이 내리면 가격을 깎아 산 점유율일 수 있어요.</p>`+h}
+    }
+    for(const p of pairs){
+      const me=p.a===code, oc=me?p.b:p.a, mn=me?p.an:p.bn, on=me?p.bn:p.an;
+      const [oa,od]=await Promise.all([J(RP+'anat/'+oc+'.json?v='+H()),J(RP+'c/'+oc+'.json')]);
+      const ann=x=>{const A=x&&x.annual||{};const y=yrs(A).filter(k=>A[k].rev>0).pop();return y?{y,...A[y]}:null};
+      const ex=(an)=>{if(!an||!an.sales)return null;const S=an.sales.series,k=Object.keys(S).find(n=>/수출|해외/.test(n));if(!k)return null;const y=yrs(S[k]).pop();const tot=Object.keys(S).filter(n=>!/합\s*계|총\s*계|^계$/.test(n)).reduce((t,n)=>t+(S[n][y]||0),0);return tot?S[k][y]/tot*100:null};
+      const ut=an=>{if(!an||!an.util)return null;const y=Object.keys(an.util).sort().pop();return an.util[y].total};
+      const rd=an=>{if(!an||!an.rnd)return null;const y=Object.keys(an.rnd.years).sort().pop();return an.rnd.years[y].ratio};
+      const X=[{nm:mn,c:code,f:ann(d),an:a},{nm:on,c:oc,f:ann(od),an:oa}];
+      const hi=p.a; // 이익률 높은 쪽
+      const R=[
+        ['매출 규모(최근 연도)',x=>x.f?x.f.rev/100:null,v=>eokT(v),'규모가 크면 고정비(공장·연구·광고)가 나뉘어 이익률이 높아져요'],
+        ['매출총이익률',x=>x.f&&x.f.gp!=null?x.f.gp/x.f.rev*100:null,v=>pc(v),'제품 구성(고가 제품 비중)·판가·원가 경쟁력'],
+        ['판관비율',x=>x.f&&x.f.sga!=null?x.f.sga/x.f.rev*100:null,v=>pc(v),'운반비·광고·수수료·인건비 부담, 판매 경로 차이'],
+        ['영업이익률',x=>x.f&&x.f.op!=null?x.f.op/x.f.rev*100:null,v=>pc(v),''],
+        ['유형자산 ÷ 매출',x=>x.f&&x.f.ppe?x.f.ppe/x.f.rev*100:null,v=>pc(v,0),'높으면 감가상각 부담이 크고 가동률에 이익이 크게 흔들려요'],
+        ['연구개발비 ÷ 매출',x=>rd(x.an),v=>pc(v),'기술·브랜드에 쓰는 돈'],
+        ['수출(해외) 비중',x=>ex(x.an),v=>pc(v,0),'환율·운임·관세에 노출된 정도, 해외 공장 위치'],
+        ['평균 가동률',x=>ut(x.an),v=>pc(v),'공장이 얼마나 꽉 돌아가는지(고정비 흡수)'],
+      ].map(([n,g,fm,why])=>({n,v:X.map(g),fm,why})).filter(r=>r.v.some(fin));
+      const K={structural:'구조적 격차 — 오래 이어진 차이라 제품·고객·공장·규모 같은 바탕이 달라요',"structural+":'구조적 격차인데 이번 분기에 더 벌어졌어요',temporary:'이번 분기에 벌어진 일시적 격차일 가능성이 커요',mixed:'순위가 자주 바뀌어 일시적 요인이 커요'};
+      const big=R.filter(r=>r.v.every(fin)&&r.n!=='영업이익률').map(r=>({...r,dlt:r.n.includes('규모')?Math.log(r.v[0]/r.v[1]):(r.v[0]-r.v[1])})).sort((x,z)=>Math.abs(z.dlt)-Math.abs(x.dlt));
+      h+=`<h4>${esc(X[0].nm)} vs ${esc(X[1].nm)} — ${p.q} 영업이익률 격차 ${f1(p.gap)}%p</h4>
+        <p class="an-lead"><b>${esc(K[p.kind]||'')}</b>. ${esc((p.text||[])[0]||'')} ${esc((p.text||[])[2]||'')}</p>
+        <div style="overflow-x:auto"><table class="an-tbl"><tr><th>원인 후보</th><th>${esc(X[0].nm)}</th><th>${esc(X[1].nm)}</th><th>읽는 법</th></tr>${R.map(r=>`<tr><td>${r.n}</td>${r.v.map(v=>`<td>${fin(v)?r.fm(v):'–'}</td>`).join('')}<td class="an-why">${esc(r.why)}</td></tr>`).join('')}</table>
+        <p class="an-cap">연간 수치는 각 사 최근 사업연도(${esc((X[0].f||{}).y||'')}·${esc((X[1].f||{}).y||'')}) · 격차 판정: 최근 12개 분기 영업이익률 비교(scripts/peergap.py) · 가동률·수출·연구개발비는 사업보고서. ${big.length?'두 회사 차이가 가장 큰 항목은 '+big.slice(0,2).map(r=>r.n).join('·')+'이에요.':''}</p>`;
+    }
+    body.innerHTML=h;
+  }
+
   // ---------- 실행
   let cur=null, run=0;
-  const IDS=['co-an-reg','co-an-pq','co-an-cap','co-an-pl','co-an-ana','co-an-raw','co-an-ir'];
+  const IDS=['co-an-reg','co-an-pq','co-an-cap','co-an-pl','co-an-ana','co-an-raw','co-an-comp','co-an-ir'];
   async function render(code){
     const my=++run;
     const [a,d,W]=await Promise.all([J(RP+'anat/'+code+'.json?v='+H()),J(RP+'c/'+code+'.json'),J('data/ir_web.json?v='+H())]);
@@ -335,7 +379,7 @@
     if(!d){IDS.forEach(hide);return}
     const A=a||{};
     const safe=(f,...x)=>{try{f(...x)}catch(e){console.warn('[anatomy]',f.name,e)}};
-    safe(regions,code,A,d); safe(priceQty,code,A,d); safe(capacity,code,A); safe(costStruct,code,A,d); safe(analog,code,d); safe(rawPrice,code,A); safe(irFigs,code,W);
+    safe(regions,code,A,d); safe(priceQty,code,A,d); safe(capacity,code,A); safe(costStruct,code,A,d); safe(analog,code,d); safe(rawPrice,code,A); compete(code,A,d).catch(e=>console.warn('[anatomy] compete',e)); safe(irFigs,code,W);
   }
   function tick(){
     const sel=$('#co-select'); const code=sel&&sel.value; if(!code||!$('#co-detail')) return;
@@ -347,7 +391,8 @@
     const go=()=>{if(window.Chart) tick(); else setTimeout(go,300)};
     go();
     const sel=$('#co-select'); if(sel) sel.addEventListener('change',()=>setTimeout(()=>{cur=null;go()},250));
-    new MutationObserver(()=>{if(cur&&!IDS.some(i=>document.getElementById(i))){cur=null;setTimeout(go,250)}}).observe(det,{childList:true});
+    new MutationObserver(()=>{if(!IDS.some(i=>document.getElementById(i))){cur=null;setTimeout(go,250)}}).observe(det,{childList:true});
+    setInterval(()=>{const v=sel&&sel.value;if(v&&v!==cur&&window.Chart)tick()},1500);   // 값만 바꾸고 change를 안 쏘는 화면(화장품 첫 화면)
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();

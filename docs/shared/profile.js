@@ -540,6 +540,7 @@
     go();
     const sel=$('#co-select'); if(sel) sel.addEventListener('change',()=>setTimeout(()=>{cur=null;go()},200));
     new MutationObserver(()=>{if(!document.getElementById('co-op1')&&cur){cur=null;setTimeout(go,200)}}).observe(det,{childList:true});
+    setInterval(()=>{const v=sel&&sel.value;if(v&&v!==cur&&window.Chart)tick()},1500);   // 값만 바꾸고 change를 안 쏘는 화면(화장품 첫 화면) 12/26
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
