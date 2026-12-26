@@ -8,38 +8,102 @@ on:
 permissions:
   contents: write
 
+# 12/26: 앞 실행이 끝나기 전에 다음 예약·수동 실행이 오면 앞 실행을 취소하던 설정(cancel-in-progress: true) 때문에
+# 50분 넘게 걸리는 실행이 거의 매번 중간에 취소됐다. 이제 앞 실행이 끝날 때까지 기다린다.
 concurrency:
   group: update-news
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  news:
+  # 업종 목록(config/industries.json 등록부 기준, 화장품 + config/<업종>/companies.json과 docs/<업종>이 있는 업종)
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 55  # 11/26 업종 4개 추가 후 수집이 30분을 넘겨 취소되던 문제
+    timeout-minutes: 5
+    outputs:
+      industries: ${{ steps.list.outputs.industries }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, sys
+          sys.path.insert(0, "scripts")
+          import industries as R
+          keys = [k for k in R.all_keys() if k == "cosmetics" or (os.path.exists(f"config/{k}/companies.json") and os.path.isdir(f"docs/{k}"))]
+          print("industries=" + json.dumps(keys))
+          PY
+
+  # 12/26: 모든 업종을 한 작업에서 차례로 돌리면 55분 제한을 넘겨 취소됐다(뉴스 21분 + 리뷰 15분 상한 + 월봉 19분).
+  # 업종별로 나눠 동시에 돌리고, 결과 파일만 묶어 마지막 작업이 한 번에 main에 올린다.
+  news:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        industry: ${{ fromJson(needs.plan.outputs.industries) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 뉴스 수집 (모든 산업)
+      - name: 뉴스·리뷰·월봉 수집
+        env:
+          IND: ${{ matrix.industry }}
         run: |
-          python scripts/update.py --only news
-          for d in config/*/; do
-            ind=$(basename "$d")
-            [ -f "config/$ind/companies.json" ] && [ -d "docs/$ind" ] && (timeout 300 python scripts/update.py --industry "$ind" --only news || true)
-          done
-          # 새 실적(잠정실적·분기보고서)이 나온 회사는 '최근 4개 분기 리뷰'를 다시 쓴다 (scripts/reviews/refresh.py)
-          timeout 900 python scripts/reviews/refresh.py --industry all --fetch || true
-          # 자동 분류 뉴스 해석·지난 예고가 남은 판단 정리 (refresh.py 안에서도 돌지만, refresh가 시간 초과로 끊겨도 모든 업종에 적용되게 한 번 더)
-          timeout 300 python scripts/news/freshness.py --industry all || true
-          timeout 120 python scripts/update.py --only stock_hist || true
-          for d in config/*/; do
-            ind=$(basename "$d")
-            [ -f "config/$ind/stock_hist.json" ] && (timeout 120 python scripts/update.py --industry "$ind" --only stock_hist || true)
-          done
+          if [ "$IND" = cosmetics ]; then
+            timeout 600 python scripts/update.py --only news || true
+          else
+            timeout 600 python scripts/update.py --industry "$IND" --only news || true
+          fi
+          # 새 실적(잠정실적·분기보고서)이 나온 회사는 '최근 4개 분기 리뷰'를 다시 쓴다
+          timeout 900 python scripts/reviews/refresh.py --industry "$IND" --fetch || true
+          # 자동 분류 뉴스 해석·지난 예고가 남은 판단 정리 (refresh가 시간 초과로 끊겨도 적용되게 한 번 더)
+          timeout 300 python scripts/news/freshness.py --industry "$IND" || true
+          if [ "$IND" = cosmetics ]; then
+            [ -f config/stock_hist.json ] && (timeout 180 python scripts/update.py --only stock_hist || true)
+          else
+            [ -f "config/$IND/stock_hist.json" ] && (timeout 180 python scripts/update.py --industry "$IND" --only stock_hist || true)
+          fi
+          true
+      - name: 바뀐 파일 묶기
+        env:
+          IND: ${{ matrix.industry }}
+        run: |
+          if [ "$IND" = cosmetics ]; then D=docs/data; else D="docs/$IND/data"; fi
+          git status --porcelain -- "$D/news.json" "$D/reviews.json" "$D/stock_hist.json" "raw/earnings/$IND.json" | cut -c4- > changed.txt
+          cat changed.txt
+          if [ -s changed.txt ]; then tar czf "out-$IND.tgz" -T changed.txt; else tar czf "out-$IND.tgz" -T /dev/null; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: news-${{ matrix.industry }}
+          path: out-${{ matrix.industry }}.tgz
+          retention-days: 1
+
+  # 업종별 결과를 모아 이익률 비교를 다시 만들고 main에 한 번만 올린다(일부 업종이 실패해도 나머지는 반영)
+  commit:
+    needs: news
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: news-*
+          path: _out
+          merge-multiple: true
+      - name: 결과 풀기·이익률 비교
+        run: |
+          for f in _out/*.tgz; do [ -f "$f" ] && tar xzf "$f"; done
+          rm -rf _out
           # 같은 업종 이익률 차이 비교(새 실적·새 기사 반영, 네트워크 불필요)
           timeout 120 python scripts/peergap.py || true
-          true  # 마지막 폴더(config/trends 등)에 설정 파일이 없어도 실패로 끝나지 않게
       - name: main 반영
         run: |
           git config user.name "github-actions[bot]"
@@ -48,7 +112,12 @@ jobs:
           git add docs/data/stock_hist.json docs/*/data/stock_hist.json 2>/dev/null || true
           git add docs/data/reviews.json docs/*/data/reviews.json raw/earnings 2>/dev/null || true
           git add docs/shared/peergap 2>/dev/null || true
-          if git diff --cached --quiet; then echo "변경 없음"; else
-            git commit -m "data: 뉴스 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
-          fi
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -q -m "data: 뉴스 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          # 12/26: 예전에는 push 실패 뒤 'git rebase --abort'가 (진행 중인 rebase가 없어) 오류로 끝나 재시도 없이 실패했다
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs -q && git push -q; then echo "올림"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          echo "main 반영 실패"; exit 1
