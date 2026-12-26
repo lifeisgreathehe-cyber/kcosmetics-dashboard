@@ -118,6 +118,9 @@ def main(ind, code):
         for y, v in sorted(dr["reasons"].items())[-5:]:
             for z in v:
                 out.append(f"- {y}: {z.get('why', '')} {z.get('u', '')}")
+    dft = jl(ROOT / f"raw/biz_drafts/{code}.json")
+    if dft:
+        out += ["", "## 병합 안 된 예전 초안(raw/biz_drafts, 조사·출처를 초안으로 활용하고 깊이 기준으로 다시 씀)", json.dumps(dft, ensure_ascii=False)[:5000]]
     old = jl(ROOT / f"config/biz/{ind}/{code}.json")
     if old:
         out += ["", f"## 기존 biz 원고(asof {old.get('asof')}) — 깊이 기준(README) 미달 항목을 채워 다시 쓴다", json.dumps(old, ensure_ascii=False)[:4000]]
