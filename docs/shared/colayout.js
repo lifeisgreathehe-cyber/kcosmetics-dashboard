@@ -3,7 +3,7 @@
    1) 맨 위 '투자 판단 한눈에': 시가총액 · PER(현재 시총 ÷ 최근 4분기 순이익) · 실적 방향 · 기준 적정가와 괴리율 · 5년 기대수익률 · 배당 ·
       리뷰 판단과 최근 뉴스 3건, 그리고 아래 칸으로 바로 가는 단추.
    2) 카드 순서: 이름 → 투자 판단 한눈에 → 실적 한눈에 보기 → 연간 실적표 → 연간 추이(8칸) → 분기 실적표 → 분기 추이 → 실적이 오르내린 이유
-      → 리뷰·뉴스 → (지주 NAV) → 내재가치 리포트 → 리포트식 추가 점검 → 동종 이익률 비교 → 배당 → 수주공시 → IR → 사업보고서 요약 → 원가 지표.
+      → 리뷰·뉴스 → 증권사 리포트 → (지주 NAV) → 내재가치 리포트 → 리포트식 추가 점검 → 동종 이익률 비교 → 배당 → 수주공시 → IR → 사업보고서 요약 → 원가 지표.
       (12/4 기준: 실적표가 내재가치 리포트보다 위. 11/29의 '내재가치 리포트 맨 위'는 12/4에 채진이 원치 않는다고 해서 따르지 않음)
    3) 리뷰 본문 오른쪽에 뉴스 해석을 나란히(가로 공간 낭비 줄이기).
    4) 열이 적은 표(리포트식 추가 점검·내재가치 리포트 안)는 표 폭을 내용만큼 줄이고 설명 문단을 표 오른쪽에.
@@ -61,12 +61,13 @@ tr.cfx td{background:rgba(127,127,127,.045)}
   document.head.appendChild(css);
 
   // ---------- 1) 카드 순서
-  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','rv','bm','cfa','px','nav','val','dc','peer','pg','div','ord','ir','who','biz','other','ttm','cost'];
+  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','rv','rs','bm','an','cfa','px','nav','val','dc','peer','pg','div','ord','ir','who','biz','other','ttm','cost'];
   function key(c,head){
     if(c===head) return 'head';
     const id=c.id, h2=c.querySelector('h2'), h=h2?h2.textContent.trim():'';
     if(id==='co-sum') return 'sum';
     if(id==='co-op1') return 'op1'; if(id==='co-rq') return 'rq'; if(id==='co-bm') return 'bm'; if(id==='co-cfa') return 'cfa';
+    if(id&&id.startsWith('co-an-')) return 'an';   // anatomy.js(넥센타이어 리포트식 회사 해부)
     if(id==='co-px') return 'px'; if(id==='co-peer') return 'peer'; if(id==='co-who') return 'who';   // profile.js(한섬 리포트식 카드)
     if(id==='co-fc'||h.startsWith('실적 한눈에')) return 'fc';
     if(h.startsWith('연간 실적표')) return 'at';
@@ -76,6 +77,7 @@ tr.cfx td{background:rgba(127,127,127,.045)}
     if(/^최근 \d+개 분기 (실적 추이|매출액|영업이익)/.test(h)) return 'ql';
     if(id==='co-bridge') return 'br';
     if(id==='co-review') return 'rv';
+    if(id==='co-research') return 'rs';   // research.js(증권사 리포트)
     if(id==='co-nav') return 'nav';
     if(id==='co-value') return 'val';
     if(id==='co-dc') return 'dc';
