@@ -214,6 +214,14 @@ def main():
         if a and not a.get("none"):
             cash, st, lt, debt = eok(a.get("cash")), eok(a.get("stfin")), eok(a.get("ltfin")), eok(a.get("debt"))
         cash_n = (cash or 0) + (st or 0) if cash is not None else None
+        cash_basis = (a or {}).get("div") or ""
+        # 보험·증권 등 금융 자회사를 연결한 회사(예: 한화)는 연결 현금이 고객 돈까지 포함해 부풀려진다 → 별도 기준으로
+        if ofs and cash_n is not None and mc and cash_n > 2 * mc:
+            oc = eok(ofs.get("cash") or 0) + eok(ofs.get("stfin") or 0)
+            if oc < cash_n / 3:
+                cash, st, lt, debt = eok(ofs.get("cash")), eok(ofs.get("stfin")), eok(ofs.get("ltfin")), eok(ofs.get("debt"))
+                cash_n = (cash or 0) + (st or 0)
+                cash_basis = "OFS*"
         cash_w = cash_n + (lt or 0) if cash_n is not None else None
         netcash = cash_n - (debt or 0) if cash_n is not None else None
         eq_parent = eok(a.get("equity_parent") or a.get("equity")) if a else None
@@ -381,7 +389,7 @@ def main():
         rows.append(row)
         detail[c] = {
             "owners": (ow or {}).get("rows"), "oper": (ow or {}).get("period"),
-            "fin_rows": (a or {}).get("fin_rows"), "a_period": (a or {}).get("period"), "a_div": (a or {}).get("div"),
+            "fin_rows": (ofs if cash_basis == "OFS*" else (a or {})).get("fin_rows"), "a_period": (a or {}).get("period"), "a_div": cash_basis,
             "eq_parent": f(eq_parent, 0), "eq_ofs": f(eq_ofs, 0), "cap_ofs": f(cap_ofs, 0),
             "navps": f(navps, 0), "earnps": f(earnps, 0), "suppl": f(suppl, 0), "fy": fy.get("fy"),
             "ni": [f(eok(fy.get(k)), 0) for k in ("ni0", "ni1", "ni2")] if fy else None,
