@@ -26,6 +26,8 @@ OUT = ROOT / "docs" / "report" / "data"
 IND_NAMES = {"cosmetics": "화장품", "semi": "반도체", "chem": "화학·정유", "battery": "2차전지", "food": "음식료",
              "apparel": "의류", "logistics": "물류·운송", "auto": "자동차", "steel": "철강", "travel": "여행",
              "bio": "바이오·제약", "construction": "건설", "ship": "조선", "energy": "에너지", "internet": "인터넷·게임", "finance": "금융"}
+sys.path.insert(0, str(ROOT / "scripts")); import industries as _IR  # 업종 등록부(config/industries.json)
+IND_NAMES.update({k: v for k, v in _IR.short_names().items() if k not in IND_NAMES})
 
 
 def jload(p, default=None):
@@ -199,6 +201,23 @@ def news_months(nh):
     return dict(sorted(m.items()))
 
 
+_ADJ = None
+
+
+def adj_divs(code, divs):
+    """주식수 변경(분할·병합·무상증자) 보정: scripts/divadjust.py가 만든 raw/dividends/adjust.json 배율로
+    과거 주당배당금을 지금 주식 1주 기준으로 맞춘다(dps_raw=공시 원래 금액, adj=나눈 배율)."""
+    global _ADJ
+    if _ADJ is None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import divadjust
+        _ADJ = (divadjust, divadjust.load_adjust(ROOT))
+    mod, table = _ADJ
+    fac = mod.extend(table.get(code) or {}, list(divs))
+    out = {y: dict(d) if isinstance(d, dict) else d for y, d in divs.items()}
+    return mod.apply(out, fac)
+
+
 def main():
     global CONS
     CONS = (jload(CONS_HIST, {}) or {}).get("series", {})
@@ -264,6 +283,12 @@ def main():
             for k, val_ in d.items():
                 if not k.startswith("_") and val_ is not None:
                     base[k] = val_
+        prof = jload(ROOT / "raw" / "profile" / f"{code}.json") or {}
+        for y, d in (prof.get("cf") or {}).items():   # scripts/profile/collect.py(Actions, OpenDART 현금흐름표): 빈 칸만 채운다
+            if y in annual:
+                for k in ("ocf", "capex", "capex_intang", "buyback", "div_paid", "dep", "amort", "inv_re"):
+                    if annual[y].get(k) is None and d.get(k) is not None:
+                        annual[y][k] = d[k]
         price = (q or {}).get("price") or (v or {}).get("price")
         peers = [p for p in peers_pool.get(ind, []) if p["group"] == c.get("group") and p["code"] != code]
         if len(peers) < 4:
@@ -277,7 +302,7 @@ def main():
             "shares_dart": c.get("shares"), "div_yield": (v or {}).get("dividend_yield"), "mcap": (v or {}).get("mcap_eff") or (v or {}).get("mcap"),
             "annual": dict(sorted(annual.items())), "quarterly": c.get("quarterly") or {},
             "bs_latest": c.get("bs"), "latest": extra.get("latest"),
-            "dividends": extra.get("dividends") or {}, "holders": extra.get("holders"), "major5": extra.get("major5") or [],
+            "dividends": adj_divs(code, extra.get("dividends") or {}), "holders": extra.get("holders"), "major5": extra.get("major5") or [],
             "dart_sections": {k: v_ for k, v_ in (extra.get("docs") or {}).items() if k != "business"},
             "extra_fetched": extra.get("fetched"),
             "prices": h, "news": (nw or [])[:25] if isinstance(nw, list) else [],
@@ -306,5 +331,32 @@ def main():
     return 0
 
 
+def research_in_actions():
+    """기업분석 리포트 재생성 워크플로(update-report.yml, 하루 3회)에서만 증권사 리포트 목록도 받는다.
+    (워크플로 파일을 고치지 않고 붙이기 위해 여기서 부름. 컨센서스 워크플로는 이미 40분 넘게 걸려 제외.
+    네트워크를 쓰는 건 이 함수뿐이고 build 본체는 그대로 네트워크 없이 동작.)"""
+    import os
+    import subprocess
+    if "update-report.yml" not in os.environ.get("GITHUB_WORKFLOW_REF", "") or "--no-research" in sys.argv:
+        return
+    try:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("fetch_research.py")), "--budget", "8"], timeout=10 * 60, check=False)
+    except Exception as e:  # noqa: BLE001
+        print("[research] 건너뜀:", type(e).__name__)
+
+
+def anatomy_build():
+    """넥센타이어 리포트식 회사 해부 자료(사업보고서 표: 공장별 생산능력·가동률, ASP, 지역 매출, 판관비 내역) — 네트워크 없이."""
+    try:
+        sys.path.insert(0, str(Path(__file__).parent))
+        import anatomy
+        anatomy.main()
+    except Exception as e:  # noqa: BLE001
+        print("[anatomy] 건너뜀:", type(e).__name__, e)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    anatomy_build()
+    research_in_actions()
+    sys.exit(rc)

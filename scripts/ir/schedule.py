@@ -109,6 +109,8 @@ def jload(p, d):
 INDUSTRY_NAMES = {"": "화장품", "semi": "반도체", "chem": "화학·정유", "battery": "2차전지", "food": "음식료", "apparel": "의류",
                   "logistics": "물류·운송", "auto": "자동차", "steel": "철강", "bio": "바이오·제약", "construction": "건설·건자재",
                   "ship": "조선", "energy": "에너지·전력", "internet": "인터넷·게임·엔터", "travel": "여행", "finance": "금융"}
+sys.path.insert(0, str(ROOT / "scripts")); import industries as _IR  # 업종 등록부(config/industries.json)
+INDUSTRY_NAMES.update({k: v for k, v in _IR.names().items() if k not in INDUSTRY_NAMES and k != "cosmetics"})
 COVER = {}   # 종목코드 → 업종 키 ('' = 화장품)
 NAME2CODE = {}
 for p in [ROOT / "config" / "companies.json"] + sorted((ROOT / "config").glob("*/companies.json")):
@@ -757,6 +759,12 @@ def main():
     log(f"완료: 일정 {len(events)}건 (예정 {up}건) → {OUT.relative_to(ROOT)}")
     for m in srcs:
         log(f"  {m['name']}: {m.get('count', 0)}건 {'정상' if m.get('ok') else '실패'} {m.get('msg', '')}")
+    if not ONLY:   # 전체 실행 때 회사별 IR 자료(발표 PDF) 목록도 갱신
+        import subprocess
+        try:
+            subprocess.run([sys.executable, str(ROOT / "scripts" / "ir" / "materials.py")], timeout=1800, check=False)
+        except Exception as ex:  # noqa: BLE001
+            log("  IR 자료 갱신 실패:", redact(ex))
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ POS = {"전임상": 0.06, "1상": 0.10, "1/2상": 0.15, "2상": 0.22, "2/3상": 
 YEARS_TO_LAUNCH = {"전임상": 7, "1상": 6, "1/2상": 5, "2상": 4.5, "2/3상": 3.5, "3상": 2.5, "허가신청": 1, "허가": 0.5, "출시": 0}
 TAX = 0.22
 # 후보별 분석(scripts/bio/pipeline.py) — 화면에 그대로 넘기는 칸
-EXTRA = ("status", "trial", "readout", "rd", "rd_est", "mkt", "comps", "views", "take", "pos_note", "src", "kw", "checked")
+EXTRA = ("stage", "next_pos", "status", "trial", "readout", "rd", "rd_est", "mkt", "comps", "views", "take", "pos_note", "src", "kw", "checked")
 # 이번 단계 결과가 성공했을 때 다음 단계로 넘어갈 확률(BIO 2011~2020 단계별 통과율). 성공하면 확률 = 현재 확률 ÷ 이 값
 STEP = {"전임상": 0.6, "1상": 0.52, "1/2상": 0.45, "2상": 0.29, "2/3상": 0.5, "3상": 0.58, "허가신청": 0.9, "허가": 0.97}
 SCEN = {"bear": (0.6, 0.7, 0.5), "base": (1.0, 1.0, 1.0), "bull": (1.3, 1.3, 1.5)}

@@ -144,16 +144,16 @@
   },
   {
    "id": "temp",
-   "name": "서울 기온(월평균, 전년 같은 달 대비)",
+   "name": "전국 평균 기온(월평균, 전년 같은 달 대비)",
    "group": "수요·물량",
    "unit": "℃",
    "src": {
     "file": "signals.json",
-    "path": "series.seoul_temp"
+    "path": "series.kr_temp"
    },
    "tf": "diff12",
    "pub_lag": 0,
-   "source": "Open-Meteo ERA5 재분석(서울)",
+   "source": "Open-Meteo ERA5 재분석(전국 18개 도시 평균)",
    "url": "https://open-meteo.com/",
    "why": "겨울이 따뜻하면 패딩·코트 등 고가 아우터가 덜 팔려요.",
    "read": "겨울(11~2월) 기온이 1년 전보다 낮으면(파란 숫자) 아우터 판매에 유리, 높으면(빨간 숫자) 불리해요.",

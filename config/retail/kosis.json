@@ -1,0 +1,71 @@
+[
+ {
+  "file": "retail_format.json",
+  "title": "업태별 소매판매액지수 (경상지수 = 매출)",
+  "source": "국가데이터처 서비스업동향조사 업태별 상품군별 판매액지수 (2020=100, 경상)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+  "orgId": "101",
+  "tblId": "DT_1K41014",
+  "itmId": "T1",
+  "objL1": "A1G00+A2G00+A3G00+A4G00+A5G00+A7G00+A8G00",
+  "prdSe": "M",
+  "start": "201501",
+  "series_key": "C1",
+  "rename": {
+   "A1G00": "백화점",
+   "A2G00": "대형마트",
+   "A3G00": "면세점",
+   "A4G00": "슈퍼마켓·잡화점",
+   "A5G00": "편의점",
+   "A7G00": "전문소매점",
+   "A8G00": "무점포소매"
+  }
+ },
+ {
+  "file": "retail_items.json",
+  "title": "상품군별 소매판매액지수 (가구·가전·서적문구, 경상)",
+  "source": "국가데이터처 서비스업동향조사 업태별 상품군별 판매액지수 (2020=100, 경상)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K41014",
+  "orgId": "101",
+  "tblId": "DT_1K41014",
+  "itmId": "T1",
+  "objL1": "A7G14+A8G14+A7G12+A8G12+A7G34+A8G34+A1G21+A2G31",
+  "prdSe": "M",
+  "start": "201501",
+  "series_key": "C1",
+  "rename": {
+   "A7G14": "가구(전문점)",
+   "A8G14": "가구(무점포)",
+   "A7G12": "가전(전문점)",
+   "A8G12": "가전(무점포)",
+   "A7G34": "서적·문구(전문점)",
+   "A8G34": "서적·문구(무점포)",
+   "A1G21": "백화점 의복",
+   "A2G31": "대형마트 음식료"
+  }
+ },
+ {
+  "file": "online_shopping.json",
+  "title": "온라인쇼핑 거래액 (상품군별)",
+  "source": "국가데이터처 온라인쇼핑동향조사 (백만원)",
+  "url": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1KE10051",
+  "orgId": "101",
+  "tblId": "DT_1KE10051",
+  "itmId": "T20",
+  "objL1": "000+012+013+014+016+011+003+004",
+  "objL2": "00",
+  "prdSe": "M",
+  "start": "201701",
+  "series_key": "C1_NM",
+  "rename": {
+   "합계": "합계",
+   "음·식료품": "음식료품",
+   "농축수산물": "농축수산물",
+   "생활용품": "생활용품",
+   "가구": "가구",
+   "아동·유아용품": "아동·유아용품",
+   "서적": "서적",
+   "사무·문구": "사무·문구"
+  }
+ }
+]

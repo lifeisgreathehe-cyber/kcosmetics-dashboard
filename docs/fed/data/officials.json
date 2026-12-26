@@ -1,0 +1,25 @@
+{
+  "_doc": "위원 명단(2026-12 기준, federalreserve.gov/monetarypolicy/fomc.htm). base=2025~26 공개 발언으로 본 평소 성향(+2 강한 매파 … -2 강한 비둘기, 참고용). v26/v27=해당 연도 FOMC 투표권. alias=기사 제목에서 이 사람을 찾는 말, ctx=true면 '연준|연은|Fed' 같은 말이 함께 있어야 인정(흔한 단어 이름). q_ko/q_en=자동 수집 검색어.",
+  "officials": [
+    {"id":"warsh","name":"케빈 워시","en":"Kevin Warsh","role":"연준 의장","org":"Board","base":1,"v26":true,"v27":true,"alias":["워시","Warsh"],"q_ko":"워시 연준 의장","q_en":"\"Warsh\" Fed chair"},
+    {"id":"williams","name":"존 윌리엄스","en":"John Williams","role":"뉴욕 연은 총재·부의장","org":"New York","base":-1,"v26":true,"v27":true,"alias":["윌리엄스","Williams"],"ctx":true,"q_ko":"윌리엄스 뉴욕 연은 총재","q_en":"\"John Williams\" New York Fed"},
+    {"id":"powell","name":"제롬 파월","en":"Jerome Powell","role":"연준 이사(전 의장)","org":"Board","base":0,"v26":true,"v27":true,"alias":["파월","Powell"],"q_ko":"파월 연준 이사","q_en":"\"Powell\" Fed governor"},
+    {"id":"waller","name":"크리스토퍼 월러","en":"Christopher Waller","role":"연준 이사","org":"Board","base":-1,"v26":true,"v27":true,"alias":["월러","Waller"],"q_ko":"월러 연준 이사","q_en":"\"Waller\" Fed governor"},
+    {"id":"bowman","name":"미셸 보먼","en":"Michelle Bowman","role":"연준 부의장(감독)","org":"Board","base":-1,"v26":true,"v27":true,"alias":["보먼","보우먼","Bowman"],"q_ko":"보먼 연준 부의장","q_en":"\"Bowman\" Fed"},
+    {"id":"jefferson","name":"필립 제퍼슨","en":"Philip Jefferson","role":"연준 이사","org":"Board","base":0,"v26":true,"v27":true,"alias":["제퍼슨","Jefferson"],"ctx":true,"q_ko":"제퍼슨 연준 이사","q_en":"\"Jefferson\" Fed governor"},
+    {"id":"cook","name":"리사 쿡","en":"Lisa Cook","role":"연준 이사","org":"Board","base":-1,"v26":true,"v27":true,"alias":["리사 쿡","쿡 이사","Lisa Cook"],"q_ko":"리사 쿡 연준 이사","q_en":"\"Lisa Cook\" Fed"},
+    {"id":"barr","name":"마이클 바","en":"Michael Barr","role":"연준 이사","org":"Board","base":0,"v26":true,"v27":true,"alias":["마이클 바","바 이사","Michael Barr"],"q_ko":"마이클 바 연준 이사","q_en":"\"Michael Barr\" Fed"},
+    {"id":"hammack","name":"베스 해맥","en":"Beth Hammack","role":"클리블랜드 연은 총재","org":"Cleveland","base":2,"v26":true,"v27":false,"alias":["해맥","해먹","해멕","Hammack"],"q_ko":"해맥 클리블랜드 연은 총재","q_en":"\"Hammack\" Cleveland Fed"},
+    {"id":"logan","name":"로리 로건","en":"Lorie Logan","role":"댈러스 연은 총재","org":"Dallas","base":2,"v26":true,"v27":false,"alias":["로건","Logan"],"ctx":true,"q_ko":"로건 댈러스 연은 총재","q_en":"\"Lorie Logan\" Dallas Fed"},
+    {"id":"kashkari","name":"닐 카시카리","en":"Neel Kashkari","role":"미니애폴리스 연은 총재","org":"Minneapolis","base":1,"v26":true,"v27":false,"alias":["카시카리","카쉬카리","Kashkari"],"q_ko":"카시카리 연은 총재","q_en":"\"Kashkari\" Minneapolis Fed"},
+    {"id":"paulson","name":"애나 폴슨","en":"Anna Paulson","role":"필라델피아 연은 총재","org":"Philadelphia","base":-1,"v26":true,"v27":false,"alias":["폴슨","Paulson"],"ctx":true,"q_ko":"폴슨 필라델피아 연은 총재","q_en":"\"Anna Paulson\" Philadelphia Fed"},
+    {"id":"goolsbee","name":"오스탄 굴스비","en":"Austan Goolsbee","role":"시카고 연은 총재","org":"Chicago","base":0,"v26":false,"v27":true,"alias":["굴스비","Goolsbee"],"q_ko":"굴스비 시카고 연은 총재","q_en":"\"Goolsbee\" Chicago Fed"},
+    {"id":"barkin","name":"토머스 바킨","en":"Thomas Barkin","role":"리치먼드 연은 총재","org":"Richmond","base":0,"v26":false,"v27":true,"alias":["바킨","Barkin"],"q_ko":"바킨 리치먼드 연은 총재","q_en":"\"Barkin\" Richmond Fed"},
+    {"id":"daly","name":"메리 데일리","en":"Mary Daly","role":"샌프란시스코 연은 총재","org":"San Francisco","base":-1,"v26":false,"v27":true,"alias":["데일리","Daly"],"ctx":true,"q_ko":"데일리 샌프란시스코 연은 총재","q_en":"\"Mary Daly\" San Francisco Fed"},
+    {"id":"atlanta","name":"애틀랜타 연은 총재","en":"Atlanta Fed president","role":"애틀랜타 연은(임시 총재 셰릴 베너블)","org":"Atlanta","base":0,"v26":false,"v27":true,"alias":["애틀랜타 연은","Atlanta Fed","Venable","베너블"],"q_ko":"애틀랜타 연은 총재","q_en":"\"Atlanta Fed\" president"},
+    {"id":"musalem","name":"알베르토 무살렘","en":"Alberto Musalem","role":"세인트루이스 연은 총재","org":"St. Louis","base":2,"v26":false,"v27":false,"alias":["무살렘","Musalem"],"q_ko":"무살렘 세인트루이스 연은 총재","q_en":"\"Musalem\" St. Louis Fed"},
+    {"id":"collins","name":"수전 콜린스","en":"Susan Collins","role":"보스턴 연은 총재","org":"Boston","base":0,"v26":false,"v27":false,"alias":["콜린스","Collins"],"ctx":true,"q_ko":"콜린스 보스턴 연은 총재","q_en":"\"Susan Collins\" Boston Fed"},
+    {"id":"schmid","name":"제프리 슈미드","en":"Jeffrey Schmid","role":"캔자스시티 연은 총재","org":"Kansas City","base":2,"v26":false,"v27":false,"alias":["슈미드","슈미트","Schmid"],"ctx":true,"q_ko":"슈미드 캔자스시티 연은 총재","q_en":"\"Schmid\" Kansas City Fed"},
+    {"id":"bok","name":"신현송","en":"Hyun Song Shin","role":"한국은행 총재","org":"BoK","base":0,"v26":false,"v27":false,"bok":true,"alias":["신현송","한은 총재","한국은행 총재"],"q_ko":"신현송 한국은행 총재","q_en":"\"Hyun Song Shin\" Bank of Korea"}
+  ]
+}
