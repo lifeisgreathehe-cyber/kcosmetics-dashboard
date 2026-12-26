@@ -51,7 +51,7 @@
 .pf-tbl th,.pf-tbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .pf-tbl th:first-child,.pf-tbl td:first-child{text-align:left}
 .pf-tbl thead th{border-bottom:2px solid var(--ink-2);color:var(--ink-2);font-weight:600}
-.pf-tbl .e{background:rgba(42,120,214,.07)}.pf-tbl td.sub1{padding-left:18px;color:var(--ink-2)}
+.pf-tbl .e{background:rgba(42,120,214,.07)}.pf-tbl .t{background:rgba(127,127,127,.09);font-weight:600}.pf-tbl td.sub1{padding-left:18px;color:var(--ink-2)}
 .pf-2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px}
 .pf-2c>div{min-width:0}.pf-ch{position:relative;height:400px}.pf-ch.tall{height:460px}
 .pf-cap{font-size:12px;color:var(--ink-3);margin:6px 0 0;font-style:italic;line-height:1.5}
@@ -243,10 +243,25 @@
       const y1=am>=7?ay+1:ay;
       if(path&&path.length&&y1>+lastCol){const ni=path[0];cols.push({y:String(y1),lab:y1+'E',e:true,src:'우리 모델',a:{ni,op:fin(ratio)&&ratio>0?ni/ratio:null,rev:null,_ni_est:false},r:{}})}
     }
-    const dps=y=>dvc&&dvc.years&&dvc.years[y]?dvc.years[y].dps:null;
-    const row=(l,f,cls)=>`<tr><td class="${cls||''}">${l}</td>${cols.map(c=>`<td class="${c.e?'e':''}">${f(c)}</td>`).join('')}</tr>`;
-    const yePer=c=>{if(c.e)return fin(c.a.ni)&&mc&&c.a.ni>0?f1(mc/c.a.ni):'–';const p=MC[c.y+'-12'];return p&&shares&&c.a.ni>0?f1(p*shares/1e6/c.a.ni):'–'};
-    body.querySelector('.pf-tbl').innerHTML=`<table><thead><tr><th>억원</th>${cols.map(c=>`<th class="${c.e?'e':''}">${c.lab}${c.e?`<br><span style="font-size:10px;font-weight:400">${c.src}</span>`:''}</th>`).join('')}</tr></thead><tbody>
+    // 최근 4분기 합 열(채진 12/26: 맨 오른쪽에 항상). 연속 4개 분기가 모두 있어야 계산, 없으면 비움
+    {
+      const Q=d.quarterly||{}, qk=Object.keys(Q).filter(k=>/^\d{4}Q[1-4]$/.test(k)).sort();
+      const qn=k=>+k.slice(0,4)*4+(+k.slice(5)-1);
+      const l4=qk.slice(-4);
+      const ok=l4.length===4&&l4.every((k,i)=>!i||qn(k)===qn(l4[i-1])+1);
+      const sum=m=>ok&&l4.every(k=>fin((Q[k]||{})[m]))?l4.reduce((a,k)=>a+Q[k][m],0):null;
+      const rev=sum('rev'), op=sum('op'), ni=sum('ni');
+      const bs=(d.latest&&fin(d.latest.equity_total))?d.latest:null, bl=d.bs_latest||{};
+      const eq=bs?(bs.equity_parent??bs.equity_total):bl.equity;
+      const ic=bs?bs.equity_total+(bs.debt||0)+(bs.lease||0)-(bs.cash||0)-(bs.st_fin||0):(fin(bl.equity)?bl.equity+(bl.debt||0)-(bl.cash||0)-(bl.st_fin||0):null);
+      const bsP=(bs&&bs.period)||bl.period||'';
+      cols.push({y:'ttm',lab:'최근 4분기 합',ttm:true,e:false,src:ok?`${l4[0]}~${l4[3]}`:'분기 자료 부족',bsP,
+        a:{rev,op,ni},r:{opm:fin(op)&&rev?op/rev*100:null,roe:fin(ni)&&eq>0?ni/eq*100:null,roic:fin(op)&&ic>0?op*(1-TAX)/ic*100:null}});
+    }
+    const dps=y=>{if(y==='ttm'){const k=dvc&&dvc.years?Object.keys(dvc.years).sort().pop():null;return k?dvc.years[k].dps:null}return dvc&&dvc.years&&dvc.years[y]?dvc.years[y].dps:null};
+    const row=(l,f,cls)=>`<tr><td class="${cls||''}">${l}</td>${cols.map(c=>`<td class="${c.e?'e':''}${c.ttm?' t':''}">${f(c)}</td>`).join('')}</tr>`;
+    const yePer=c=>{if(c.e||c.ttm)return fin(c.a.ni)&&mc&&c.a.ni>0?f1(mc/c.a.ni):'–';const p=MC[c.y+'-12'];return p&&shares&&c.a.ni>0?f1(p*shares/1e6/c.a.ni):'–'};
+    body.querySelector('.pf-tbl').innerHTML=`<table><thead><tr><th>억원</th>${cols.map(c=>`<th class="${c.e?'e':''}${c.ttm?' t':''}">${c.lab}${c.e||c.ttm?`<br><span style="font-size:10px;font-weight:400">${c.src}</span>`:''}</th>`).join('')}</tr></thead><tbody>
       ${row('매출액',c=>eok(c.a.rev))}
       ${row('영업이익',c=>eok(c.a.op))}
       ${row('영업이익률',c=>pc(c.r.opm),'sub1')}
@@ -256,7 +271,7 @@
       ${row('ROE',c=>pc(c.r.roe))}
       ${row('ROIC',c=>pc(c.r.roic))}
       ${row('PER(배)',yePer)}
-    </tbody></table><p class="pf-note">실적은 DART 연결. EPS는 현재 주식 수 기준(과거 증자·소각 미반영). PER = 연말 주가 기준(전망 열은 현재 시총 기준). 전망 순이익 앞 ≈ = 컨센서스 영업이익 × 최근 3년 순이익/영업이익 비율. '우리 모델' 열 = 적정가 모델의 향후 1년 순이익 경로(사이클 위치 반영), 영업이익은 같은 비율로 역산.</p>`;
+    </tbody></table><p class="pf-note">실적은 DART 연결. EPS는 현재 주식 수 기준(과거 증자·소각 미반영). PER = 연말 주가 기준(전망 열은 현재 시총 기준). 전망 순이익 앞 ≈ = 컨센서스 영업이익 × 최근 3년 순이익/영업이익 비율. '우리 모델' 열 = 적정가 모델의 향후 1년 순이익 경로(사이클 위치 반영), 영업이익은 같은 비율로 역산. 맨 오른쪽 '최근 4분기 합' = 연속 4개 분기 실적의 합(분기 자료가 모자라면 비움). 그 열의 영업이익률 = 4분기 합 영업이익 ÷ 매출, ROE = 4분기 순이익 ÷ 최신 재무상태표(${esc(cols[cols.length-1].bsP)}) 지배주주 자본, ROIC = 4분기 영업이익×(1−24.2%) ÷ 같은 시점 투하자본, PER = 현재 시총 ÷ 4분기 순이익, DPS = 최근 사업연도 주당배당금(배당 카드와 같은 값).</p>`;
   }
 
   // ---------- 2) 최근 실적
