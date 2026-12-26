@@ -172,7 +172,7 @@
     // 배당
     const dvc=dv&&dv.companies&&dv.companies[code], dys=dvc&&dvc.years?Object.keys(dvc.years).sort():[];
     const dl=dys.length?dvc.years[dys[dys.length-1]]:null;
-    const dy=dl&&fin(dl.dps)&&price?dl.dps/price*100:v.dividend_yield;
+    const dy=dvc&&dvc.warn&&dl&&fin(dl.yield)?dl.yield:dl&&fin(dl.dps)&&price?dl.dps/price*100:v.dividend_yield; // warn = 이례적 고배당 점검(divadjust.py) → 공시 수익률
     // 투자부동산
     const ra=M.assets, rr=re&&re.companies&&re.companies[code];
     let reFv=null,reBv=null,reSrc='';
