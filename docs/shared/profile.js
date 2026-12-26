@@ -385,7 +385,13 @@
     let pk=pts[0].y,mdd=0,pkAt=pts[0].x,ddFrom=null,ddTo=null;pts.forEach(p=>{if(p.y>pk){pk=p.y;pkAt=p.x}const dd=(p.y/pk-1)*100;if(dd<mdd){mdd=dd;ddFrom=pkAt;ddTo=p.x}});
     const hi=Math.max(...pts.map(p=>p.y)), hiAt=pts.find(p=>p.y===hi).x;
     const yr=x=>x.getFullYear()+'년'+(x.getMonth()+1)+'월';
-    body.innerHTML=`<p class="pf-lead">${yr(f.x)} ${f0(f.y)}원 → 지금 ${f0(l.y)}원, 연평균 <b>${sg(cagr)}</b>(배당 제외). 최고가는 ${yr(hiAt)} ${f0(hi)}원으로 지금은 그보다 <b>${sg((l.y/hi-1)*100,0)}</b>. 가장 크게 빠진 구간은 ${ddFrom?yr(ddFrom):''}~${ddTo?yr(ddTo):''} <b>${sg(mdd,0)}</b>이에요. 점에 마우스를 올리면 그때 무슨 일이 있었는지 보여요.</p>
+    // 흐름 설명 문단(넥센타이어 리포트식, 12/26): 큰 상승·하락 구간마다 '왜'를 한 줄씩 — scripts/turns 해설에서
+    const legs=((tu&&tu.events)||[]).filter(e=>e.kind==='leg'&&String(e.pivot)!=='False').slice(-6);
+    const ymK=m=>m?(+m.slice(0,4))+'년 '+(+m.slice(5,7))+'월':'';
+    const why=e=>{const m=String(e.sum||'').match(/①\s*(.+?)(?:,\s*②\s*(.+?))?(?:\.\s|\.$|$)/);if(!m)return '';const cut=t=>t.replace(/\s*\(발표 달[^)]*\)/g,'').replace(/\s+—\s+/,': ').trim().slice(0,80);return cut(m[1])+(m[2]?' · '+cut(m[2]):'')};
+    const story=legs.length>=2?'<p class="pf-lead">'+legs.map((e,i)=>{const pct=(e.title.match(/([+-]\d+%)/)||[])[1]||'';const w=why(e);
+      return `${i===0?'':' '}${ymK(e.m0)}부터 ${ymK(e.m1)}${String(e.open)==='True'?'(진행 중)':''}까지 ${e.t==='up'?'<b style="color:var(--up)">'+pct+' 올랐어요</b>':'<b style="color:var(--down)">'+pct+' 내렸어요</b>'}${w?` (${esc(w)})`:''}.`}).join('')+'</p>':'';
+    body.innerHTML=story+`<p class="pf-lead">${yr(f.x)} ${f0(f.y)}원 → 지금 ${f0(l.y)}원, 연평균 <b>${sg(cagr)}</b>(배당 제외). 최고가는 ${yr(hiAt)} ${f0(hi)}원으로 지금은 그보다 <b>${sg((l.y/hi-1)*100,0)}</b>. 가장 크게 빠진 구간은 ${ddFrom?yr(ddFrom):''}~${ddTo?yr(ddTo):''} <b>${sg(mdd,0)}</b>이에요. 점에 마우스를 올리면 그때 무슨 일이 있었는지 보여요.</p>
       <div class="pf-ch" style="height:520px"><canvas></canvas></div>
       <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px">표시한 사건 ${evp.length}개 보기</summary><ul class="pf-vu">${evp.map(e=>`<li><b>${e.ym}</b> ${esc(e.l)}${e.e&&e.e.sum?` — <span class="sub">${esc(e.e.sum)}</span>`:''}${e.k==='mkt'?' <span class="sub">(시장 전체 충격)</span>':''}</li>`).join('')}</ul></details>
       <p class="pf-cap">${esc(ps.src)}${ps.wk?' · 주봉':''} · 사건: ${M.events?'원고(config/profile) · ':''}변곡점 해설(scripts/turns, 30~50% 이상 움직인 구간의 끝) · 시장 충격.</p>`;

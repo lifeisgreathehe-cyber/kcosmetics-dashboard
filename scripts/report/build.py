@@ -326,7 +326,18 @@ def research_in_actions():
         print("[research] 건너뜀:", type(e).__name__)
 
 
+def anatomy_build():
+    """넥센타이어 리포트식 회사 해부 자료(사업보고서 표: 공장별 생산능력·가동률, ASP, 지역 매출, 판관비 내역) — 네트워크 없이."""
+    try:
+        sys.path.insert(0, str(Path(__file__).parent))
+        import anatomy
+        anatomy.main()
+    except Exception as e:  # noqa: BLE001
+        print("[anatomy] 건너뜀:", type(e).__name__, e)
+
+
 if __name__ == "__main__":
     rc = main()
+    anatomy_build()
     research_in_actions()
     sys.exit(rc)

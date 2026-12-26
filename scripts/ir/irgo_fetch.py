@@ -9,6 +9,7 @@ ap.add_argument("--industry", default=""); ap.add_argument("--codes", default=""
 ap.add_argument("--pdf", type=int, default=6, help="회사당 PDF 내려받을 최근 자료 수")
 ap.add_argument("--probe", action="store_true", help="상세 페이지 HTML만 저장")
 ap.add_argument("--retext", action="store_true", help="본문이 비정상적으로 짧은 기존 자료를 다시 추출(OCR)")
+ap.add_argument("--figs", type=int, default=40, help="최신 IR 자료에 그림이 없는 회사를 이번 실행에서 몇 곳까지 다시 받아 그림을 만들지")
 a = ap.parse_args()
 ind = a.industry
 cfg = f"config/{ind}/companies.json" if ind else "config/companies.json"
@@ -86,6 +87,53 @@ def extract(b):
     finally:
         shutil.rmtree(d, ignore_errors=True)
     return txt, n
+# ---- IR 자료 그림(넥센타이어 리포트식: 본문 설명 옆에 'IR 자료 N쪽' 그림) — 채진 12/26
+FIG_TOPICS = [
+    ("가이던스·목표", r"가이던스|Guidance|GUIDANCE|목표|Target|전망\s*\(|연간\s*계획|사업\s*계획"),
+    ("지역별 매출", r"지역별|Region|북미|미주|유럽|Europe|중국|China|해외\s*매출"),
+    ("원재료·원가", r"원재료|원자재|Raw\s*Material|원가\s*(동향|추이)|가격\s*추이|국제\s*가격|스프레드"),
+    ("운임·물류", r"운임|SCFI|Freight|물류비|해상"),
+    ("생산능력·공장", r"생산\s*능력|CAPA|Capa|가동률|증설|공장|Plant|FAB"),
+    ("제품·수주·고객", r"신제품|신규\s*(공급|수주|고객)|수주|OE\s*공급|라인업|Pipeline|파이프라인|출시"),
+    ("성장 전략", r"전략|Strategy|STRATEGY|중장기|로드맵|Roadmap|성장\s*동력"),
+    ("실적 요약", r"Highlights|하이라이트|실적\s*(요약|개요)|Summary|경영\s*실적|분기\s*실적"),
+]
+SKIP = re.compile(r"Disclaimer|유의\s*사항|면책|본\s*자료는|Appendix\s*$|감사합니다|Thank\s*you|목차|Contents|CONTENTS")
+def figures(c, it, b, txt, nmax=3):
+    """최신 IR PDF에서 주제별로 가장 맞는 쪽을 골라 JPEG로 저장(쪽당 40~60KB, 회사당 최대 3쪽, 이전 그림은 지운다)."""
+    import subprocess, tempfile, shutil, glob as G
+    if not shutil.which("pdftoppm"): return []
+    pages = {int(m.group(1)): m.group(2) for m in re.finditer(r"\[p(\d+)\][^\n]*\n(.*?)(?=\n\n\[p\d+\]|\Z)", txt, re.S)}
+    chosen, used = [], set()
+    for topic, rx in FIG_TOPICS:
+        best = None
+        for pn, t in pages.items():
+            if pn == 1 or pn in used or SKIP.search(t[:300]): continue
+            head = t[:220]
+            sc = 3 * len(re.findall(rx, head)) + len(re.findall(rx, t))
+            if re.search(r"\d", t) is None: sc -= 1
+            if sc >= 4 and (not best or sc > best[0]): best = (sc, pn)
+        if best:
+            chosen.append((best[1], topic)); used.add(best[1])
+        if len(chosen) >= nmax: break
+    if not chosen: return []
+    od = f"{DOC}/data/irfig/{c}"; os.makedirs(od, exist_ok=True)
+    for f in G.glob(f"{od}/*.jpg"): os.remove(f)
+    d = tempfile.mkdtemp(); f = os.path.join(d, "a.pdf"); open(f, "wb").write(b); out = []
+    try:
+        for pn, topic in sorted(chosen):
+            base = os.path.join(d, f"p{pn}")
+            subprocess.run(["pdftoppm", "-jpeg", "-jpegopt", "quality=58", "-scale-to-x", "820", "-scale-to-y", "-1",
+                            "-f", str(pn), "-l", str(pn), "-singlefile", f, base], check=False, timeout=60)
+            if not os.path.exists(base + ".jpg"): continue
+            fn = f"{it['date']}_p{pn}.jpg"; shutil.move(base + ".jpg", f"{od}/{fn}")
+            lines = [re.sub(r"\s+", " ", x).strip() for x in pages.get(pn, "").splitlines()]
+            title = next((x for x in lines if 4 <= len(x) <= 60 and not re.fullmatch(r"[\d\s./%-]+", x)), "")
+            out.append({"p": pn, "topic": topic, "title": title[:60], "img": f"data/irfig/{c}/{fn}"})
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+    return out
+fig_budget = [a.figs]
 path = f"{DOC}/data/ir_web.json"
 db = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"companies": {}}
 for c in codes:
@@ -108,7 +156,7 @@ for c in codes:
     for n in [n for n, i in enumerate(its) if KEY.search(i["title"])][:3]: pick.add(n)
     for n, it in enumerate(its):
         if it["id"] in prev and prev[it["id"]].get("pdf"):
-            it.update({k: prev[it["id"]][k] for k in ("pdf", "text", "kb", "pages") if k in prev[it["id"]]})
+            it.update({k: prev[it["id"]][k] for k in ("pdf", "text", "kb", "pages", "figs") if k in prev[it["id"]]})
             tp = it.get("text")
             short = tp and os.path.exists(tp) and len(re.sub(r"\s|\[p\d+\]|•", "", open(tp, encoding="utf-8").read())) < 75 * max(1, it.get("pages") or 1)
             if a.retext and short:
@@ -135,11 +183,25 @@ for c in codes:
             try:
                 txt, it["pages"] = extract(b)
                 tp = f"{RAW}/ir_text/{c}_{it['date']}_{it['id']}.txt"; open(tp, "w", encoding="utf-8").write(txt); it["text"] = tp
+                if not any(j.get("figs") for j in its[:n]) and not any(j.get("pdf") for j in its[:n]):
+                    try:
+                        it["figs"] = figures(c, it, b, txt); print("  그림", len(it["figs"]))
+                    except Exception as e:
+                        print("  그림 실패", e)
             except Exception as e:
                 print("  텍스트 실패", e)
             print("  PDF", it["date"], it["title"][:30], it["kb"], "KB"); break
         else:
             print("  PDF 링크 없음", it["page"])
+    top = next((i for i in its if i.get("pdf")), None)
+    if top and "figs" not in top and fig_budget[0] > 0 and top.get("text") and os.path.exists(top["text"]):
+        fig_budget[0] -= 1
+        try:
+            b = get(top["pdf"], binary=True)
+            if b.startswith(b"%PDF"):
+                top["figs"] = figures(c, top, b, open(top["text"], encoding="utf-8").read()); print("  그림(보충)", len(top["figs"]))
+        except Exception as e:
+            print("  그림 보충 실패", e)
     db["companies"][c] = [i for n, i in enumerate(its) if n < 30 or i.get("pdf")]
     time.sleep(1)
 if not a.probe:
