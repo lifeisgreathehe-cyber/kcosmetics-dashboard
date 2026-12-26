@@ -344,7 +344,7 @@
     let h=(finCo?'<p class="d7-n" style="color:var(--down)">금융회사는 예금·차입이 곧 영업 재료라 순차입금·ROIC·FCF가 일반 기업처럼 의미가 있지 않아요. ROE·P/B와 내재가치 리포트(P/B-ROE 적정가)를 기준으로 보세요.</p>':'')+`<p class="d7-lead">평균 ROIC ${pc(r10)}${fin(r10)?(r10>=8?'로 자본비용(약 8%)을 넘어 벌어들인 돈이 가치를 만들고 있어요.':'로 자본비용(약 8%)에 못 미쳐, 성장해도 주주 가치가 크게 늘지 않는 구조예요.'):''}${f5.length?` 최근 ${f5.length}년 FCF 합계는 ${eok(f5.reduce((a,b)=>a+b,0))}원${f5.filter(x=>x<0).length?`(적자 ${f5.filter(x=>x<0).length}년)`:''}이에요.`:''}${Q.revenue_model?' '+rich(Q.revenue_model):''}</p>`;
     h+=tbl(['단위: 원'].concat(ys).concat(lp?[lab]:[]),rows);
     h+=`<div class="d7-ch"><canvas data-c="roic"></canvas></div>
-      <p class="d7-n">DART 연결 기준(${esc((c.annual&&c.annual[ys[ys.length-1]]&&c.annual[ys[ys.length-1]]._fs)||'연결')}) · 순차입금 = 이자발생부채(차입금·사채, 리스부채 제외) − (현금성자산 + 단기금융상품) · ROIC = 영업이익 × (1 − 24.2%) ÷ 평균 투하자본(자본총계 + 차입 + 리스 − 현금 − 단기금융, 전년말·당해말 평균). 한 장 요약·경쟁사 비교 카드의 평균 ROIC와 같은 식이에요. ${lp?`${lab} 열의 손익·현금흐름은 연초부터 누적, 부채·현금은 분기말 값이에요. 마지막 순차입금은 적정가 모델이 쓰는 값과 같아요.`:''}</p>`;
+      <p class="d7-n">${c._pageFin?'기업분석 리포트 수집본에 연간 실적이 없어 이 화면 위쪽 실적표와 같은 값(매출·영업이익·순이익)만 썼어요. 현금흐름·투하자본 칸은 비어 ROIC·FCF는 계산하지 않았어요. ':''}DART 연결 기준(${esc((c.annual&&c.annual[ys[ys.length-1]]&&c.annual[ys[ys.length-1]]._fs)||'연결')}) · 순차입금 = 이자발생부채(차입금·사채, 리스부채 제외) − (현금성자산 + 단기금융상품) · ROIC = 영업이익 × (1 − 24.2%) ÷ 평균 투하자본(자본총계 + 차입 + 리스 − 현금 − 단기금융, 전년말·당해말 평균). 한 장 요약·경쟁사 비교 카드의 평균 ROIC와 같은 식이에요. ${lp?`${lab} 열의 손익·현금흐름은 연초부터 누적, 부채·현금은 분기말 값이에요. 마지막 순차입금은 적정가 모델이 쓰는 값과 같아요.`:''}</p>`;
     return h;
   }
   function pVal(c,v,dp,Q,F,code){
@@ -390,7 +390,7 @@
         +`<div class="d7-2c"><div><div class="d7-ch" style="height:340px"><canvas data-c="sc"></canvas></div></div>`
         +sim(e,price,sh,Y5,code)+`</div>`;
     } else {
-      h+=`<h4>5년 기대수익률</h4><p class="d7-n">이 회사는 적자·자료 부족으로 5년 기대수익률 계산이 보류돼 있어요(대체 적정가는 내재가치 리포트 카드 참고). 아래 시뮬레이터로 직접 가정해 볼 수 있어요.</p>`+(price&&sh?`<div class="d7-2c"><div></div>${sim(null,price,sh,Y5,code,{ttm:{ni:(()=>{const Qd=c.quarterly||{},k4=Object.keys(Qd).filter(k=>/^\d{4}Q[1-4]$/.test(k)).sort().slice(-4),x=k4.map(k=>(Qd[k]||{}).ni);return k4.length===4&&x.every(fin)?x.reduce((a,b)=>a+b,0):(v&&v.ttm&&v.ttm.ni)})()}})}</div>`:'');
+      h+=`<h4>5년 기대수익률 — 계산하지 않은 이유</h4><p class="d7-lead">${noErWhy(v,c)}</p>`+(price&&sh?`<p class="d7-n">아래에서 회복 뒤 EPS·PER을 직접 넣어 볼 수는 있어요.</p><div class="d7-2c"><div></div>${sim(null,price,sh,Y5,code,{ttm:{ni:(()=>{const Qd=c.quarterly||{},k4=Object.keys(Qd).filter(k=>/^\d{4}Q[1-4]$/.test(k)).sort().slice(-4),x=k4.map(k=>(Qd[k]||{}).ni);return k4.length===4&&x.every(fin)?x.reduce((a,b)=>a+b,0):(v&&v.ttm&&v.ttm.ni)})()}})}</div>`:'');
     }
     // 촉매·리스크·신호
     const ol=dp&&dp.outlook||{};
@@ -403,6 +403,21 @@
     h+=`<div class="d7-2c"><div><h4>주가 촉매</h4>${cat.length?list(cat):'<p class="d7-n">원고 없음</p>'}${catA?AL:Q.catalysts?from(Q,'catalysts'):''}</div><div><h4>핵심 리스크</h4>${rk.length?list(rk):'<p class="d7-n">원고 없음</p>'}${rkA?AL:Q.risks?from(Q,'risks'):''}</div></div>
       <h4>비중 확대 확인 신호</h4>${sgn.length?list(sgn):'<p class="d7-n">원고 없음</p>'}${sgA?AL:Q.signals?from(Q,'signals'):''}`;
     return h;
+  }
+  // 5년 시나리오가 없는 회사: 억지로 숫자를 만들지 않고 이유를 밝힌다(적정가 모델 valuation.json의 기록을 그대로 읽음)
+  function noErWhy(v,c){
+    const alt=v&&v.alt, ab=alt&&alt.scenarios&&alt.scenarios.base, altTxt=ab&&fin(ab.upside)?` 대신 <b>대체 적정가</b>(자산가치·회복 확률 가중)로는 기본 ${f0(ab.per_share)}원, 현재가 대비 ${sg(ab.upside)}예요(내재가치 리포트 카드).`:'';
+    if(!v) return '이 회사는 아직 적정가 계산 목록에 없어요.';
+    if(!v.price) return (v.price_note?esc(v.price_note):'현재가·주식수가 아직 수집되지 않은 회사예요(업종 시세 목록 밖). 시가총액을 알 수 없어 기대수익률을 계산하지 않아요.')+altTxt;
+    if(v.price_stale) return esc(v.price_note||`최근 시세가 ${v.price_stale} 이후 없어요(거래정지·상장폐지 가능).`);
+    if(v.rnpv||v.skip==='rNPV') return '신약 파이프라인 가치(rNPV)로 평가하는 회사라 \'이익 × PER\' 방식의 5년 수익률은 쓰지 않아요. 바이오 임상 후보 카드의 확률 가중 rNPV를 보세요.';
+    if(v.fin) return '금융회사는 P/B-ROE 적정가로 평가해요(내재가치 리포트 카드). 이익 × PER 방식의 5년 수익률은 따로 계산하지 않아요.';
+    const ni=v.ttm&&v.ttm.ni;
+    if(fin(ni)&&ni<=0) return `최근 4분기 순이익이 ${eok(ni)}원 적자라 이익을 바탕으로 한 5년 수익률은 의미가 없어요.${alt&&alt.note?' '+esc(alt.note):''}${altTxt}`;
+    if(typeof v.skip==='string') return esc(v.skip)+altTxt;
+    if(v.pending) return esc(v.pending)+altTxt;
+    if(v.dcf&&!(v.dcf.E1>0)) return '사이클 평균(정상) 이익이 0 이하로 계산돼 5년 수익률을 내지 않아요. 흑자가 이어지면 다음 계산 때 자동으로 생겨요.'+altTxt;
+    return '적정가 모델에 이 회사의 정상 이익 가정이 아직 없어요. 가정이 생기면 자동으로 나타나요.'+altTxt;
   }
   function sim(e,price,sh,Y5,code,v){
     const b=e&&e.sc.base;
@@ -531,12 +546,26 @@
     document.querySelectorAll('#co-d7 .d7-p').forEach(d=>d.classList.toggle('on',d.dataset.p===p));
     drawCharts(p);
   }
+  // 리포트 수집본(report/data/c)에 연간 실적이 없는 회사: 업종 대시보드가 이미 화면 실적표에 쓰는 data/companies.json 값을 그대로 빌려 온다.
+  //   수집기는 건드리지 않고, 화면에 이미 보이는 숫자만 쓰므로 두 카드가 서로 다른 값을 보일 일이 없다.
+  async function withPageFin(c,code){
+    if(c&&yrs(c.annual).length) return c;
+    const L=await J('data/companies.json?v='+H());
+    const x=L&&(L.companies||L).find&&(L.companies||L).find(o=>o&&o.code===code);
+    if(!x||!yrs(x.annual).length) return c;
+    const qn=o=>Object.keys(o||{}).filter(k=>/^\d{4}Q[1-4]$/.test(k)).length;
+    const bsOk=o=>o&&Object.keys(o).some(k=>k!=='period'&&fin(o[k]));
+    return Object.assign({code,name:x.name},c||{},{annual:x.annual,quarterly:c&&qn(c.quarterly)>=qn(x.quarterly)?c.quarterly:(x.quarterly||{}),
+      bs_latest:c&&bsOk(c.bs_latest)?c.bs_latest:(x.bs||{}),_pageFin:true});
+  }
   async function render(code){
     const my=++run;
     const det=$('#co-detail'); if(!det) return;
-    const [V,DP,c,QI,BZ]=await Promise.all([J('data/valuation.json?v='+H()),J('data/deep.json?v='+H()),J(ROOT+'report/data/c/'+code+'.json?v='+Math.floor(Date.now()/36e5)),J(ROOT+'qual/index.json?v='+H()),J('data/biz.json?v='+H())]);
+    let [V,DP,c,QI,BZ]=await Promise.all([J('data/valuation.json?v='+H()),J('data/deep.json?v='+H()),J(ROOT+'report/data/c/'+code+'.json?v='+Math.floor(Date.now()/36e5)),J(ROOT+'qual/index.json?v='+H()),J('data/biz.json?v='+H())]);
     if(my!==run) return;
     const old=document.getElementById('co-d7');
+    c=await withPageFin(c,code);   // 리포트 수집본에 연간 실적이 비면 이 업종 화면의 실적표(data/companies.json)로 채움
+    if(my!==run) return;
     if(!c||!c.annual){if(old)old.hidden=true;return}
     const Q0=(QI&&(QI.codes||[]).includes(code)?await J(ROOT+'qual/'+code+'.json?v='+H()):null)||{};
     const Q=merge(Q0,c.manual&&Object.keys(c.manual).length?c.manual:null,BZ&&BZ.companies&&BZ.companies[code]||null);
