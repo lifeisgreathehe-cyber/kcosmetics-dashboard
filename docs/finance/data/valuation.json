@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "method": "금융업 내재가치예요(P/B-ROE·잔여이익 모형). 은행·보험·증권은 예금·보험부채·고객 예탁금이 '빚'이 아니라 영업 재료라서 매출·영업이익률·순현금 대신 자기자본(장부가치)과 그 자본으로 버는 정상 ROE로 가치를 매겨요. ① 정상 ROE: 한 해 이익이 아니라 대손비용·투자손익·증시 거래대금이 평균적인 해의 ROE를 회사별로 정했어요(증권은 2026년 상반기 호황 이익, 보험은 3분기 투자손실, 증권 국고채 담합 과징금 같은 일회성은 걸렀어요). ② 가치 = 자기자본 + 앞으로 ROE가 자기자본비용을 넘는 만큼의 초과이익 현재가치. 공용 주주현금흐름 계산(이익 × 전환율 c, c = 1 − 성장률 ÷ ROE)과 수학적으로 같아요. ③ 시나리오마다 ROE와 장부가치 성장률을 함께 바꿔요(비관 = 대손 상승·거래대금 침체, 낙관 = 환원 확대·업황 호조). ④ 순현금은 더하지 않아요.",
  "terminal_growth": 2.0,
  "asof": "2026-12-03",
@@ -40113,11 +40113,11 @@
       {
        "start": "2021Q4",
        "start_m": -22.1,
-       "trough": "2022Q1",
-       "trough_m": -269.3,
-       "drop": 247.2,
+       "trough": "2022Q3",
+       "trough_m": -310.9,
+       "drop": 288.8,
        "recovered": "2023Q2",
-       "quarters": 4,
+       "quarters": 5,
        "ongoing": false,
        "path": [
         [
@@ -40131,6 +40131,10 @@
         [
          "2022Q2",
          -130.3
+        ],
+        [
+         "2022Q3",
+         -310.9
         ],
         [
          "2023Q1",
@@ -40755,19 +40759,19 @@
     "shift": 1
    },
    {
-    "industry": "apparel",
-    "n": 32,
-    "median_upside": -2.1,
-    "share_above": 50,
-    "label": "중간",
-    "shift": 0
-   },
-   {
     "industry": "food",
     "n": 48,
     "median_upside": 15.8,
     "share_above": 46,
     "label": "다소 차가움",
+    "shift": 0
+   },
+   {
+    "industry": "apparel",
+    "n": 32,
+    "median_upside": -2.1,
+    "share_above": 50,
+    "label": "중간",
     "shift": 0
    },
    {
@@ -40839,6 +40843,54 @@
     "n": 75,
     "median_upside": -19.2,
     "share_above": 57,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "electronics",
+    "n": 113,
+    "median_upside": -21.2,
+    "share_above": 55,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "telecom",
+    "n": 42,
+    "median_upside": -34.1,
+    "share_above": 67,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "defense",
+    "n": 12,
+    "median_upside": -52.0,
+    "share_above": 83,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "machine",
+    "n": 39,
+    "median_upside": -12.2,
+    "share_above": 64,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "holdco",
+    "n": 75,
+    "median_upside": -12.4,
+    "share_above": 60,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "software",
+    "n": 96,
+    "median_upside": -28.6,
+    "share_above": 75,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
