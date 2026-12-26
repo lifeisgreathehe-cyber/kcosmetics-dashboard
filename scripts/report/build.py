@@ -201,6 +201,23 @@ def news_months(nh):
     return dict(sorted(m.items()))
 
 
+_ADJ = None
+
+
+def adj_divs(code, divs):
+    """주식수 변경(분할·병합·무상증자) 보정: scripts/divadjust.py가 만든 raw/dividends/adjust.json 배율로
+    과거 주당배당금을 지금 주식 1주 기준으로 맞춘다(dps_raw=공시 원래 금액, adj=나눈 배율)."""
+    global _ADJ
+    if _ADJ is None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import divadjust
+        _ADJ = (divadjust, divadjust.load_adjust(ROOT))
+    mod, table = _ADJ
+    fac = mod.extend(table.get(code) or {}, list(divs))
+    out = {y: dict(d) if isinstance(d, dict) else d for y, d in divs.items()}
+    return mod.apply(out, fac)
+
+
 def main():
     global CONS
     CONS = (jload(CONS_HIST, {}) or {}).get("series", {})
@@ -285,7 +302,7 @@ def main():
             "shares_dart": c.get("shares"), "div_yield": (v or {}).get("dividend_yield"), "mcap": (v or {}).get("mcap_eff") or (v or {}).get("mcap"),
             "annual": dict(sorted(annual.items())), "quarterly": c.get("quarterly") or {},
             "bs_latest": c.get("bs"), "latest": extra.get("latest"),
-            "dividends": extra.get("dividends") or {}, "holders": extra.get("holders"), "major5": extra.get("major5") or [],
+            "dividends": adj_divs(code, extra.get("dividends") or {}), "holders": extra.get("holders"), "major5": extra.get("major5") or [],
             "dart_sections": {k: v_ for k, v_ in (extra.get("docs") or {}).items() if k != "business"},
             "extra_fetched": extra.get("fetched"),
             "prices": h, "news": (nw or [])[:25] if isinstance(nw, list) else [],

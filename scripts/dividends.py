@@ -260,12 +260,46 @@ def main():
     for x in sorted(INCONS)[:30]:
         log("총액>0인데 주당 0:", x)
 
+    # 주식수 변경(분할·병합·무상증자) 보정: 과거 주당배당금을 지금 주식 1주 기준으로(scripts/divadjust.py).
+    # 원본 store는 공시 그대로 두고, 화면용 출력과 raw/dividends/adjust.json(리포트 빌드가 씀)에만 반영한다.
+    import copy
+    import divadjust
+    adj_all, warns = {}, []
+    # 수정주가·주식수·현재가는 모든 업종에서 모아 쓴다(한 회사가 여러 업종에 있어도 같은 보정이 나오게).
+    px, val = {}, {}
+    for d in sorted((ROOT / "docs").glob("**/data")):
+        try:
+            for k, v in (json.loads((d / "stock_hist.json").read_text("utf-8")).get("series") or {}).items():
+                if v and v.get("months") and len(v["months"]) > len((px.get(k) or {}).get("months") or []):
+                    px[k] = v
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            for k, v in (json.loads((d / "valuation.json").read_text("utf-8")).get("companies") or {}).items():
+                if isinstance(v, dict) and v.get("price") and (v.get("shares") or v.get("shares_check")):
+                    val.setdefault(k, v)
+        except Exception:  # noqa: BLE001
+            pass
     for ind, path, outdir in inds:
         cos = {}
         for c in load_companies(path):
             s = store.get(c["code"])
             if s and s.get("years"):
-                cos[c["code"]] = {k: s.get(k) for k in ("fy", "stlm", "fetched", "years")}
+                row = {k: copy.deepcopy(s.get(k)) for k in ("fy", "stlm", "fetched", "years")}
+                v = val.get(c["code"]) or {}
+                sh = (v.get("shares_check") or {}).get("dart_common") or v.get("shares")
+                fac = {}
+                if px.get(c["code"]) and sh:
+                    fac, _ = divadjust.factors(row["years"], px[c["code"]], sh)
+                divadjust.apply(row["years"], fac)
+                if fac:
+                    row["adj_note"] = divadjust.describe(fac)
+                    adj_all[c["code"]] = fac
+                w = divadjust.warn_yield(row["years"], v.get("price"))
+                if w:
+                    row["warn"] = w
+                    warns.append((c["code"], c.get("name"), w))
+                cos[c["code"]] = row
         if not outdir.is_dir():
             continue
         out = {"updated": NOW.strftime("%Y-%m-%d %H:%M"),
@@ -273,6 +307,11 @@ def main():
                "companies": cos}
         (outdir / "dividends.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")
         log(f"{ind}: {len(cos)}개사 → {(outdir / 'dividends.json').relative_to(ROOT)}")
+    (ROOT / "raw" / "dividends" / "adjust.json").write_text(
+        json.dumps(dict(sorted(adj_all.items())), ensure_ascii=False, indent=0), "utf-8")
+    log(f"주식수 변경 보정 {len(adj_all)}개사 → raw/dividends/adjust.json")
+    for code, name, w in warns:
+        log("배당수익률 점검:", code, name, w)
 
 
 if __name__ == "__main__":

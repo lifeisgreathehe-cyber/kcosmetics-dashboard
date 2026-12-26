@@ -149,7 +149,8 @@ tr.cfx td{background:rgba(127,127,127,.045)}
     const er=window.ERC?(ERC.avg(v)!=null?ERC.avg(v):(ERC.dcf(v)!=null?ERC.dcf(v):ERC.lens(v))):null;
     // 배당수익률: 배당 카드와 같은 값(최근 사업연도 주당배당금 ÷ 현재가), 없으면 밸류에이션 값
     const dvc=DV&&DV.companies&&DV.companies[code], dys=dvc&&dvc.years?Object.keys(dvc.years).sort():[], dl=dys.length?dvc.years[dys[dys.length-1]]:null;
-    const dy=dl&&fin(dl.dps)&&v.price>0?dl.dps/v.price*100:(fin(v.dividend_yield)?v.dividend_yield:(v.metrics&&fin(v.metrics.div_yield)?v.metrics.div_yield:null));
+    // 배당 점검(dvc.warn: 현재가 기준이 이례적으로 높음)에 걸리면 공시 배당수익률을 쓴다(scripts/divadjust.py warn_yield)
+    const dy=dvc&&dvc.warn&&dl&&fin(dl.yield)?dl.yield:dl&&fin(dl.dps)&&v.price>0?dl.dps/v.price*100:(fin(v.dividend_yield)?v.dividend_yield:(v.metrics&&fin(v.metrics.div_yield)?v.metrics.div_yield:null));
     const nc=v.dcf&&fin(v.dcf.net_cash_added)?v.dcf.net_cash_added:v.net_cash;
     // 실적 방향 · 가격 판정
     let dir='정체', dirT='mid';
