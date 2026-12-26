@@ -25,7 +25,8 @@ TODAY = dt.datetime.now(E.KST).date().isoformat()
 QNAME = lambda q: f"{q[:4]}년 {q[-1]}분기"
 INDUSTRIES.append("auto")  # 자동차 대시보드 (11/29: 빠져 있어서 리뷰가 11/27에 멈춰 있었음)
 INDUSTRIES.append("travel")  # 여행 대시보드 (다른 업종 추가와 줄이 겹치지 않게 따로 둠)
-INDUSTRIES += [i for i in ("bio", "construction", "ship", "energy", "internet", "finance") if os.path.exists(os.path.join(ROOT, "config", i, "companies.json"))]  # 바이오·건설·조선·에너지: 설정이 생긴 업종만(공용 등록, 4개 업종 PR이 같은 줄을 공유)
+sys.path.insert(0, os.path.join(ROOT, "scripts")); import industries as _IR  # 업종 등록부(config/industries.json): 새 업종은 거기에 한 줄
+INDUSTRIES += [i for i in _IR.loop_keys() if i not in INDUSTRIES]
 
 
 def eok(v):

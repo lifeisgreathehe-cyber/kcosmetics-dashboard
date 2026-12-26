@@ -195,7 +195,7 @@ table.src td.n{font-family:var(--font-mono);text-align:right;white-space:nowrap}
 <script>
 const CH={ONLINE:'온라인',ONSITE:'현장',HYBRID:'병행',HOSTED:'주최측만',UNKNOWN:'미상'};
 const KIND={SINGLE:'단독 IR',NDR:'NDR',CORP_DAY:'콥데이',CONFERENCE:'컨퍼런스',JOINT:'합동 IR',EARNINGS:'실적발표',OTHER:'기타'};
-const IND={'':'화장품',semi:'반도체',chem:'화학·정유',battery:'2차전지',food:'음식료',apparel:'의류',logistics:'물류·운송',auto:'자동차',steel:'철강',bio:'바이오·제약',construction:'건설·건자재',ship:'조선',energy:'에너지·전력',internet:'인터넷·게임·엔터',travel:'여행'};
+const IND={'':'화장품',semi:'반도체',chem:'화학·정유',battery:'2차전지',food:'음식료',apparel:'의류',logistics:'물류·운송',auto:'자동차',steel:'철강',bio:'바이오·제약',construction:'건설·건자재',ship:'조선',energy:'에너지·전력',internet:'인터넷·게임·엔터',travel:'여행',finance:'금융',paper:'제지·포장'};
 const WD='일월화수목금토';
 let D=null, st={ch:new Set(['ONLINE','ONSITE','HYBRID','HOSTED','UNKNOWN']),past:false,host:'',kind:'',src:'',ind:'',q:'',ym:null,moreHosts:false};
 try{const s=JSON.parse(localStorage.getItem('irdash')||'{}'); if(s.past) st.past=true;}catch(e){}
@@ -207,9 +207,11 @@ const addD=(s,n)=>{const d=dObj(s);d.setUTCDate(d.getUTCDate()+n);return d.toISO
 const wd=s=>WD[dObj(s).getUTCDay()];
 const hostNorm=h=>h.replace(/\(주\)|주식회사|\s+외$|\s*외\s*\d*개?사?$/g,'').replace(/\s+/g,'').replace(/^JP모건|^제이피모간|^J\.?P\.?Morgan|^JPMorgan/i,'JP Morgan').replace(/^한국IR협의회|^한국 IR 협의회/,'한국IR협의회').replace(/^코넥스 협회/,'코넥스협회').trim();
 
+// 새 업종 이름은 업종 등록부(config/industries.json)에서 채움
+const REGP=fetch('https://raw.githubusercontent.com/lifeisgreathehe-cyber/kcosmetics-dashboard/main/config/industries.json').then(r=>r.ok?r.json():null).then(j=>{(j&&j.industries||[]).forEach(e=>{if(e.key&&e.key[0]!=='_'&&e.key!=='cosmetics'&&!(e.key in IND))IND[e.key]=e.name})}).catch(()=>{});
 let DOCS={};
 Promise.all([fetch('data/ir_events.json?'+Date.now()).then(r=>r.json()),
-  fetch('data/ir_docs.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}))])
+  fetch('data/ir_docs.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})), REGP])
  .then(([j,dj])=>{D=j; DOCS=(dj&&dj.companies)||{}; init()}).catch(e=>{$('meta').textContent='데이터를 불러오지 못했습니다: '+e});
 
 function init(){

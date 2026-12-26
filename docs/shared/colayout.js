@@ -55,18 +55,25 @@
 .sbs>.sbs-t th,.sbs>.sbs-t td{padding-left:10px!important;padding-right:10px!important}
 .sbs>.sbs-x>*:first-child{margin-top:0!important}.sbs>.sbs-x p{max-width:none!important}
 tr.cfx td{background:rgba(127,127,127,.045)}
+#t-annual td.gu,#t-quarter td.gu,#t-annual td.gu .up,#t-quarter td.gu .up{color:#d0312d}
+#t-annual td.gd,#t-quarter td.gd,#t-annual td.gd .down,#t-quarter td.gd .down{color:#1c5fc4}
+:root[data-theme="dark"] #t-annual td.gu,:root[data-theme="dark"] #t-quarter td.gu,:root[data-theme="dark"] #t-annual td.gu .up,:root[data-theme="dark"] #t-quarter td.gu .up{color:#ff7b72}
+:root[data-theme="dark"] #t-annual td.gd,:root[data-theme="dark"] #t-quarter td.gd,:root[data-theme="dark"] #t-annual td.gd .down,:root[data-theme="dark"] #t-quarter td.gd .down{color:#79b8ff}
+.yc-n{font-size:11px;color:var(--ink-3);margin:4px 0 0}
 @media(max-width:1100px){.cs-k{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.rv2,.cs-row,.sbs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cs-k{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
   document.head.appendChild(css);
 
   // ---------- 1) 카드 순서
-  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','rv','rs','bm','cfa','px','nav','val','dc','peer','pg','div','ord','ir','who','biz','other','ttm','cost'];
+  // 12/25 채진 요청: 사업보고서 요약 → IR 자료 분석 → 최근 4개 분기 리뷰 순서 (rs·an은 main에서 추가된 카드)
+  const ORDER=['head','sum','op1','fc','at','al','qt','ql','rq','br','d7','biz','ir','rv','rs','bm','an','cfa','px','nav','val','dc','peer','pg','div','ord','who','other','ttm','cost'];
   function key(c,head){
     if(c===head) return 'head';
     const id=c.id, h2=c.querySelector('h2'), h=h2?h2.textContent.trim():'';
     if(id==='co-sum') return 'sum';
     if(id==='co-op1') return 'op1'; if(id==='co-rq') return 'rq'; if(id==='co-bm') return 'bm'; if(id==='co-cfa') return 'cfa';
+    if(id&&id.startsWith('co-an-')) return 'an';   // anatomy.js(넥센타이어 리포트식 회사 해부)
     if(id==='co-px') return 'px'; if(id==='co-peer') return 'peer'; if(id==='co-who') return 'who';   // profile.js(한섬 리포트식 카드)
     if(id==='co-fc'||h.startsWith('실적 한눈에')) return 'fc';
     if(h.startsWith('연간 실적표')) return 'at';
@@ -75,6 +82,7 @@ tr.cfx td{background:rgba(127,127,127,.045)}
     if(h.includes('TTM 추이')) return 'ttm';
     if(/^최근 \d+개 분기 (실적 추이|매출액|영업이익)/.test(h)) return 'ql';
     if(id==='co-bridge') return 'br';
+    if(id==='co-d7') return 'd7';   // deep7.js(7단계 심층 분석 탭, 12/26)
     if(id==='co-review') return 'rv';
     if(id==='co-research') return 'rs';   // research.js(증권사 리포트)
     if(id==='co-nav') return 'nav';
@@ -277,6 +285,23 @@ tr.cfx td{background:rgba(127,127,127,.045)}
     add(qt,'q',k=>QC&&QC[k],null);
   }
 
+  // ---------- 6) 매출·이익 증감 색(12/25 채진 요청): 전년(분기는 전년 같은 분기)보다 늘면 붉은색, 줄면 파란색
+  function growthColor(){
+    ['#t-annual','#t-quarter'].forEach(sel=>{
+      const w=$(sel), t=w&&w.querySelector('table'); if(!t||!t.tBodies[0]) return;
+      [...t.tBodies[0].rows].forEach(r=>{
+        const lab=(r.cells[0]&&r.cells[0].textContent||'').trim();
+        if(!/^(매출액|매출총이익|영업이익|영업수익|.*순이익)$/.test(lab)) return;
+        [...r.cells].slice(1).forEach(td=>{
+          if(td.dataset.yc) return; td.dataset.yc='1';
+          const u=td.querySelector('.up'), d=td.querySelector('.down');
+          if(u&&!d) td.classList.add('gu'); else if(d&&!u) td.classList.add('gd');
+        });
+      });
+      if(!w.querySelector('.yc-n')) w.insertAdjacentHTML('beforeend','<p class="yc-n">붉은색 = '+(sel==='#t-annual'?'전년':'전년 같은 분기')+'보다 증가 · 파란색 = 감소 (매출액·매출총이익·영업이익·순이익)</p>');
+    });
+  }
+
   // ---------- 실행
   let busy=false;
   function tick(){
@@ -286,6 +311,7 @@ tr.cfx td{background:rgba(127,127,127,.045)}
       order();
       reviewSplit();
       sideBySide($('#co-dc')); sideBySide($('#co-value'));
+      growthColor();
       if(code){summary(code); cfRows(code);}
       order();
     }finally{setTimeout(()=>{busy=false},0)}

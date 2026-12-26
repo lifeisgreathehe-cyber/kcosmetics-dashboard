@@ -385,7 +385,13 @@
     let pk=pts[0].y,mdd=0,pkAt=pts[0].x,ddFrom=null,ddTo=null;pts.forEach(p=>{if(p.y>pk){pk=p.y;pkAt=p.x}const dd=(p.y/pk-1)*100;if(dd<mdd){mdd=dd;ddFrom=pkAt;ddTo=p.x}});
     const hi=Math.max(...pts.map(p=>p.y)), hiAt=pts.find(p=>p.y===hi).x;
     const yr=x=>x.getFullYear()+'년'+(x.getMonth()+1)+'월';
-    body.innerHTML=`<p class="pf-lead">${yr(f.x)} ${f0(f.y)}원 → 지금 ${f0(l.y)}원, 연평균 <b>${sg(cagr)}</b>(배당 제외). 최고가는 ${yr(hiAt)} ${f0(hi)}원으로 지금은 그보다 <b>${sg((l.y/hi-1)*100,0)}</b>. 가장 크게 빠진 구간은 ${ddFrom?yr(ddFrom):''}~${ddTo?yr(ddTo):''} <b>${sg(mdd,0)}</b>이에요. 점에 마우스를 올리면 그때 무슨 일이 있었는지 보여요.</p>
+    // 흐름 설명 문단(넥센타이어 리포트식, 12/26): 큰 상승·하락 구간마다 '왜'를 한 줄씩 — scripts/turns 해설에서
+    const legs=((tu&&tu.events)||[]).filter(e=>e.kind==='leg'&&String(e.pivot)!=='False').slice(-6);
+    const ymK=m=>m?(+m.slice(0,4))+'년 '+(+m.slice(5,7))+'월':'';
+    const why=e=>{const m=String(e.sum||'').match(/①\s*(.+?)(?:,\s*②\s*(.+?))?(?:\.\s|\.$|$)/);if(!m)return '';const cut=t=>t.replace(/\s*\(발표 달[^)]*\)/g,'').replace(/\s+—\s+/,': ').trim().slice(0,80);return cut(m[1])+(m[2]?' · '+cut(m[2]):'')};
+    const story=legs.length>=2?'<p class="pf-lead">'+legs.map((e,i)=>{const pct=(e.title.match(/([+-]\d+%)/)||[])[1]||'';const w=why(e);
+      return `${i===0?'':' '}${ymK(e.m0)}부터 ${ymK(e.m1)}${String(e.open)==='True'?'(진행 중)':''}까지 ${e.t==='up'?'<b style="color:var(--up)">'+pct+' 올랐어요</b>':'<b style="color:var(--down)">'+pct+' 내렸어요</b>'}${w?` (${esc(w)})`:''}.`}).join('')+'</p>':'';
+    body.innerHTML=story+`<p class="pf-lead">${yr(f.x)} ${f0(f.y)}원 → 지금 ${f0(l.y)}원, 연평균 <b>${sg(cagr)}</b>(배당 제외). 최고가는 ${yr(hiAt)} ${f0(hi)}원으로 지금은 그보다 <b>${sg((l.y/hi-1)*100,0)}</b>. 가장 크게 빠진 구간은 ${ddFrom?yr(ddFrom):''}~${ddTo?yr(ddTo):''} <b>${sg(mdd,0)}</b>이에요. 점에 마우스를 올리면 그때 무슨 일이 있었는지 보여요.</p>
       <div class="pf-ch" style="height:520px"><canvas></canvas></div>
       <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px">표시한 사건 ${evp.length}개 보기</summary><ul class="pf-vu">${evp.map(e=>`<li><b>${e.ym}</b> ${esc(e.l)}${e.e&&e.e.sum?` — <span class="sub">${esc(e.e.sum)}</span>`:''}${e.k==='mkt'?' <span class="sub">(시장 전체 충격)</span>':''}</li>`).join('')}</ul></details>
       <p class="pf-cap">${esc(ps.src)}${ps.wk?' · 주봉':''} · 사건: ${M.events?'원고(config/profile) · ':''}변곡점 해설(scripts/turns, 30~50% 이상 움직인 구간의 끝) · 시장 충격.</p>`;
@@ -432,7 +438,10 @@
       maxGroup=tot&&fin(tot.pct)?tot.pct:rows.reduce((a,r)=>a+r[2],0);
     }
     const latest5={};m5.forEach(x=>{if(!latest5[x.nm]||x.date>latest5[x.nm].date)latest5[x.nm]=x});
-    const others=Object.values(latest5).filter(x=>!rows.some(r=>r[0]===x.nm)).sort((a,b)=>b.pct-a.pct);
+    const nn=t=>String(t||'').replace(/\(주\)|㈜|주식회사|\s/g,'');
+    const inGroup=new Set((HO&&HO.list||[]).map(r=>nn(r.nm)));
+    // 5% 공시는 보고자+특별관계자 합계라, 최대주주 그룹에 든 이름이면 이미 그룹 지분에 들어 있음(삼성물산 19.7% 중복 방지)
+    const others=Object.values(latest5).filter(x=>!inGroup.has(nn(x.nm))).sort((a,b)=>b.pct-a.pct);
     const sd=d.shares_dart||{};
     const trPct=T.length&&fin(T[0].end)&&sd.common_issued?T[0].end/sd.common_issued*100:null;
     const pie=[];
@@ -534,6 +543,7 @@
     go();
     const sel=$('#co-select'); if(sel) sel.addEventListener('change',()=>setTimeout(()=>{cur=null;go()},200));
     new MutationObserver(()=>{if(!document.getElementById('co-op1')&&cur){cur=null;setTimeout(go,200)}}).observe(det,{childList:true});
+    setInterval(()=>{const v=sel&&sel.value;if(v&&v!==cur&&window.Chart)tick()},1500);   // 값만 바꾸고 change를 안 쏘는 화면(화장품 첫 화면) 12/26
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();

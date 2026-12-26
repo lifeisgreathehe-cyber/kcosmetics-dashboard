@@ -344,6 +344,23 @@ def quant_check(cos, out, cfg, dd):
                                       "top3": g["groups"]["top3"]["mean"], "bot3": g["groups"]["bot3"]["mean"]} for y, g in hist]}
 
 
+_HC = {}
+
+
+def _hist_close(path, code, rcd):
+    """월별 시세 이력(stock_hist.json → 없으면 리포트 수집본 prices)의 가장 최근 종가. 시세 목록에 없는 회사용(12/26)."""
+    if path not in _HC:
+        _HC[path] = (load(path, {}) or {}).get("series", {})
+    s = _HC[path].get(code) or (rcd or {}).get("prices") or {}
+    m, c = s.get("months") or [], s.get("close") or []
+    if not m or not c or not c[-1]:
+        return None
+    y, mo = int(m[-1][:4]), int(m[-1][5:7])
+    last = datetime.date(y + mo // 12, mo % 12 + 1, 1) - datetime.timedelta(days=1)   # 그달 말일(진행 중인 달이면 오늘)
+    last = min(last, datetime.date.today())
+    return c[-1], last.isoformat(), f"월별 시세 이력 최근 종가({m[-1]})"
+
+
 def main(industry="cosmetics"):
     dd = ("docs", "data") if industry == "cosmetics" else ("docs", industry, "data")
     cd = ("config",) if industry == "cosmetics" else ("config", industry)
@@ -428,6 +445,15 @@ def main(industry="cosmetics"):
         if px and px.get("shares") and not lst:
             sh_lst = px["shares"]
         shares0 = sh_out
+        rcd = None
+        if not shares0 or not ((quotes.get(code) or {}).get("price") or (px or {}).get("price") or snap.get("price")):
+            # 업종 시세 목록(config 회사만 수집)에 없는 회사: 기업분석 리포트 수집본(docs/report/data/c)의 주식수·시세로 대신 (12/26, 7단계 탭 전 종목 확대)
+            # 이미 시세·주식수가 있는 회사는 이 분기를 타지 않아 값이 바뀌지 않는다
+            rcd = load(P("docs", "report", "data", "c", f"{code}.json"), {}) or {}
+            if not shares0:
+                shares0 = ((rcd.get("shares_dart") or {}).get("common")) or rcd.get("shares")
+                if shares0:
+                    sh_note = ((sh_note + " · ") if sh_note else "") + "주식수: 기업분석 리포트 수집본(DART)"
         if not shares0:
             out["companies"][code] = rec
             continue
@@ -444,6 +470,10 @@ def main(industry="cosmetics"):
             price, pdate, psrc = px["price"], px.get("date"), "금융위원회 주식시세정보"
         elif snap.get("price"):
             price, pdate, psrc = snap["price"], snap["price_date"], "StockAnalysis 스냅샷"
+        elif rcd and rcd.get("price"):
+            price, pdate, psrc = rcd["price"], rcd.get("price_time"), "네이버 금융(기업분석 리포트 수집본, 하루 1회)"
+        elif rcd is not None and _hist_close(P(*dd, "stock_hist.json"), code, rcd):
+            price, pdate, psrc = _hist_close(P(*dd, "stock_hist.json"), code, rcd)
         else:
             out["companies"][code] = rec
             continue

@@ -109,6 +109,8 @@ def jload(p, d):
 INDUSTRY_NAMES = {"": "화장품", "semi": "반도체", "chem": "화학·정유", "battery": "2차전지", "food": "음식료", "apparel": "의류",
                   "logistics": "물류·운송", "auto": "자동차", "steel": "철강", "bio": "바이오·제약", "construction": "건설·건자재",
                   "ship": "조선", "energy": "에너지·전력", "internet": "인터넷·게임·엔터", "travel": "여행", "finance": "금융"}
+sys.path.insert(0, str(ROOT / "scripts")); import industries as _IR  # 업종 등록부(config/industries.json)
+INDUSTRY_NAMES.update({k: v for k, v in _IR.names().items() if k not in INDUSTRY_NAMES and k != "cosmetics"})
 COVER = {}   # 종목코드 → 업종 키 ('' = 화장품)
 NAME2CODE = {}
 for p in [ROOT / "config" / "companies.json"] + sorted((ROOT / "config").glob("*/companies.json")):

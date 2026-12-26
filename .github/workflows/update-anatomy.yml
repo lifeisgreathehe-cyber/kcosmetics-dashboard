@@ -1,0 +1,33 @@
+name: update-anatomy
+# 넥센타이어 리포트식 '회사 해부' 자료: 2016년 이후 사업보고서 본문(사업의 내용·연결재무제표 주석)을 OpenDART에서 받아
+# 공장별 생산능력·가동률, 매출평균가격(ASP), 지역별 매출, 판관비 내역 같은 표의 숫자만 raw/anat/<코드>.json에 남긴다(원문은 저장 안 함).
+# 시가총액 큰 회사부터 하루 최대 5,000회 호출. 다 읽은 회사는 30일 뒤 새 사업보고서만 확인.
+on:
+  schedule:
+    - cron: "20 18 * * *"   # 매일 03:20 KST
+  workflow_dispatch:
+    inputs:
+      industry: {description: "업종만 (비우면 전체)", required: false, default: "all"}
+permissions: {contents: write}
+concurrency: {group: update-anatomy, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: fetch
+        env: {DART_API_KEY: "${{ secrets.DART_API_KEY }}"}
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          python -u scripts/report/anatomy_fetch.py --industry "${{ inputs.industry || 'all' }}" --max-calls 5000 --minutes 170 || true
+          python scripts/report/anatomy.py
+      - name: commit
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add raw/anat docs/report/data/anat
+          git diff --cached --quiet && exit 0
+          git commit -qm "data: 회사 해부(사업보고서 표) $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          for t in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push -q && break; sleep $((t*5)); done
