@@ -29,6 +29,13 @@ IND_TITLE = {"cosmetics": "화장품", "semi": "반도체", "chem": "화학·정
              "apparel": "의류", "logistics": "물류·운송", "auto": "자동차", "steel": "철강", "travel": "여행",
              "bio": "바이오·제약", "construction": "건설·건자재", "ship": "조선", "energy": "에너지·전력",
              "internet": "인터넷·게임·엔터", "finance": "금융"}
+# 업종 등록부(config/industries.json)에 새 대시보드가 생기면 자동으로 연결
+try:
+    for _e in json.loads((ROOT / "config" / "industries.json").read_text("utf-8")).get("industries", []):
+        if _e.get("key") and not _e["key"].startswith("_"):
+            IND_TITLE.setdefault(_e["key"], _e.get("name", _e["key"]))
+except Exception:  # noqa: BLE001
+    pass
 SECTOR_KO = {"IT": "IT", "FINANCIALS": "금융", "HEALTHCARE": "헬스케어", "CONSUMER_DISCRETIONARY": "경기소비재",
              "COMMUNICATION": "커뮤니케이션", "INDUSTRIALS": "산업재", "CONSUMER_STAPLES": "필수소비재", "ENERGY": "에너지",
              "UTILITIES": "유틸리티", "REAL_ESTATE": "부동산", "MATERIALS": "소재", "UNCLASSIFIED": "기타"}

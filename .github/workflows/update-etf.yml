@@ -34,7 +34,10 @@ jobs:
           python-version: "3.12"
       - name: 수집
         continue-on-error: true
-        run: timeout 2400 python scripts/etf/fetch.py || true
+        run: |
+          # 아침(08:40 KST) 실행은 미국 ETF·지표만 → 네이버 호출을 하루 한 번으로 줄여 다른 수집의 접속 한도에 영향 없게
+          if [ "${{ github.event.schedule }}" = "40 23 * * *" ]; then ONLY="--only ind,us"; else ONLY=""; fi
+          timeout 2400 python scripts/etf/fetch.py $ONLY || true
       - name: 분석
         run: python scripts/etf/build.py
       - name: 반영
