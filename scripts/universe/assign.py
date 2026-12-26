@@ -90,8 +90,12 @@ def covered():
     out = {}
     for f in [ROOT / "config/companies.json"] + sorted(Path(p) for p in glob.glob(str(ROOT / "config/*/companies.json"))):
         ind = "cosmetics" if f.parent.name == "config" else f.parent.name
-        for c in json.loads(f.read_text("utf-8")):
-            out.setdefault(c["code"], ind)
+        rows = json.loads(f.read_text("utf-8"))
+        if isinstance(rows, dict):  # config/global 같은 해외·특수 목록은 국내 상장사 명단이 아니다
+            continue
+        for c in rows:
+            if isinstance(c, dict) and c.get("code"):
+                out.setdefault(c["code"], ind)
     return out
 
 

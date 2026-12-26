@@ -61,6 +61,14 @@ IND_NAME["paper"] = "제지·포장"
 FX_SENS["paper"] = 0  # 수출(한솔·무림 인쇄용지)은 고환율 수혜, 수입 펄프 원가는 부담이라 회사마다 반대
 OIL_SENS["paper"] = "유가 상승→펄프 운임·LNG·전력(제지 원가의 약 15%)·화학약품 비용 상승, 수입 펄프 가격도 동반 상승"
 OIL_SENS["finance"] = "유가 상승→물가·금리 상승 경로로 채권 평가손익·연체율에 간접 영향"
+# 이후 새 업종: 업종 등록부(config/industries.json)에서 이름·환율·유가 민감도를 읽음
+sys.path.insert(0, str(ROOT / "scripts")); import industries as _IR
+for _k, _v in _IR.names().items():
+    IND_NAME.setdefault(_k, _v)
+for _k, _v in _IR.fx_sens().items():
+    FX_SENS.setdefault(_k, _v)
+for _k, _v in _IR.oil_sens().items():
+    OIL_SENS.setdefault(_k, _v)
 
 def industries(sel=None):
     out = []
