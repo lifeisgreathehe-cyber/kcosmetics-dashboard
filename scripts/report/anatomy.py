@@ -427,9 +427,124 @@ def parse_custnote(t, fy):
     return None
 
 
+# ---------------------------------------------------------------- 열 머리글 표(주석): 종속기업 요약재무·특수관계자 거래·차입금 만기
+def col_table(seg, need, maxrows=40):
+    """열 머리글이 항목명인 표 → {'unit', 'cols':[..], 'rows':[(label, [v..])]}.
+    머리글 = need(정규식)에 맞는 셀이 들어 있는 연속된 글자 셀 묶음. 행 = 글자 셀(이름) 뒤에 열 수만큼 숫자."""
+    cs = cells(seg)
+    unit = ""
+    um = UNIT.search(seg[:600])
+    if um:
+        unit = um.group(1).strip()
+    i = 0
+    while i < len(cs):
+        if re.search(need, cs[i]) and not isnum(cs[i]) and len(cs[i]) <= 30:
+            a = i
+            while a > 0 and not isnum(cs[a - 1]) and len(cs[a - 1]) <= 30 and not re.search(r"단\s*위", cs[a - 1]) and i - a < 3:
+                a -= 1
+            b = i
+            while b + 1 < len(cs) and not isnum(cs[b + 1]) and len(cs[b + 1]) <= 30:
+                b += 1
+            hdr = cs[a: b + 1]
+            break
+        i += 1
+    else:
+        return None
+    # 첫 머리글이 이름 열(회사명·구분·특수관계자)이면 숫자 열은 나머지
+    n = 0
+    while b + 1 + n < len(cs) and isnum(cs[b + 1 + n]):
+        n += 1
+    LBL = r"회사|법인|구\s*분|특수관계|기업명|종속|관계|명\s*칭|차입처|종류|과\s*목|내\s*역|소재지|업종"
+    off = 0
+    while off < min(2, len(hdr)) and re.search(LBL, hdr[off]) and not re.search(need, hdr[off]):
+        off += 1
+    if n < 2 or n > 12 or len(hdr) < off + n:
+        return None
+    cols, first = hdr[off: off + n], hdr[off + n:]   # 머리글 뒤에 붙은 글자 셀 = 첫 행 이름
+    k = n
+    rows, name, j = [], list(first), b + 1
+    while j < len(cs) and len(rows) < maxrows:
+        c = cs[j]
+        if c.startswith("※") or c.startswith("(*") or re.match(r"^\(\d+\)\s*[가-힣]|^\d{1,2}\.\s*[가-힣]|^[가-하]\.\s", c) or len(c) > 80:
+            if rows:
+                break
+        if isnum(c):
+            run = []
+            while j < len(cs) and isnum(cs[j]) and len(run) < k:
+                run.append(cs[j]); j += 1
+            if len(run) == k and name:
+                rows.append((" ".join(name[-2:]).strip(), [num(x) for x in run]))
+            name = []
+            continue
+        if re.search(need, c) and rows:   # 다음 표 머리글
+            break
+        name.append(c)
+        j += 1
+    if not rows:
+        return None
+    return {"unit": unit, "cols": cols, "rows": rows}
+
+
+def parse_subs(t, fy):
+    """주석 '종속기업 요약재무정보' — 법인별 매출·당기순손익(이엔에프 리포트 8쪽 해외 법인 손익)."""
+    for seg in find_sections(t, r"종속기업[^\n|]{0,12}요약\s*재무\s*정보|종속기업의\s*요약\s*재무", 6000)[:4]:
+        tb = col_table(seg, r"매출|수익|당기순|순손익|순이익", 60)
+        if not tb:
+            continue
+        ci = {n: i for i, n in enumerate(tb["cols"])}
+        def col(rx):
+            return next((i for n, i in ci.items() if re.search(rx, n.replace(" ", ""))), None)
+        ir, ini, ia = col(r"^매출|영업수익|^수익"), col(r"당기순|순손익|순이익"), col(r"^자산")
+        if ir is None and ini is None:
+            continue
+        out = {}
+        for nm, v in tb["rows"]:
+            nm = re.sub(r"\(\*\d*\)|\(주\d*\)", "", nm).strip()
+            if not nm or TOTAL.search(nm.replace(" ", "")) or len(nm) > 50:
+                continue
+            out[nm[:40]] = {"rev": v[ir] if ir is not None else None, "ni": v[ini] if ini is not None else None, "assets": v[ia] if ia is not None else None}
+        if out:
+            return {"unit": tb["unit"], "fy": fy, "items": out}
+    return None
+
+
+def parse_related(t, fy):
+    """주석 '특수관계자와의 거래' — 상대방별 매출(판매)·매입(구입). 당기 표 하나(첫 표)."""
+    for seg in find_sections(t, r"특수관계자와의\s*(주요\s*)?거래|특수관계자\s*거래\s*내역", 5000)[:4]:
+        tb = col_table(seg, r"매출|매입|판매|구매|구입", 40)
+        if not tb:
+            continue
+        ci = list(enumerate(tb["cols"]))
+        sale = [i for i, n in ci if re.search(r"매출|판매|수익", n)]
+        buy = [i for i, n in ci if re.search(r"매입|구매|구입|원재료|상품", n)]
+        if not sale and not buy:
+            continue
+        out = {}
+        for nm, v in tb["rows"]:
+            nm = re.sub(r"\(\*\d*\)", "", nm).strip()
+            if not nm or TOTAL.search(nm.replace(" ", "")) or len(nm) > 50:
+                continue
+            out[nm[:40]] = {"sale": sum(v[i] or 0 for i in sale) if sale else None, "buy": sum(v[i] or 0 for i in buy) if buy else None}
+        if out:
+            return {"unit": tb["unit"], "fy": fy, "items": out}
+    return None
+
+
+def parse_debtmat(t, fy):
+    """주석 차입금(사채 포함) 만기 — '1년 이내 · 1~2년 · 2~5년 · 5년 초과' 같은 열."""
+    for seg in find_sections(t, r"(차입금|사채|금융부채)[^\n|]{0,20}(상환\s*계획|만기\s*(분석|구조)?|상환\s*일정)|유동성\s*위험", 4000)[:6]:
+        tb = col_table(seg, r"1년\s*(이내|미만|이하)|1년\s*~|3개월|6개월", 20)
+        if not tb:
+            continue
+        rows = [(nm, v) for nm, v in tb["rows"] if re.search(r"차입|사채|합\s*계|총\s*계|리스", nm)]
+        if rows:
+            return {"unit": tb["unit"], "fy": fy, "cols": tb["cols"], "rows": rows[:8]}
+    return None
+
+
 def parse_notes(t, fy):
     r = {}
-    for k, f in (("sga", parse_sga), ("region", parse_region_note), ("custnote", parse_custnote)):
+    for k, f in (("sga", parse_sga), ("region", parse_region_note), ("custnote", parse_custnote), ("subs", parse_subs), ("related", parse_related), ("debtmat", parse_debtmat)):
         try:
             v = f(t, fy)
         except Exception:  # noqa: BLE001
@@ -520,6 +635,18 @@ def merge(parsed):
             r = b["ratio"][i] if b.get("ratio") and i < len(b["ratio"]) else None
             if c is not None:
                 rd.setdefault(str(y), {"cost": c, "ratio": r})
+    for k in ("related", "debtmat"):   # 최신 보고서 것만
+        q = next((p[k] for p in ps if p.get(k)), None)
+        if q:
+            res[k] = q
+    sb = [p["subs"] for p in ps if p.get("subs")]
+    if sb:
+        hist = {}
+        for q in sb:
+            for nm, v in q["items"].items():
+                hist.setdefault(nm, {}).setdefault(str(q["fy"]), {"rev": v.get("rev"), "ni": v.get("ni")})
+        res["subs"] = {"unit": sb[0]["unit"], "fy": sb[0]["fy"], "items": sb[0]["items"], "hist": hist,
+                       "units": {str(q["fy"]): q["unit"] for q in sb}}
     cu = next((p for p in ps if p.get("customers")), None)
     if cu:
         res["customers"] = dict(cu["customers"], fy=cu["fy"])
@@ -553,6 +680,8 @@ def build_one(code):
     if not parsed:
         return None
     m = merge(parsed)
+    if hp.exists() and h.get("api"):
+        m["api"] = h["api"]   # OpenDART 타법인출자현황·사채/CP 미상환 잔액(anatomy_fetch.py)
     if not m:
         return None
     m["code"] = code

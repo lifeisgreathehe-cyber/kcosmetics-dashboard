@@ -245,17 +245,24 @@
         it.sort((x,z)=>z.v-x.v);
         const big=it.slice(0,4).map(x=>`${esc(x.n)}(매출의 ${f1(x.v/(rev/100)*100)}%)`);
         const mv=it.filter(x=>fin(x.pv)&&x.pv>0&&x.v>rev/100*0.005).map(x=>({...x,g:(x.v/x.pv-1)*100})).sort((x,z)=>Math.abs(z.g)-Math.abs(x.g));
-        itemTxt=` 판관비 가운데 큰 항목은 ${big.join(', ')}예요.`+(mv.length&&Math.abs(mv[0].g)>=20?` 최근 눈에 띄게 바뀐 항목은 <b>${esc(mv[0].n)}</b>${JS(esc(mv[0].n),'으로/로').slice(esc(mv[0].n).length)} ${p}년 ${eokT(mv[0].pv)}에서 ${l}년 ${eokT(mv[0].v)}로 ${sg(mv[0].g,0)} 변했어요. 왜 바뀌었는지(유통 방식·운임·광고·인건비) 사업보고서와 IR에서 확인할 부분이에요.`:'');
+        itemTxt=` 판관비 가운데 큰 항목은 ${big.join(', ')}예요.`+(mv.length&&Math.abs(mv[0].g)>=20?` 최근 눈에 띄게 바뀐 항목은 <b>${esc(mv[0].n)}</b>${JS(esc(mv[0].n),'으로/로').slice(esc(mv[0].n).length)} ${p}년 ${eokT(mv[0].pv)}에서 ${l}년 ${JS(eokT(mv[0].v),'으로/로')} ${sg(mv[0].g,0)} 변했어요. 왜 바뀌었는지(유통 방식·운임·광고·인건비) 사업보고서와 IR에서 확인할 부분이에요.`:'');
         tbl=`<table class="an-tbl"><thead><tr><th>판관비 항목(${l}년)</th><th>금액</th><th>매출 대비</th><th>${p||''}년 대비</th></tr></thead><tbody>${it.slice(0,8).map(x=>`<tr><td>${esc(x.n)}</td><td>${eokT(x.v)}</td><td>${f1(x.v/(rev/100)*100)}%</td><td>${fin(x.pv)&&x.pv>0?sg((x.v/x.pv-1)*100,0):'–'}</td></tr>`).join('')}</tbody></table>`;
       }
     }
     let rnd='';
     if(a.rnd&&a.rnd.years){const ry=yrs(a.rnd.years);const l=ry[ry.length-1];const o=a.rnd.years[l];const k=toEok(a.rnd.unit);if(o&&fin(o.cost)&&k){const rr=fin(o.ratio)?o.ratio:(A[l]&&A[l].rev?o.cost*k/(A[l].rev/100)*100:null);rnd=` 연구개발비는 ${l}년 ${eokT(o.cost*k)}${fin(rr)?`${JS(eokT(o.cost*k),'으로/로').slice(eokT(o.cost*k).length)} 매출의 ${f1(rr)}%`:''}예요.`}}
+    // 감가상각 10년(이엔에프 리포트 9쪽: '감가상각비 164억 → 525억, 세 배 — 고정비가 이미 들어와 물량이 늘면 이익률이 빠르게 오를 구조')
+    const DY=Object.keys(A).filter(y=>/^\d{4}$/.test(y)&&fin(A[y].dep)&&A[y].dep>0&&A[y].rev>0).sort().slice(-10);
+    let depTxt='',depHtml='';
+    if(DY.length>=4){const d0=A[DY[0]].dep/100,d1=A[DY[DY.length-1]].dep/100,r0=A[DY[0]].dep/A[DY[0]].rev*100,r1=A[DY[DY.length-1]].dep/A[DY[DY.length-1]].rev*100,mul=d1/d0;
+      depTxt=` 감가상각비는 ${DY[0]}년 ${eokT(d0)}에서 ${DY[DY.length-1]}년 ${JS(eokT(d1),'으로/로')} ${mul>=1.5?f1(mul)+'배가 됐어요':mul<=0.8?'줄었어요':'비슷해요'}(매출의 ${f1(r0)}% → ${f1(r1)}%).${mul>=1.5&&r1>r0?' 설비 투자로 고정비가 먼저 들어온 상태라, 물량이 늘면 추가 투자 없이 이익률이 빠르게 오를 수 있는 구조예요(영업레버리지).':''}`;
+      depHtml='<div class="an-ch" style="height:240px"><canvas data-k="d"></canvas></div>'}
     const body=card('co-an-pl','손익과 비용 구조 — 매출원가율 · 판관비율 · 판관비 큰 항목','매출총이익률과 판관비율의 차이가 영업이익률 · 출처: DART 연결 손익계산서, 연결재무제표 주석 「판매비와관리비」');
-    body.innerHTML=`<p class="an-lead">${G&&S?`최근 5년 매출총이익률은 ${f0(G[0])}~${f0(G[1])}%, 판관비율은 ${f0(S[0])}~${f0(S[1])}%로, 둘 사이 차이가 영업이익률이에요. `:''}${Y[Y.length-1]}년 매출원가율은 ${pc(cg[cg.length-1])}, 판관비율은 ${pc(sa[sa.length-1])}, 영업이익률은 <b>${pc(om[om.length-1])}</b>예요.${(()=>{const v=cg.filter(fin);if(v.length<4)return '';const sw=Math.max(...v)-Math.min(...v);return sw>=8?` 매출원가율이 10년 동안 ${f0(sw)}%포인트 넘게 움직여, 원재료·운임 같은 원가 변수가 이익을 크게 흔드는 회사예요.`:sw<=3?' 매출원가율이 10년 내내 좁은 범위에 있어 원가 충격에 강한 편이에요.':''})()}${itemTxt}${rnd}</p>
-      <div class="an-2c"><div><div class="an-ch"><canvas data-k="c"></canvas></div></div><div><div class="an-ch"><canvas data-k="s"></canvas></div></div></div>${tbl}
+    body.innerHTML=`<p class="an-lead">${G&&S?`최근 5년 매출총이익률은 ${f0(G[0])}~${f0(G[1])}%, 판관비율은 ${f0(S[0])}~${f0(S[1])}%로, 둘 사이 차이가 영업이익률이에요. `:''}${Y[Y.length-1]}년 매출원가율은 ${pc(cg[cg.length-1])}, 판관비율은 ${pc(sa[sa.length-1])}, 영업이익률은 <b>${pc(om[om.length-1])}</b>예요.${(()=>{const v=cg.filter(fin);if(v.length<4)return '';const sw=Math.max(...v)-Math.min(...v);return sw>=8?` 매출원가율이 10년 동안 ${f0(sw)}%포인트 넘게 움직여, 원재료·운임 같은 원가 변수가 이익을 크게 흔드는 회사예요.`:sw<=3?' 매출원가율이 10년 내내 좁은 범위에 있어 원가 충격에 강한 편이에요.':''})()}${itemTxt}${rnd}${depTxt}</p>
+      <div class="an-2c"><div><div class="an-ch"><canvas data-k="c"></canvas></div></div><div><div class="an-ch"><canvas data-k="s"></canvas></div></div></div>${depHtml}${tbl}
       <p class="an-cap">매출원가율 = 매출원가 ÷ 매출, 판관비율 = 판매비와관리비 ÷ 매출(연결) · 판관비 항목은 연결재무제표 주석${a.sga?'':'(10년치 수집 중이라 아직 없음)'} · ${srcLine(a)}</p>`;
     const K=COL();
+    if(depHtml) chart('pld',body.querySelector('canvas[data-k="d"]'),{type:'bar',data:{labels:DY,datasets:[{label:'감가상각비(억원)',data:DY.map(y=>Math.round(A[y].dep/100)),backgroundColor:K[6]+'aa',_fmt:f0},{type:'line',label:'매출 대비(%)',data:DY.map(y=>+(A[y].dep/A[y].rev*100).toFixed(1)),borderColor:K[1],backgroundColor:K[1],yAxisID:'y2',pointRadius:3.5,_fmt:f1}]},options:{plugins:{title:{display:true,text:'감가상각비와 매출 대비 비율',font:{size:13,weight:'500'}}},scales:{x:{grid:{display:false}},y:{grid:{color:LINE()},beginAtZero:true},y2:{position:'right',grid:{display:false},beginAtZero:true}}}});
     chart('plc',body.querySelector('canvas[data-k="c"]'),{type:'line',data:{labels:Y,datasets:[{label:'매출원가율',data:cg.map(v=>fin(v)?+v.toFixed(1):null),borderColor:K[0],backgroundColor:K[0],pointRadius:4,borderWidth:2.2,_fmt:f1},{label:'영업이익률',data:om.map(v=>fin(v)?+v.toFixed(1):null),borderColor:K[2],backgroundColor:K[2],pointRadius:3,borderWidth:1.6,yAxisID:'y2',_fmt:f1}]},
       options:{plugins:{title:{display:true,text:'매출원가율 · 영업이익률(오른쪽) (%)',font:{size:13,weight:'500'}}},scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>v+'%'},grid:{color:LINE()}},y2:{position:'right',ticks:{callback:v=>v+'%'},grid:{display:false}}}}});
     chart('pls',body.querySelector('canvas[data-k="s"]'),{type:'line',data:{labels:Y,datasets:[{label:'판관비율',data:sa.map(v=>fin(v)?+v.toFixed(1):null),borderColor:K[1],backgroundColor:K[1],pointRadius:4,borderWidth:2.2,_fmt:f1}]},
@@ -386,9 +393,70 @@
       <p class="an-cap">${srcLine(a)}</p>`;
   }
 
+  // ---------- 10) 해외 법인·종속기업 손익(이엔에프 리포트 8~9쪽: '미국 법인 손실이 한국 사업 영업이익의 약 19%')
+  function subsidiaries(code,a,d){
+    let rows=[],kind='',fy='';
+    const A=d.annual||{};
+    if(a.subs&&a.subs.items){const m=toEok(a.subs.unit);if(m!=null){fy=a.subs.fy;kind='연결재무제표 주석 「종속기업 요약재무정보」';
+      rows=Object.entries(a.subs.items).map(([n,v])=>{const h=(a.subs.hist||{})[n]||{};const py=String(+fy-1),pu=toEok((a.subs.units||{})[py]||a.subs.unit);return {n,rev:fin(v.rev)?v.rev*m:null,ni:fin(v.ni)?v.ni*m:null,pni:h[py]&&fin(h[py].ni)&&pu!=null?h[py].ni*pu:null}})}}
+    else if(a.api&&a.api.otrCprInvstmntSttus){fy=a.api.fy;kind='OpenDART 타법인출자현황(피투자회사 최근 사업연도 순손익)';
+      const nm=v=>{const x=String(v==null?'':v).replace(/,/g,'').trim();if(!x||x==='-')return null;const n=parseFloat(x);return isFinite(n)?n:null};
+      rows=a.api.otrCprInvstmntSttus.map(r=>({n:r.inv_prm,ni:nm(r.recent_bsns_year_fnnr_sttus_thstrm_ntpf),qr:nm(r.trmend_blce_qota_rt),assets:nm(r.recent_bsns_year_fnnr_sttus_tot_assets)})).filter(r=>r.n&&fin(r.ni)&&!/합\s*계/.test(r.n)).map(r=>({...r,ni:r.ni/100}))}  // 백만원 → 억원
+    rows=rows.filter(r=>fin(r.ni)||fin(r.rev));
+    if(!rows.length){hide('co-an-subs');return}
+    rows.sort((x,z)=>Math.abs(z.ni||0)-Math.abs(x.ni||0));
+    const op=A[fy]&&fin(A[fy].op)?A[fy].op/100:null;
+    const loss=rows.filter(r=>fin(r.ni)&&r.ni<0), lsum=loss.reduce((s,r)=>s+r.ni,0);
+    const body=card('co-an-subs','해외 법인·자회사 손익 — 어디서 벌고 어디서 잃나','본사 밖 법인의 매출·순손익 · 큰 적자 법인이 연결 이익을 얼마나 깎는지 · 출처: '+esc(kind));
+    body.innerHTML=`<p class="an-lead">${fy}년 순손익이 가장 큰 법인은 ${rows.slice(0,3).map(r=>`${esc(r.n)}(${r.ni>=0?'+':''}${eokT(r.ni)})`).join(', ')}이에요.${loss.length?` 적자 법인 ${loss.length}곳의 손실 합계는 ${eokT(-lsum)}${op&&op>0?`로 그해 연결 영업이익(${eokT(op)})의 <b>${f0(-lsum/op*100)}%</b>에 해당해요. 이 적자가 줄면 그만큼 연결 이익이 늘어요`:''}.`:' 큰 적자 법인은 없어요.'}</p>
+      <div style="overflow-x:auto"><table class="an-tbl"><thead><tr><th>법인</th>${rows.some(r=>fin(r.rev))?'<th>매출</th>':''}<th>순손익</th>${rows.some(r=>fin(r.pni))?'<th>전년 순손익</th>':''}${rows.some(r=>fin(r.qr))?'<th>지분율</th>':''}</tr></thead><tbody>${rows.slice(0,12).map(r=>`<tr><td>${esc(r.n)}</td>${rows.some(x=>fin(x.rev))?`<td>${fin(r.rev)?eokT(r.rev):'–'}</td>`:''}<td style="color:${r.ni<0?'var(--down)':'inherit'}">${fin(r.ni)?eokT(r.ni):'–'}</td>${rows.some(x=>fin(x.pni))?`<td>${fin(r.pni)?eokT(r.pni):'–'}</td>`:''}${rows.some(x=>fin(x.qr))?`<td>${fin(r.qr)?f1(r.qr)+'%':'–'}</td>`:''}</tr>`).join('')}</tbody></table></div>
+      <p class="an-cap">순손익은 각 법인 기준(지분율 반영 전) · ${srcLine(a)}</p>`;
+  }
+
+  // ---------- 11) 대주주 계열 거래(이엔에프 리포트 4쪽: '계열사에서 1,180억원 매입 — 매출원가의 23%')
+  function related(code,a,d){
+    const R=a.related; if(!R||!R.items){hide('co-an-rel');return}
+    const m=toEok(R.unit); const A=d.annual||{}; const y=String(R.fy); const f=A[y]||{};
+    if(m==null){hide('co-an-rel');return}
+    const it=Object.entries(R.items).map(([n,v])=>({n,s:fin(v.sale)?v.sale*m:0,b:fin(v.buy)?v.buy*m:0})).filter(x=>x.s||x.b).sort((x,z)=>(z.s+z.b)-(x.s+x.b));
+    if(!it.length){hide('co-an-rel');return}
+    const sb=it.reduce((t,x)=>t+x.b,0), ss=it.reduce((t,x)=>t+x.s,0), cogs=fin(f.cogs)?f.cogs/100:null, rev=fin(f.rev)?f.rev/100:null;
+    const rb=cogs?sb/cogs*100:null, rs=rev?ss/rev*100:null;
+    const body=card('co-an-rel','특수관계자(대주주 계열·관계사) 거래','계열사에서 사 오거나 계열사에 파는 비중 · 크면 거래 가격이 이익을 어느 쪽에 남기는지 지켜볼 부분 · 출처: 연결재무제표 주석 「특수관계자와의 거래」');
+    body.innerHTML=`<p class="an-lead">${y}년 특수관계자에게서 산 금액은 ${eokT(sb)}${fin(rb)?`로 매출원가의 <b>${f0(rb)}%</b>`:''}, 판 금액은 ${eokT(ss)}${fin(rs)?`로 매출의 <b>${f0(rs)}%</b>`:''}예요. ${(rb||0)>=15||(rs||0)>=15?'비중이 커서 사업상 이유(원료 조달·판매망)와 거래 가격이 공정한지가 중요해요. 연결 대상 자회사와의 거래는 연결에서 지워지지만 대주주 계열 거래는 그대로 남아요.':'비중이 크지 않아 실적에 주는 영향은 제한적이에요.'}</p>
+      <div style="overflow-x:auto"><table class="an-tbl"><thead><tr><th>상대방</th><th>매출(판매)</th><th>매입(구입)</th></tr></thead><tbody>${it.slice(0,10).map(x=>`<tr><td>${esc(x.n)}</td><td>${x.s?eokT(x.s):'–'}</td><td>${x.b?eokT(x.b):'–'}</td></tr>`).join('')}</tbody></table></div>
+      <p class="an-cap">${srcLine(a)}</p>`;
+  }
+
+  // ---------- 12) 빚의 만기(넥센 리포트 18쪽 '1년 내 만기', 이엔에프 16쪽 순차입금)
+  function debtMat(code,a,d){
+    const M=a.debtmat, api=a.api||{};
+    const bond=(api.cprndNrdmpBlce||[]).find(r=>/합\s*계/.test(String(r.remndr_exprtn2||''))||/합\s*계/.test(String(r.remndr_exprtn1||'')))||null;
+    // 신용등급: 사업보고서 '회사의 개요' 신용평가 표(평가일 | 대상 | 등급 | 평가회사)
+    const ov=String((d.dart_sections||{}).overview||''); const rt={};
+    for(const m of ov.matchAll(/(20\d\d)\.(\d\d)\.(\d\d)\s*\n?\s*\|\s*(회사채|기업어음|전자단기사채|단기사채|기업신용등급)[^|]*\|\s*([A-D][A-D+\-0-9]*)\s*\n?\s*\|\s*([가-힣A-Za-z]+)/g)){const k=m[4];const dt=m[1]+'.'+m[2]+'.'+m[3];if(!rt[k]||rt[k].dt<dt)rt[k]={dt,g:m[5],who:m[6]}}
+    const rtTxt=Object.entries(rt).map(([k,v])=>`${k} ${v.g}(${v.who.replace(/신용평가|평가/,'')} ${v.dt})`).join(', ');
+    const bs=d.bs_latest||{};
+    if(!M&&!bond&&!rtTxt&&!fin(bs.debt)){hide('co-an-debt');return} const cash=fin(bs.cash)?(bs.cash+(bs.st_fin||0))/100:null;
+    const nd=fin(bs.debt)&&cash!=null?bs.debt/100-cash:null;
+    let h='',lead='';
+    if(M){const m=toEok(M.unit);const tot=M.rows.find(r=>/합\s*계|총\s*계/.test(r[0]))||M.rows.find(r=>/차입/.test(r[0]))||M.rows[0];
+      const i1=M.cols.findIndex(c=>/1년\s*(이내|미만|이하)|3개월|6개월/.test(c));
+      const near=M.cols.reduce((t,c,i)=>/1년\s*(이내|미만|이하)|3개월|6개월/.test(c)&&!/초과/.test(c)?t+(tot[1][i]||0):t,0);
+      if(m!=null&&near){lead=`${M.fy}년 말 1년 안에 갚아야 할 ${esc(tot[0])}${JS(esc(tot[0]),'은/는').slice(esc(tot[0]).length)} ${eokT(near*m)}예요${cash?`. 지금 현금성자산 ${eokT(cash)}${cash>=near*m?'으로 충분히 갚을 수 있어요':'보다 많아 차환(새로 빌려 갚기)이 필요해요'}`:''}.`}
+      h+=`<div style="overflow-x:auto"><table class="an-tbl"><thead><tr><th>구분</th>${M.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${M.rows.map(([n,v])=>`<tr><td>${esc(n)}</td>${v.map(x=>`<td>${fin(x)&&m!=null?eokT(x*m):'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="an-cap">연결재무제표 주석(차입금 상환 계획·유동성 위험) · 단위 ${esc(M.unit)}를 억원으로 바꿈</p>`}
+    if(bond){const K=[['yy1_below','1년 이하'],['yy1_excess_yy2_below','1~2년'],['yy2_excess_yy3_below','2~3년'],['yy3_excess_yy4_below','3~4년'],['yy4_excess_yy5_below','4~5년'],['yy5_excess_yy10_below','5~10년'],['yy10_excess','10년 초과'],['sm','합계']];
+      const nm=v=>{const x=String(v==null?'':v).replace(/,/g,'');const n=parseFloat(x);return isFinite(n)?n/1e8:null};
+      h+=`<h4>회사채 미상환 잔액(잔여 만기별, 억원)</h4><div style="overflow-x:auto"><table class="an-tbl"><tr>${K.map(k=>`<th>${k[1]}</th>`).join('')}</tr><tr>${K.map(k=>`<td>${fin(nm(bond[k[0]]))?f0(nm(bond[k[0]])):'–'}</td>`).join('')}</tr></table></div><p class="an-cap">OpenDART 회사채 미상환 잔액(${esc(api.fy)}년 사업보고서)</p>`;
+      if(!lead&&fin(nm(bond.yy1_below)))lead=`1년 안에 만기가 오는 회사채는 ${eokT(nm(bond.yy1_below))}예요${cash?`(현금성자산 ${eokT(cash)})`:''}.`}
+    const body=card('co-an-debt','빚의 만기 — 언제 얼마를 갚아야 하나','만기가 1년 안에 몰려 있으면 금리가 오르거나 실적이 꺾일 때 부담이 커져요');
+    const head=`${bs.period?bs.period+' 말 ':''}${fin(bs.debt)?`차입금 ${eokT(bs.debt/100)}, 현금성자산(단기금융 포함) ${eokT(cash)}${fin(nd)?`, 순차입금 <b>${nd>=0?eokT(nd):'없음(순현금 '+eokT(-nd)+')'}</b>`:''}. `:''}${rtTxt?`신용등급은 ${esc(rtTxt)}이에요. `:''}`;
+    body.innerHTML=`<p class="an-lead">${head}${lead||(M||bond?'':'만기별 표는 10년치 주석 수집 뒤 보여요.')}</p>${h}<p class="an-cap">신용등급: 사업보고서 「회사의 개요 · 신용평가에 관한 사항」 · 차입금·현금: 최근 분기 재무상태표</p>`;
+  }
+
   // ---------- 실행
   let cur=null, run=0;
-  const IDS=['co-an-reg','co-an-pq','co-an-cap','co-an-pl','co-an-ana','co-an-raw','co-an-comp','co-an-cust','co-an-ir'];
+  const IDS=['co-an-reg','co-an-pq','co-an-cap','co-an-pl','co-an-ana','co-an-raw','co-an-comp','co-an-cust','co-an-subs','co-an-rel','co-an-debt','co-an-ir'];
   async function render(code){
     const my=++run;
     const [a,d,W]=await Promise.all([J(RP+'anat/'+code+'.json?v='+H()),J(RP+'c/'+code+'.json'),J('data/ir_web.json?v='+H())]);
@@ -396,7 +464,7 @@
     if(!d){IDS.forEach(hide);return}
     const A=a||{};
     const safe=(f,...x)=>{try{f(...x)}catch(e){console.warn('[anatomy]',f.name,e)}};
-    safe(regions,code,A,d); safe(priceQty,code,A,d); safe(capacity,code,A); safe(costStruct,code,A,d); safe(analog,code,d); safe(rawPrice,code,A); safe(customers,code,A,d); compete(code,A,d).catch(e=>console.warn('[anatomy] compete',e)); safe(irFigs,code,W);
+    safe(regions,code,A,d); safe(priceQty,code,A,d); safe(capacity,code,A); safe(costStruct,code,A,d); safe(analog,code,d); safe(rawPrice,code,A); safe(customers,code,A,d); safe(subsidiaries,code,A,d); safe(related,code,A,d); safe(debtMat,code,A,d); compete(code,A,d).catch(e=>console.warn('[anatomy] compete',e)); safe(irFigs,code,W);
   }
   function tick(){
     const sel=$('#co-select'); const code=sel&&sel.value; if(!code||!$('#co-detail')) return;

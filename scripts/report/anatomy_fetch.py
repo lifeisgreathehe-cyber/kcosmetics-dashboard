@@ -61,6 +61,31 @@ def annual_list(key, corp):
     return out
 
 
+API_KEEP = {
+    # 타법인출자현황: 법인명, 기말 지분율·장부가, 최근 사업연도 피투자회사 총자산·당기순손익
+    "otrCprInvstmntSttus": ("inv_prm", "invstmnt_purps", "trmend_blce_qota_rt", "trmend_blce_acntbk_amount",
+                            "recent_bsns_year_fnnr_sttus_tot_assets", "recent_bsns_year_fnnr_sttus_thstrm_ntpf"),
+    # 회사채·기업어음·단기사채 미상환 잔액(잔여 만기별)
+    "cprndNrdmpBlce": None, "entrprsBilScritsNrdmpBlce": None, "srtpdPsndbtNrdmpBlce": None,
+}
+
+
+def api_extra(key, corp, fy):
+    """정형 공시 API — 사업보고서(11011) 기준. 해외 법인 손익·사채 만기를 주석 없이도 얻는다."""
+    out = {"fy": fy}
+    for ep, keep in API_KEEP.items():
+        j = CD.get(ep + ".json", {"crtfc_key": key, "corp_code": corp, "bsns_year": str(fy), "reprt_code": "11011"})
+        rows = (j or {}).get("list") or []
+        if not rows:
+            continue
+        if keep:
+            rows = [{k: r.get(k) for k in keep} for r in rows]
+        else:
+            rows = [{k: v for k, v in r.items() if k not in ("rcept_no", "corp_cls", "corp_code", "corp_name")} for r in rows]
+        out[ep] = rows[:80]
+    return out
+
+
 def order(cos):
     try:
         val = {}
@@ -116,6 +141,13 @@ def main():
                         pr[k].pop("_rows", None)
                 rec["years"][str(fy)] = pr
                 changed = True
+            if lst and (changed or not rec.get("api")) and time.time() < t_end and CD.CALLS < max_calls:
+                try:
+                    rec["api"] = api_extra(key, corp, max(lst))
+                except CD.LimitExceeded:
+                    raise
+                except Exception as e:  # noqa: BLE001
+                    log("API 실패", c["code"], type(e).__name__)
             if all(str(fy) in rec["years"] for fy in lst):
                 rec["checked"] = TODAY.isoformat()
             json.dump(rec, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
