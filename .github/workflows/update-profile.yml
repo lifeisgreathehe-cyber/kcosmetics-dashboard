@@ -31,7 +31,9 @@ jobs:
         if: github.event_name != 'push'
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: timeout 1800 python scripts/profile/collect.py --budget 2500 --max-age 30 || true
+        run: |
+          echo "::add-mask::$DART_API_KEY"
+          timeout 1800 python scripts/profile/collect.py --budget 2500 --max-age 30 || true
       - name: 20년 주봉 (하루 400곳, 14일 순환)
         if: github.event_name != 'push'
         run: timeout 900 python scripts/profile/longpx.py --max 400 --max-age 14 || true
@@ -44,5 +46,11 @@ jobs:
           git add raw/profile docs/report/data/prof docs/report/data/px 2>/dev/null || true
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "data: 회사 프로필 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+            ok=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase -X theirs -q && git push; then ok=1; break; fi
+              git rebase --abort 2>/dev/null || true   # bash -e: 진행 중인 rebase가 없을 때 실패로 끝나지 않게(12/26 첫 실행 실패 원인)
+              sleep $((5 * i))
+            done
+            [ "$ok" = 1 ]
           fi

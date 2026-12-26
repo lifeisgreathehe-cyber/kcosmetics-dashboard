@@ -44,6 +44,46 @@ PPE_PARTS = ["토지의취득", "건물의취득", "구축물의취득", "기계
              "집기비품의취득", "건설중인자산의취득", "기타유형자산의취득", "공기구비품의취득", "시설장치의취득", "선박의취득"]
 
 
+class Dart(H.Dart):
+    """holdings.Dart + 긴 제한 시간(해외 IP에서 DART가 느릴 때) + 연속 실패 시 중단(12/26 첫 실행에서 30분 동안 재시도만 함)."""
+    def __init__(self, key):
+        super().__init__(key)
+        self.fails = 0
+
+    def call(self, name, params, raw=False):
+        import json as _j
+        import time as _t
+        import urllib.parse as _p
+        import urllib.request as _r
+        if self.stop:
+            return None
+        url = H.API + name + "?" + _p.urlencode({"crtfc_key": self.key, **params})
+        for i in range(2):
+            try:
+                with _r.urlopen(_r.Request(url, headers={"User-Agent": "kdash-profile/1.0"}), timeout=90) as r:
+                    b = r.read()
+                self.calls += 1
+                self.fails = 0
+                return b if raw else _j.loads(b.decode("utf-8"))
+            except Exception as e:  # noqa: BLE001
+                print(f"  {name} 재시도 {i + 1}: {type(e).__name__}", flush=True)   # URL(키 포함)은 출력하지 않음
+                _t.sleep(3 + 5 * i)
+        self.fails += 1
+        if self.fails >= 4:
+            self.stop = "DART 연속 응답 없음 — 다음 실행에 이어서"
+        return None
+
+
+def cached_corp_codes(need):
+    """저장소에 있는 고유번호 캐시들을 먼저 쓰고, 빠진 회사만 DART corpCode.xml로 받는다."""
+    cm = {}
+    for p in (ROOT / "raw").glob("*/corp_codes.json"):
+        d = H.jload(p, {}) or {}
+        if isinstance(d, dict):
+            cm.update({k: v for k, v in d.items() if isinstance(v, str) and len(k) == 6})
+    return cm
+
+
 def ns(s):
     return "".join(str(s or "").split())
 
@@ -210,8 +250,13 @@ def main():
     due = force or [c for c in sorted(mcap, key=lambda c: -mcap[c]) if age(c) >= a.max_age]
     due.sort(key=lambda c: (age(c) < 1e9, -mcap.get(c, 0)))   # 한 번도 안 받은 회사 먼저, 그다음 시총순
     print(f"[profile] 회사 {len(mcap)}곳 중 조회 대상 {len(due)}곳, 호출 상한 {a.budget}", flush=True)
-    dart = H.Dart(key)
-    cm = H.corp_codes(dart, due[:600])
+    dart = Dart(key)
+    cm = cached_corp_codes(due)
+    miss = [c for c in due[:600] if c not in cm]
+    if miss:
+        cm.update(H.corp_codes(dart, miss) or {})
+        dart.stop, dart.fails = None, 0   # corpCode 실패는 캐시로 계속
+    print(f"[profile] 고유번호 {sum(1 for c in due if c in cm)}/{len(due)}곳 확보", flush=True)
     n = 0
     for code in due:
         if dart.calls >= a.budget or dart.stop:
