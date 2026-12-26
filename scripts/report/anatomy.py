@@ -86,7 +86,7 @@ def find_sections(t, key, span=2600, notpre=None):
     return [g for _, _, g in res]
 
 
-def period_table(seg, fy, want_amount=False):
+def period_table(seg, fy, want_amount=False, want_sub=None):
     """기간 열이 있는 표 → {'unit', 'years':[..], 'rows':[(path, [v..])]}. 첫 번째 표만."""
     cs = cells(seg)
     unit = ""
@@ -122,6 +122,8 @@ def period_table(seg, fy, want_amount=False):
     pick = 0
     if m > 1 and want_amount and any(re.match(r"금\s*액", x) for x in sub[:m]):
         pick = next(n for n, x in enumerate(sub[:m]) if re.match(r"금\s*액", x))
+    if m > 1 and want_sub and any(re.search(want_sub, x) for x in sub[:m]):
+        pick = next(n for n, x in enumerate(sub[:m]) if re.search(want_sub, x))
     rows, group = [], []
     while i < len(cs):
         c = cs[i]
@@ -145,6 +147,32 @@ def period_table(seg, fy, want_amount=False):
     if not rows:
         return None
     return {"unit": unit, "years": years, "rows": rows}
+
+
+def parse_customers(t, fy):
+    """주요 매출처(고객) 표 — 이엔에프 리포트 '고객 집중'(상위 고객 매출 비중). 비중 열이 있으면 비중, 없으면 금액."""
+    for seg in find_sections(t, r"주요\s*(매출처|고객|거래처)", 2400):
+        tb = period_table(seg, fy, want_sub=r"비\s*중|비율")
+        if not tb or not tb["rows"]:
+            continue
+        hasr = bool(re.search(r"\|\s*비\s*중|\|\s*비율|\(%\)|단위\s*[:：]\s*%", seg[:900]))
+        rows = []
+        for path, vals in tb["rows"]:
+            nm = path[-1] if path else ""
+            if not nm or re.search(r"원재료|매입|구\s*분|품목", " ".join(path)):
+                continue
+            rows.append([" · ".join(path)[-40:], vals])
+        if not rows:
+            continue
+        pctlike = all(all(v is None or 0 <= v <= 100 for v in r[1]) for r in rows)
+        if not pctlike:
+            continue   # 금액만 있는 표는 매출 대비 비중을 알 수 없어 쓰지 않는다
+        CUST = r"[A-Z]사|㈜|\(주\)|주식회사|Inc|Corp|Ltd|LLC|GmbH|고객|삼성|현대|기아|LG|SK|엘지|Google|Apple|Meta|Amazon|Tesla|GM|Ford|BMW|Toyota|Intel|TSMC|한국전력|KPX|공사|롯데|CJ|쿠팡|이마트|포스코|정부|조달청"
+        named = [r for r in rows if re.search(CUST, r[0].split(" · ")[-1]) and not re.search(r"합\s*계|총\s*계|소\s*계|^계$", r[0])]
+        if not named or len(named) < len(rows) / 2:
+            continue
+        return {"unit": "%", "years": tb["years"], "rows": [[r[0].split(" · ")[-1][:30], r[1]] for r in named[:8]]}
+    return None
 
 
 def parse_share(t, fy):
@@ -381,9 +409,27 @@ def parse_region_note(t, fy):
     return None
 
 
+def parse_custnote(t, fy):
+    """주석 '주요 고객에 대한 정보'(매출의 10% 이상 외부 고객) — 금액. 화면에서 그해 매출로 나눠 비중을 낸다."""
+    for seg in find_sections(t, r"주요\s*(외부\s*)?고객에\s*대한\s*정보|매출액의\s*10\s*%\s*이상", 2000)[:6]:
+        tb = period_table(seg, fy)
+        if not tb:
+            continue
+        cu = {}
+        for p, v in tb["rows"]:
+            last = re.sub(r"\s+", " ", p[-1]).strip()
+            if TOTAL.search(last.replace(" ", "")) or len(last) > 24:
+                continue
+            if re.search(r"고객|[A-Z]\s*사|㈜|Inc|Corp|Ltd", last):
+                cu[last] = v
+        if cu:
+            return {"unit": tb["unit"], "years": tb["years"], "items": cu}
+    return None
+
+
 def parse_notes(t, fy):
     r = {}
-    for k, f in (("sga", parse_sga), ("region", parse_region_note)):
+    for k, f in (("sga", parse_sga), ("region", parse_region_note), ("custnote", parse_custnote)):
         try:
             v = f(t, fy)
         except Exception:  # noqa: BLE001
@@ -408,6 +454,12 @@ def parse(text, fy):
             v = None
         if v:
             r[k] = v
+    try:
+        cu = parse_customers(t, fy)
+    except Exception:  # noqa: BLE001
+        cu = None
+    if cu:
+        r["customers"] = cu
     try:
         sh = parse_share(t, fy)
     except Exception:  # noqa: BLE001
@@ -436,7 +488,7 @@ def series(objs, key, sub):
 def merge(parsed):
     ps = sorted(parsed, key=lambda p: -p["fy"])
     res = {}
-    for key, sub in (("capacity", "plants"), ("production", "plants"), ("asp", "items"), ("sales", "regions"), ("rawprice", "items"), ("sga", "items"), ("region", "regions")):
+    for key, sub in (("capacity", "plants"), ("production", "plants"), ("asp", "items"), ("sales", "regions"), ("rawprice", "items"), ("sga", "items"), ("region", "regions"), ("custnote", "items")):
         s = series(ps, key, sub)
         if s:
             unit = next(p[key]["unit"] for p in ps if p.get(key))
@@ -468,6 +520,9 @@ def merge(parsed):
             r = b["ratio"][i] if b.get("ratio") and i < len(b["ratio"]) else None
             if c is not None:
                 rd.setdefault(str(y), {"cost": c, "ratio": r})
+    cu = next((p for p in ps if p.get("customers")), None)
+    if cu:
+        res["customers"] = dict(cu["customers"], fy=cu["fy"])
     sh = next((p["share"] for p in ps if p.get("share")), None)
     if sh:
         res["share"] = {"fy": next(p["fy"] for p in ps if p.get("share")), "tables": sh}

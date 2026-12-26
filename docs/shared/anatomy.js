@@ -369,9 +369,26 @@
     body.innerHTML=h;
   }
 
+  // ---------- 9) 고객 집중도(이엔에프 리포트 8쪽: '매출 10% 넘는 고객 세 곳, 상위 3곳이 매출의 약 52%')
+  function customers(code,a,d){
+    let rows=[],ys=[],kind='';
+    if(a.customers&&a.customers.rows&&a.customers.rows.length){const C=a.customers;ys=C.years;rows=C.rows.map(([n,v])=>[n,v]);kind=`사업보고서 「주요 매출처」(${C.fy}년)`}
+    else if(a.custnote&&a.custnote.series){const S=a.custnote.series,m=toEok(a.custnote.unit),A=d.annual||{};if(m!=null){ys=[...new Set(Object.values(S).flatMap(o=>Object.keys(o)))].sort().reverse().slice(0,5);
+      rows=Object.keys(S).map(n=>[n,ys.map(y=>{const v=S[n][y],r=A[y]&&A[y].rev;return fin(v)&&r?+(v*m/(r/100)*100).toFixed(1):null})]).filter(r=>r[1].some(fin));kind='연결재무제표 주석 「주요 고객에 대한 정보」(매출의 10% 이상 고객, 금액 ÷ 그해 연결 매출)'}}
+    rows=rows.filter(r=>r[1].some(v=>fin(v)&&v<=100));
+    if(!rows.length){hide('co-an-cust');return}
+    const i0=0, top=rows.map(r=>r[1][i0]).filter(fin).sort((x,z)=>z-x);
+    const t3=top.slice(0,3).reduce((s,v)=>s+v,0), n10=top.filter(v=>v>=10).length;
+    const body=card('co-an-cust','고객 집중도 — 매출을 누구에게 기대나','고객 몇 곳이 매출의 얼마를 차지하는지 · 이름을 밝히지 않는 회사는 A사·B사로 적어요 · 출처: '+esc(kind));
+    const lvl=t3>=60?'매우 높아요. 한 고객의 발주·단가 협상·내재화 결정이 실적을 크게 흔들 수 있어요':t3>=35?'높은 편이에요. 상위 고객의 증설·감산 일정이 곧 이 회사의 물량이에요':'낮은 편이라 특정 고객에 덜 휘둘려요';
+    body.innerHTML=`<p class="an-lead">${ys[i0]}년 매출의 10% 넘는 고객이 <b>${n10}곳</b>이고, 상위 ${Math.min(3,top.length)}곳이 매출의 <b>${f1(t3)}%</b>를 차지해 집중도가 ${lvl}. 고객 비중이 커지면 가격 결정력은 약해지지만, 고객 공정에 한 번 들어가면 잘 바뀌지 않는 공급사 지위(전환 비용)의 증거이기도 해요.</p>
+      <div style="overflow-x:auto"><table class="an-tbl"><thead><tr><th>고객</th>${ys.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,v])=>`<tr><td>${esc(n)}</td>${v.map(x=>`<td>${fin(x)?f1(x)+'%':'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="an-cap">${srcLine(a)}</p>`;
+  }
+
   // ---------- 실행
   let cur=null, run=0;
-  const IDS=['co-an-reg','co-an-pq','co-an-cap','co-an-pl','co-an-ana','co-an-raw','co-an-comp','co-an-ir'];
+  const IDS=['co-an-reg','co-an-pq','co-an-cap','co-an-pl','co-an-ana','co-an-raw','co-an-comp','co-an-cust','co-an-ir'];
   async function render(code){
     const my=++run;
     const [a,d,W]=await Promise.all([J(RP+'anat/'+code+'.json?v='+H()),J(RP+'c/'+code+'.json'),J('data/ir_web.json?v='+H())]);
@@ -379,7 +396,7 @@
     if(!d){IDS.forEach(hide);return}
     const A=a||{};
     const safe=(f,...x)=>{try{f(...x)}catch(e){console.warn('[anatomy]',f.name,e)}};
-    safe(regions,code,A,d); safe(priceQty,code,A,d); safe(capacity,code,A); safe(costStruct,code,A,d); safe(analog,code,d); safe(rawPrice,code,A); compete(code,A,d).catch(e=>console.warn('[anatomy] compete',e)); safe(irFigs,code,W);
+    safe(regions,code,A,d); safe(priceQty,code,A,d); safe(capacity,code,A); safe(costStruct,code,A,d); safe(analog,code,d); safe(rawPrice,code,A); safe(customers,code,A,d); compete(code,A,d).catch(e=>console.warn('[anatomy] compete',e)); safe(irFigs,code,W);
   }
   function tick(){
     const sel=$('#co-select'); const code=sel&&sel.value; if(!code||!$('#co-detail')) return;
