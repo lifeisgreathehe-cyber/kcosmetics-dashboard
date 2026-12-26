@@ -18,7 +18,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 120  # 12/26 업종 등록부로 대상이 늘어 50분 초과(채진 승인)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
