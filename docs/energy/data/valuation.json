@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "method": "사이클을 반영한 내재가치예요. ① 정상 이익(E1): 최근 1년 순이익이 아니라 회사별로 '사이클이 평균적인 해'의 지배주주순이익을 썼어요. 에너지 업종은 하위 업종마다 사이클이 달라요. 전력기기·전선은 미국 데이터센터·국내 송전망 투자로 확장기, 원자력은 체코·미국 수주로 장기 성장 초입, 풍력·태양광·수소는 정책과 금리에 따라 바닥권, 한전·가스공사·도시가스는 정부가 정하는 요금과 연료비(LNG·석탄 가격)가 이익을 결정하고, 정유는 정제마진 사이클을 따라요. 정상 이익의 근거는 회사별 메모에 적었고, 일회성 손익(손상차손·소송·자산 매각)은 걸러냈어요. ② 사이클 초과(부족) 이익: 최근 4개 분기 순이익이 정상 이익보다 높거나 낮은 부분은 지금이 사이클의 어디쯤인지에 따라 1~3년만 이어진다고 보고 그 현재가치만 더하거나 빼요. ③ 성장률(g)은 구조적 성장만 반영해요(수주 잔고가 쌓인 전력기기·원전 기자재는 높게). ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인하고 순현금은 더해요. 순차입금은 빼지 않아요(정상 이익이 이미 이자비용을 뺀 순이익이라 빼면 부채를 두 번 반영하게 돼요). 화학·철강·반도체·2차전지 대시보드와 겹치는 20개사는 그쪽 가정을 그대로 써서 대시보드끼리 적정가가 같게 나와요.",
  "terminal_growth": 2.0,
  "asof": "2026-11-22",
@@ -67518,11 +67518,11 @@
       {
        "start": "2021Q3",
        "start_m": 20.3,
-       "trough": "2023Q3",
-       "trough_m": -5.6,
-       "drop": 25.9,
+       "trough": "2022Q3",
+       "trough_m": -13.7,
+       "drop": 34.0,
        "recovered": "2024Q1",
-       "quarters": 7,
+       "quarters": 8,
        "ongoing": false,
        "path": [
         [
@@ -67536,6 +67536,10 @@
         [
          "2022Q2",
          9.6
+        ],
+        [
+         "2022Q3",
+         -13.7
         ],
         [
          "2023Q1",
@@ -70914,19 +70918,19 @@
     "shift": 1
    },
    {
-    "industry": "apparel",
-    "n": 32,
-    "median_upside": -2.1,
-    "share_above": 50,
-    "label": "중간",
-    "shift": 0
-   },
-   {
     "industry": "food",
     "n": 48,
     "median_upside": 15.8,
     "share_above": 46,
     "label": "다소 차가움",
+    "shift": 0
+   },
+   {
+    "industry": "apparel",
+    "n": 32,
+    "median_upside": -2.1,
+    "share_above": 50,
+    "label": "중간",
     "shift": 0
    },
    {
@@ -70998,6 +71002,54 @@
     "n": 75,
     "median_upside": -19.2,
     "share_above": 57,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "electronics",
+    "n": 113,
+    "median_upside": -21.2,
+    "share_above": 55,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "telecom",
+    "n": 42,
+    "median_upside": -34.1,
+    "share_above": 67,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "defense",
+    "n": 12,
+    "median_upside": -52.0,
+    "share_above": 83,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "machine",
+    "n": 39,
+    "median_upside": -12.2,
+    "share_above": 64,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "holdco",
+    "n": 75,
+    "median_upside": -12.4,
+    "share_above": 60,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "software",
+    "n": 96,
+    "median_upside": -28.6,
+    "share_above": 75,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
