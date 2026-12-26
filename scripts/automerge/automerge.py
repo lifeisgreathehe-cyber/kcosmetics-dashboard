@@ -46,6 +46,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "lifeisgreathehe-cyber/kcosmetics-das
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 DRY = os.environ.get("DRY_RUN", "") == "1"
 ONLY_PR = os.environ.get("ONLY_PR", "").strip()
+ONLY_BRANCH = os.environ.get("ONLY_BRANCH", "").strip()  # push 로 시작했을 때 그 브랜치의 PR 만
 MANUAL = os.environ.get("GITHUB_EVENT_NAME", "") == "workflow_dispatch"  # 사람이 번호를 찍어 돌릴 때만 설치일 조건 면제
 SINCE = os.environ.get("AUTOMERGE_SINCE", "2026-12-04T00:00:00Z")
 QUIET_MIN = float(os.environ.get("QUIET_MIN", "5"))
@@ -163,6 +164,27 @@ PATTERNS = [
         r"[\"'][A-Za-z0-9+/=_%-]{16,}[\"']")),
 ]
 
+# 키처럼 보이지만 키가 아닌 것 (규칙 이름, 허용할 '전체 모양'). 찾은 자리가 이 모양 안에 통째로 들어갈 때만 넘긴다.
+# 넓게 풀지 말고, 오탐이 확인된 모양만 정확히 적는다.
+ALLOW = [
+    # quartr 실적 발표 주소: https://quartr.com/events/sk-square-co-ltd-402340-q3-2026_FRDdpMIX (회사 이름이 sk- 로 시작)
+    ("Anthropic/OpenAI 키", re.compile(r"https://quartr\.com/events/sk-[a-z0-9]+(?:-[a-z0-9]+)+_[A-Za-z0-9]{4,16}(?![A-Za-z0-9_-])")),
+    # 뉴스 기사 주소의 소문자 제목 슬러그: https://www.digitaltoday.co.kr/jp/view/126350/sk-square-q3-operating-profit-up-...
+    # 진짜 Anthropic/OpenAI 키는 대소문자가 섞인 난수라 '소문자·숫자 단어를 하이픈으로 이은 주소 경로 한 칸'과 겹치지 않는다.
+    ("Anthropic/OpenAI 키", re.compile(r"https?://[A-Za-z0-9.-]+/(?:[^\s\"'?#/]+/)*sk-[a-z0-9]+(?:-[a-z0-9]+)+(?=[/?#\"'\s]|$)")),
+]
+
+
+def _allowed(rule, line, m):
+    for name, rx in ALLOW:
+        if name != rule:
+            continue
+        for a in rx.finditer(line):
+            if a.start() <= m.start() and m.end() <= a.end():
+                return True
+    return False
+
+
 BAD_FILES = re.compile(
     r"(?i)(^|/)(\.env(\..*)?|.*\.pem|.*\.p12|.*\.pfx|.*\.key|id_rsa.*|id_ed25519.*|dart_key.*|.*_key\.txt|"
     r".*token.*\.txt|credentials.*\.json|secrets?\.(json|ya?ml|txt|ini)|.*\.kdbx)$")
@@ -175,7 +197,7 @@ def scan_text(text, secrets):
             if val in line:
                 hits.append((i, f"저장소 Secret 값 {name}"))
         for name, rx in PATTERNS:
-            if rx.search(line):
+            if any(not _allowed(name, line, m) for m in rx.finditer(line)):
                 hits.append((i, name))
     return hits
 
@@ -421,10 +443,12 @@ def resolve_data_conflicts(pr, sha, base, secrets, tag):
     num, ref = pr["number"], pr["head"]["ref"]
     git("checkout", "-q", "--detach", base)
     try:
-        r = git("merge", "--no-ff", "--no-commit", sha, check=False)
+        # Actions 러너에는 git 사용자 정보가 없어 merge 가 충돌 계산 전에 멈춘다 → 봇 이름을 넘김
+        r = git("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                "merge", "--no-ff", "--no-commit", sha, check=False)
         conflicted = [c for c in git("diff", "--name-only", "--diff-filter=U").stdout.decode("utf-8", "replace").split("\n") if c]
         if r.returncode != 0 and not conflicted:
-            return print(f"{tag} 건너뜀: 병합 시도 실패(충돌 목록 없음)")
+            return print(f"{tag} 건너뜀: 병합 시도 실패(충돌 목록 없음): {r.stderr.decode('utf-8', 'replace')[:200]}")
         code = [c for c in conflicted if not DATA_FILE.match(c)]
         if code:
             comment(num, sha, "conflict", "⏸️ main 과 코드 충돌이 있어 자동 병합하지 못했습니다. 매일 정리 작업(또는 이 PR 의 스레드)이 main 을 받아 풀면 다시 검사합니다.\n\n"
@@ -479,6 +503,8 @@ def main():
         prs = [p for p in [gh("GET", f"/repos/{REPO}/pulls/{ONLY_PR}")] if p.get("state") == "open"]
     else:
         prs = paged(f"/repos/{REPO}/pulls?state=open&base=main&sort=created&direction=asc")
+        if ONLY_BRANCH:
+            prs = [p for p in prs if p["head"]["ref"] == ONLY_BRANCH]
     print(f"열린 PR {len(prs)}개")
     for pr in prs:
         try:

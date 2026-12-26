@@ -92,14 +92,16 @@ def queue(n):
                     age = (today - dt.date.fromisoformat(e.get("asof", "2000-01-01"))).days
                 except ValueError:
                     age = 9999
-                if age < STALE_DAYS:
+                # 12/25 깊이 기준(케이엔제이 수준): deep·swot이 없는 예전 원고는 다시 쓸 대상
+                if age < STALE_DAYS and e.get("deep") and e.get("swot"):
                     continue
             mcap = (val.get(code) or {}).get("mcap") or 0
             has_dart = (ROOT / f"raw/causes/biz/{code}.json").exists()
-            rows.append((0 if not e else 1, -mcap, ind, code, c.get("name", ""), has_dart))
+            rows.append((0, -mcap, ind, code, c.get("name", ""), has_dart))
     rows.sort()
     for r in rows[:n]:
-        print(f"{r[2]}\t{r[3]}\t{r[4]}\t시총{-r[1] // 100:,}억\t{'DART절 있음' if r[5] else 'DART절 없음'}")
+        old = (CFG / r[2] / f"{r[3]}.json").exists()
+        print(f"{r[2]}\t{r[3]}\t{r[4]}\t시총{-r[1] // 100:,}억\t{'DART절 있음' if r[5] else 'DART절 없음'}\t{'예전 원고 심화' if old else '새로 작성'}")
     print(f"# 남은 대상 {len(rows)}개사")
 
 

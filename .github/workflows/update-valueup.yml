@@ -1,0 +1,55 @@
+name: 주가누르기 방지법 수혜주 갱신
+
+on:
+  schedule:
+    - cron: "40 20 * * *"      # 매일 05:40 KST: 네이버 전 종목 지표 + DART(PBR 낮은 회사부터, 회사별 30일마다)
+  push:
+    branches: [claude/project-thread-s9g6rm]
+    paths: [scripts/valueup/**, .github/workflows/update-valueup.yml]
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "강제로 다시 조회할 종목코드(쉼표 구분, 비우면 30일 지난 회사만)"
+        required: false
+        default: ""
+      budget:
+        description: "이번 실행 DART 호출 상한"
+        required: false
+        default: "8000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-valueup
+  cancel-in-progress: false
+
+jobs:
+  valueup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 네이버 전 종목 PBR·배당·업종·연말 PBR
+        run: python scripts/valueup/collect.py --naver
+      - name: DART 재무상태표·최대주주·임원 나이·공시·부동산
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          CODES: ${{ github.event.inputs.codes }}
+          BUDGET: ${{ github.event.inputs.budget || '8000' }}
+        run: python scripts/valueup/collect.py --dart --budget "$BUDGET" --minutes 180 --codes "$CODES"
+      - name: 점수·예외 계산
+        run: python scripts/valueup/build.py
+      - name: 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw/valueup/dart.json docs/valueup/data/valueup.json docs/valueup/data/detail.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "data: 주가누르기 방지법 수혜주 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            git reset -q --hard HEAD   # 커밋하지 않는 캐시(raw/holdings/corp_codes.json 등) 변경은 버림 → pull --rebase 가능
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+          fi

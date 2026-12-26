@@ -1,0 +1,34 @@
+name: 연준 위원 발언 수집
+
+on:
+  schedule:
+    - cron: "15 23,5,11 * * *"  # 매일 08:15·14:15·20:15 KST (미국 연설은 한국 밤~새벽에 나와 아침 기사로 들어옴)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fed
+  cancel-in-progress: true
+
+jobs:
+  fed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 새 발언 수집 (Google News·연준 연설 RSS, API 키 없음)
+        run: timeout 900 python scripts/fed/collect.py
+      - name: main 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/fed/data/auto.json
+          if git diff --cached --quiet; then echo "변경 없음"; else
+            git commit -m "data: 연준 발언 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+          fi

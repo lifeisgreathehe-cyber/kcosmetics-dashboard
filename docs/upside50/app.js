@@ -10,7 +10,7 @@
   const pct=v=>fin(v)?(v>=0?'+':'')+v.toFixed(1)+'%':'–';
   const cls=v=>fin(v)?(v>=0?'up':'down'):'';
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const NOT_IND=new Set(['backtest','report','ir','picks','upside50']);
+  const NOT_IND=new Set(['backtest','report','ir','picks','upside50','valueup']);
 
   async function J(u){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
   async function T(u){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)return null;return await r.text()}catch(e){return null}}
