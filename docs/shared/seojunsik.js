@@ -8,7 +8,7 @@
   const fmt=n=>n==null||isNaN(n)?'–':Math.round(n).toLocaleString('ko-KR');
   const pc=(n,s)=>n==null?'–':(s&&n>0?'+':'')+(+n).toFixed(1)+'%';
   let DATA=null;
-  fetch('data/seojunsik.json?v='+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).then(j=>{DATA=(j&&j.companies)||{};tick();}).catch(()=>{DATA={};});
+  fetch('data/seojunsik.json?v='+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).then(j=>{DATA=(j&&j.companies)||{};tick();tableTick();}).catch(()=>{DATA={};});
   const css=document.createElement('style');
   css.textContent=`.sjs-card{border:1px solid var(--line,#ddd);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--card,transparent)}
 .sjs-card h4{margin:12px 0 6px}.sjs-card h4:first-child{margin-top:0}.sjs-card p{margin:5px 0}
@@ -42,7 +42,7 @@
     const row=(l,x,note)=>x?`<tr><td>${l}</td><td class="n">${x.roe.toFixed(1)}%</td><td class="n">${fmt(x.bps10)}</td><td class="n"><b>${pc(x.er)}</b></td><td class="n">${fmt(x.buy15)}</td><td>${note}</td></tr>`:'';
     const ck=(s.checks||[]).map(c=>`<tr><td>${c.ok?'<span class="sjs-ok">✓</span>':'<span class="sjs-no">✗</span>'} ${esc(c.k)}</td><td>${esc(c.why)}</td></tr>`).join('');
     return `<div class="sjs-card" data-sjs-s><h4>서준식식 채권형 주식 기대수익률 <span class="sjs-src">『다시 쓰는 주식 투자 교과서』 5단계 · 주식을 10년 만기 채권으로 봐요</span></h4>
-     <p><span class="sjs-big">연 ${pc(e)}</span><span class="sjs-tag ${cls}">${esc(s.verdict||'')}</span></p>
+     <p><span class="sjs-big">${e==null?'–':'연 '+pc(e)}</span><span class="sjs-tag ${cls}">${esc(s.verdict||'')}</span></p>
      <p>지금 주가 ${fmt(s.price)}원에 사서 10년 들고 있을 때, 회사가 ${m.roe.toFixed(1)}%의 ROE로 장부가치를 불린다면 받을 수 있는 연 수익률이에요. 책의 기준은 <b>${s.target}% 이상이면 매수</b>, 시장 기대수익률인 <b>${s.sell}% 근처로 내려오면 매도</b>예요.
      ${s.main==='norm'?` 과거 ROE가 들쭉날쭉해 최근 3년 가중평균 대신 정상 이익 기준 ROE를 썼어요.`:''}</p>
      <ol class="sjs-steps">
@@ -75,6 +75,50 @@
     box.querySelectorAll('table').forEach(t=>{if(!anchor&&/1~5년 이익 성장률/.test(t.tHead?t.tHead.textContent:''))anchor=t.closest('.tbl')||t;});
     if(anchor) anchor.after(wrap); else box.appendChild(wrap);
   }
-  let t=null; new MutationObserver(()=>{clearTimeout(t);t=setTimeout(tick,150);}).observe(document.documentElement,{childList:true,subtree:true});
-  window.SJS={refresh:tick};
+  /* 회사 비교표(#co-table)에 '10년 연 기대수익률(서준식)' 열 추가 (12/25 채진 요청, 정렬 가능).
+     5년 기대수익률(리포트·점검·평균)과 기간·방법이 달라 평균에는 섞지 않고 따로 둬요. 표를 그리는 코드는 업종마다 달라서
+     표가 다시 그려질 때마다 열을 덧붙이고, 이 열의 정렬은 여기서 직접 행 순서를 바꿔요. 다른 열 제목을 누르면 이 정렬은 풀려요. */
+  let colSort=0; // 0=없음, -1=높은 순, 1=낮은 순
+  const cssT=document.createElement('style');
+  cssT.textContent=`#co-table th.sjs-th{cursor:pointer;white-space:nowrap}#co-table td.sjs-td{white-space:nowrap}#co-table td.sjs-td small{display:block;font-size:10px;color:var(--muted,#888);font-weight:400}`;
+  document.head.appendChild(cssT);
+  const erOf=code=>{const e=DATA&&DATA[code];return e&&e.sjs&&e.sjs.er!=null?e.sjs.er:null};
+  function tableTick(){
+    const tbl=document.getElementById('co-table'); if(!tbl||!DATA||!tbl.tHead) return;
+    const hr=tbl.tHead.rows; if(!hr.length) return;
+    const last=hr[hr.length-1];
+    if(!last.querySelector('th.sjs-th')){
+      if(hr.length>1){const g=document.createElement('th');g.className='grp sjs-grp';g.textContent='10년 연 기대수익률';
+        g.title='서준식식 채권형 주식 계산: (10년 뒤 BPS ÷ 주가)^(1/10) − 1. 10년 뒤 BPS = BPS × (1+추정 ROE)^10. 15% 이상 매수, 10% 미만 매도 검토. 5년 기대수익률과 기간·방법이 달라 평균에 넣지 않았어요.';hr[0].appendChild(g);}
+      const th=document.createElement('th');th.className='sjs-th';th.setAttribute('data-num','1');th.title='눌러서 정렬 · 서준식식 10년 연 기대수익률';
+      th.innerHTML=`서준식<span class="sarr">${colSort?(colSort>0?'▲':'▼'):'↕'}</span>`;
+      th.onclick=()=>{colSort=colSort===-1?1:-1;sortRows(tbl);tbl.querySelectorAll('th.sjs-th .sarr').forEach(x=>x.textContent=colSort>0?'▲':'▼');
+        tbl.querySelectorAll('thead th.sort .sarr').forEach(x=>x.textContent='↕');};
+      last.appendChild(th);
+      // 다른 열을 누르면 그 표의 정렬로 돌아가요
+      tbl.tHead.querySelectorAll('th.sort').forEach(x=>x.addEventListener('click',()=>{colSort=0},true));
+    }
+    let added=false;
+    tbl.tBodies[0]&&[...tbl.tBodies[0].rows].forEach(tr=>{
+      if(tr.querySelector('td.sjs-td')) return;
+      const code=tr.dataset.code; const td=document.createElement('td');td.className='num sjs-td';
+      const e=DATA[code]&&DATA[code].sjs, v=erOf(code);
+      if(v==null){td.textContent='–';}
+      else{td.className+=' '+(v>=15?'up':v<10?'down':'');td.style.fontWeight='600';
+        td.innerHTML=`${v>=0?'+':''}${v.toFixed(1)}%<small>${v>=15?'매수':v>=10?'보유':'매도 검토'}${e.fit<=1?' · 참고':''}</small>`;
+        td.title=`ROE ${(e[e.main]||e.book).roe}% 가정 · 책 조건 ${e.fit}/4${e.fit<=1?' (조건 미충족이라 참고용)':''}`;}
+      tr.appendChild(td);added=true;
+    });
+    if(added&&colSort) sortRows(tbl);
+  }
+  function sortRows(tbl){
+    const tb=tbl.tBodies[0]; if(!tb) return;
+    const rows=[...tb.rows];
+    rows.sort((a,b)=>{const x=erOf(a.dataset.code),y=erOf(b.dataset.code);
+      if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return colSort>0?x-y:y-x;});
+    rows.forEach(r=>tb.appendChild(r));
+  }
+  const tickAll=()=>{tick();tableTick();};
+  let t=null; new MutationObserver(()=>{clearTimeout(t);t=setTimeout(tickAll,150);}).observe(document.documentElement,{childList:true,subtree:true});
+  window.SJS={refresh:tickAll};
 })();
