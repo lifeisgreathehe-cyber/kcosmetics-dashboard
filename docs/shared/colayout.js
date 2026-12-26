@@ -46,6 +46,15 @@
 .cs-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .cs-nav button{border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:transparent;color:var(--ink-2);cursor:pointer;font-size:12.5px}
 .cs-nav button:hover{background:var(--accent-soft);color:var(--ink)}
+#cs-float{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08);padding:6px 16px;display:flex;align-items:center;gap:10px;transform:translateY(-110%);transition:transform .15s}
+#cs-float.on{transform:none}
+#cs-float .nm{font-weight:700;font-size:13.5px;white-space:nowrap;color:var(--ink)}
+#cs-float .cs-nav{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;min-width:0}
+#cs-float .cs-nav button{white-space:nowrap;flex:none}
+#cs-float .cs-nav button.cur{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+#co-detail > *{scroll-margin-top:56px}
+#co-filter{flex-wrap:wrap}
+@media(max-width:640px){#cs-float{padding:4px 8px;gap:6px}#cs-float .nm{display:none}#cs-float .cs-nav button{padding:2px 9px;font-size:12px}}
 .cs-n{font-size:11px;color:var(--ink-3);margin:8px 0 0}
 .rv2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px 26px;align-items:start}
 .rv2>div{min-width:0}.rv2 p{max-width:none!important}
@@ -191,6 +200,30 @@ tr.cfx td{background:rgba(127,127,127,.045)}
       <div class="cs-nav">${jump.map(([k,l])=>`<button data-k="${k}">${l} ↓</button>`).join('')}</div>
       <p class="cs-n">판정 기준: 실적 방향 = 최근 4분기 합 영업이익이 직전 4분기 대비 +5% 이상 개선 · −5% 이하 악화 · 가격 = 기준 적정가 괴리율 +30% 이상 저평가 · −10% 이하 고평가. 판단 보조용이며 매수·매도 추천이 아니에요.</p>`;
     box.querySelectorAll('.cs-nav button').forEach(b=>b.onclick=()=>{const c2=cardOf(b.dataset.k);if(c2)c2.scrollIntoView({behavior:'smooth',block:'start'})});
+    floatNav(box, nm?nm.textContent:'');
+  }
+
+  // ---------- 2-1) 바로가기 줄을 화면 위에 고정(12/26 채진 요청): 원래 줄이 화면 밖으로 올라가면 맨 위에 같은 줄을 띄운다
+  let fl=null, flKeys=[];
+  function floatNav(box,name){
+    const src=box.querySelector('.cs-nav'); if(!src) return;
+    if(!fl){fl=document.createElement('div');fl.id='cs-float';fl.setAttribute('role','navigation');fl.setAttribute('aria-label','회사 화면 바로가기');document.body.appendChild(fl);
+      let raf=0;window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;flUpdate()})},{passive:true});window.addEventListener('resize',flUpdate);}
+    fl.innerHTML=`<span class="nm">${esc(name)}</span><div class="cs-nav">${src.innerHTML}</div>`;
+    flKeys=[...fl.querySelectorAll('button')].map(b=>b.dataset.k);
+    fl.querySelectorAll('button').forEach(b=>b.onclick=()=>{const c2=cardOf(b.dataset.k);if(c2)c2.scrollIntoView({behavior:'smooth',block:'start'})});
+    flUpdate();
+  }
+  function flUpdate(){
+    if(!fl) return;
+    const src=$('#co-sum .cs-nav'), det=$('#co-detail');
+    const vis=src&&det&&det.offsetParent!==null&&!det.closest('[hidden]');
+    const on=!!vis&&src.getBoundingClientRect().bottom<0&&det.getBoundingClientRect().bottom>120;
+    fl.classList.toggle('on',on);
+    if(!on) return;
+    let cur=null;
+    flKeys.forEach(k=>{const c=cardOf(k);if(c&&c.getBoundingClientRect().top<=90)cur=k});
+    fl.querySelectorAll('button').forEach(b=>{const a=b.dataset.k===cur;if(a!==b.classList.contains('cur')){b.classList.toggle('cur',a);if(a){const nv=b.parentElement;nv.scrollLeft=Math.max(0,b.offsetLeft-nv.offsetLeft-nv.clientWidth/3)}}});
   }
 
   // ---------- 3) 리뷰 본문 | 뉴스
