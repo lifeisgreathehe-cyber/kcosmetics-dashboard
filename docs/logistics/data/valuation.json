@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-27",
  "method": "사이클을 반영한 내재가치예요. ① 정상 이익(E1): 최근 1년 순이익이 아니라 회사별로 '운임·여객 사이클이 평균적인 해'의 이익을 썼어요. 해운은 SCFI·BDI 같은 운임, 항공은 유가·환율·탑승률, 택배는 단가 경쟁에 따라 이익이 몇 배씩 출렁이기 때문이에요. 정상 이익을 사람이 직접 정한 회사는 그 근거를, 나머지는 과거 10년 순이익률(가장 좋은 해와 나쁜 해 제외) × 추세 매출로 자동 계산했어요. ② 사이클 초과(부족) 이익: 최근 4개 분기 순이익이 정상 이익보다 높거나 낮은 부분은 지금이 사이클의 어디쯤인지에 따라 1~3년만 이어진다고 보고 그 현재가치만 더하거나 빼요. ③ 성장률(g)은 구조적 성장만 반영해요. ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인, 순현금은 더해요. 순차입금은 빼지 않아요(정상 이익이 이미 이자비용을 뺀 순이익이라, 빼면 부채를 두 번 반영하게 돼요. 항공사처럼 리스·차입이 큰 회사에서 차이가 커요).",
  "terminal_growth": 2.0,
  "asof": "2026-11-08",
@@ -145,7 +145,7 @@
     "bear": 10346,
     "bull": 14751,
     "upside": -45.9,
-    "pct": 30,
+    "pct": 32,
     "tier": "비싼 ⅓",
     "exp_ex": -4.7,
     "conflict": false
@@ -1562,7 +1562,7 @@
     "bear": 2726,
     "bull": 3887,
     "upside": 70.7,
-    "pct": 90,
+    "pct": 91,
     "tier": "싼 ⅓",
     "exp_ex": 2.7,
     "conflict": false
@@ -3824,7 +3824,7 @@
     "bear": 1904,
     "bull": 2715,
     "upside": 48.3,
-    "pct": 70,
+    "pct": 73,
     "tier": "싼 ⅓",
     "exp_ex": 1.7,
     "conflict": false
@@ -4432,7 +4432,7 @@
     "bear": 10352,
     "bull": 14760,
     "upside": -56.4,
-    "pct": 20,
+    "pct": 23,
     "tier": "비싼 ⅓",
     "exp_ex": -6.0,
     "conflict": false
@@ -10088,7 +10088,7 @@
     "bear": 61186,
     "bull": 87236,
     "upside": -32.4,
-    "pct": 40,
+    "pct": 41,
     "tier": "가운데 ⅓",
     "exp_ex": -3.3,
     "conflict": false
@@ -11997,7 +11997,7 @@
     "bear": 108753,
     "bull": 155054,
     "upside": -42.1,
-    "pct": 35,
+    "pct": 36,
     "tier": "가운데 ⅓",
     "exp_ex": -4.3,
     "conflict": false
@@ -12571,8 +12571,8 @@
     "bear": 12979,
     "bull": 18505,
     "upside": 26.8,
-    "pct": 65,
-    "tier": "가운데 ⅓",
+    "pct": 68,
+    "tier": "싼 ⅓",
     "exp_ex": 0.7,
     "conflict": false
    },
@@ -12975,7 +12975,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -13050,21 +13050,21 @@
        "pbr": 0.32
       },
       {
-       "code": "004140",
-       "name": "동방",
+       "code": "009180",
+       "name": "한솔로지스틱스",
        "self": false,
-       "mcap": 71000,
-       "rev": 961109,
-       "opm": 2.7,
-       "ni": 4655,
-       "roe": 2.6,
-       "per": 15.2,
-       "pbr": 0.4
+       "mcap": 81100,
+       "rev": 690768,
+       "opm": 3.0,
+       "ni": 13910,
+       "roe": 9.3,
+       "per": 5.8,
+       "pbr": 0.54
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -13188,7 +13188,7 @@
     "bear": 1886,
     "bull": 2689,
     "upside": 59.1,
-    "pct": 80,
+    "pct": 82,
     "tier": "싼 ⅓",
     "exp_ex": 2.2,
     "conflict": false
@@ -13669,7 +13669,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -13756,9 +13756,9 @@
        "pbr": 0.4
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -13882,7 +13882,7 @@
     "bear": 4322,
     "bull": 6162,
     "upside": 49.0,
-    "pct": 75,
+    "pct": 77,
     "tier": "싼 ⅓",
     "exp_ex": 1.8,
     "conflict": false
@@ -14383,7 +14383,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -14458,21 +14458,21 @@
        "pbr": 0.32
       },
       {
-       "code": "004140",
-       "name": "동방",
+       "code": "009180",
+       "name": "한솔로지스틱스",
        "self": false,
-       "mcap": 71000,
-       "rev": 961109,
-       "opm": 2.7,
-       "ni": 4655,
-       "roe": 2.6,
-       "per": 15.2,
-       "pbr": 0.4
+       "mcap": 81100,
+       "rev": 690768,
+       "opm": 3.0,
+       "ni": 13910,
+       "roe": 9.3,
+       "per": 5.8,
+       "pbr": 0.54
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -15088,7 +15088,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -15163,21 +15163,21 @@
        "pbr": 0.32
       },
       {
-       "code": "004140",
-       "name": "동방",
+       "code": "009180",
+       "name": "한솔로지스틱스",
        "self": false,
-       "mcap": 71000,
-       "rev": 961109,
-       "opm": 2.7,
-       "ni": 4655,
-       "roe": 2.6,
-       "per": 15.2,
-       "pbr": 0.4
+       "mcap": 81100,
+       "rev": 690768,
+       "opm": 3.0,
+       "ni": 13910,
+       "roe": 9.3,
+       "per": 5.8,
+       "pbr": 0.54
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -15674,7 +15674,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -15761,9 +15761,9 @@
        "pbr": 0.24
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -15898,7 +15898,7 @@
     "bear": 1959,
     "bull": 2793,
     "upside": 26.8,
-    "pct": 60,
+    "pct": 64,
     "tier": "가운데 ⅓",
     "exp_ex": 0.7,
     "conflict": false
@@ -16294,7 +16294,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -16381,9 +16381,9 @@
        "pbr": 0.18
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -16518,7 +16518,7 @@
     "bear": 26996,
     "bull": 38489,
     "upside": 66.4,
-    "pct": 85,
+    "pct": 86,
     "tier": "싼 ⅓",
     "exp_ex": 2.5,
     "conflict": false
@@ -17036,7 +17036,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -17111,21 +17111,21 @@
        "pbr": 0.32
       },
       {
-       "code": "004140",
-       "name": "동방",
+       "code": "009180",
+       "name": "한솔로지스틱스",
        "self": false,
-       "mcap": 71000,
-       "rev": 961109,
-       "opm": 2.7,
-       "ni": 4655,
-       "roe": 2.6,
-       "per": 15.2,
-       "pbr": 0.4
+       "mcap": 81100,
+       "rev": 690768,
+       "opm": 3.0,
+       "ni": 13910,
+       "roe": 9.3,
+       "per": 5.8,
+       "pbr": 0.54
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -17164,6 +17164,8 @@
     },
     "oneoff": []
    },
+   "price_stale": "2026-01-31",
+   "price_note": "최근 시세 없음(마지막 2026-01-31, 거래정지·상장폐지 가능)",
    "lens": {
     "shocks": {
      "basis": "매출총이익률",
@@ -17541,7 +17543,7 @@
     "bear": 1327,
     "bull": 1892,
     "upside": -51.7,
-    "pct": 25,
+    "pct": 27,
     "tier": "비싼 ⅓",
     "exp_ex": -5.4,
     "conflict": false
@@ -17925,7 +17927,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -18000,21 +18002,21 @@
        "pbr": 0.32
       },
       {
-       "code": "004140",
-       "name": "동방",
+       "code": "009180",
+       "name": "한솔로지스틱스",
        "self": false,
-       "mcap": 71000,
-       "rev": 961109,
-       "opm": 2.7,
-       "ni": 4655,
-       "roe": 2.6,
-       "per": 15.2,
-       "pbr": 0.4
+       "mcap": 81100,
+       "rev": 690768,
+       "opm": 3.0,
+       "ni": 13910,
+       "roe": 9.3,
+       "per": 5.8,
+       "pbr": 0.54
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -18137,7 +18139,7 @@
     "bear": 2950,
     "bull": 4205,
     "upside": -71.4,
-    "pct": 15,
+    "pct": 14,
     "tier": "비싼 ⅓",
     "exp_ex": -8.6,
     "conflict": false
@@ -18691,7 +18693,7 @@
     },
     "peers": {
      "group": "항만·하역·포워딩",
-     "n": 9,
+     "n": 10,
      "rows": [
       {
        "code": "000700",
@@ -18766,21 +18768,21 @@
        "pbr": 0.32
       },
       {
-       "code": "004140",
-       "name": "동방",
+       "code": "009180",
+       "name": "한솔로지스틱스",
        "self": false,
-       "mcap": 71000,
-       "rev": 961109,
-       "opm": 2.7,
-       "ni": 4655,
-       "roe": 2.6,
-       "per": 15.2,
-       "pbr": 0.4
+       "mcap": 81100,
+       "rev": 690768,
+       "opm": 3.0,
+       "ni": 13910,
+       "roe": 9.3,
+       "per": 5.8,
+       "pbr": 0.54
       }
      ],
-     "med_roe": 2.6,
-     "med_per": 6.8,
-     "med_opm": 2.7
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
    }
   },
@@ -19253,7 +19255,7 @@
     },
     "peers": {
      "group": "육운·물류설비",
-     "n": 3,
+     "n": 4,
      "rows": [
       {
        "code": "319400",
@@ -19290,11 +19292,23 @@
        "roe": -1.4,
        "per": null,
        "pbr": 1.79
+      },
+      {
+       "code": "032280",
+       "name": "삼일",
+       "self": false,
+       "mcap": 24600,
+       "rev": 102026,
+       "opm": 1.6,
+       "ni": 1099,
+       "roe": 1.7,
+       "per": 21.4,
+       "pbr": 0.37
       }
      ],
-     "med_roe": -1.4,
-     "med_per": 251.8,
-     "med_opm": 2.0
+     "med_roe": 0.2,
+     "med_per": 136.6,
+     "med_opm": 1.8
     }
    },
    "alt": {
@@ -19831,7 +19845,7 @@
     },
     "peers": {
      "group": "육운·물류설비",
-     "n": 3,
+     "n": 4,
      "rows": [
       {
        "code": "319400",
@@ -19868,11 +19882,23 @@
        "roe": -1.4,
        "per": null,
        "pbr": 1.79
+      },
+      {
+       "code": "032280",
+       "name": "삼일",
+       "self": false,
+       "mcap": 24600,
+       "rev": 102026,
+       "opm": 1.6,
+       "ni": 1099,
+       "roe": 1.7,
+       "per": 21.4,
+       "pbr": 0.37
       }
      ],
-     "med_roe": -1.4,
-     "med_per": 251.8,
-     "med_opm": 2.0
+     "med_roe": 0.2,
+     "med_per": 136.6,
+     "med_opm": 1.8
     }
    },
    "alt": {
@@ -20073,7 +20099,7 @@
     "bear": 609,
     "bull": 869,
     "upside": -95.9,
-    "pct": 10,
+    "pct": 9,
     "tier": "비싼 ⅓",
     "exp_ex": -12.2,
     "conflict": false
@@ -20243,7 +20269,7 @@
        13.9
       ]
      ],
-     "per_mean": 10,
+     "per_mean": 21.4,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.6,
@@ -20273,7 +20299,7 @@
        "div_ps": 447,
        "ret": -38.5,
        "ret_fv": -38.5,
-       "ret_old": -41.2
+       "ret_old": -35.5
       },
       "base": {
        "E_T": 20452,
@@ -20299,7 +20325,7 @@
        "div_ps": 558,
        "ret": -32.8,
        "ret_fv": -32.8,
-       "ret_old": -34.3
+       "ret_old": -26.4
       },
       "bull": {
        "E_T": 25491,
@@ -20325,7 +20351,7 @@
        "div_ps": 635,
        "ret": -29.2,
        "ret_fv": -29.2,
-       "ret_old": -30.0
+       "ret_old": -20.9
       }
      },
      "weighted": -34.1,
@@ -20542,7 +20568,7 @@
     },
     "peers": {
      "group": "육운·물류설비",
-     "n": 3,
+     "n": 4,
      "rows": [
       {
        "code": "319400",
@@ -20579,11 +20605,23 @@
        "roe": -1.4,
        "per": null,
        "pbr": 1.79
+      },
+      {
+       "code": "032280",
+       "name": "삼일",
+       "self": false,
+       "mcap": 24600,
+       "rev": 102026,
+       "opm": 1.6,
+       "ni": 1099,
+       "roe": 1.7,
+       "per": 21.4,
+       "pbr": 0.37
       }
      ],
-     "med_roe": -1.4,
-     "med_per": 251.8,
-     "med_opm": 2.0
+     "med_roe": 0.2,
+     "med_per": 136.6,
+     "med_opm": 1.8
     }
    }
   },
@@ -20623,7 +20661,395 @@
     "oneoff": []
    },
    "auto": true,
+   "price": 2880,
+   "price_date": "2026-12-27",
+   "price_source": "월별 시세 이력 최근 종가(2026-12)",
+   "mcap": 81100,
+   "mcap_eff": 81081,
+   "shares": 28153125,
+   "shares_check": {
+    "dart_common": 28149134,
+    "dart_period": "2026-11012",
+    "listed": 28159722,
+    "pref": null,
+    "pref_shares": null,
+    "pref_price": null
+   },
+   "equity": 148901,
+   "equity_source": "DART 2026Q3",
+   "net_cash": 25810,
+   "dividend_yield": null,
+   "per": 5.8,
+   "roe": 9.3,
+   "pbr": 0.54,
+   "dcf": {
+    "E1": 14000,
+    "r": 10.5,
+    "c": 0.6,
+    "note": "자동 가정: 과거 10년 순이익률과 추세 매출로 계산한 사이클 평균 이익을 그대로 썼어요.",
+    "fwd_per": 5.8,
+    "norm_per": 5.8,
+    "scenarios": {
+     "bear": {
+      "g": -3.0,
+      "value": 114738,
+      "per_share": 4075,
+      "upside": 41.5
+     },
+     "base": {
+      "g": 2.0,
+      "value": 138038,
+      "per_share": 4903,
+      "upside": 70.2
+     },
+     "bull": {
+      "g": 5.0,
+      "value": 154820,
+      "per_share": 5499,
+      "upside": 90.9
+     }
+    },
+    "c_T": 0.787,
+    "roe_norm": 9.4,
+    "implied_g": -13.3,
+    "implied_E1": 7157,
+    "cycle": {
+     "position": "중립",
+     "note": "",
+     "path": [],
+     "excess": -90,
+     "excess_value": 0,
+     "excess_by": {
+      "bear": 0,
+      "base": 0,
+      "bull": 0
+     },
+     "bear_trough": false,
+     "ni_paths": {
+      "bear": [],
+      "base": [],
+      "bull": []
+     }
+    },
+    "net_cash_added": 25810
+   },
+   "quant": {
+    "pos": "중립",
+    "period": "2025Q4~2026Q3",
+    "core": 15042,
+    "norm": 13982,
+    "ttm_ni": 13910,
+    "oneoff": false,
+    "E": 14512,
+    "per_share": 3639,
+    "bear": 2916,
+    "bull": 4157,
+    "upside": 26.3,
+    "pct": 59,
+    "tier": "가운데 ⅓",
+    "exp_ex": 0.7
+   },
+   "marks": {
+    "pos": "중립",
+    "pos_src": "회사별 판단",
+    "pos_raw": "중립",
+    "weights": {
+     "bear": 0.25,
+     "base": 0.5,
+     "bull": 0.25
+    },
+    "weighted": 136408,
+    "weighted_ps": 4845,
+    "weighted_upside": 68.2,
+    "stress": {
+     "E": 6817,
+     "margin": 0.8,
+     "g": -3.0,
+     "value": 104114,
+     "per_share": 3698,
+     "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 0.8% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
+    },
+    "down_ps": 3698,
+    "max_loss": 0.0,
+    "up_bull": 90.9,
+    "asym_ratio": null,
+    "asym": "매우 유리",
+    "risk": {
+     "score": 11,
+     "grade": "낮음",
+     "parts": {
+      "적자 이력": 0,
+      "이익 변동폭": 11,
+      "차입 부담": 0,
+      "하방 거리": 0
+     }
+    },
+    "mos": 20,
+    "buy_ps": 3876,
+    "buy_gap": 34.6,
+    "implied_margin": 0.9,
+    "base_margin": 1.7,
+    "hist_margin": [
+     0.3,
+     1.7,
+     3.1
+    ],
+    "verdict": "안전마진 확보",
+    "tone": "pos",
+    "note": "지금 주가가 맞으려면 이익이 연 2.0%씩 늘면서 순이익률 0.9%가 이어져야 해요(과거 0.3%~3.1%, 평균 1.7%, 이 리포트의 정상 이익 가정 1.7%). 평균보다 낮은 수익성만 반영돼 있어 평균 회복만으로도 오를 여지가 있어요. 다만 구조적으로 경쟁력이 떨어진 거라면 이 가격이 맞아요. 불황이 길어진다고 가정한 하방 가치도 현재가보다 높고, 낙관 시나리오면 +91%라 손익 구조는 '매우 유리'예요."
+   },
+   "metrics": {
+    "q": "2026Q3",
+    "ttm_period": "2025Q4~2026Q3",
+    "per_q": 3.5,
+    "ni_q": 5724,
+    "por_ttm": 3.9,
+    "op_ttm": 20737,
+    "por_q": 2.7,
+    "op_q": 7643,
+    "cns_per": null,
+    "div_yield": 9.0,
+    "dps": 260.0,
+    "debt_eq": 7,
+    "ret_1y": 4.2,
+    "ret_1y_from": "2025-12",
+    "ni_cagr5": 12.8,
+    "rev_cagr5": 5.8,
+    "peg": 0.45,
+    "peg_g": 12.8
+   },
+   "checks": {
+    "buffett": [
+     {
+      "name": "정상 이익 기준 ROE 15% 이상",
+      "ok": false,
+      "val": "9.4%",
+      "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
+     },
+     {
+      "name": "최근 4분기 ROE 15% 이상",
+      "ok": false,
+      "val": "9.3%",
+      "note": ""
+     },
+     {
+      "name": "최근 10년 적자 낸 해 없음",
+      "ok": true,
+      "val": "10년 모두 흑자",
+      "note": ""
+     },
+     {
+      "name": "영업이익률이 안정적(변동계수 0.35 미만)",
+      "ok": false,
+      "val": "0.46",
+      "note": "표준편차 ÷ 평균, 작을수록 예측 가능한 사업"
+     },
+     {
+      "name": "매출총이익률 40% 이상(5년 평균)",
+      "ok": false,
+      "val": "8.6%",
+      "note": "가격 결정력의 흔적. 유통·제조 하청은 구조적으로 낮아요"
+     },
+     {
+      "name": "차입금을 정상 이익 4년 안에 갚을 수 있음",
+      "ok": true,
+      "val": "0.8년",
+      "note": "금융사는 해당 없음"
+     }
+    ],
+    "lynch": [
+     {
+      "name": "PEG 1 이하 (PER ÷ 이익 성장률)",
+      "ok": true,
+      "val": "0.45",
+      "note": "성장률 = 최근 5년 순이익 연평균 12.8%(상한 50%)"
+     },
+     {
+      "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
+      "ok": true,
+      "val": "3.8",
+      "note": "2 이상이면 매우 좋음"
+     },
+     {
+      "name": "순현금 보유",
+      "ok": true,
+      "val": "258억",
+      "note": ""
+     },
+     {
+      "name": "차입금이 자본보다 적음",
+      "ok": true,
+      "val": "7%",
+      "note": ""
+     }
+    ],
+    "fisher": [
+     {
+      "name": "매출이 꾸준히 늘어남(최근 5년 중 4년 이상 증가)",
+      "ok": false,
+      "val": "2/5년 증가",
+      "note": "피셔 1번 질문: 매출 성장 잠재력"
+     },
+     {
+      "name": "영업이익률 개선(최근 3년 평균 > 이전 평균)",
+      "ok": true,
+      "val": "3.0% vs 2.2%",
+      "note": "피셔 5·6번 질문: 이익률과 개선 노력"
+     },
+     {
+      "name": "영업이익이 매출보다 빠르게 늘어남(5년)",
+      "ok": true,
+      "val": "9.6% vs 5.8%",
+      "note": "규모가 커질수록 남는 게 많아지는 사업인지(영업 레버리지)"
+     }
+    ],
+    "lynch_cat": "자산주",
+    "lynch_cat_note": "순현금·자산이 시가총액에 비해 큰 회사",
+    "buffett_take": "버핏 관점: 숫자 기준 2/6개 통과. 이익이 크게 오르내려(변동계수 0.46) 버핏이 말한 '10년 뒤 이익을 예측할 수 있는 사업'의 요건은 약해요. 사려면 정상 이익보다 충분히 싸야 해요.",
+    "lynch_take": "린치 관점: 자산주예요. 숨은 자산(현금·부동산·지분)이 주주에게 돌아올 길(배당·자사주·매각)이 있는지가 핵심이에요."
+   },
    "lens": {
+    "er5": {
+     "years": 5,
+     "method": "unified-2026-11-29",
+     "per_hist": [
+      [
+       "2017",
+       17.1
+      ],
+      [
+       "2018",
+       25.7
+      ],
+      [
+       "2019",
+       7.3
+      ],
+      [
+       "2020",
+       7.5
+      ],
+      [
+       "2021",
+       4.7
+      ],
+      [
+       "2022",
+       3.3
+      ],
+      [
+       "2023",
+       3.7
+      ],
+      [
+       "2024",
+       6.7
+      ],
+      [
+       "2025",
+       4.9
+      ]
+     ],
+     "per_mean": 7.4,
+     "per_src": "과거 연말 PER",
+     "cap_per": 7.4,
+     "c": 0.6,
+     "payout": 52.6,
+     "sc": {
+      "bear": {
+       "E_T": 12394,
+       "E1": 14000,
+       "g": -3.0,
+       "V0": 114738,
+       "up": 41.5,
+       "per": 6.7,
+       "pipeline": false,
+       "per_fv": 9.4,
+       "capped": true,
+       "stress": true,
+       "stress_cut": 8249,
+       "how": "불황 2016~2025 중 두 번째로 나쁜 해의 순이익률 0.8% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)",
+       "excess": 0,
+       "nc": 25810,
+       "value": 109454,
+       "cash": 38096,
+       "cash_fv": 47266,
+       "div": 34723,
+       "value_ps": 3888,
+       "cash_ps": 1679,
+       "div_ps": 1233,
+       "ret": 14.1,
+       "ret_fv": 18.4,
+       "ret_old": 7.5
+      },
+      "base": {
+       "E_T": 15154,
+       "E1": 14000,
+       "g": 2.0,
+       "V0": 138038,
+       "up": 70.2,
+       "per": 7.4,
+       "pipeline": false,
+       "per_fv": 9.9,
+       "capped": true,
+       "stress": false,
+       "stress_cut": 0,
+       "how": "",
+       "excess": 0,
+       "nc": 25810,
+       "value": 138166,
+       "cash": 42102,
+       "cash_fv": 51717,
+       "div": 38354,
+       "value_ps": 4908,
+       "cash_ps": 1837,
+       "div_ps": 1362,
+       "ret": 18.6,
+       "ret_fv": 22.9,
+       "ret_old": 14.9
+      },
+      "bull": {
+       "E_T": 17017,
+       "E1": 14000,
+       "g": 5.0,
+       "V0": 154820,
+       "up": 90.9,
+       "per": 7.4,
+       "pipeline": false,
+       "per_fv": 10.3,
+       "capped": true,
+       "stress": false,
+       "stress_cut": 0,
+       "how": "",
+       "excess": 0,
+       "nc": 25810,
+       "value": 151980,
+       "cash": 44704,
+       "cash_fv": 54597,
+       "div": 40805,
+       "value_ps": 5398,
+       "cash_ps": 1939,
+       "div_ps": 1449,
+       "ret": 20.6,
+       "ret_fv": 25.8,
+       "ret_old": 20.1
+      }
+     },
+     "weighted": 18.0,
+     "weights": {
+      "bear": 0.25,
+      "base": 0.5,
+      "bull": 0.25
+     },
+     "r": 10.5
+    },
+    "plan": {
+     "start_ps": 4094,
+     "add_ps": 3876,
+     "trim_ps": 5322,
+     "price": 2880,
+     "zone": "매수 구간(안전마진 확보)"
+    },
     "shocks": {
      "basis": "매출총이익률",
      "list": [],
@@ -20719,11 +21145,100 @@
      ],
      "base_rev": 690768,
      "sga": 44356
+    },
+    "peers": {
+     "group": "항만·하역·포워딩",
+     "n": 10,
+     "rows": [
+      {
+       "code": "000700",
+       "name": "유수홀딩스",
+       "self": false,
+       "mcap": 334600,
+       "rev": 466715,
+       "opm": 6.4,
+       "ni": 8029,
+       "roe": 2.4,
+       "per": 41.7,
+       "pbr": 1.0
+      },
+      {
+       "code": "004360",
+       "name": "세방",
+       "self": false,
+       "mcap": 274800,
+       "rev": 1228567,
+       "opm": 1.7,
+       "ni": 41626,
+       "roe": 3.4,
+       "per": 6.4,
+       "pbr": 0.21
+      },
+      {
+       "code": "003100",
+       "name": "선광",
+       "self": false,
+       "mcap": 133700,
+       "rev": 193592,
+       "opm": 23.2,
+       "ni": 41904,
+       "roe": 9.1,
+       "per": 3.0,
+       "pbr": 0.28
+      },
+      {
+       "code": "024800",
+       "name": "유성티엔에스",
+       "self": false,
+       "mcap": 120800,
+       "rev": 53581,
+       "opm": 4.1,
+       "ni": 37434,
+       "roe": 6.8,
+       "per": 2.9,
+       "pbr": 0.2
+      },
+      {
+       "code": "009070",
+       "name": "KCTC",
+       "self": false,
+       "mcap": 108600,
+       "rev": 1107382,
+       "opm": 3.7,
+       "ni": 20864,
+       "roe": 6.3,
+       "per": 5.2,
+       "pbr": 0.33
+      },
+      {
+       "code": "124560",
+       "name": "태웅로직스",
+       "self": false,
+       "mcap": 81900,
+       "rev": 1348677,
+       "opm": 1.4,
+       "ni": 6068,
+       "roe": 2.4,
+       "per": 13.5,
+       "pbr": 0.32
+      },
+      {
+       "code": "009180",
+       "name": "한솔로지스틱스",
+       "self": true,
+       "mcap": 81100,
+       "rev": 690768,
+       "opm": 3.0,
+       "ni": 13910,
+       "roe": 9.3,
+       "per": 5.8,
+       "pbr": 0.54
+      }
+     ],
+     "med_roe": 3.0,
+     "med_per": 6.4,
+     "med_opm": 2.9
     }
-   },
-   "alt": {
-    "method": "none",
-    "note": "시세나 주식수가 없어 계산할 수 없어요(상장폐지·합병 여부 확인 필요)."
    }
   },
   "032280": {
@@ -20762,7 +21277,388 @@
     "oneoff": []
    },
    "auto": true,
+   "price": 1516,
+   "price_date": "2026-12-27",
+   "price_source": "월별 시세 이력 최근 종가(2026-12)",
+   "mcap": 24600,
+   "mcap_eff": 23534,
+   "shares": 15523747,
+   "shares_check": {
+    "dart_common": 15510720,
+    "dart_period": "2026-11012",
+    "listed": 16226913,
+    "pref": null,
+    "pref_shares": null,
+    "pref_price": null
+   },
+   "equity": 64134,
+   "equity_source": "DART 2026Q3",
+   "net_cash": -25508,
+   "dividend_yield": null,
+   "per": 21.4,
+   "roe": 1.7,
+   "pbr": 0.37,
+   "net_debt_levered": -25508,
+   "dcf": {
+    "E1": 1400,
+    "r": 10.5,
+    "c": 0.6,
+    "note": "자동 가정: 과거 10년 순이익률과 추세 매출로 계산한 사이클 평균 이익을 그대로 썼어요.",
+    "fwd_per": 16.8,
+    "norm_per": 16.8,
+    "scenarios": {
+     "bear": {
+      "g": -3.0,
+      "value": 7919,
+      "per_share": 510,
+      "upside": -66.3
+     },
+     "base": {
+      "g": 2.0,
+      "value": 9882,
+      "per_share": 637,
+      "upside": -58.0
+     },
+     "bull": {
+      "g": 5.0,
+      "value": 11291,
+      "per_share": 727,
+      "upside": -52.0
+     }
+    },
+    "c_T": 0.6,
+    "roe_norm": 2.2,
+    "implied_g": 21.7,
+    "implied_E1": 3334,
+    "cycle": {
+     "position": "중립",
+     "note": "",
+     "path": [],
+     "excess": -301,
+     "excess_value": 0,
+     "excess_by": {
+      "bear": 0,
+      "base": 0,
+      "bull": 0
+     },
+     "bear_trough": false,
+     "ni_paths": {
+      "bear": [],
+      "base": [],
+      "bull": []
+     }
+    },
+    "net_cash_added": 0
+   },
+   "quant": {
+    "pos": "바닥권",
+    "period": "2025Q4~2026Q3",
+    "core": 1192,
+    "norm": 1355,
+    "ttm_ni": 1099,
+    "oneoff": false,
+    "E": 1274,
+    "per_share": 579,
+    "bear": 464,
+    "bull": 662,
+    "upside": -61.8,
+    "pct": 18,
+    "tier": "비싼 ⅓",
+    "exp_ex": -6.8
+   },
+   "marks": {
+    "pos": "중립",
+    "pos_src": "회사별 판단",
+    "pos_raw": "중립",
+    "weights": {
+     "bear": 0.25,
+     "base": 0.5,
+     "bull": 0.25
+    },
+    "weighted": 9744,
+    "weighted_ps": 628,
+    "weighted_upside": -58.6,
+    "stress": {
+     "E": -3054,
+     "margin": -3.0,
+     "g": -3.0,
+     "value": 0,
+     "per_share": 0,
+     "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 -3.0% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
+    },
+    "down_ps": 0,
+    "max_loss": 100.0,
+    "up_bull": -52.0,
+    "asym_ratio": null,
+    "asym": "불리",
+    "risk": {
+     "score": 67,
+     "grade": "높음",
+     "parts": {
+      "적자 이력": 12,
+      "이익 변동폭": 25,
+      "차입 부담": 10,
+      "하방 거리": 20
+     }
+    },
+    "mos": 40,
+    "buy_ps": 377,
+    "buy_gap": -75.1,
+    "implied_margin": 3.3,
+    "base_margin": 1.4,
+    "hist_margin": [
+     -3.8,
+     1.4,
+     3.4
+    ],
+    "verdict": "낙관 시나리오도 넘는 가격",
+    "tone": "neg",
+    "note": "지금 주가가 맞으려면 이익이 연 2.0%씩 늘면서 순이익률 3.3%가 이어져야 해요(과거 -3.8%~3.4%, 평균 1.4%, 이 리포트의 정상 이익 가정 1.4%). 평균보다 좋은 수익성이 이어진다는 낙관이 들어 있어요. 그 근거(신제품·점유율·가격 결정력)가 확인되는지가 관건이에요. 불황이 길어지면 최대 약 100% 손실, 낙관 시나리오면 -52%로 손익 구조는 '불리'예요."
+   },
+   "metrics": {
+    "q": "2026Q3",
+    "ttm_period": "2025Q4~2026Q3",
+    "per_q": 154.8,
+    "ni_q": 38,
+    "por_ttm": 14.3,
+    "op_ttm": 1648,
+    "por_q": 24.7,
+    "op_q": 238,
+    "cns_per": null,
+    "div_yield": 2.56,
+    "dps": 40.0,
+    "debt_eq": 40,
+    "ret_1y": 9.1,
+    "ret_1y_from": "2025-12",
+    "ni_cagr5": null,
+    "rev_cagr5": 3.7,
+    "peg": null,
+    "peg_g": null
+   },
+   "checks": {
+    "buffett": [
+     {
+      "name": "정상 이익 기준 ROE 15% 이상",
+      "ok": false,
+      "val": "2.2%",
+      "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
+     },
+     {
+      "name": "최근 4분기 ROE 15% 이상",
+      "ok": false,
+      "val": "1.7%",
+      "note": ""
+     },
+     {
+      "name": "최근 10년 적자 낸 해 없음",
+      "ok": false,
+      "val": "2020·2021",
+      "note": ""
+     },
+     {
+      "name": "영업이익률이 안정적(변동계수 0.35 미만)",
+      "ok": false,
+      "val": "1.37",
+      "note": "표준편차 ÷ 평균, 작을수록 예측 가능한 사업"
+     },
+     {
+      "name": "매출총이익률 40% 이상(5년 평균)",
+      "ok": false,
+      "val": "7.3%",
+      "note": "가격 결정력의 흔적. 유통·제조 하청은 구조적으로 낮아요"
+     },
+     {
+      "name": "차입금을 정상 이익 4년 안에 갚을 수 있음",
+      "ok": false,
+      "val": "18.4년",
+      "note": "금융사는 해당 없음"
+     }
+    ],
+    "lynch": [
+     {
+      "name": "PEG 1 이하 (PER ÷ 이익 성장률)",
+      "ok": null,
+      "val": "–",
+      "note": "5년 전 또는 지금이 적자라 성장률 계산 불가"
+     },
+     {
+      "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
+      "ok": null,
+      "val": "–",
+      "note": "2 이상이면 매우 좋음"
+     },
+     {
+      "name": "순현금 보유",
+      "ok": false,
+      "val": "-255억",
+      "note": ""
+     },
+     {
+      "name": "차입금이 자본보다 적음",
+      "ok": true,
+      "val": "40%",
+      "note": ""
+     }
+    ],
+    "fisher": [
+     {
+      "name": "매출이 꾸준히 늘어남(최근 5년 중 4년 이상 증가)",
+      "ok": true,
+      "val": "4/5년 증가",
+      "note": "피셔 1번 질문: 매출 성장 잠재력"
+     },
+     {
+      "name": "영업이익률 개선(최근 3년 평균 > 이전 평균)",
+      "ok": true,
+      "val": "2.1% vs 1.3%",
+      "note": "피셔 5·6번 질문: 이익률과 개선 노력"
+     },
+     {
+      "name": "영업이익이 매출보다 빠르게 늘어남(5년)",
+      "ok": null,
+      "val": "–",
+      "note": "규모가 커질수록 남는 게 많아지는 사업인지(영업 레버리지)"
+     }
+    ],
+    "lynch_cat": "경기순환주",
+    "lynch_cat_note": "업황에 따라 이익이 크게 오르내리는 회사",
+    "buffett_take": "버핏 관점: 숫자 기준 0/6개 통과. 이익이 크게 오르내려(적자 2020·2021년) 버핏이 말한 '10년 뒤 이익을 예측할 수 있는 사업'의 요건은 약해요. 사려면 정상 이익보다 충분히 싸야 해요.",
+    "lynch_take": "린치 관점: 경기순환주예요. 린치는 경기순환주의 PER이 가장 낮을 때가 이익 정점일 수 있다고 경고했어요. 공급 증가(증설·재고)와 가격 둔화 신호를 지켜봐야 해요."
+   },
    "lens": {
+    "er5": {
+     "years": 5,
+     "method": "unified-2026-11-29",
+     "per_hist": [
+      [
+       "2017",
+       16.0
+      ],
+      [
+       "2018",
+       11.9
+      ],
+      [
+       "2019",
+       9.4
+      ],
+      [
+       "2022",
+       24.8
+      ],
+      [
+       "2023",
+       10.7
+      ],
+      [
+       "2024",
+       32.5
+      ],
+      [
+       "2025",
+       22.5
+      ]
+     ],
+     "per_mean": 17.2,
+     "per_src": "과거 연말 PER",
+     "cap_per": 17.2,
+     "c": 0.6,
+     "payout": 56.5,
+     "sc": {
+      "bear": {
+       "E_T": 1239,
+       "E1": 1400,
+       "g": -3.0,
+       "V0": 7919,
+       "up": -66.3,
+       "per": 0.0,
+       "pipeline": false,
+       "per_fv": 6.6,
+       "capped": false,
+       "stress": true,
+       "stress_cut": 9362,
+       "how": "불황 2016~2025 중 두 번째로 나쁜 해의 순이익률 -3.0% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)",
+       "excess": 0,
+       "nc": 0,
+       "value": 0,
+       "cash": 3955,
+       "cash_fv": 4908,
+       "div": 3728,
+       "value_ps": 0,
+       "cash_ps": 316,
+       "div_ps": 240,
+       "ret": -26.9,
+       "ret_fv": -11.1,
+       "ret_old": -7.3
+      },
+      "base": {
+       "E_T": 1515,
+       "E1": 1400,
+       "g": 2.0,
+       "V0": 9882,
+       "up": -58.0,
+       "per": 7.2,
+       "pipeline": false,
+       "per_fv": 7.2,
+       "capped": false,
+       "stress": false,
+       "stress_cut": 0,
+       "how": "",
+       "excess": 0,
+       "nc": 0,
+       "value": 10910,
+       "cash": 4371,
+       "cash_fv": 5370,
+       "div": 4118,
+       "value_ps": 703,
+       "cash_ps": 346,
+       "div_ps": 265,
+       "ret": -7.1,
+       "ret_fv": -7.1,
+       "ret_old": 2.1
+      },
+      "bull": {
+       "E_T": 1702,
+       "E1": 1400,
+       "g": 5.0,
+       "V0": 11291,
+       "up": -52.0,
+       "per": 7.6,
+       "pipeline": false,
+       "per_fv": 7.6,
+       "capped": false,
+       "stress": false,
+       "stress_cut": 0,
+       "how": "",
+       "excess": 0,
+       "nc": 0,
+       "value": 12933,
+       "cash": 4642,
+       "cash_fv": 5669,
+       "div": 4381,
+       "value_ps": 833,
+       "cash_ps": 365,
+       "div_ps": 282,
+       "ret": -4.6,
+       "ret_fv": -4.6,
+       "ret_old": 7.7
+      }
+     },
+     "weighted": -11.4,
+     "weights": {
+      "bear": 0.25,
+      "base": 0.5,
+      "bull": 0.25
+     },
+     "r": 10.5
+    },
+    "plan": {
+     "start_ps": 637,
+     "add_ps": 377,
+     "trim_ps": 727,
+     "price": 1516,
+     "zone": "비중 축소 구간"
+    },
     "shocks": {
      "basis": "매출총이익률",
      "list": [
@@ -20931,11 +21827,64 @@
      ],
      "base_rev": 102026,
      "sga": 6909
+    },
+    "peers": {
+     "group": "육운·물류설비",
+     "n": 4,
+     "rows": [
+      {
+       "code": "319400",
+       "name": "현대무벡스",
+       "self": false,
+       "mcap": 2089400,
+       "rev": 383078,
+       "opm": 2.3,
+       "ni": 8212,
+       "roe": 5.1,
+       "per": 251.8,
+       "pbr": 12.88
+      },
+      {
+       "code": "000650",
+       "name": "천일고속",
+       "self": false,
+       "mcap": 347300,
+       "rev": 48072,
+       "opm": -10.6,
+       "ni": -7645,
+       "roe": -161.7,
+       "per": null,
+       "pbr": 73.34
+      },
+      {
+       "code": "084670",
+       "name": "동양고속",
+       "self": false,
+       "mcap": 103100,
+       "rev": 131906,
+       "opm": 2.0,
+       "ni": -711,
+       "roe": -1.4,
+       "per": null,
+       "pbr": 1.79
+      },
+      {
+       "code": "032280",
+       "name": "삼일",
+       "self": true,
+       "mcap": 24600,
+       "rev": 102026,
+       "opm": 1.6,
+       "ni": 1099,
+       "roe": 1.7,
+       "per": 21.4,
+       "pbr": 0.37
+      }
+     ],
+     "med_roe": 0.2,
+     "med_per": 136.6,
+     "med_opm": 1.8
     }
-   },
-   "alt": {
-    "method": "none",
-    "note": "시세나 주식수가 없어 계산할 수 없어요(상장폐지·합병 여부 확인 필요)."
    }
   }
  },
@@ -20962,7 +21911,7 @@
  },
  "marks_meta": {
   "temperature": {
-   "n": 25,
+   "n": 27,
    "median_upside": -0.2,
    "share_above": 52,
    "label": "중간",
@@ -20971,10 +21920,10 @@
   "market": [
    {
     "industry": "cosmetics",
-    "n": 44,
-    "median_upside": 4.0,
-    "share_above": 48,
-    "label": "중간",
+    "n": 70,
+    "median_upside": 14.0,
+    "share_above": 43,
+    "label": "다소 차가움",
     "shift": 0
    },
    {
@@ -20987,39 +21936,39 @@
    },
    {
     "industry": "chem",
-    "n": 54,
-    "median_upside": -5.0,
-    "share_above": 54,
+    "n": 97,
+    "median_upside": -3.5,
+    "share_above": 53,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "battery",
-    "n": 65,
+    "n": 67,
     "median_upside": -51.7,
-    "share_above": 86,
+    "share_above": 87,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
+    "industry": "food",
+    "n": 80,
+    "median_upside": 39.5,
+    "share_above": 36,
+    "label": "냉각(비관 쪽)",
+    "shift": -1
+   },
+   {
     "industry": "apparel",
-    "n": 32,
-    "median_upside": -2.1,
+    "n": 46,
+    "median_upside": -2.5,
     "share_above": 50,
     "label": "중간",
     "shift": 0
    },
    {
-    "industry": "food",
-    "n": 48,
-    "median_upside": 15.8,
-    "share_above": 46,
-    "label": "다소 차가움",
-    "shift": 0
-   },
-   {
     "industry": "logistics",
-    "n": 25,
+    "n": 27,
     "median_upside": -0.2,
     "share_above": 52,
     "label": "중간",
@@ -21027,9 +21976,9 @@
    },
    {
     "industry": "auto",
-    "n": 55,
-    "median_upside": 44.6,
-    "share_above": 35,
+    "n": 98,
+    "median_upside": 32.1,
+    "share_above": 41,
     "label": "냉각(비관 쪽)",
     "shift": -1
    },
@@ -21043,18 +21992,18 @@
    },
    {
     "industry": "bio",
-    "n": 65,
-    "median_upside": -26.3,
-    "share_above": 63,
-    "label": "과열(낙관 쪽)",
-    "shift": 1
+    "n": 129,
+    "median_upside": -13.7,
+    "share_above": 57,
+    "label": "다소 뜨거움",
+    "shift": 0
    },
    {
     "industry": "construction",
-    "n": 64,
-    "median_upside": -3.8,
-    "share_above": 53,
-    "label": "중간",
+    "n": 91,
+    "median_upside": -12.2,
+    "share_above": 59,
+    "label": "다소 뜨거움",
     "shift": 0
    },
    {
@@ -21067,25 +22016,65 @@
    },
    {
     "industry": "energy",
-    "n": 89,
-    "median_upside": -43.8,
-    "share_above": 72,
+    "n": 101,
+    "median_upside": -40.2,
+    "share_above": 70,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "internet",
-    "n": 69,
-    "median_upside": -22.6,
-    "share_above": 64,
+    "n": 77,
+    "median_upside": -22.4,
+    "share_above": 62,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
    {
     "industry": "finance",
-    "n": 75,
-    "median_upside": -19.2,
+    "n": 80,
+    "median_upside": -19.5,
     "share_above": 57,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "electronics",
+    "n": 116,
+    "median_upside": -20.1,
+    "share_above": 55,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "telecom",
+    "n": 42,
+    "median_upside": -34.1,
+    "share_above": 67,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "defense",
+    "n": 12,
+    "median_upside": -52.0,
+    "share_above": 83,
+    "label": "과열(낙관 쪽)",
+    "shift": 1
+   },
+   {
+    "industry": "machine",
+    "n": 39,
+    "median_upside": -12.2,
+    "share_above": 64,
+    "label": "다소 뜨거움",
+    "shift": 0
+   },
+   {
+    "industry": "software",
+    "n": 96,
+    "median_upside": -28.6,
+    "share_above": 75,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
