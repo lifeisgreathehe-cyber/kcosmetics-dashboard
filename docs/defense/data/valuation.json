@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "method": "방산·항공우주 사이클을 반영한 내재가치예요. ① 정상 이익(E1): 최근 1년 순이익이 아니라 회사별로 '수주잔고가 평균 속도로 매출이 되는 해'의 지배주주순이익을 썼어요. 방산은 수출 계약(폴란드 K2·K9, 중동 천궁-II)이 인도되는 해에 이익이 몰리고, 인도 시점이 한 분기만 밀려도 분기 이익이 반 토막 나요(한화에어로스페이스 2026년 3분기). 그래서 수주잔고(현재 4사 합계 약 100조원) ÷ 연 매출로 몇 년치 일감이 있는지와 수출 비중(이익률이 내수의 2~3배)을 보고 정했어요. ② 지금 이익이 정상보다 높거나 낮은 부분은 수주잔고가 소화되는 1~3년만 이어진다고 보고 현재가치만 더하거나 빼요. ③ 성장률(g)은 유럽·중동 재무장, 국방비 증가, 우주 산업처럼 구조적인 부분만 반영해요. ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인해요. 체계업체가 받은 선수금(계약부채)은 납품 대금이라 순현금에 더하지 않았어요. 적자인 우주·항공 부품 회사는 정상 이익을 잡을 수 없어 회복 확률을 가중한 자산가치(대체 적정가)로 봐요.",
  "terminal_growth": 2.0,
  "asof": "2026-12-17",
@@ -59,7 +59,7 @@
    "shares_check": {
     "dart_common": 51877321,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 51563401,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -209,9 +209,9 @@
     "op_ttm": 3264050,
     "por_q": 18.8,
     "op_q": 452047,
-    "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "cns_per": 23.81,
+    "div_yield": 0.94,
+    "dps": 7000.0,
     "debt_eq": 149,
     "ret_1y": -30.2,
     "ret_1y_from": "2025-12",
@@ -269,7 +269,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "2.0",
+      "val": "2.1",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -352,7 +352,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 16.4,
      "c": 0.6,
-     "payout": 0.0,
+     "payout": 26.1,
      "sc": {
       "bear": {
        "E_T": 1660263,
@@ -372,13 +372,13 @@
        "value": 16024538,
        "cash": 4968244,
        "cash_fv": 5996594,
-       "div": 0,
+       "div": 2255900,
        "value_ps": 308893,
        "cash_ps": 115592,
-       "div_ps": 0,
+       "div_ps": 43485,
        "ret": -8.4,
        "ret_fv": -8.4,
-       "ret_old": -13.6
+       "ret_old": -11.4
       },
       "base": {
        "E_T": 2635380,
@@ -398,13 +398,13 @@
        "value": 31683248,
        "cash": 6422371,
        "cash_fv": 7594654,
-       "div": 0,
+       "div": 2891622,
        "value_ps": 610734,
        "cash_ps": 146396,
-       "div_ps": 0,
+       "div_ps": 55740,
        "ret": 2.9,
        "ret_fv": 2.9,
-       "ret_old": 1.5
+       "ret_old": 3.1
       },
       "bull": {
        "E_T": 3148211,
@@ -424,13 +424,13 @@
        "value": 41307570,
        "cash": 7232875,
        "cash_fv": 8513120,
-       "div": 0,
+       "div": 3225960,
        "value_ps": 796255,
        "cash_ps": 164101,
-       "div_ps": 0,
+       "div_ps": 62184,
        "ret": 7.9,
        "ret_fv": 7.9,
-       "ret_old": 9.4
+       "ret_old": 10.7
       }
      },
      "weighted": -0.9,
@@ -678,7 +678,7 @@
        "code": "047810",
        "name": "한국항공우주",
        "self": false,
-       "mcap": 10088700,
+       "mcap": 10088717,
        "rev": 4791588,
        "opm": 5.7,
        "ni": 158871,
@@ -755,13 +755,13 @@
    "price": 103500,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 10088700,
+   "mcap": 10088717,
    "mcap_eff": 10088700,
    "shares": 97475362,
    "shares_check": {
     "dart_common": 97475362,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 97475531,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -1045,9 +1045,9 @@
     "op_ttm": 271971,
     "por_q": 31.8,
     "op_q": 79416,
-    "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "cns_per": 52.34,
+    "div_yield": 0.46,
+    "dps": 500.0,
     "debt_eq": 146,
     "ret_1y": -9.5,
     "ret_1y_from": "2025-12",
@@ -1188,7 +1188,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": null,
      "c": 0.55,
-     "payout": 0.0,
+     "payout": 30.7,
      "sc": {
       "bear": {
        "E_T": 280000,
@@ -1208,13 +1208,13 @@
        "value": 2564205,
        "cash": 770000,
        "cash_fv": 930871,
-       "div": 0,
+       "div": 429485,
        "value_ps": 26306,
        "cash_ps": 9550,
-       "div_ps": 0,
+       "div_ps": 4406,
        "ret": -19.1,
        "ret_fv": -17.9,
-       "ret_old": -13.4
+       "ret_old": -12.0
       },
       "base": {
        "E_T": 409948,
@@ -1234,13 +1234,13 @@
        "value": 5018490,
        "cash": 940185,
        "cash_fv": 1117155,
-       "div": 0,
+       "div": 529147,
        "value_ps": 51485,
        "cash_ps": 11461,
-       "div_ps": 0,
+       "div_ps": 5429,
        "ret": -9.5,
        "ret_fv": -9.5,
-       "ret_old": 0.3
+       "ret_old": 1.3
       },
       "bull": {
        "E_T": 489722,
@@ -1260,13 +1260,13 @@
        "value": 6594317,
        "cash": 1038327,
        "cash_fv": 1223932,
-       "div": 0,
+       "div": 590329,
        "value_ps": 67651,
        "cash_ps": 12556,
-       "div_ps": 0,
+       "div_ps": 6056,
        "ret": -5.0,
        "ret_fv": -5.0,
-       "ret_old": 7.8
+       "ret_old": 8.7
       }
      },
      "weighted": -12.7,
@@ -1573,7 +1573,7 @@
        "code": "047810",
        "name": "한국항공우주",
        "self": true,
-       "mcap": 10088700,
+       "mcap": 10088717,
        "rev": 4791588,
        "opm": 5.7,
        "ni": 158871,
@@ -1656,7 +1656,7 @@
    "shares_check": {
     "dart_common": 22132053,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 22000000,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -1794,9 +1794,9 @@
     "op_ttm": 383021,
     "por_q": 34.1,
     "op_q": 67591,
-    "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "cns_per": 35.21,
+    "div_yield": 0.68,
+    "dps": 2950.0,
     "debt_eq": 145,
     "ret_1y": -1.1,
     "ret_1y_from": "2025-12",
@@ -1929,7 +1929,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 17.4,
      "c": 0.55,
-     "payout": 0.0,
+     "payout": 29.3,
      "sc": {
       "bear": {
        "E_T": 300000,
@@ -1949,13 +1949,13 @@
        "value": 2578546,
        "cash": 825000,
        "cash_fv": 997362,
-       "div": 0,
+       "div": 440119,
        "value_ps": 116507,
        "cash_ps": 45064,
-       "div_ps": 0,
+       "div_ps": 19886,
        "ret": -17.3,
        "ret_fv": -15.5,
-       "ret_old": -19.3
+       "ret_old": -17.2
       },
       "base": {
        "E_T": 439230,
@@ -1975,13 +1975,13 @@
        "value": 5238422,
        "cash": 1007342,
        "cash_fv": 1196952,
-       "div": 0,
+       "div": 542248,
        "value_ps": 236689,
        "cash_ps": 54082,
-       "div_ps": 0,
+       "div_ps": 24501,
        "ret": -6.9,
        "ret_fv": -6.9,
-       "ret_old": -6.5
+       "ret_old": -5.0
       },
       "bull": {
        "E_T": 524702,
@@ -2001,13 +2001,13 @@
        "value": 6831223,
        "cash": 1112493,
        "cash_fv": 1311355,
-       "div": 0,
+       "div": 604945,
        "value_ps": 308657,
        "cash_ps": 59251,
-       "div_ps": 0,
+       "div_ps": 27333,
        "ret": -2.5,
        "ret_fv": -2.5,
-       "ret_old": 0.5
+       "ret_old": 1.7
       }
      },
      "weighted": -10.4,
@@ -2275,7 +2275,7 @@
        "code": "047810",
        "name": "한국항공우주",
        "self": false,
-       "mcap": 10088700,
+       "mcap": 10088717,
        "rev": 4791588,
        "opm": 5.7,
        "ni": 158871,
@@ -2369,7 +2369,7 @@
    "shares_check": {
     "dart_common": 109142857,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 109142466,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -2526,9 +2526,9 @@
     "op_ttm": 971115,
     "por_q": 6.9,
     "op_q": 247074,
-    "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "cns_per": 10.07,
+    "div_yield": 0.82,
+    "dps": 600.0,
     "debt_eq": 4,
     "ret_1y": -66.8,
     "ret_1y_from": "2025-12",
@@ -2586,7 +2586,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "5.7",
+      "val": "5.8",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -2657,7 +2657,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 20.1,
      "c": 0.6,
-     "payout": 0.0,
+     "payout": 8.3,
      "sc": {
       "bear": {
        "E_T": 531176,
@@ -2677,13 +2677,13 @@
        "value": 5030473,
        "cash": 884353,
        "cash_fv": 1087433,
-       "div": 0,
+       "div": 235685,
        "value_ps": 46091,
        "cash_ps": 9963,
-       "div_ps": 0,
+       "div_ps": 2159,
        "ret": -2.1,
        "ret_fv": -2.1,
-       "ret_old": -3.9
+       "ret_old": -3.1
       },
       "base": {
        "E_T": 701915,
@@ -2703,13 +2703,13 @@
        "value": 7574633,
        "cash": 2117053,
        "cash_fv": 2568636,
-       "div": 0,
+       "div": 327429,
        "value_ps": 69401,
        "cash_ps": 23535,
-       "div_ps": 0,
+       "div_ps": 3000,
        "ret": 8.3,
        "ret_fv": 8.3,
-       "ret_old": 12.2
+       "ret_old": 12.8
       },
       "bull": {
        "E_T": 816293,
@@ -2729,13 +2729,13 @@
        "value": 9470273,
        "cash": 2368314,
        "cash_fv": 2854326,
-       "div": 0,
+       "div": 327429,
        "value_ps": 86770,
        "cash_ps": 26152,
-       "div_ps": 0,
+       "div_ps": 3000,
        "ret": 12.6,
        "ret_fv": 12.6,
-       "ret_old": 20.1
+       "ret_old": 20.6
       }
      },
      "weighted": 3.5,
@@ -2978,7 +2978,7 @@
        "code": "047810",
        "name": "한국항공우주",
        "self": false,
-       "mcap": 10088700,
+       "mcap": 10088717,
        "rev": 4791588,
        "opm": 5.7,
        "ni": 158871,
@@ -3071,7 +3071,7 @@
    "shares_check": {
     "dart_common": 189601083,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 188919718,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -3213,9 +3213,9 @@
     "op_ttm": 242848,
     "por_q": 26.5,
     "op_q": 99150,
-    "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "cns_per": 123.05,
+    "div_yield": 0.71,
+    "dps": 500.0,
     "debt_eq": 53,
     "ret_1y": 1.8,
     "ret_1y_from": "2025-12",
@@ -3348,7 +3348,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 23.9,
      "c": 0.6,
-     "payout": 0.0,
+     "payout": 100,
      "sc": {
       "bear": {
        "E_T": 260000,
@@ -3368,13 +3368,13 @@
        "value": 2006537,
        "cash": 780000,
        "cash_fv": 942960,
-       "div": 0,
+       "div": 1300000,
        "value_ps": 10583,
        "cash_ps": 4973,
-       "div_ps": 0,
+       "div_ps": 6857,
        "ret": -22.4,
        "ret_fv": -21.0,
-       "ret_old": -18.5
+       "ret_old": -13.6
       },
       "base": {
        "E_T": 353727,
@@ -3394,13 +3394,13 @@
        "value": 3615235,
        "cash": 915190,
        "cash_fv": 1091071,
-       "div": 0,
+       "div": 1534318,
        "value_ps": 19068,
        "cash_ps": 5755,
-       "div_ps": 0,
+       "div_ps": 8092,
        "ret": -14.8,
        "ret_fv": -14.8,
-       "ret_old": -7.1
+       "ret_old": -3.5
       },
       "bull": {
        "E_T": 423923,
@@ -3420,13 +3420,13 @@
        "value": 4730985,
        "cash": 1010922,
        "cash_fv": 1195390,
-       "div": 0,
+       "div": 1709808,
        "value_ps": 24952,
        "cash_ps": 6305,
-       "div_ps": 0,
+       "div_ps": 9018,
        "ret": -10.8,
        "ret_fv": -10.8,
-       "ret_old": -0.2
+       "ret_old": 2.9
       }
      },
      "weighted": -17.2,
@@ -3721,7 +3721,7 @@
        "code": "047810",
        "name": "한국항공우주",
        "self": false,
-       "mcap": 10088700,
+       "mcap": 10088717,
        "rev": 4791588,
        "opm": 5.7,
        "ni": 158871,
@@ -3810,7 +3810,7 @@
    "shares_check": {
     "dart_common": 49066667,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 48781038,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -4428,7 +4428,7 @@
        "code": "266690",
        "name": "덕산넵코어스",
        "self": false,
-       "mcap": 100600,
+       "mcap": 101433,
        "rev": 51755,
        "opm": 5.3,
        "ni": 2304,
@@ -4440,7 +4440,7 @@
        "code": "361390",
        "name": "제노코",
        "self": false,
-       "mcap": 83800,
+       "mcap": 83966,
        "rev": 49473,
        "opm": -6.5,
        "ni": -2196,
@@ -4546,7 +4546,7 @@
    "shares_check": {
     "dart_common": 29616088,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 29495652,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -4686,8 +4686,8 @@
     "por_q": 12.4,
     "op_q": 1633,
     "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "div_yield": 1.03,
+    "dps": 30.0,
     "debt_eq": 45,
     "ret_1y": -22.3,
     "ret_1y_from": "2025-12",
@@ -4745,7 +4745,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "0.3",
+      "val": "0.4",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -4812,7 +4812,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 34.4,
      "c": 0.55,
-     "payout": 0.0,
+     "payout": 29.0,
      "sc": {
       "bear": {
        "E_T": 3099,
@@ -4832,13 +4832,13 @@
        "value": 7927,
        "cash": 9065,
        "cash_fv": 11596,
-       "div": 0,
+       "div": 4791,
        "value_ps": 268,
        "cash_ps": 392,
-       "div_ps": 0,
+       "div_ps": 162,
        "ret": -24.8,
        "ret_fv": -18.3,
-       "ret_old": -7.7
+       "ret_old": -6.1
       },
       "base": {
        "E_T": 3939,
@@ -4858,13 +4858,13 @@
        "value": 25411,
        "cash": 10220,
        "cash_fv": 12899,
-       "div": 0,
+       "div": 5402,
        "value_ps": 858,
        "cash_ps": 436,
-       "div_ps": 0,
+       "div_ps": 182,
        "ret": -13.9,
        "ret_fv": -13.9,
-       "ret_old": 4.0
+       "ret_old": 5.1
       },
       "bull": {
        "E_T": 4419,
@@ -4884,13 +4884,13 @@
        "value": 30067,
        "cash": 10851,
        "cash_fv": 13607,
-       "div": 0,
+       "div": 5750,
        "value_ps": 1015,
        "cash_ps": 459,
-       "div_ps": 0,
+       "div_ps": 194,
        "ret": -11.6,
        "ret_fv": -11.6,
-       "ret_old": 10.4
+       "ret_old": 11.3
       }
      },
      "weighted": -16.7,
@@ -5181,7 +5181,7 @@
        "code": "266690",
        "name": "덕산넵코어스",
        "self": false,
-       "mcap": 100600,
+       "mcap": 101433,
        "rev": 51755,
        "opm": 5.3,
        "ni": 2304,
@@ -5193,7 +5193,7 @@
        "code": "361390",
        "name": "제노코",
        "self": false,
-       "mcap": 83800,
+       "mcap": 83966,
        "rev": 49473,
        "opm": -6.5,
        "ni": -2196,
@@ -5288,7 +5288,7 @@
    "shares_check": {
     "dart_common": 14120879,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 14113390,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -5724,7 +5724,7 @@
        "code": "266690",
        "name": "덕산넵코어스",
        "self": false,
-       "mcap": 100600,
+       "mcap": 101433,
        "rev": 51755,
        "opm": 5.3,
        "ni": 2304,
@@ -5736,7 +5736,7 @@
        "code": "361390",
        "name": "제노코",
        "self": false,
-       "mcap": 83800,
+       "mcap": 83966,
        "rev": 49473,
        "opm": -6.5,
        "ni": -2196,
@@ -5891,13 +5891,13 @@
    "price": 8620,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 83800,
+   "mcap": 83966,
    "mcap_eff": 83800,
    "shares": 9721578,
    "shares_check": {
     "dart_common": 9721578,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 9740840,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -6293,7 +6293,7 @@
        "code": "266690",
        "name": "덕산넵코어스",
        "self": false,
-       "mcap": 100600,
+       "mcap": 101433,
        "rev": 51755,
        "opm": 5.3,
        "ni": 2304,
@@ -6305,7 +6305,7 @@
        "code": "361390",
        "name": "제노코",
        "self": true,
-       "mcap": 83800,
+       "mcap": 83966,
        "rev": 49473,
        "opm": -6.5,
        "ni": -2196,
@@ -6471,7 +6471,7 @@
    "shares_check": {
     "dart_common": 7331633,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 7306897,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -6626,8 +6626,8 @@
     "por_q": 18.3,
     "op_q": 5879,
     "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "div_yield": 0.78,
+    "dps": 450.0,
     "debt_eq": 8,
     "ret_1y": -23.1,
     "ret_1y_from": "2025-12",
@@ -6768,7 +6768,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 25.4,
      "c": 0.6,
-     "payout": 0.0,
+     "payout": 18.1,
      "sc": {
       "bear": {
        "E_T": 19000,
@@ -6788,13 +6788,13 @@
        "value": 165071,
        "cash": 55200,
        "cash_fv": 67944,
-       "div": 0,
+       "div": 17160,
        "value_ps": 22515,
        "cash_ps": 9267,
-       "div_ps": 0,
+       "div_ps": 2341,
        "ret": -11.6,
        "ret_fv": -9.7,
-       "ret_old": -7.2
+       "ret_old": -6.1
       },
       "base": {
        "E_T": 25849,
@@ -6814,13 +6814,13 @@
        "value": 287573,
        "cash": 65075,
        "cash_fv": 78867,
-       "div": 0,
+       "div": 20253,
        "value_ps": 39224,
        "cash_ps": 10757,
-       "div_ps": 0,
+       "div_ps": 2762,
        "ret": -3.2,
        "ret_fv": -3.2,
-       "ret_old": 5.7
+       "ret_old": 6.4
       },
       "bull": {
        "E_T": 30979,
@@ -6840,13 +6840,13 @@
        "value": 369617,
        "cash": 72416,
        "cash_fv": 87050,
-       "div": 0,
+       "div": 22569,
        "value_ps": 50414,
        "cash_ps": 11873,
-       "div_ps": 0,
+       "div_ps": 3078,
        "ret": 1.2,
        "ret_fv": 1.2,
-       "ret_old": 13.7
+       "ret_old": 14.3
       }
      },
      "weighted": -5.9,
@@ -7118,7 +7118,7 @@
        "code": "266690",
        "name": "덕산넵코어스",
        "self": false,
-       "mcap": 100600,
+       "mcap": 101433,
        "rev": 51755,
        "opm": 5.3,
        "ni": 2304,
@@ -7130,7 +7130,7 @@
        "code": "361390",
        "name": "제노코",
        "self": false,
-       "mcap": 83800,
+       "mcap": 83966,
        "rev": 49473,
        "opm": -6.5,
        "ni": -2196,
@@ -7219,7 +7219,7 @@
    "shares_check": {
     "dart_common": 5290698,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 5289421,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -7262,8 +7262,8 @@
     "por_q": 7.2,
     "op_q": 1580,
     "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "div_yield": 1.46,
+    "dps": 150.0,
     "debt_eq": 47,
     "ret_1y": -48.6,
     "ret_1y_from": "2025-12",
@@ -7595,7 +7595,7 @@
        "code": "266690",
        "name": "덕산넵코어스",
        "self": false,
-       "mcap": 100600,
+       "mcap": 101433,
        "rev": 51755,
        "opm": 5.3,
        "ni": 2304,
@@ -7607,7 +7607,7 @@
        "code": "361390",
        "name": "제노코",
        "self": false,
-       "mcap": 83800,
+       "mcap": 83966,
        "rev": 49473,
        "opm": -6.5,
        "ni": -2196,
@@ -7760,13 +7760,13 @@
    "price": 5340,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 100600,
+   "mcap": 101433,
    "mcap_eff": 100600,
    "shares": 18838951,
    "shares_check": {
     "dart_common": 18838951,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 18994889,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -8164,7 +8164,7 @@
        "code": "266690",
        "name": "덕산넵코어스",
        "self": true,
-       "mcap": 100600,
+       "mcap": 101433,
        "rev": 51755,
        "opm": 5.3,
        "ni": 2304,
@@ -8176,7 +8176,7 @@
        "code": "361390",
        "name": "제노코",
        "self": false,
-       "mcap": 83800,
+       "mcap": 83966,
        "rev": 49473,
        "opm": -6.5,
        "ni": -2196,
@@ -8321,55 +8321,56 @@
    "price": 12500,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 352900,
-   "mcap_eff": 352900,
-   "shares": 28232000,
+   "mcap": 343298,
+   "mcap_eff": 343298,
+   "shares": 27463840,
    "shares_check": {
     "dart_common": 28232000,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 27463814,
     "pref": null,
     "pref_shares": null,
-    "pref_price": null
+    "pref_price": null,
+    "note": "DART 유통주식수 28,232,000주 → 현재 상장 27,463,814주(보고서 이후 주식 수 변동)"
    },
    "equity": 189625,
    "equity_source": "DART 2026Q3",
    "net_cash": 21272,
    "dividend_yield": null,
-   "per": 8.6,
+   "per": 8.4,
    "roe": 21.7,
-   "pbr": 1.86,
+   "pbr": 1.81,
    "dcf": {
     "E1": 38000,
     "r": 10.0,
     "c": 0.6,
     "note": "정상 이익 380억원: 매출 4,200억원 × 영업이익률 12% × 세후. 최근 4개 분기 순이익 약 410억원.",
-    "fwd_per": 9.3,
-    "norm_per": 9.3,
+    "fwd_per": 9.0,
+    "norm_per": 9.0,
     "scenarios": {
      "bear": {
       "g": -2,
       "value": 297507,
-      "per_share": 10538,
-      "upside": -15.7
+      "per_share": 10833,
+      "upside": -13.3
      },
      "base": {
       "g": 6.0,
       "value": 431991,
-      "per_share": 15301,
-      "upside": 22.4
+      "per_share": 15729,
+      "upside": 25.8
      },
      "bull": {
       "g": 10.0,
       "value": 517246,
-      "per_share": 18321,
-      "upside": 46.6
+      "per_share": 18834,
+      "upside": 50.7
      }
     },
     "c_T": 0.8,
     "roe_norm": 20.0,
-    "implied_g": 1.4,
-    "implied_E1": 30708,
+    "implied_g": 0.8,
+    "implied_E1": 29823,
     "cycle": {
      "position": "상승기",
      "note": "지상장비 수출 양산.",
@@ -8417,13 +8418,13 @@
     "ttm_ni": 41099,
     "oneoff": false,
     "E": 40857,
-    "per_share": 9140,
-    "bear": 7376,
-    "bull": 10403,
-    "upside": -26.9,
+    "per_share": 9396,
+    "bear": 7582,
+    "bull": 10694,
+    "upside": -24.8,
     "pct": 92,
     "tier": "싼 ⅓",
-    "exp_ex": 8.5,
+    "exp_ex": 8.7,
     "conflict": false
    },
    "marks": {
@@ -8436,23 +8437,23 @@
      "bull": 0.15
     },
     "weighted": 390986,
-    "weighted_ps": 13849,
-    "weighted_upside": 10.8,
+    "weighted_ps": 14236,
+    "weighted_upside": 13.9,
     "stress": {
      "E": 33901,
      "margin": 7.9,
      "g": -2,
      "value": 294420,
-     "per_share": 10429,
+     "per_share": 10720,
      "how": "2023~2025 중 가장 나쁜 해의 순이익률 7.9% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 10429,
-    "max_loss": 16.6,
-    "up_bull": 46.6,
-    "asym_ratio": 2.8,
+    "down_ps": 10720,
+    "max_loss": 14.2,
+    "up_bull": 50.7,
+    "asym_ratio": 3.6,
     "asym": "유리",
     "risk": {
-     "score": 7,
+     "score": 6,
      "grade": "낮음",
      "parts": {
       "적자 이력": 0,
@@ -8462,9 +8463,9 @@
      }
     },
     "mos": 30,
-    "buy_ps": 9694,
-    "buy_gap": -22.4,
-    "implied_margin": 7.2,
+    "buy_ps": 9965,
+    "buy_gap": -20.3,
+    "implied_margin": 7.0,
     "base_margin": 8.9,
     "hist_margin": [
      7.9,
@@ -8473,20 +8474,20 @@
     ],
     "verdict": "가치 이하·안전마진 부족",
     "tone": "neu",
-    "note": "지금 주가가 맞으려면 이익이 연 6.0%씩 늘면서 순이익률 7.2%가 이어져야 해요(과거 7.9%~11.3%, 평균 9.6%, 이 리포트의 정상 이익 가정 8.9%). 과거 최악보다 낮은 수익성만 가정하고 있어요. 회사가 망가지지 않는다면 비관이 지나친 가격일 수 있어요. 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 17% 손실, 낙관 시나리오면 +47%로 손익 구조는 '유리'예요."
+    "note": "지금 주가가 맞으려면 이익이 연 6.0%씩 늘면서 순이익률 7.0%가 이어져야 해요(과거 7.9%~11.3%, 평균 9.6%, 이 리포트의 정상 이익 가정 8.9%). 과거 최악보다 낮은 수익성만 가정하고 있어요. 회사가 망가지지 않는다면 비관이 지나친 가격일 수 있어요. 업종 전체가 과열(낙관 쪽) 상태라 확률을 비관 쪽으로 조금 옮겼어요. 불황이 길어지면 최대 약 14% 손실, 낙관 시나리오면 +51%로 손익 구조는 '유리'예요."
    },
    "metrics": {
     "q": "2026Q3",
     "ttm_period": "2025Q4~2026Q3",
-    "per_q": 11.3,
+    "per_q": 11.0,
     "ni_q": 7804,
-    "por_ttm": 6.8,
+    "por_ttm": 6.7,
     "op_ttm": 51621,
-    "por_q": 9.3,
+    "por_q": 9.0,
     "op_q": 9523,
     "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "div_yield": 5.36,
+    "dps": 830.0,
     "debt_eq": 0,
     "ret_1y": -73.7,
     "ret_1y_from": "2025-12",
@@ -8580,25 +8581,25 @@
      "per_hist": [
       [
        "2024",
-       15.0
+       14.5
       ],
       [
        "2025",
-       29.5
+       28.7
       ]
      ],
-     "per_mean": 8.3,
+     "per_mean": 8.2,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.6,
-     "payout": 0.0,
+     "payout": 55.5,
      "sc": {
       "bear": {
        "E_T": 35050,
        "E1": 38000,
        "g": -2.0,
        "V0": 297507,
-       "up": -15.7,
+       "up": -13.3,
        "per": 9.4,
        "pipeline": false,
        "per_fv": 9.4,
@@ -8611,20 +8612,20 @@
        "value": 351269,
        "cash": 104015,
        "cash_fv": 127869,
-       "div": 0,
-       "value_ps": 12442,
-       "cash_ps": 4529,
-       "div_ps": 0,
-       "ret": 6.3,
-       "ret_fv": 6.3,
-       "ret_old": -11.4
+       "div": 101290,
+       "value_ps": 12790,
+       "cash_ps": 4656,
+       "div_ps": 3688,
+       "ret": 6.9,
+       "ret_fv": 6.9,
+       "ret_old": -3.1
       },
       "base": {
        "E_T": 47974,
        "E1": 38000,
        "g": 6.0,
        "V0": 431991,
-       "up": 22.4,
+       "up": 25.8,
        "per": 10.8,
        "pipeline": false,
        "per_fv": 10.8,
@@ -8637,20 +8638,20 @@
        "value": 537132,
        "cash": 130806,
        "cash_fv": 158594,
-       "div": 0,
-       "value_ps": 19026,
-       "cash_ps": 5618,
-       "div_ps": 0,
-       "ret": 14.5,
-       "ret_fv": 14.5,
-       "ret_old": 0.4
+       "div": 119211,
+       "value_ps": 19558,
+       "cash_ps": 5775,
+       "div_ps": 4341,
+       "ret": 15.2,
+       "ret_fv": 15.2,
+       "ret_old": 6.9
       },
       "bull": {
        "E_T": 55636,
        "E1": 38000,
        "g": 10.0,
        "V0": 517246,
-       "up": 46.6,
+       "up": 50.7,
        "per": 11.5,
        "pipeline": false,
        "per_fv": 11.5,
@@ -8663,16 +8664,16 @@
        "value": 660605,
        "cash": 143216,
        "cash_fv": 172424,
-       "div": 0,
-       "value_ps": 23399,
-       "cash_ps": 6107,
-       "div_ps": 0,
-       "ret": 18.7,
-       "ret_fv": 18.7,
-       "ret_old": 7.2
+       "div": 129834,
+       "value_ps": 24054,
+       "cash_ps": 6278,
+       "div_ps": 4727,
+       "ret": 19.4,
+       "ret_fv": 19.4,
+       "ret_old": 12.9
       }
      },
-     "weighted": 11.8,
+     "weighted": 12.5,
      "weights": {
       "bear": 0.4,
       "base": 0.45,
@@ -8681,9 +8682,9 @@
      "r": 10.0
     },
     "plan": {
-     "start_ps": 15301,
-     "add_ps": 9694,
-     "trim_ps": 18321,
+     "start_ps": 15729,
+     "add_ps": 9965,
+     "trim_ps": 18834,
      "price": 12500,
      "zone": "나눠 사기 구간"
     },
@@ -8796,13 +8797,13 @@
    "price": 5190,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 213100,
+   "mcap": 213925,
    "mcap_eff": 213100,
    "shares": 41059730,
    "shares_check": {
     "dart_common": 41059730,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 41218638,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -9058,7 +9059,7 @@
        23.2
       ]
      ],
-     "per_mean": 8.3,
+     "per_mean": 8.2,
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.6,
@@ -9308,16 +9309,17 @@
    "price": 3950,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 165300,
-   "mcap_eff": 165300,
-   "shares": 41848101,
+   "mcap": 290746,
+   "mcap_eff": 290746,
+   "shares": 73606582,
    "shares_check": {
     "dart_common": 41848101,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 73606557,
     "pref": null,
     "pref_shares": null,
-    "pref_price": null
+    "pref_price": null,
+    "note": "DART 유통주식수 41,848,101주 → 현재 상장 73,606,557주(보고서 이후 주식 수 변동)"
    },
    "equity": 305218,
    "equity_source": "DART 2026Q3",
@@ -9325,7 +9327,7 @@
    "dividend_yield": null,
    "per": null,
    "roe": -4.1,
-   "pbr": 0.54,
+   "pbr": 0.95,
    "skip": "적자가 이어져 정상 이익을 아직 잡을 수 없어요. 흑자가 2개 분기 이상 확인되면 적정가를 계산하고, 그 전에는 회복 확률을 가중한 자산가치(대체 적정가)로 봐요.",
    "cycle": {
     "position": "회복기",
@@ -9344,7 +9346,7 @@
     "ttm_period": "2025Q4~2026Q3",
     "per_q": null,
     "ni_q": -16011,
-    "por_ttm": 27.3,
+    "por_ttm": 48.0,
     "op_ttm": 6056,
     "por_q": null,
     "op_q": -4007,
@@ -9708,8 +9710,20 @@
     },
     "peers": {
      "group": "항공기 부품",
-     "n": 5,
+     "n": 6,
      "rows": [
+      {
+       "code": "067390",
+       "name": "아스트",
+       "self": true,
+       "mcap": 290746,
+       "rev": 241509,
+       "opm": 2.5,
+       "ni": -12518,
+       "roe": -4.1,
+       "per": null,
+       "pbr": 0.95
+      },
       {
        "code": "488900",
        "name": "비츠로넥스텍",
@@ -9721,18 +9735,6 @@
        "roe": -24.1,
        "per": null,
        "pbr": 4.84
-      },
-      {
-       "code": "067390",
-       "name": "아스트",
-       "self": true,
-       "mcap": 165300,
-       "rev": 241509,
-       "opm": 2.5,
-       "ni": -12518,
-       "roe": -4.1,
-       "per": null,
-       "pbr": 0.54
       },
       {
        "code": "274090",
@@ -9747,10 +9749,22 @@
        "pbr": 0.79
       },
       {
+       "code": "271160",
+       "name": "하나에어로",
+       "self": false,
+       "mcap": 95898,
+       "rev": null,
+       "opm": null,
+       "ni": null,
+       "roe": null,
+       "per": null,
+       "pbr": 2.42
+      },
+      {
        "code": "288180",
        "name": "케이피항공산업",
        "self": false,
-       "mcap": 37600,
+       "mcap": 37663,
        "rev": 56865,
        "opm": -0.7,
        "ni": -15515,
@@ -9825,23 +9839,23 @@
     "scenarios": {
      "bear": {
       "value": 55449,
-      "per_share": 1325,
-      "upside": -66.5
+      "per_share": 753,
+      "upside": -80.9
      },
      "base": {
       "value": 93002,
-      "per_share": 2222,
-      "upside": -43.7
+      "per_share": 1264,
+      "upside": -68.0
      },
      "bull": {
       "value": 180334,
-      "per_share": 4309,
-      "upside": 9.1
+      "per_share": 2450,
+      "upside": -38.0
      }
     },
     "pbr_fair": 0.3,
-    "ni_required": 21196,
-    "margin_required": 8.8
+    "ni_required": 37281,
+    "margin_required": 15.4
    }
   },
   "221840": {
@@ -9888,7 +9902,7 @@
    "shares_check": {
     "dart_common": 18718381,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 18674699,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -10240,8 +10254,20 @@
     },
     "peers": {
      "group": "항공기 부품",
-     "n": 5,
+     "n": 6,
      "rows": [
+      {
+       "code": "067390",
+       "name": "아스트",
+       "self": false,
+       "mcap": 290746,
+       "rev": 241509,
+       "opm": 2.5,
+       "ni": -12518,
+       "roe": -4.1,
+       "per": null,
+       "pbr": 0.95
+      },
       {
        "code": "488900",
        "name": "비츠로넥스텍",
@@ -10253,18 +10279,6 @@
        "roe": -24.1,
        "per": null,
        "pbr": 4.84
-      },
-      {
-       "code": "067390",
-       "name": "아스트",
-       "self": false,
-       "mcap": 165300,
-       "rev": 241509,
-       "opm": 2.5,
-       "ni": -12518,
-       "roe": -4.1,
-       "per": null,
-       "pbr": 0.54
       },
       {
        "code": "274090",
@@ -10279,10 +10293,22 @@
        "pbr": 0.79
       },
       {
+       "code": "271160",
+       "name": "하나에어로",
+       "self": false,
+       "mcap": 95898,
+       "rev": null,
+       "opm": null,
+       "ni": null,
+       "roe": null,
+       "per": null,
+       "pbr": 2.42
+      },
+      {
        "code": "288180",
        "name": "케이피항공산업",
        "self": false,
-       "mcap": 37600,
+       "mcap": 37663,
        "rev": 56865,
        "opm": -0.7,
        "ni": -15515,
@@ -10419,7 +10445,7 @@
    "shares_check": {
     "dart_common": 13818381,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 13771593,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -10821,8 +10847,20 @@
     },
     "peers": {
      "group": "항공기 부품",
-     "n": 5,
+     "n": 6,
      "rows": [
+      {
+       "code": "067390",
+       "name": "아스트",
+       "self": false,
+       "mcap": 290746,
+       "rev": 241509,
+       "opm": 2.5,
+       "ni": -12518,
+       "roe": -4.1,
+       "per": null,
+       "pbr": 0.95
+      },
       {
        "code": "488900",
        "name": "비츠로넥스텍",
@@ -10834,18 +10872,6 @@
        "roe": -24.1,
        "per": null,
        "pbr": 4.84
-      },
-      {
-       "code": "067390",
-       "name": "아스트",
-       "self": false,
-       "mcap": 165300,
-       "rev": 241509,
-       "opm": 2.5,
-       "ni": -12518,
-       "roe": -4.1,
-       "per": null,
-       "pbr": 0.54
       },
       {
        "code": "274090",
@@ -10860,10 +10886,22 @@
        "pbr": 0.79
       },
       {
+       "code": "271160",
+       "name": "하나에어로",
+       "self": false,
+       "mcap": 95898,
+       "rev": null,
+       "opm": null,
+       "ni": null,
+       "roe": null,
+       "per": null,
+       "pbr": 2.42
+      },
+      {
        "code": "288180",
        "name": "케이피항공산업",
        "self": false,
-       "mcap": 37600,
+       "mcap": 37663,
        "rev": 56865,
        "opm": -0.7,
        "ni": -15515,
@@ -10987,13 +11025,13 @@
    "price": 5090,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 37600,
+   "mcap": 37663,
    "mcap_eff": 37600,
    "shares": 7387033,
    "shares_check": {
     "dart_common": 7387033,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 7399425,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -11305,8 +11343,20 @@
     },
     "peers": {
      "group": "항공기 부품",
-     "n": 5,
+     "n": 6,
      "rows": [
+      {
+       "code": "067390",
+       "name": "아스트",
+       "self": false,
+       "mcap": 290746,
+       "rev": 241509,
+       "opm": 2.5,
+       "ni": -12518,
+       "roe": -4.1,
+       "per": null,
+       "pbr": 0.95
+      },
       {
        "code": "488900",
        "name": "비츠로넥스텍",
@@ -11318,18 +11368,6 @@
        "roe": -24.1,
        "per": null,
        "pbr": 4.84
-      },
-      {
-       "code": "067390",
-       "name": "아스트",
-       "self": false,
-       "mcap": 165300,
-       "rev": 241509,
-       "opm": 2.5,
-       "ni": -12518,
-       "roe": -4.1,
-       "per": null,
-       "pbr": 0.54
       },
       {
        "code": "274090",
@@ -11344,10 +11382,22 @@
        "pbr": 0.79
       },
       {
+       "code": "271160",
+       "name": "하나에어로",
+       "self": false,
+       "mcap": 95898,
+       "rev": null,
+       "opm": null,
+       "ni": null,
+       "roe": null,
+       "per": null,
+       "pbr": 2.42
+      },
+      {
        "code": "288180",
        "name": "케이피항공산업",
        "self": true,
-       "mcap": 37600,
+       "mcap": 37663,
        "rev": 56865,
        "opm": -0.7,
        "ni": -15515,
@@ -11438,9 +11488,261 @@
   "271160": {
    "name": "하나에어로",
    "group": "항공기 부품",
+   "price": 5410,
+   "price_date": "2026-11-27",
+   "price_source": "실적 랭킹 시드(종가)",
+   "mcap": 95898,
+   "mcap_eff": 95898,
+   "shares": 17726063,
+   "shares_check": {
+    "dart_common": null,
+    "dart_period": null,
+    "listed": 17726064,
+    "pref": null,
+    "pref_shares": null,
+    "pref_price": null,
+    "note": "DART 주식수 없음: 상장주식수 사용"
+   },
+   "equity": 39682,
+   "equity_source": "DART 2026Q3",
+   "net_cash": -27437,
+   "dividend_yield": null,
+   "pbr": 2.42,
+   "skip": "DART 10년 실적이 아직 수집되지 않았어요. 매일 07:10 자동 빈칸 채우기(fill-gaps)로 실적이 들어오면 사이클 평균 이익으로 적정가를 자동 계산해요.",
+   "cycle": {
+    "position": "회복기",
+    "note": "엔진 정비 회복."
+   },
+   "metrics": {
+    "q": "2026Q3",
+    "ttm_period": null,
+    "per_q": null,
+    "ni_q": -9,
+    "por_ttm": null,
+    "op_ttm": null,
+    "por_q": 39.5,
+    "op_q": 607,
+    "cns_per": null,
+    "div_yield": null,
+    "dps": null,
+    "debt_eq": 98,
+    "ret_1y": null,
+    "ret_1y_from": null,
+    "ni_cagr5": null,
+    "rev_cagr5": null,
+    "peg": null,
+    "peg_g": null
+   },
+   "checks": {
+    "buffett": [
+     {
+      "name": "정상 이익 기준 ROE 15% 이상",
+      "ok": null,
+      "val": "–",
+      "note": "연도별 자기자본을 아직 수집하지 않아 10년 평균 대신 정상 이익 ÷ 현재 자본"
+     },
+     {
+      "name": "최근 4분기 ROE 15% 이상",
+      "ok": null,
+      "val": "–",
+      "note": ""
+     },
+     {
+      "name": "최근 0년 적자 낸 해 없음",
+      "ok": null,
+      "val": "–",
+      "note": ""
+     },
+     {
+      "name": "영업이익률이 안정적(변동계수 0.35 미만)",
+      "ok": null,
+      "val": "–",
+      "note": "표준편차 ÷ 평균, 작을수록 예측 가능한 사업"
+     },
+     {
+      "name": "매출총이익률 40% 이상(5년 평균)",
+      "ok": null,
+      "val": "–",
+      "note": "가격 결정력의 흔적. 유통·제조 하청은 구조적으로 낮아요"
+     },
+     {
+      "name": "차입금을 정상 이익 4년 안에 갚을 수 있음",
+      "ok": null,
+      "val": "–",
+      "note": "금융사는 해당 없음"
+     }
+    ],
+    "lynch": [
+     {
+      "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
+      "ok": null,
+      "val": "–",
+      "note": "2 이상이면 매우 좋음"
+     },
+     {
+      "name": "순현금 보유",
+      "ok": false,
+      "val": "-274억",
+      "note": ""
+     },
+     {
+      "name": "차입금이 자본보다 적음",
+      "ok": true,
+      "val": "98%",
+      "note": ""
+     }
+    ],
+    "fisher": [
+     {
+      "name": "매출이 꾸준히 늘어남(최근 5년 중 4년 이상 증가)",
+      "ok": null,
+      "val": "0/-1년 증가",
+      "note": "피셔 1번 질문: 매출 성장 잠재력"
+     }
+    ],
+    "lynch_cat": "분류 불가",
+    "lynch_cat_note": "실적 이력이 짧아요",
+    "buffett_take": "버핏 관점: 숫자 기준 0/0개 통과. 약한 부분: .",
+    "lynch_take": "린치 관점: 꾸준히 크는 대형우량주예요. 린치는 이런 회사에서 30~50% 수익을 보고 비싸지면 갈아탔어요."
+   },
+   "lens": {
+    "peers": {
+     "group": "항공기 부품",
+     "n": 6,
+     "rows": [
+      {
+       "code": "067390",
+       "name": "아스트",
+       "self": false,
+       "mcap": 290746,
+       "rev": 241509,
+       "opm": 2.5,
+       "ni": -12518,
+       "roe": -4.1,
+       "per": null,
+       "pbr": 0.95
+      },
+      {
+       "code": "488900",
+       "name": "비츠로넥스텍",
+       "self": false,
+       "mcap": 224300,
+       "rev": 35451,
+       "opm": -24.6,
+       "ni": -11192,
+       "roe": -24.1,
+       "per": null,
+       "pbr": 4.84
+      },
+      {
+       "code": "274090",
+       "name": "켄코아에어로스페이스",
+       "self": false,
+       "mcap": 126300,
+       "rev": 103906,
+       "opm": -1.0,
+       "ni": -12011,
+       "roe": -7.5,
+       "per": null,
+       "pbr": 0.79
+      },
+      {
+       "code": "271160",
+       "name": "하나에어로",
+       "self": true,
+       "mcap": 95898,
+       "rev": null,
+       "opm": null,
+       "ni": null,
+       "roe": null,
+       "per": null,
+       "pbr": 2.42
+      },
+      {
+       "code": "288180",
+       "name": "케이피항공산업",
+       "self": false,
+       "mcap": 37663,
+       "rev": 56865,
+       "opm": -0.7,
+       "ni": -15515,
+       "roe": -46.7,
+       "per": null,
+       "pbr": 1.13
+      },
+      {
+       "code": "221840",
+       "name": "하이즈항공",
+       "self": false,
+       "mcap": 33300,
+       "rev": 97253,
+       "opm": 4.9,
+       "ni": 1749,
+       "roe": 2.7,
+       "per": 19.0,
+       "pbr": 0.51
+      }
+     ],
+     "med_roe": -7.5,
+     "med_per": 19.0,
+     "med_opm": -0.7
+    }
+   },
    "alt": {
-    "method": "none",
-    "note": "시세나 주식수가 없어 계산할 수 없어요(상장폐지·합병 여부 확인 필요)."
+    "method": "prob",
+    "p": 0.0,
+    "p_emp": 0.0,
+    "prof_years": 0,
+    "n_years": 0,
+    "years": 1,
+    "position": "회복기",
+    "rd": 5.0,
+    "r": 11.5,
+    "h": 0.5,
+    "liq_by": {
+     "bear": 0,
+     "base": 6122,
+     "bull": 19546
+    },
+    "int_cost": 1070,
+    "ni_rec": -1070,
+    "equity": 39682,
+    "nav": 39682,
+    "noa": 67119,
+    "net_cash": -27437,
+    "rev_base": 0,
+    "m_rec": 0.0,
+    "nopat_rec": 0,
+    "v_rec": 0,
+    "v_fail": 6122,
+    "start_ni": 0,
+    "start_raw": 0,
+    "loss_path": [
+     0
+    ],
+    "loss_pv": 0,
+    "opm": {},
+    "note": "DART 10년 실적이 아직 수집되지 않았어요. 매일 07:10 자동 빈칸 채우기(fill-gaps)로 실적이 들어오면 사이클 평균 이익으로 적정가를 자동 계산해요.",
+    "scenarios": {
+     "bear": {
+      "value": 0,
+      "per_share": 0,
+      "upside": -100.0
+     },
+     "base": {
+      "value": 6122,
+      "per_share": 345,
+      "upside": -93.6
+     },
+     "bull": {
+      "value": 19546,
+      "per_share": 1103,
+      "upside": -79.6
+     }
+    },
+    "p_note": "아직 연간 실적이 수집되지 않아 흑자였던 해의 비율로 회복 확률을 잡을 수 없어서, 회복 확률을 0으로 두고 청산가치만 계산했어요. DART 수집(scripts\\dart_all.bat)으로 실적이 들어오면 자동으로 다시 계산돼요.",
+    "pbr_fair": 0.15,
+    "ni_required": 12297
    }
   },
   "488900": {
@@ -11480,7 +11782,7 @@
    "shares_check": {
     "dart_common": 29092088,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 28977871,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -11734,8 +12036,20 @@
     },
     "peers": {
      "group": "항공기 부품",
-     "n": 5,
+     "n": 6,
      "rows": [
+      {
+       "code": "067390",
+       "name": "아스트",
+       "self": false,
+       "mcap": 290746,
+       "rev": 241509,
+       "opm": 2.5,
+       "ni": -12518,
+       "roe": -4.1,
+       "per": null,
+       "pbr": 0.95
+      },
       {
        "code": "488900",
        "name": "비츠로넥스텍",
@@ -11747,18 +12061,6 @@
        "roe": -24.1,
        "per": null,
        "pbr": 4.84
-      },
-      {
-       "code": "067390",
-       "name": "아스트",
-       "self": false,
-       "mcap": 165300,
-       "rev": 241509,
-       "opm": 2.5,
-       "ni": -12518,
-       "roe": -4.1,
-       "per": null,
-       "pbr": 0.54
       },
       {
        "code": "274090",
@@ -11773,10 +12075,22 @@
        "pbr": 0.79
       },
       {
+       "code": "271160",
+       "name": "하나에어로",
+       "self": false,
+       "mcap": 95898,
+       "rev": null,
+       "opm": null,
+       "ni": null,
+       "roe": null,
+       "per": null,
+       "pbr": 2.42
+      },
+      {
        "code": "288180",
        "name": "케이피항공산업",
        "self": false,
-       "mcap": 37600,
+       "mcap": 37663,
        "rev": 56865,
        "opm": -0.7,
        "ni": -15515,
@@ -11914,7 +12228,7 @@
    "shares_check": {
     "dart_common": 10978022,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 10951368,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -12069,8 +12383,8 @@
     "por_q": 27.3,
     "op_q": 8239,
     "cns_per": null,
-    "div_yield": null,
-    "dps": null,
+    "div_yield": 0.11,
+    "dps": 100.0,
     "debt_eq": 6,
     "ret_1y": 19.4,
     "ret_1y_from": "2025-12",
@@ -12207,7 +12521,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 35.8,
      "c": 0.55,
-     "payout": 0.0,
+     "payout": 10.1,
      "sc": {
       "bear": {
        "E_T": 20000,
@@ -12227,13 +12541,13 @@
        "value": 203404,
        "cash": 41942,
        "cash_fv": 50227,
-       "div": 0,
+       "div": 10138,
        "value_ps": 18528,
        "cash_ps": 4575,
-       "div_ps": 0,
+       "div_ps": 923,
        "ret": -22.4,
        "ret_fv": -22.4,
-       "ret_old": -16.5
+       "ret_old": -16.0
       },
       "base": {
        "E_T": 29282,
@@ -12253,13 +12567,13 @@
        "value": 323899,
        "cash": 55289,
        "cash_fv": 64976,
-       "div": 0,
+       "div": 12490,
        "value_ps": 29504,
        "cash_ps": 5919,
-       "div_ps": 0,
+       "div_ps": 1138,
        "ret": -15.4,
        "ret_fv": -15.4,
-       "ret_old": -3.6
+       "ret_old": -3.3
       },
       "bull": {
        "E_T": 36213,
@@ -12279,13 +12593,13 @@
        "value": 428221,
        "cash": 68600,
        "cash_fv": 80873,
-       "div": 0,
+       "div": 14247,
        "value_ps": 39007,
        "cash_ps": 7367,
-       "div_ps": 0,
+       "div_ps": 1298,
        "ret": -10.8,
        "ret_fv": -10.8,
-       "ret_old": 4.3
+       "ret_old": 4.5
       }
      },
      "weighted": -17.5,
@@ -12608,7 +12922,7 @@
        "code": "462350",
        "name": "이노스페이스",
        "self": false,
-       "mcap": 201200,
+       "mcap": 206644,
        "rev": 6182,
        "opm": -1175.4,
        "ni": -75438,
@@ -12620,7 +12934,7 @@
        "code": "451760",
        "name": "컨텍",
        "self": false,
-       "mcap": 165400,
+       "mcap": 165564,
        "rev": 78747,
        "opm": -13.7,
        "ni": 12017,
@@ -12656,7 +12970,7 @@
        "code": "474170",
        "name": "루미르",
        "self": false,
-       "mcap": 85000,
+       "mcap": 85380,
        "rev": 10646,
        "opm": -26.4,
        "ni": -2220,
@@ -12703,13 +13017,13 @@
    "price": 5590,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 201200,
+   "mcap": 206644,
    "mcap_eff": 201200,
    "shares": 35992844,
    "shares_check": {
     "dart_common": 35992844,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 36966732,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -13007,7 +13321,7 @@
        "code": "462350",
        "name": "이노스페이스",
        "self": true,
-       "mcap": 201200,
+       "mcap": 206644,
        "rev": 6182,
        "opm": -1175.4,
        "ni": -75438,
@@ -13019,7 +13333,7 @@
        "code": "451760",
        "name": "컨텍",
        "self": false,
-       "mcap": 165400,
+       "mcap": 165564,
        "rev": 78747,
        "opm": -13.7,
        "ni": 12017,
@@ -13055,7 +13369,7 @@
        "code": "474170",
        "name": "루미르",
        "self": false,
-       "mcap": 85000,
+       "mcap": 85380,
        "rev": 10646,
        "opm": -26.4,
        "ni": -2220,
@@ -13150,7 +13464,7 @@
    "shares_check": {
     "dart_common": 11678404,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 11673774,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -13398,7 +13712,7 @@
        "code": "462350",
        "name": "이노스페이스",
        "self": false,
-       "mcap": 201200,
+       "mcap": 206644,
        "rev": 6182,
        "opm": -1175.4,
        "ni": -75438,
@@ -13410,7 +13724,7 @@
        "code": "451760",
        "name": "컨텍",
        "self": false,
-       "mcap": 165400,
+       "mcap": 165564,
        "rev": 78747,
        "opm": -13.7,
        "ni": 12017,
@@ -13446,7 +13760,7 @@
        "code": "474170",
        "name": "루미르",
        "self": false,
-       "mcap": 85000,
+       "mcap": 85380,
        "rev": 10646,
        "opm": -26.4,
        "ni": -2220,
@@ -13552,13 +13866,13 @@
    "price": 4790,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 85000,
+   "mcap": 85380,
    "mcap_eff": 85000,
    "shares": 17745303,
    "shares_check": {
     "dart_common": 17745303,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 17824726,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -13842,7 +14156,7 @@
        "code": "462350",
        "name": "이노스페이스",
        "self": false,
-       "mcap": 201200,
+       "mcap": 206644,
        "rev": 6182,
        "opm": -1175.4,
        "ni": -75438,
@@ -13854,7 +14168,7 @@
        "code": "451760",
        "name": "컨텍",
        "self": false,
-       "mcap": 165400,
+       "mcap": 165564,
        "rev": 78747,
        "opm": -13.7,
        "ni": 12017,
@@ -13890,7 +14204,7 @@
        "code": "474170",
        "name": "루미르",
        "self": true,
-       "mcap": 85000,
+       "mcap": 85380,
        "rev": 10646,
        "opm": -26.4,
        "ni": -2220,
@@ -14010,7 +14324,7 @@
    "shares_check": {
     "dart_common": 15095541,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 15083032,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -14402,7 +14716,7 @@
        "code": "462350",
        "name": "이노스페이스",
        "self": false,
-       "mcap": 201200,
+       "mcap": 206644,
        "rev": 6182,
        "opm": -1175.4,
        "ni": -75438,
@@ -14414,7 +14728,7 @@
        "code": "451760",
        "name": "컨텍",
        "self": false,
-       "mcap": 165400,
+       "mcap": 165564,
        "rev": 78747,
        "opm": -13.7,
        "ni": 12017,
@@ -14450,7 +14764,7 @@
        "code": "474170",
        "name": "루미르",
        "self": false,
-       "mcap": 85000,
+       "mcap": 85380,
        "rev": 10646,
        "opm": -26.4,
        "ni": -2220,
@@ -14566,13 +14880,13 @@
    "price": 10030,
    "price_date": "2026-11-27",
    "price_source": "실적 랭킹 시드(종가)",
-   "mcap": 165400,
+   "mcap": 165564,
    "mcap_eff": 165400,
    "shares": 16490528,
    "shares_check": {
     "dart_common": 16490528,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 16506912,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -14863,7 +15177,7 @@
        "code": "462350",
        "name": "이노스페이스",
        "self": false,
-       "mcap": 201200,
+       "mcap": 206644,
        "rev": 6182,
        "opm": -1175.4,
        "ni": -75438,
@@ -14875,7 +15189,7 @@
        "code": "451760",
        "name": "컨텍",
        "self": true,
-       "mcap": 165400,
+       "mcap": 165564,
        "rev": 78747,
        "opm": -13.7,
        "ni": 12017,
@@ -14911,7 +15225,7 @@
        "code": "474170",
        "name": "루미르",
        "self": false,
-       "mcap": 85000,
+       "mcap": 85380,
        "rev": 10646,
        "opm": -26.4,
        "ni": -2220,
@@ -15029,7 +15343,7 @@
    "shares_check": {
     "dart_common": 51979339,
     "dart_period": "2026-11-27",
-    "listed": null,
+    "listed": 51552680,
     "pref": null,
     "pref_shares": null,
     "pref_price": null
@@ -15625,7 +15939,7 @@
        "code": "462350",
        "name": "이노스페이스",
        "self": false,
-       "mcap": 201200,
+       "mcap": 206644,
        "rev": 6182,
        "opm": -1175.4,
        "ni": -75438,
@@ -15637,7 +15951,7 @@
        "code": "451760",
        "name": "컨텍",
        "self": false,
-       "mcap": 165400,
+       "mcap": 165564,
        "rev": 78747,
        "opm": -13.7,
        "ni": 12017,
@@ -15673,7 +15987,7 @@
        "code": "474170",
        "name": "루미르",
        "self": false,
-       "mcap": 85000,
+       "mcap": 85380,
        "rev": 10646,
        "opm": -26.4,
        "ni": -2220,
@@ -15721,10 +16035,10 @@
   "market": [
    {
     "industry": "cosmetics",
-    "n": 44,
-    "median_upside": 4.0,
-    "share_above": 48,
-    "label": "중간",
+    "n": 70,
+    "median_upside": 14.0,
+    "share_above": 43,
+    "label": "다소 차가움",
     "shift": 0
    },
    {
@@ -15737,17 +16051,17 @@
    },
    {
     "industry": "chem",
-    "n": 54,
-    "median_upside": -5.0,
-    "share_above": 54,
+    "n": 97,
+    "median_upside": -3.5,
+    "share_above": 53,
     "label": "중간",
     "shift": 0
    },
    {
     "industry": "battery",
-    "n": 65,
+    "n": 67,
     "median_upside": -51.7,
-    "share_above": 86,
+    "share_above": 87,
     "label": "과열(낙관 쪽)",
     "shift": 1
    },
@@ -15761,8 +16075,8 @@
    },
    {
     "industry": "apparel",
-    "n": 32,
-    "median_upside": -2.1,
+    "n": 46,
+    "median_upside": -2.5,
     "share_above": 50,
     "label": "중간",
     "shift": 0
@@ -15777,9 +16091,9 @@
    },
    {
     "industry": "auto",
-    "n": 55,
-    "median_upside": 44.6,
-    "share_above": 35,
+    "n": 98,
+    "median_upside": 32.1,
+    "share_above": 41,
     "label": "냉각(비관 쪽)",
     "shift": -1
    },
@@ -15793,18 +16107,18 @@
    },
    {
     "industry": "bio",
-    "n": 65,
-    "median_upside": -26.3,
-    "share_above": 63,
-    "label": "과열(낙관 쪽)",
-    "shift": 1
+    "n": 129,
+    "median_upside": -13.7,
+    "share_above": 57,
+    "label": "다소 뜨거움",
+    "shift": 0
    },
    {
     "industry": "construction",
-    "n": 64,
-    "median_upside": -3.8,
-    "share_above": 53,
-    "label": "중간",
+    "n": 91,
+    "median_upside": -12.2,
+    "share_above": 59,
+    "label": "다소 뜨거움",
     "shift": 0
    },
    {
@@ -15868,14 +16182,6 @@
     "n": 39,
     "median_upside": -12.2,
     "share_above": 64,
-    "label": "다소 뜨거움",
-    "shift": 0
-   },
-   {
-    "industry": "holdco",
-    "n": 75,
-    "median_upside": -12.4,
-    "share_above": 60,
     "label": "다소 뜨거움",
     "shift": 0
    },
