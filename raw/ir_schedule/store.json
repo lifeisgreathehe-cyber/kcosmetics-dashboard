@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-28 01:36",
+"updated": "2026-12-28 11:23",
 "sources": {
 "dart": {
 "id": "dart",
@@ -7,10 +7,10 @@
 "url": "https://dart.fss.or.kr/",
 "note": "OpenDART 거래소공시 중 '기업설명회(IR)개최' 본문: 일시·장소·방법·대상·목적·후원기관",
 "ok": true,
-"msg": "공시 34건",
-"fetched": "2026-12-28 01:36",
-"count_new": 33,
-"count": 1353,
+"msg": "공시 36건",
+"fetched": "2026-12-28 11:23",
+"count_new": 35,
+"count": 1355,
 "short": "DART"
 },
 "kind": {
@@ -19,10 +19,10 @@
 "url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain&gubun=iRScheduleCalendar",
 "note": "한국거래소 KIND에 등록된 IR 일정(합동 IR·거래소 주관 포함)",
 "ok": true,
-"msg": "5개월 달력 189건",
-"fetched": "2026-12-28 01:36",
-"count_new": 189,
-"count": 235,
+"msg": "5개월 달력 192건",
+"fetched": "2026-12-28 11:23",
+"count_new": 192,
+"count": 238,
 "short": "KIND"
 },
 "irgo": {
@@ -32,7 +32,7 @@
 "note": "한국IR협의회 IR 플랫폼의 일정(IPO IR·온라인 IR 포함)",
 "ok": true,
 "msg": "14건",
-"fetched": "2026-12-28 01:36",
+"fetched": "2026-12-28 11:23",
 "count_new": 14,
 "count": 271,
 "short": "IRGO"
@@ -44,9 +44,9 @@
 "url": "https://t.me/s/darthacking",
 "note": "공시 요약 채널: 기업설명회 공시의 개최일자·시각·목적",
 "ok": true,
-"fetched": "2026-12-28 01:36",
+"fetched": "2026-12-28 11:23",
 "count_new": 22,
-"count": 109
+"count": 111
 },
 "tg:finter_gpt": {
 "id": "tg:finter_gpt",
@@ -55,9 +55,9 @@
 "url": "https://t.me/s/finter_gpt",
 "note": "공시 요약 채널: 기업설명회 공시의 일시·장소·대상",
 "ok": true,
-"fetched": "2026-12-28 01:36",
+"fetched": "2026-12-28 11:23",
 "count_new": 22,
-"count": 133
+"count": 136
 },
 "tg:kirsofficial": {
 "id": "tg:kirsofficial",
@@ -66,7 +66,7 @@
 "url": "https://t.me/s/kirsofficial",
 "note": "한국IR협의회 공식 채널: IPO IR·합동 IR·중계 링크",
 "ok": true,
-"fetched": "2026-12-28 01:36",
+"fetched": "2026-12-28 11:23",
 "count_new": 15,
 "count": 26
 }
@@ -45893,6 +45893,111 @@
 "id": "294570_20261228_1300"
 },
 {
+"corp": "파인테크닉스",
+"code": "106240",
+"date": "2026-12-28",
+"start": "13:00",
+"end": "",
+"venue": "FKI타워(구, 전경련회관)",
+"how": "",
+"target": "국내 기관투자자, 애널리스트 등",
+"purpose": "- 회사소개 - 경영현황 및 주요 사업전략 설명 - 질의응답",
+"hosts": [],
+"title": "기업설명회(IR)개최",
+"disc": "2026-12-28",
+"rcept_no": "20261228900142",
+"src": [
+{
+"s": "dart",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900142"
+},
+{
+"s": "tg:darthacking",
+"url": "https://t.me/darthacking/161741"
+},
+{
+"s": "tg:finter_gpt",
+"url": "https://t.me/finter_gpt/320058"
+}
+],
+"content": "- 회사소개 - 경영현황 및 주요 사업전략 설명 - 질의응답",
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "electronics",
+"id": "106240_20261228_1300"
+},
+{
+"corp": "한미반도체",
+"code": "042700",
+"date": "2027-01-04",
+"start": "",
+"end": "",
+"venue": "미국(라스베가스, 뉴욕)",
+"how": "One-on-One 및 그룹 미팅",
+"target": "해외 주요 기관투자가",
+"purpose": "- 'Nomura@CES 2027' 참가 - 해외 기관투자가 방문 IR(Non-Deal-Roadshow) 참가",
+"hosts": [
+"Nomura"
+],
+"title": "기업설명회(IR)개최(안내공시)",
+"disc": "2026-12-28",
+"rcept_no": "20261228800075",
+"src": [
+{
+"s": "dart",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800075"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47814"
+},
+{
+"s": "tg:darthacking",
+"url": "https://t.me/darthacking/161737"
+},
+{
+"s": "tg:finter_gpt",
+"url": "https://t.me/finter_gpt/320051"
+}
+],
+"content": "[2027년 한미반도체의 글로벌 성장 전략] - TC본더 공급 확대(HBM4/4e 생산용, CoWoS 패키지용) → 캐파증설(7공장, 8공장) - 대면적 싱귤레이션 장비(MSVP) 공급 확대 → 패널레벨패키징ㆍFCBGAㆍ유리기판 수요 대응 - 미국 반도체 시장 진출, 신규 고객 기반 확대 → TC본더(AI패키지/HBM용)ㆍ우주항공용 EMI 장비 공급",
+"market": "유가증권",
+"ch": "ONSITE",
+"kind": "NDR",
+"ind": "semi",
+"id": "042700_20270104_"
+},
+{
+"corp": "아이지넷",
+"code": "462980",
+"date": "2027-01-05",
+"start": "14:00",
+"end": "",
+"venue": "서울시 송파구 법원로 8길 9 청림타워(본사) 3층 회의실",
+"how": "",
+"target": "국내 일반투자자 및 주주 대상으로 진행 예정임",
+"purpose": "일반투자자 대상 기업소통 강화 — 1. 기업설명회 주요 내용\n - 2026년 3분기 사업 및 재무 실적 요약 보고\n - 사업 추진 현황 및 향후 시장 동양\n - 질의응답\n\n2. 참석 안내\n\n당사는 투명하고 공정한 소통 강화를 위하여 주주 및 일반투자자(개인)를 대상으로 오프라인 기업설명회를 아래와 같이 진행하고자 합니다.\n\n1) 대상자 : 국내 일반투자자\n\n본 행사는 당사 주식을 보유하신 주주님뿐만 아니라, 당사에 관심을 가지고 계시는 일반투자자분들도 참석하실 수 있습니다.\n\n2) 신청방법 : 유선접수(1800-5965)\n\n설명회 ",
+"hosts": [],
+"title": "일반투자자 대상 기업소통 강화",
+"disc": "2026-12-28",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47816"
+},
+{
+"s": "tg:finter_gpt",
+"url": "https://t.me/finter_gpt/320072"
+}
+],
+"rcept_no": "20261228900151",
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "software",
+"id": "462980_20270105_1400"
+},
+{
 "corp": "KB금융",
 "code": "105560",
 "date": "2027-01-06",
@@ -45973,6 +46078,31 @@
 "kind": "CORP_DAY",
 "ind": "finance",
 "id": "055550_20270107_"
+},
+{
+"corp": "파인테크닉스",
+"code": "106240",
+"date": "2027-01-08",
+"start": "13:00",
+"end": "",
+"venue": "FKI타워(구, 전경련회관)",
+"how": "",
+"target": "",
+"purpose": "회사의 경영현황 및 사업전략 설명을 통한 투자자 이해 증진 및 기업가치 제고 — - 회사소개\n- 경영현황 및 주요 사업전략 설명\n- 질의응답",
+"hosts": [],
+"title": "회사의 경영현황 및 사업전략 설명을 통한 투자자 이해 증진 및 기업가치 제고",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47815"
+}
+],
+"ch": "ONSITE",
+"kind": "SINGLE",
+"ind": "electronics",
+"id": "106240_20270108_1300"
 }
 ]
 }
