@@ -174,7 +174,7 @@ def update_kosis(key):
         p = {"method": "getList", "apiKey": key, "format": "json", "jsonVD": "Y", "orgId": sp["orgId"], "tblId": sp["tblId"],
              "itmId": sp.get("itmId", "ALL"), "objL1": sp.get("objL1", "ALL"), "prdSe": "M",
              "startPrdDe": sp.get("start", "200801"), "endPrdDe": f"{today.year}12"}
-        for k in ("objL2", "objL3"):
+        for k in ("objL2", "objL3", "objL4"):
             if k in sp:
                 p[k] = sp[k]
         try:
@@ -202,7 +202,7 @@ def update_kosis(key):
         p = {"method": "getList", "apiKey": key, "format": "json", "jsonVD": "Y", "orgId": sp["orgId"], "tblId": sp["tblId"],
              "itmId": sp.get("itmId", "ALL"), "objL1": sp.get("objL1", "ALL"), "prdSe": "M",
              "startPrdDe": LONG_START, "endPrdDe": f"{today.year}12"}
-        for k in ("objL2", "objL3"):
+        for k in ("objL2", "objL3", "objL4"):
             if k in sp:
                 p[k] = sp[k]
         try:
