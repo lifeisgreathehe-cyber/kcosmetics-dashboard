@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-30 12:00",
+"updated": "2026-12-31 02:17",
 "sources": {
 "dart": {
 "id": "dart",
@@ -7,10 +7,10 @@
 "url": "https://dart.fss.or.kr/",
 "note": "OpenDART 거래소공시 중 '기업설명회(IR)개최' 본문: 일시·장소·방법·대상·목적·후원기관",
 "ok": true,
-"msg": "공시 25건",
-"fetched": "2026-12-30 12:00",
-"count_new": 25,
-"count": 1359,
+"msg": "공시 19건",
+"fetched": "2026-12-31 02:17",
+"count_new": 19,
+"count": 1361,
 "short": "DART"
 },
 "kind": {
@@ -18,11 +18,11 @@
 "name": "KIND IR일정",
 "url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain&gubun=iRScheduleCalendar",
 "note": "한국거래소 KIND에 등록된 IR 일정(합동 IR·거래소 주관 포함)",
-"ok": false,
-"msg": "접속 실패",
-"fetched": "2026-12-30 02:30",
-"count_new": 0,
-"count": 241,
+"ok": true,
+"msg": "5개월 달력 199건",
+"fetched": "2026-12-31 02:17",
+"count_new": 199,
+"count": 243,
 "short": "KIND"
 },
 "irgo": {
@@ -31,10 +31,10 @@
 "url": "https://m.irgo.co.kr/IR%EC%9D%BC%EC%A0%95",
 "note": "한국IR협의회 IR 플랫폼의 일정(IPO IR·온라인 IR 포함)",
 "ok": true,
-"msg": "9건",
-"fetched": "2026-12-30 12:00",
-"count_new": 9,
-"count": 274,
+"msg": "8건",
+"fetched": "2026-12-31 02:17",
+"count_new": 8,
+"count": 277,
 "short": "IRGO"
 },
 "tg:darthacking": {
@@ -44,9 +44,9 @@
 "url": "https://t.me/s/darthacking",
 "note": "공시 요약 채널: 기업설명회 공시의 개최일자·시각·목적",
 "ok": true,
-"fetched": "2026-12-30 12:00",
+"fetched": "2026-12-31 02:17",
 "count_new": 22,
-"count": 114
+"count": 116
 },
 "tg:finter_gpt": {
 "id": "tg:finter_gpt",
@@ -55,9 +55,9 @@
 "url": "https://t.me/s/finter_gpt",
 "note": "공시 요약 채널: 기업설명회 공시의 일시·장소·대상",
 "ok": true,
-"fetched": "2026-12-30 12:00",
+"fetched": "2026-12-31 02:17",
 "count_new": 22,
-"count": 139
+"count": 141
 },
 "tg:kirsofficial": {
 "id": "tg:kirsofficial",
@@ -66,7 +66,7 @@
 "url": "https://t.me/s/kirsofficial",
 "note": "한국IR협의회 공식 채널: IPO IR·합동 IR·중계 링크",
 "ok": true,
-"fetched": "2026-12-30 12:00",
+"fetched": "2026-12-31 02:17",
 "count_new": 14,
 "count": 26
 }
@@ -46053,6 +46053,42 @@
 "id": "174900_20261229_1000"
 },
 {
+"corp": "메쎄이상",
+"code": "408920",
+"date": "2026-12-30",
+"start": "15:00",
+"end": "",
+"venue": "-",
+"how": "",
+"target": "국내 증권사 및 기관투자자, 주주",
+"purpose": "2026년 예상실적 발표와 질의응답",
+"hosts": [
+"자사"
+],
+"title": "기업설명회(IR)개최",
+"disc": "2026-12-30",
+"rcept_no": "20261230901096",
+"src": [
+{
+"s": "dart",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230901096"
+},
+{
+"s": "tg:darthacking",
+"url": "https://t.me/darthacking/162030"
+},
+{
+"s": "tg:finter_gpt",
+"url": "https://t.me/finter_gpt/321263"
+}
+],
+"content": "2026년 예상실적 발표와 질의응답",
+"ch": "HOSTED",
+"kind": "EARNINGS",
+"ind": "retail",
+"id": "408920_20261230_1500"
+},
+{
 "corp": "우리금융지주",
 "code": "316140",
 "date": "2027-01-04",
@@ -46142,7 +46178,7 @@
 "end": "",
 "venue": "온라인",
 "how": "",
-"target": "",
+"target": "주주 및 국내외 투자자",
 "purpose": "회사에 대한 투자자 이해 증진 및 기업가치 제고 — 1. 회사소개\n2. CAR-T 치료제(AT101) 임상2상 시험 결과 의의\n3. 이중항체(AM105) 신규 전임상 결과 보고",
 "hosts": [],
 "title": "회사에 대한 투자자 이해 증진 및 기업가치 제고",
@@ -46152,6 +46188,10 @@
 {
 "s": "kind",
 "url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47820"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40790/TCPI/앱클론-앱클론-CAR-T-치료제AT101-임상2상-시험-결과"
 }
 ],
 "ch": "ONLINE",
@@ -46187,6 +46227,80 @@
 "kind": "SINGLE",
 "ind": "software",
 "id": "462980_20270105_1400"
+},
+{
+"corp": "메쎄이상",
+"code": "408920",
+"date": "2027-01-06",
+"start": "15:00",
+"end": "",
+"venue": "-",
+"how": "",
+"target": "국내 증권사 및 기관투자자, 주주",
+"purpose": "2026년 예상실적 발표 — 2026년 예상실적 발표와 질의응답",
+"hosts": [],
+"title": "2026년 예상실적 발표",
+"disc": "",
+"market": "코스닥",
+"src": [
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47823"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40791/TCPI/메쎄이상-메쎄이상-2026년-예상실적-발표"
+}
+],
+"ch": "UNKNOWN",
+"kind": "EARNINGS",
+"ind": "retail",
+"id": "408920_20270106_1500"
+},
+{
+"corp": "현대제철",
+"code": "004020",
+"date": "2027-01-06",
+"start": "15:30",
+"end": "",
+"venue": "JW Marriott Hotel Hong Kong",
+"how": "소규모 그룹 미팅 · 기간 2027-01-06 ~ 01-07",
+"target": "해외 기관투자자",
+"purpose": "Daiwa Industrials Conference 2027 참가",
+"hosts": [
+"Daiwa"
+],
+"title": "기업설명회(IR)개최(안내공시)",
+"disc": "2026-12-30",
+"rcept_no": "20261230800819",
+"src": [
+{
+"s": "dart",
+"url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800819"
+},
+{
+"s": "kind",
+"url": "https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRSchedulePopup&irSeq=47821"
+},
+{
+"s": "irgo",
+"url": "https://m.irgo.co.kr/IR일정/40788/TCPI/현대제철-현대제철-Daiwa-Industrials-Conference-2027"
+},
+{
+"s": "tg:darthacking",
+"url": "https://t.me/darthacking/162014"
+},
+{
+"s": "tg:finter_gpt",
+"url": "https://t.me/finter_gpt/321167"
+}
+],
+"content": "2026년 3분기 실적 및 주요경영현황 질의응답 진행",
+"market": "유가증권",
+"ch": "ONSITE",
+"kind": "CONFERENCE",
+"ind": "steel",
+"id": "004020_20270106_1530"
 },
 {
 "corp": "KB금융",
