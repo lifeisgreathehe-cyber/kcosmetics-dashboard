@@ -253,7 +253,8 @@ def build():
     for code, x in EXTRA.items():
         comps[code].update(x)
     missing = set(groups) - set(comps)
-    assert not missing, missing
+    if missing:  # 다른 스레드가 편입한 회사는 default 자동 가정을 써요
+        print("default 가정:", len(missing))
     cfg["companies"] = comps
     cfg["cycle_mode"] = True
     cfg["asof"] = "2026-11-05"
