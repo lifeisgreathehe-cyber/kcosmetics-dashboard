@@ -215,8 +215,9 @@ def main():
             cash, st, lt, debt = eok(a.get("cash")), eok(a.get("stfin")), eok(a.get("ltfin")), eok(a.get("debt"))
         cash_n = (cash or 0) + (st or 0) if cash is not None else None
         cash_basis = (a or {}).get("div") or ""
-        # 보험·증권 등 금융 자회사를 연결한 회사(예: 한화)는 연결 현금이 고객 돈까지 포함해 부풀려진다 → 별도 기준으로
-        if ofs and cash_n is not None and mc and cash_n > 2 * mc:
+        # 보험·증권 등 금융 자회사를 연결한 회사(예: 한화, 연결 부채/자산 0.83)는 연결 현금이 고객 돈까지 포함해 부풀려진다 → 별도 기준으로
+        lev = (a.get("liab") or 0) / a["assets"] if a and a.get("assets") else 0
+        if ofs and cash_n is not None and mc and cash_n > 2 * mc and lev > 0.75:   # 부채비율이 금융사 수준일 때만
             oc = eok(ofs.get("cash") or 0) + eok(ofs.get("stfin") or 0)
             if oc < cash_n / 3:
                 cash, st, lt, debt = eok(ofs.get("cash")), eok(ofs.get("stfin")), eok(ofs.get("ltfin")), eok(ofs.get("debt"))
