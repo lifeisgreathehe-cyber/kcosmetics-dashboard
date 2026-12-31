@@ -6,6 +6,8 @@
   const root=src.replace(/shared\/nav\.js.*$/,'');
   const here=location.pathname.replace(/index\.html$/,'');
   // 방문자 집계(모든 대시보드 공통)
+  // 표 머리줄 고정·잘린 열 전체 보이기(12/31, 모든 대시보드 공통)
+  if(!window.__tableFit){const tf=document.createElement('script');tf.src=root+'shared/tablefit.js?v=20261231';document.head.appendChild(tf);}
   if(!window.__gcLoaded){const st=document.createElement('script');st.src=root+'shared/stats.js';st.async=true;document.head.appendChild(st);}
   // 사업 구조 한눈에 보기(기업 설명 보강, 12/11): 회사 선택 상자가 있는 대시보드면 자동 로드
   document.addEventListener('DOMContentLoaded',()=>{if(document.getElementById('co-select')&&!window.__bizLoaded){const b=document.createElement('script');b.src=root+'shared/biz.js';document.head.appendChild(b);}});
