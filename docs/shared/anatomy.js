@@ -401,14 +401,14 @@
       rows=Object.entries(a.subs.items).map(([n,v])=>{const h=(a.subs.hist||{})[n]||{};const py=String(+fy-1),pu=toEok((a.subs.units||{})[py]||a.subs.unit);return {n,rev:fin(v.rev)?v.rev*m:null,ni:fin(v.ni)?v.ni*m:null,pni:h[py]&&fin(h[py].ni)&&pu!=null?h[py].ni*pu:null}})}}
     else if(a.api&&a.api.otrCprInvstmntSttus){fy=a.api.fy;kind='OpenDART 타법인출자현황(피투자회사 최근 사업연도 순손익)';
       const nm=v=>{const x=String(v==null?'':v).replace(/,/g,'').trim();if(!x||x==='-')return null;const n=parseFloat(x);return isFinite(n)?n:null};
-      rows=a.api.otrCprInvstmntSttus.map(r=>({n:r.inv_prm,ni:nm(r.recent_bsns_year_fnnr_sttus_thstrm_ntpf),qr:nm(r.trmend_blce_qota_rt),assets:nm(r.recent_bsns_year_fnnr_sttus_tot_assets)})).filter(r=>r.n&&fin(r.ni)&&!/합\s*계/.test(r.n)).map(r=>({...r,ni:r.ni/100}))}  // 백만원 → 억원
+      rows=a.api.otrCprInvstmntSttus.filter(r=>/종속|경영/.test(String(r.invstmnt_purps||''))).map(r=>({n:String(r.inv_prm||'').trim(),ni:nm(r.recent_bsns_year_fnnr_sttus_thstrm_ntpf),qr:nm(r.trmend_blce_qota_rt),assets:nm(r.recent_bsns_year_fnnr_sttus_tot_assets)})).filter(r=>r.n&&fin(r.ni)&&r.ni!==0&&!/합\s*계/.test(r.n)).map(r=>({...r,ni:r.ni/1e8}))}  // 원 → 억원(경영참여·종속 목적만)
     rows=rows.filter(r=>fin(r.ni)||fin(r.rev));
     if(!rows.length){hide('co-an-subs');return}
     rows.sort((x,z)=>Math.abs(z.ni||0)-Math.abs(x.ni||0));
     const op=A[fy]&&fin(A[fy].op)?A[fy].op/100:null;
     const loss=rows.filter(r=>fin(r.ni)&&r.ni<0), lsum=loss.reduce((s,r)=>s+r.ni,0);
     const body=card('co-an-subs','해외 법인·자회사 손익 — 어디서 벌고 어디서 잃나','본사 밖 법인의 매출·순손익 · 큰 적자 법인이 연결 이익을 얼마나 깎는지 · 출처: '+esc(kind));
-    body.innerHTML=`<p class="an-lead">${fy}년 순손익이 가장 큰 법인은 ${rows.slice(0,3).map(r=>`${esc(r.n)}(${r.ni>=0?'+':''}${eokT(r.ni)})`).join(', ')}이에요.${loss.length?` 적자 법인 ${loss.length}곳의 손실 합계는 ${eokT(-lsum)}${op&&op>0?`로 그해 연결 영업이익(${eokT(op)})의 <b>${f0(-lsum/op*100)}%</b>에 해당해요. 이 적자가 줄면 그만큼 연결 이익이 늘어요`:''}.`:' 큰 적자 법인은 없어요.'}</p>
+    body.innerHTML=`<p class="an-lead">${fy}년 순손익이 가장 큰 법인은 ${rows.slice(0,3).map(r=>`${esc(r.n)}(${r.ni>=0?'+':''}${eokT(r.ni)})`).join(', ')}이에요.${loss.length?` 적자 법인 ${loss.length}곳의 손실 합계는 ${eokT(-lsum)}${op&&op>0?`${JS(eokT(-lsum),'으로/로').slice(eokT(-lsum).length)} 그해 연결 영업이익(${eokT(op)})의 <b>${f0(-lsum/op*100)}%</b>에 해당해요. 이 적자가 줄면 그만큼 연결 이익이 늘어요`:''}.`:' 큰 적자 법인은 없어요.'}</p>
       <div style="overflow-x:auto"><table class="an-tbl"><thead><tr><th>법인</th>${rows.some(r=>fin(r.rev))?'<th>매출</th>':''}<th>순손익</th>${rows.some(r=>fin(r.pni))?'<th>전년 순손익</th>':''}${rows.some(r=>fin(r.qr))?'<th>지분율</th>':''}</tr></thead><tbody>${rows.slice(0,12).map(r=>`<tr><td>${esc(r.n)}</td>${rows.some(x=>fin(x.rev))?`<td>${fin(r.rev)?eokT(r.rev):'–'}</td>`:''}<td style="color:${r.ni<0?'var(--down)':'inherit'}">${fin(r.ni)?eokT(r.ni):'–'}</td>${rows.some(x=>fin(x.pni))?`<td>${fin(r.pni)?eokT(r.pni):'–'}</td>`:''}${rows.some(x=>fin(x.qr))?`<td>${fin(r.qr)?f1(r.qr)+'%':'–'}</td>`:''}</tr>`).join('')}</tbody></table></div>
       <p class="an-cap">순손익은 각 법인 기준(지분율 반영 전) · ${srcLine(a)}</p>`;
   }
@@ -431,7 +431,7 @@
   // ---------- 12) 빚의 만기(넥센 리포트 18쪽 '1년 내 만기', 이엔에프 16쪽 순차입금)
   function debtMat(code,a,d){
     const M=a.debtmat, api=a.api||{};
-    const bond=(api.cprndNrdmpBlce||[]).find(r=>/합\s*계/.test(String(r.remndr_exprtn2||''))||/합\s*계/.test(String(r.remndr_exprtn1||'')))||null;
+    let bond=(api.cprndNrdmpBlce||[]).find(r=>/합\s*계/.test(String(r.remndr_exprtn2||''))||/합\s*계/.test(String(r.remndr_exprtn1||'')))||null;
     // 신용등급: 사업보고서 '회사의 개요' 신용평가 표(평가일 | 대상 | 등급 | 평가회사)
     const ov=String((d.dart_sections||{}).overview||''); const rt={};
     for(const m of ov.matchAll(/(20\d\d)\.(\d\d)\.(\d\d)\s*\n?\s*\|\s*(회사채|기업어음|전자단기사채|단기사채|기업신용등급)[^|]*\|\s*([A-D][A-D+\-0-9]*)\s*\n?\s*\|\s*([가-힣A-Za-z]+)/g)){const k=m[4];const dt=m[1]+'.'+m[2]+'.'+m[3];if(!rt[k]||rt[k].dt<dt)rt[k]={dt,g:m[5],who:m[6]}}
@@ -440,15 +440,19 @@
     if(!M&&!bond&&!rtTxt&&!fin(bs.debt)){hide('co-an-debt');return} const cash=fin(bs.cash)?(bs.cash+(bs.st_fin||0))/100:null;
     const nd=fin(bs.debt)&&cash!=null?bs.debt/100-cash:null;
     let h='',lead='';
-    if(M){const m=toEok(M.unit);const tot=M.rows.find(r=>/합\s*계|총\s*계/.test(r[0]))||M.rows.find(r=>/차입/.test(r[0]))||M.rows[0];
+    if(M){const m=toEok(M.unit);const tot=[...(M.rows.find(r=>/합\s*계|총\s*계/.test(r[0]))||M.rows.find(r=>/차입/.test(r[0]))||M.rows[0])];
       const i1=M.cols.findIndex(c=>/1년\s*(이내|미만|이하)|3개월|6개월/.test(c));
-      const near=M.cols.reduce((t,c,i)=>/1년\s*(이내|미만|이하)|3개월|6개월/.test(c)&&!/초과/.test(c)?t+(tot[1][i]||0):t,0);
-      if(m!=null&&near){lead=`${M.fy}년 말 1년 안에 갚아야 할 ${esc(tot[0])}${JS(esc(tot[0]),'은/는').slice(esc(tot[0]).length)} ${eokT(near*m)}예요${cash?`. 지금 현금성자산 ${eokT(cash)}${cash>=near*m?'으로 충분히 갚을 수 있어요':'보다 많아 차환(새로 빌려 갚기)이 필요해요'}`:''}.`}
-      h+=`<div style="overflow-x:auto"><table class="an-tbl"><thead><tr><th>구분</th>${M.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${M.rows.map(([n,v])=>`<tr><td>${esc(n)}</td>${v.map(x=>`<td>${fin(x)&&m!=null?eokT(x*m):'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="an-cap">연결재무제표 주석(차입금 상환 계획·유동성 위험) · 단위 ${esc(M.unit)}를 억원으로 바꿈</p>`}
+      const debtRows=M.rows.filter(r=>/차입|사채/.test(r[0])&&!/합\s*계|총\s*계/.test(r[0]));
+      const nearOf=v=>M.cols.reduce((t,c,i)=>/1년\s*(이내|미만|이하)|3개월|6개월/.test(c)&&!/초과/.test(c)?t+(v[i]||0):t,0);
+      const near=debtRows.length?debtRows.reduce((t,r)=>t+nearOf(r[1]),0):nearOf(tot[1]);
+      if(debtRows.length) tot[0]='차입금·사채';
+      if(m!=null&&near){lead=`${M.fy}년 말 1년 안에 갚아야 할 ${esc(tot[0])}${JS(esc(tot[0]),'은/는').slice(esc(tot[0]).length)} ${JS(eokT(near*m),'이에요/예요')}${cash?`. 지금 현금성자산 ${eokT(cash)}${cash>=near*m?'으로 충분히 갚을 수 있어요':'보다 많아 차환(새로 빌려 갚기)이 필요해요'}`:''}.`}
+      h+=`<div style="overflow-x:auto"><table class="an-tbl"><thead><tr><th>구분</th>${M.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${(M.rows.some(r=>/차입|사채/.test(r[0])&&!/합\s*계/.test(r[0]))?M.rows.filter(r=>/차입|사채|리스/.test(r[0])&&!/합\s*계|총\s*계/.test(r[0])):M.rows).map(([n,v])=>`<tr><td>${esc(n)}</td>${v.map(x=>`<td>${fin(x)&&m!=null?eokT(x*m):'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="an-cap">연결재무제표 주석(차입금 상환 계획·유동성 위험) · 단위 ${esc(M.unit)}를 억원으로 바꿈</p>`}
+    if(bond&&!(String(bond.sm||'').replace(/[-,\s]/g,''))) bond=null;
     if(bond){const K=[['yy1_below','1년 이하'],['yy1_excess_yy2_below','1~2년'],['yy2_excess_yy3_below','2~3년'],['yy3_excess_yy4_below','3~4년'],['yy4_excess_yy5_below','4~5년'],['yy5_excess_yy10_below','5~10년'],['yy10_excess','10년 초과'],['sm','합계']];
       const nm=v=>{const x=String(v==null?'':v).replace(/,/g,'');const n=parseFloat(x);return isFinite(n)?n/1e8:null};
       h+=`<h4>회사채 미상환 잔액(잔여 만기별, 억원)</h4><div style="overflow-x:auto"><table class="an-tbl"><tr>${K.map(k=>`<th>${k[1]}</th>`).join('')}</tr><tr>${K.map(k=>`<td>${fin(nm(bond[k[0]]))?f0(nm(bond[k[0]])):'–'}</td>`).join('')}</tr></table></div><p class="an-cap">OpenDART 회사채 미상환 잔액(${esc(api.fy)}년 사업보고서)</p>`;
-      if(!lead&&fin(nm(bond.yy1_below)))lead=`1년 안에 만기가 오는 회사채는 ${eokT(nm(bond.yy1_below))}예요${cash?`(현금성자산 ${eokT(cash)})`:''}.`}
+      if(!lead&&fin(nm(bond.yy1_below)))lead=`1년 안에 만기가 오는 회사채는 ${JS(eokT(nm(bond.yy1_below)),'이에요/예요')}${cash?`(현금성자산 ${eokT(cash)})`:''}.`}
     const body=card('co-an-debt','빚의 만기 — 언제 얼마를 갚아야 하나','만기가 1년 안에 몰려 있으면 금리가 오르거나 실적이 꺾일 때 부담이 커져요');
     const head=`${bs.period?bs.period+' 말 ':''}${fin(bs.debt)?`차입금 ${eokT(bs.debt/100)}, 현금성자산(단기금융 포함) ${eokT(cash)}${fin(nd)?`, 순차입금 <b>${nd>=0?eokT(nd):'없음(순현금 '+eokT(-nd)+')'}</b>`:''}. `:''}${rtTxt?`신용등급은 ${esc(rtTxt)}이에요. `:''}`;
     body.innerHTML=`<p class="an-lead">${head}${lead||(M||bond?'':'만기별 표는 10년치 주석 수집 뒤 보여요.')}</p>${h}<p class="an-cap">신용등급: 사업보고서 「회사의 개요 · 신용평가에 관한 사항」 · 차입금·현금: 최근 분기 재무상태표</p>`;
