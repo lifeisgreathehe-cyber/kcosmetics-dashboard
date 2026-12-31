@@ -530,12 +530,20 @@ def parse_related(t, fy):
     return None
 
 
+def debtmat_ok(dm):
+    bk = [c for c in dm.get("cols", []) if not re.fullmatch(r"(합\s*계|총\s*계|계|장부\s*금액|계약상\s*현금흐름)", c.strip())]
+    return bool(bk) and not any("구간" in c or not re.search(r"년|개월|이내|이하|초과|미만", c) for c in bk)
+
+
 def parse_debtmat(t, fy):
     """주석 차입금(사채 포함) 만기 — '1년 이내 · 1~2년 · 2~5년 · 5년 초과' 같은 열."""
     for seg in find_sections(t, r"(차입금|사채|금융부채)[^\n|]{0,20}(상환\s*계획|만기\s*(분석|구조)?|상환\s*일정)|유동성\s*위험", 4000)[:6]:
         tb = col_table(seg, r"1년\s*(이내|미만|이하)|1년\s*~|3개월|6개월", 20)
         if not tb:
             continue
+        bk = [c for c in tb["cols"] if not re.fullmatch(r"(합\s*계|총\s*계|계|장부\s*금액|계약상\s*현금흐름)", c.strip())]
+        if not bk or any("구간" in c or not re.search(r"년|개월|이내|이하|초과|미만", c) for c in bk):
+            continue   # 머리글이 만기 구간이 아니면(표가 섞여 읽힘) 버린다
         rows = [(nm, v) for nm, v in tb["rows"] if re.search(r"차입|사채|합\s*계|총\s*계|리스", nm)]
         if rows:
             return {"unit": tb["unit"], "fy": fy, "cols": tb["cols"], "rows": rows[:8]}
@@ -635,8 +643,8 @@ def merge(parsed):
             r = b["ratio"][i] if b.get("ratio") and i < len(b["ratio"]) else None
             if c is not None:
                 rd.setdefault(str(y), {"cost": c, "ratio": r})
-    for k in ("related", "debtmat"):   # 최신 보고서 것만
-        q = next((p[k] for p in ps if p.get(k)), None)
+    for k in ("related", "debtmat"):   # 최신 보고서 것만(만기표는 머리글이 만기 구간인 것만)
+        q = next((p[k] for p in ps if p.get(k) and (k != "debtmat" or debtmat_ok(p[k]))), None)
         if q:
             res[k] = q
     sb = [p["subs"] for p in ps if p.get("subs")]
