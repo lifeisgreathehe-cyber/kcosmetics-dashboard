@@ -304,6 +304,15 @@ def refresh(ind, fetch=False):
     n_auto = n_manual = n_keep = n_wait = 0
     for code, r in rv["companies"].items():
         i = info[code]
+        q = i["last"]
+        m = manual.get(code)
+        # 새 분기(target) 숫자가 아직 없으면, 직전 분기에 쓴 리뷰(basis·asof 포함)를 그대로 둔다.
+        # (해가 바뀌어 target이 4분기로 넘어가도 실제 실적이 나온 회사만 새 분기로 다시 쓴다)
+        if r.get("basis") and r["basis"] < target and not (q and q >= target) \
+                and not (m and m.get("basis", "") >= target):
+            r["how"] = "kept_prev"
+            n_keep += 1
+            continue
         # 원래 원고 복원(이전 자동 결과면 _base 로 되돌림)
         a = r.get("_auto") or {}
         if r.get("_base") and all(r.get(f) == a.get(f) for f in FIELDS if f in a):
