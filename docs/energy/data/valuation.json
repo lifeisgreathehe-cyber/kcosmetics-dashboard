@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "method": "사이클을 반영한 내재가치예요. ① 정상 이익(E1): 최근 1년 순이익이 아니라 회사별로 '사이클이 평균적인 해'의 지배주주순이익을 썼어요. 에너지 업종은 하위 업종마다 사이클이 달라요. 전력기기·전선은 미국 데이터센터·국내 송전망 투자로 확장기, 원자력은 체코·미국 수주로 장기 성장 초입, 풍력·태양광·수소는 정책과 금리에 따라 바닥권, 한전·가스공사·도시가스는 정부가 정하는 요금과 연료비(LNG·석탄 가격)가 이익을 결정하고, 정유는 정제마진 사이클을 따라요. 정상 이익의 근거는 회사별 메모에 적었고, 일회성 손익(손상차손·소송·자산 매각)은 걸러냈어요. ② 사이클 초과(부족) 이익: 최근 4개 분기 순이익이 정상 이익보다 높거나 낮은 부분은 지금이 사이클의 어디쯤인지에 따라 1~3년만 이어진다고 보고 그 현재가치만 더하거나 빼요. ③ 성장률(g)은 구조적 성장만 반영해요(수주 잔고가 쌓인 전력기기·원전 기자재는 높게). ④ 10년 주주잉여현금흐름(이익 × 현금 전환율 c)을 자기자본비용 r로 할인하고 순현금은 더해요. 순차입금은 빼지 않아요(정상 이익이 이미 이자비용을 뺀 순이익이라 빼면 부채를 두 번 반영하게 돼요). 화학·철강·반도체·2차전지 대시보드와 겹치는 20개사는 그쪽 가정을 그대로 써서 대시보드끼리 적정가가 같게 나와요.",
  "terminal_growth": 2.0,
  "asof": "2026-11-22",
@@ -203,11 +203,11 @@
     "por_q": 2.7,
     "op_q": 1644131,
     "cns_per": 6.15,
-    "div_yield": 5.6,
-    "dps": 1542.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -42.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -53.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 33.8,
     "rev_cagr5": 10.7,
     "peg": 0.11,
@@ -262,7 +262,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "10.9",
+      "val": "9.4",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -329,7 +329,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 8.7,
      "c": 0.4,
-     "payout": 20.1,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 2655878,
@@ -349,13 +349,13 @@
        "value": 12349133,
        "cash": 3265374,
        "cash_fv": 4130304,
-       "div": 2844310,
+       "div": 0,
        "value_ps": 19237,
        "cash_ps": 6434,
-       "div_ps": 4431,
+       "div_ps": 0,
        "ret": -1.3,
        "ret_fv": -1.3,
-       "ret_old": -4.8
+       "ret_old": -9.1
       },
       "base": {
        "E_T": 3184091,
@@ -375,13 +375,13 @@
        "value": 16091294,
        "cash": 7104823,
        "cash_fv": 8837036,
-       "div": 4949536,
+       "div": 0,
        "value_ps": 25066,
        "cash_ps": 13766,
-       "div_ps": 7710,
+       "div_ps": 0,
        "ret": 7.3,
        "ret_fv": 7.3,
-       "ret_old": 11.1
+       "ret_old": 7.2
       },
       "bull": {
        "E_T": 3509576,
@@ -401,13 +401,13 @@
        "value": 18559929,
        "cash": 8036425,
        "cash_fv": 9967303,
-       "div": 4949536,
+       "div": 0,
        "value_ps": 28911,
        "cash_ps": 15526,
-       "div_ps": 7710,
+       "div_ps": 0,
        "ret": 10.2,
        "ret_fv": 10.2,
-       "ret_old": 16.7
+       "ret_old": 13.5
       }
      },
      "weighted": 4.7,
@@ -919,8 +919,8 @@
     "div_yield": 9.03,
     "dps": 6157.0,
     "debt_eq": 0,
-    "ret_1y": -28.4,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -30.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 64.7,
     "rev_cagr5": 13.8,
     "peg": 0.06,
@@ -1610,11 +1610,11 @@
     "por_q": 2.8,
     "op_q": 39880,
     "cns_per": 16.86,
-    "div_yield": 3.97,
-    "dps": 1300.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 252,
-    "ret_1y": 43.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 44.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 87.4,
     "peg": null,
@@ -1734,7 +1734,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 8.7,
      "c": 0.5,
-     "payout": 46.8,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 35412,
@@ -1754,13 +1754,13 @@
        "value": 0,
        "cash": 94177,
        "cash_fv": 118046,
-       "div": 88279,
+       "div": 0,
        "value_ps": 0,
        "cash_ps": 8193,
-       "div_ps": 6127,
+       "div_ps": 0,
        "ret": -23.6,
        "ret_fv": -5.6,
-       "ret_old": -10.2
+       "ret_old": -17.1
       },
       "base": {
        "E_T": 41624,
@@ -1780,13 +1780,13 @@
        "value": 280831,
        "cash": 102020,
        "cash_fv": 126810,
-       "div": 95552,
+       "div": 0,
        "value_ps": 19492,
        "cash_ps": 8801,
-       "div_ps": 6632,
+       "div_ps": 0,
        "ret": -2.1,
        "ret_fv": -2.1,
-       "ret_old": -2.1
+       "ret_old": -7.2
       },
       "bull": {
        "E_T": 45020,
@@ -1806,13 +1806,13 @@
        "value": 315040,
        "cash": 106183,
        "cash_fv": 131446,
-       "div": 99527,
+       "div": 0,
        "value_ps": 21866,
        "cash_ps": 9123,
-       "div_ps": 6908,
+       "div_ps": 0,
        "ret": -0.3,
        "ret_fv": -0.3,
-       "ret_old": 2.2
+       "ret_old": -2.2
       }
      },
      "weighted": -7.0,
@@ -2180,21 +2180,21 @@
     "scenarios": {
      "bear": {
       "g": 5,
-      "value": 3931193,
-      "per_share": 6151,
+      "value": 3947895,
+      "per_share": 6177,
       "upside": -88.8
      },
      "base": {
       "g": 12,
-      "value": 5567867,
-      "per_share": 8712,
-      "upside": -84.2
+      "value": 5607632,
+      "per_share": 8774,
+      "upside": -84.0
      },
      "bull": {
       "g": 18,
-      "value": 7433912,
-      "per_share": 11631,
-      "upside": -78.9
+      "value": 7501115,
+      "per_share": 11736,
+      "upside": -78.7
      }
     },
     "c_T": 0.628,
@@ -2240,7 +2240,7 @@
       "upside": -80.6
      }
     },
-    "pipeline_added": 361498
+    "pipeline_added": 401263
    },
    "rnpv": {
     "mode": "add",
@@ -2256,7 +2256,7 @@
       "launch": 2029,
       "ms": null,
       "note": "2031년 이후 SMR 주기기 매출 연 2조원(20기 × 약 1,000억원), 영업이익률 10%. 지금 이익 전망(정상 이익 4,000억원·성장 12%)에 들어간 대형 원전과 별개로 SMR 확대분만 더했어요. 우리 가정이에요.",
-      "value": 361498,
+      "value": 401263,
       "stage": "제작 계약·첫 상업 호기 준비",
       "next_pos": 0.75,
       "status": "진행",
@@ -2300,22 +2300,22 @@
     "note": "정상 이익 4,000억원: 지배순이익은 2016~2025년 대부분 적자·소폭 흑자라 평균이 의미가 없어, 2027~2028년 원전·가스터빈 매출 확대를 반영한 지배순이익으로 잡았어요. 10년 구조 성장률 기준 12%.",
     "scenarios": {
      "bear": {
-      "pipeline": 151829,
-      "value": 3931193,
-      "per_share": 6151,
+      "pipeline": 168531,
+      "value": 3947895,
+      "per_share": 6177,
       "upside": -88.8
      },
      "base": {
-      "pipeline": 361498,
-      "value": 5567867,
-      "per_share": 8712,
-      "upside": -84.2
+      "pipeline": 401263,
+      "value": 5607632,
+      "per_share": 8774,
+      "upside": -84.0
      },
      "bull": {
-      "pipeline": 610932,
-      "value": 7433912,
-      "per_share": 11631,
-      "upside": -78.9
+      "pipeline": 678135,
+      "value": 7501115,
+      "per_share": 11736,
+      "upside": -78.7
      }
     },
     "binary": {
@@ -2333,21 +2333,21 @@
         "upside": -85.2
        },
        "next": {
-        "value": 5748616,
-        "per_share": 8994,
-        "upside": -83.6
+        "value": 5808264,
+        "per_share": 9088,
+        "upside": -83.5
        },
        "approve": {
-        "value": 5929365,
-        "per_share": 9277,
-        "upside": -83.1
+        "value": 6008895,
+        "per_share": 9402,
+        "upside": -82.9
        }
       }
      ],
      "base": {
-      "value": 5567867,
-      "per_share": 8712,
-      "upside": -84.2
+      "value": 5607632,
+      "per_share": 8774,
+      "upside": -84.0
      },
      "all_fail": {
       "value": 5206369,
@@ -2355,9 +2355,9 @@
       "upside": -85.2
      },
      "all_approve": {
-      "value": 5929365,
-      "per_share": 9277,
-      "upside": -83.1
+      "value": 6008895,
+      "per_share": 9402,
+      "upside": -82.9
      }
     }
    },
@@ -2387,20 +2387,20 @@
      "base": 0.45,
      "bull": 0.15
     },
-    "weighted": 5193104,
-    "weighted_ps": 8125,
-    "weighted_upside": -85.2,
+    "weighted": 5227760,
+    "weighted_ps": 8179,
+    "weighted_upside": -85.1,
     "stress": {
      "E": -858622,
      "margin": -5.0,
      "g": 5,
-     "value": 1174852,
-     "per_share": 1838,
+     "value": 1191554,
+     "per_share": 1864,
      "how": "2016~2025 중 두 번째로 나쁜 해의 순이익률 -5.0% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)"
     },
-    "down_ps": 1838,
-    "max_loss": 96.7,
-    "up_bull": -78.9,
+    "down_ps": 1864,
+    "max_loss": 96.6,
+    "up_bull": -78.7,
     "asym_ratio": null,
     "asym": "불리",
     "risk": {
@@ -2414,7 +2414,7 @@
      }
     },
     "mos": 50,
-    "buy_ps": 4062,
+    "buy_ps": 4090,
     "buy_gap": -92.6,
     "implied_margin": 15.8,
     "base_margin": 2.3,
@@ -2440,8 +2440,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 94,
-    "ret_1y": -27.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -39.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 2.3,
     "peg": null,
@@ -2557,7 +2557,7 @@
        "E_T": 486203,
        "E1": 400000,
        "g": 5.0,
-       "V0": 3931193,
+       "V0": 3947895,
        "up": -88.8,
        "per": null,
        "pipeline": true,
@@ -2568,14 +2568,14 @@
        "how": "불황 2016~2025 중 두 번째로 나쁜 해의 순이익률 -5.0% × 추세 매출, 이 상태가 3년 이어진 뒤 정상 이익으로 복귀(성장은 비관 가정)",
        "excess": 0,
        "nc": 0,
-       "value": 1713427,
+       "value": 1739720,
        "cash": 1326152,
        "cash_fv": 1589105,
        "div": 0,
-       "value_ps": 2681,
+       "value_ps": 2722,
        "cash_ps": 2486,
        "div_ps": 0,
-       "ret": -37.7,
+       "ret": -37.6,
        "ret_fv": -29.3,
        "ret_old": -32.7
       },
@@ -2583,8 +2583,8 @@
        "E_T": 629408,
        "E1": 400000,
        "g": 12.0,
-       "V0": 5567867,
-       "up": -84.2,
+       "V0": 5607632,
+       "up": -84.0,
        "per": null,
        "pipeline": true,
        "per_fv": null,
@@ -2594,23 +2594,23 @@
        "how": "",
        "excess": 0,
        "nc": 0,
-       "value": 6959364,
+       "value": 7021963,
        "cash": 1524683,
        "cash_fv": 1805788,
        "div": 0,
-       "value_ps": 10889,
+       "value_ps": 10987,
        "cash_ps": 2825,
        "div_ps": 0,
-       "ret": -24.3,
-       "ret_fv": -24.3,
+       "ret": -24.1,
+       "ret_fv": -24.1,
        "ret_old": -23.6
       },
       "bull": {
        "E_T": 775511,
        "E1": 400000,
        "g": 18.0,
-       "V0": 7433912,
-       "up": -78.9,
+       "V0": 7501115,
+       "up": -78.7,
        "per": null,
        "pipeline": true,
        "per_fv": null,
@@ -2620,19 +2620,19 @@
        "how": "",
        "excess": 0,
        "nc": 0,
-       "value": 9688110,
+       "value": 9793904,
        "cash": 1717010,
        "cash_fv": 2014642,
        "div": 0,
-       "value_ps": 15158,
+       "value_ps": 15324,
        "cash_ps": 3152,
        "div_ps": 0,
-       "ret": -19.7,
-       "ret_fv": -19.7,
+       "ret": -19.6,
+       "ret_fv": -19.6,
        "ret_old": -17.3
       }
      },
-     "weighted": -29.0,
+     "weighted": -28.8,
      "weights": {
       "bear": 0.4,
       "base": 0.45,
@@ -2641,9 +2641,9 @@
      "r": 9.5
     },
     "plan": {
-     "start_ps": 8712,
-     "add_ps": 4062,
-     "trim_ps": 11631,
+     "start_ps": 8774,
+     "add_ps": 4090,
+     "trim_ps": 11736,
      "price": 55000,
      "zone": "비중 축소 구간"
     },
@@ -3086,11 +3086,11 @@
     "por_q": 72.2,
     "op_q": 10847,
     "cns_per": 72.73,
-    "div_yield": 1.61,
-    "dps": 1347.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -8.4,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -37.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 33.5,
     "rev_cagr5": 3.7,
     "peg": 3.96,
@@ -3216,7 +3216,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 32.4,
      "c": 0.8,
-     "payout": 100,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 64946,
@@ -3236,13 +3236,13 @@
        "value": 689784,
        "cash": 245117,
        "cash_fv": 295267,
-       "div": 312365,
+       "div": 0,
        "value_ps": 18132,
        "cash_ps": 7761,
-       "div_ps": 8211,
+       "div_ps": 0,
        "ret": -20.7,
        "ret_fv": -19.2,
-       "ret_old": -13.6
+       "ret_old": -17.6
       },
       "base": {
        "E_T": 81629,
@@ -3262,13 +3262,13 @@
        "value": 1059420,
        "cash": 276324,
        "cash_fv": 329428,
-       "div": 354073,
+       "div": 0,
        "value_ps": 27848,
        "cash_ps": 8659,
-       "div_ps": 9307,
+       "div_ps": 0,
        "ret": -15.0,
        "ret_fv": -15.0,
-       "ret_old": -4.8
+       "ret_old": -7.7
       },
       "bull": {
        "E_T": 101338,
@@ -3288,13 +3288,13 @@
        "value": 1426981,
        "cash": 311344,
        "cash_fv": 367574,
-       "div": 403344,
+       "div": 0,
        "value_ps": 37510,
        "cash_ps": 9662,
-       "div_ps": 10602,
+       "div_ps": 0,
        "ret": -10.6,
        "ret_fv": -10.6,
-       "ret_old": 2.2
+       "ret_old": -0.2
       }
      },
      "weighted": -15.3,
@@ -3868,11 +3868,11 @@
     "por_q": 36.3,
     "op_q": 11656,
     "cns_per": 14.78,
-    "div_yield": 4.46,
-    "dps": 1651.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -24.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -32.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 7.4,
     "rev_cagr5": 3.9,
     "peg": 2.47,
@@ -3927,7 +3927,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "0.7",
+      "val": "0.4",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -4014,7 +4014,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 13.4,
      "c": 0.8,
-     "payout": 80.0,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 129132,
@@ -4034,13 +4034,13 @@
        "value": 1775046,
        "cash": 514429,
        "cash_fv": 617880,
-       "div": 538366,
+       "div": 0,
        "value_ps": 39445,
        "cash_ps": 13731,
-       "div_ps": 11964,
+       "div_ps": 0,
        "ret": 7.2,
        "ret_fv": 7.5,
-       "ret_old": 2.1
+       "ret_old": -4.6
       },
       "base": {
        "E_T": 151541,
@@ -4060,13 +4060,13 @@
        "value": 2161699,
        "cash": 557272,
        "cash_fv": 664754,
-       "div": 583192,
+       "div": 0,
        "value_ps": 48038,
        "cash_ps": 14772,
-       "div_ps": 12960,
+       "div_ps": 0,
        "ret": 10.8,
        "ret_fv": 10.8,
-       "ret_old": 9.2
+       "ret_old": 3.9
       },
       "bull": {
        "E_T": 163780,
@@ -4086,13 +4086,13 @@
        "value": 2366121,
        "cash": 580004,
        "cash_fv": 689562,
-       "div": 607677,
+       "div": 0,
        "value_ps": 52580,
        "cash_ps": 15324,
-       "div_ps": 13504,
+       "div_ps": 0,
        "ret": 12.5,
        "ret_fv": 12.5,
-       "ret_old": 13.6
+       "ret_old": 9.0
       }
      },
      "weighted": 10.1,
@@ -4623,8 +4623,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 47,
-    "ret_1y": -10.9,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -35.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 70.4,
     "rev_cagr5": 26.0,
     "peg": 0.24,
@@ -5364,8 +5364,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 104,
-    "ret_1y": 124.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -9.4,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 11.8,
     "peg": null,
@@ -6093,8 +6093,8 @@
     "div_yield": 2.98,
     "dps": 300.0,
     "debt_eq": 6,
-    "ret_1y": -41.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -61.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -23.9,
     "rev_cagr5": 10.9,
     "peg": null,
@@ -6822,8 +6822,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 50,
-    "ret_1y": 20.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 3.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 1.6,
     "peg": null,
@@ -7579,8 +7579,8 @@
     "div_yield": 2.18,
     "dps": 100.0,
     "debt_eq": 0,
-    "ret_1y": -34.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -45.0,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 0.5,
     "peg": null,
@@ -8275,11 +8275,11 @@
     "por_q": null,
     "op_q": -68,
     "cns_per": null,
-    "div_yield": 0.91,
-    "dps": 20.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 22,
-    "ret_1y": -27.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -45.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 0.4,
     "peg": null,
@@ -8403,7 +8403,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 27.4,
      "c": 0.6,
-     "payout": 43.1,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 1384,
@@ -8423,13 +8423,13 @@
        "value": 3740,
        "cash": 4324,
        "cash_fv": 5463,
-       "div": 3110,
+       "div": 0,
        "value_ps": 116,
        "cash_ps": 169,
-       "div_ps": 96,
+       "div_ps": 0,
        "ret": -33.7,
        "ret_fv": -28.2,
-       "ret_old": -18.5
+       "ret_old": -20.5
       },
       "base": {
        "E_T": 1823,
@@ -8449,13 +8449,13 @@
        "value": 12393,
        "cash": 4973,
        "cash_fv": 6190,
-       "div": 3585,
+       "div": 0,
        "value_ps": 383,
        "cash_ps": 191,
-       "div_ps": 111,
+       "div_ps": 0,
        "ret": -23.7,
        "ret_fv": -23.7,
-       "ret_old": -8.4
+       "ret_old": -9.9
       },
       "bull": {
        "E_T": 2196,
@@ -8475,13 +8475,13 @@
        "value": 16291,
        "cash": 5495,
        "cash_fv": 6771,
-       "div": 3987,
+       "div": 0,
        "value_ps": 503,
        "cash_ps": 209,
-       "div_ps": 123,
+       "div_ps": 0,
        "ret": -20.4,
        "ret_fv": -20.4,
-       "ret_old": -1.9
+       "ret_old": -3.1
       }
      },
      "weighted": -26.0,
@@ -8971,8 +8971,8 @@
     "div_yield": 1.85,
     "dps": 150.0,
     "debt_eq": 0,
-    "ret_1y": -60.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -69.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -9591,8 +9591,8 @@
     "div_yield": 4.5,
     "dps": 900.0,
     "debt_eq": 6,
-    "ret_1y": -4.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -18.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -10285,11 +10285,11 @@
     "por_q": 6.5,
     "op_q": 5869,
     "cns_per": null,
-    "div_yield": 3.52,
-    "dps": 360.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 49,
-    "ret_1y": -19.9,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -34.0,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 11.7,
     "rev_cagr5": 8.4,
     "peg": 0.64,
@@ -10344,7 +10344,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "2.0",
+      "val": "1.6",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -10431,7 +10431,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 10.2,
      "c": 0.6,
-     "payout": 26.7,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 18447,
@@ -10451,13 +10451,13 @@
        "value": 137074,
        "cash": 57648,
        "cash_fv": 72838,
-       "div": 25653,
+       "div": 0,
        "value_ps": 9088,
        "cash_ps": 4829,
-       "div_ps": 1701,
+       "div_ps": 0,
        "ret": 6.5,
        "ret_fv": 7.3,
-       "ret_old": -2.3
+       "ret_old": -6.3
       },
       "base": {
        "E_T": 23397,
@@ -10477,13 +10477,13 @@
        "value": 205963,
        "cash": 64996,
        "cash_fv": 81072,
-       "div": 28956,
+       "div": 0,
        "value_ps": 13656,
        "cash_ps": 5375,
-       "div_ps": 1920,
+       "div_ps": 0,
        "ret": 13.4,
        "ret_fv": 13.4,
-       "ret_old": 8.2
+       "ret_old": 5.3
       },
       "bull": {
        "E_T": 27210,
@@ -10503,13 +10503,13 @@
        "value": 257275,
        "cash": 70399,
        "cash_fv": 87094,
-       "div": 31500,
+       "div": 0,
        "value_ps": 17058,
        "cash_ps": 5775,
-       "div_ps": 2089,
+       "div_ps": 0,
        "ret": 17.6,
        "ret_fv": 17.6,
-       "ret_old": 14.6
+       "ret_old": 12.1
       }
      },
      "weighted": 12.2,
@@ -11063,11 +11063,11 @@
     "por_q": 4.6,
     "op_q": 11261,
     "cns_per": null,
-    "div_yield": 4.73,
-    "dps": 1600.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 6,
-    "ret_1y": 17.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 5.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 0.4,
     "rev_cagr5": 12.5,
     "peg": 14.25,
@@ -11122,7 +11122,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "0.9",
+      "val": "0.1",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -11209,7 +11209,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 5.8,
      "c": 0.6,
-     "payout": 27.6,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 30438,
@@ -11229,13 +11229,13 @@
        "value": 216321,
        "cash": 92800,
        "cash_fv": 117254,
-       "div": 43712,
+       "div": 0,
        "value_ps": 36629,
        "cash_ps": 19854,
-       "div_ps": 7401,
+       "div_ps": 0,
        "ret": 10.0,
        "ret_fv": 14.3,
-       "ret_old": -0.2
+       "ret_old": -4.8
       },
       "base": {
        "E_T": 38605,
@@ -11255,13 +11255,13 @@
        "value": 263574,
        "cash": 104629,
        "cash_fv": 130509,
-       "div": 49339,
+       "div": 0,
        "value_ps": 44630,
        "cash_ps": 22098,
-       "div_ps": 8354,
+       "div_ps": 0,
        "ret": 13.7,
        "ret_fv": 19.6,
-       "ret_old": 6.4
+       "ret_old": 2.4
       },
       "bull": {
        "E_T": 44896,
@@ -11281,13 +11281,13 @@
        "value": 299971,
        "cash": 113328,
        "cash_fv": 140203,
-       "div": 53674,
+       "div": 0,
        "value_ps": 50793,
        "cash_ps": 23740,
-       "div_ps": 9088,
+       "div_ps": 0,
        "ret": 16.3,
        "ret_fv": 23.4,
-       "ret_old": 11.9
+       "ret_old": 8.4
       }
      },
      "weighted": 13.1,
@@ -11809,11 +11809,11 @@
     "por_q": 16.8,
     "op_q": 4829,
     "cns_per": null,
-    "div_yield": 3.77,
-    "dps": 377.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 7,
-    "ret_1y": -4.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -27.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -21.5,
     "rev_cagr5": 3.7,
     "peg": null,
@@ -11868,7 +11868,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "-1.1",
+      "val": "-1.3",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -11951,7 +11951,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 14.9,
      "c": 0.6,
-     "payout": 60.8,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 13836,
@@ -11971,13 +11971,13 @@
        "value": 158596,
        "cash": 37406,
        "cash_fv": 47896,
-       "div": 43809,
+       "div": 0,
        "value_ps": 4865,
        "cash_ps": 1469,
-       "div_ps": 1344,
+       "div_ps": 0,
        "ret": -8.7,
        "ret_fv": -8.7,
-       "ret_old": -9.6
+       "ret_old": -14.1
       },
       "base": {
        "E_T": 17548,
@@ -11997,13 +11997,13 @@
        "value": 202079,
        "cash": 50468,
        "cash_fv": 63872,
-       "div": 61446,
+       "div": 0,
        "value_ps": 6199,
        "cash_ps": 1959,
-       "div_ps": 1885,
+       "div_ps": 0,
        "ret": -3.9,
        "ret_fv": -3.9,
-       "ret_old": -0.6
+       "ret_old": -4.8
       },
       "bull": {
        "E_T": 20407,
@@ -12023,13 +12023,13 @@
        "value": 238952,
        "cash": 56858,
        "cash_fv": 71496,
-       "div": 61446,
+       "div": 0,
        "value_ps": 7330,
        "cash_ps": 2193,
-       "div_ps": 1885,
+       "div_ps": 0,
        "ret": -0.9,
        "ret_fv": -0.9,
-       "ret_old": 4.5
+       "ret_old": 1.1
       }
      },
      "weighted": -5.1,
@@ -12546,11 +12546,11 @@
     "por_q": 8.0,
     "op_q": 17645,
     "cns_per": null,
-    "div_yield": 3.64,
-    "dps": 1050.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -22.4,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -32.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 53.9,
     "rev_cagr5": 20.6,
     "peg": 0.14,
@@ -12605,7 +12605,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "7.5",
+      "val": "6.9",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -12692,7 +12692,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 12.4,
      "c": 0.7,
-     "payout": 26.8,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 33974,
@@ -12712,13 +12712,13 @@
        "value": 367092,
        "cash": 123790,
        "cash_fv": 153902,
-       "div": 49546,
+       "div": 0,
        "value_ps": 18578,
        "cash_ps": 7789,
-       "div_ps": 2507,
+       "div_ps": 0,
        "ret": -1.5,
        "ret_fv": 0.3,
-       "ret_old": -7.1
+       "ret_old": -9.6
       },
       "base": {
        "E_T": 43297,
@@ -12738,13 +12738,13 @@
        "value": 533801,
        "cash": 139569,
        "cash_fv": 171444,
-       "div": 103740,
+       "div": 0,
        "value_ps": 27014,
        "cash_ps": 8676,
-       "div_ps": 5250,
+       "div_ps": 0,
        "ret": 4.7,
        "ret_fv": 4.7,
-       "ret_old": 2.7
+       "ret_old": -0.8
       },
       "bull": {
        "E_T": 50499,
@@ -12764,13 +12764,13 @@
        "value": 634011,
        "cash": 151184,
        "cash_fv": 184292,
-       "div": 103740,
+       "div": 0,
        "value_ps": 32086,
        "cash_ps": 9327,
-       "div_ps": 5250,
+       "div_ps": 0,
        "ret": 7.8,
        "ret_fv": 7.8,
-       "ret_old": 7.9
+       "ret_old": 5.0
       }
      },
      "weighted": 1.9,
@@ -13277,11 +13277,11 @@
     "por_q": 13.3,
     "op_q": 3810,
     "cns_per": null,
-    "div_yield": 1.98,
-    "dps": 375.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -41.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -49.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -13379,7 +13379,7 @@
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.6,
-     "payout": 22.8,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 13836,
@@ -13399,13 +13399,13 @@
        "value": 195871,
        "cash": 32231,
        "cash_fv": 41012,
-       "div": 16438,
+       "div": 0,
        "value_ps": 17615,
        "cash_ps": 3688,
-       "div_ps": 1478,
+       "div_ps": 0,
        "ret": 3.2,
        "ret_fv": 3.2,
-       "ret_old": -8.5
+       "ret_old": -10.9
       },
       "base": {
        "E_T": 17548,
@@ -13425,13 +13425,13 @@
        "value": 235214,
        "cash": 46902,
        "cash_fv": 58997,
-       "div": 20850,
+       "div": 0,
        "value_ps": 21153,
        "cash_ps": 5306,
-       "div_ps": 1875,
+       "div_ps": 0,
        "ret": 7.8,
        "ret_fv": 7.8,
-       "ret_old": -0.6
+       "ret_old": -2.9
       },
       "bull": {
        "E_T": 20407,
@@ -13451,13 +13451,13 @@
        "value": 268568,
        "cash": 52018,
        "cash_fv": 64989,
-       "div": 20850,
+       "div": 0,
        "value_ps": 24152,
        "cash_ps": 5844,
-       "div_ps": 1875,
+       "div_ps": 0,
        "ret": 10.5,
        "ret_fv": 10.5,
-       "ret_old": 4.0
+       "ret_old": 2.2
       }
      },
      "weighted": 7.8,
@@ -13857,11 +13857,11 @@
     "por_q": 6.1,
     "op_q": 936,
     "cns_per": null,
-    "div_yield": 2.97,
-    "dps": 40.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -32.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -31.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -22.1,
     "rev_cagr5": 3.7,
     "peg": null,
@@ -13993,7 +13993,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 16.6,
      "c": 0.6,
-     "payout": 100,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 461,
@@ -14013,13 +14013,13 @@
        "value": 25636,
        "cash": -194,
        "cash_fv": -350,
-       "div": 2403,
+       "div": 0,
        "value_ps": 1528,
        "cash_ps": -21,
-       "div_ps": 143,
+       "div_ps": 0,
        "ret": 2.0,
        "ret_fv": 6.5,
-       "ret_old": 1.3
+       "ret_old": -0.8
       },
       "base": {
        "E_T": 585,
@@ -14039,13 +14039,13 @@
        "value": 27686,
        "cash": -4,
        "cash_fv": -121,
-       "div": 3355,
+       "div": 0,
        "value_ps": 1651,
        "cash_ps": -7,
-       "div_ps": 200,
+       "div_ps": 0,
        "ret": 3.8,
        "ret_fv": 6.9,
-       "ret_old": 4.9
+       "ret_old": 2.3
       },
       "bull": {
        "E_T": 680,
@@ -14065,13 +14065,13 @@
        "value": 29265,
        "cash": 355,
        "cash_fv": 397,
-       "div": 3355,
+       "div": 0,
        "value_ps": 1745,
        "cash_ps": 24,
-       "div_ps": 200,
+       "div_ps": 0,
        "ret": 5.3,
        "ret_fv": 7.4,
-       "ret_old": 7.4
+       "ret_old": 5.1
       }
      },
      "weighted": 4.0,
@@ -14607,11 +14607,11 @@
     "por_q": 16.8,
     "op_q": 7502,
     "cns_per": 20.71,
-    "div_yield": 0.47,
-    "dps": 150.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 12,
-    "ret_1y": -1.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -16.4,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 68.6,
     "rev_cagr5": 10.3,
     "peg": 0.49,
@@ -14666,7 +14666,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "2.1",
+      "val": "2.0",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -14753,7 +14753,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 10.5,
      "c": 0.6,
-     "payout": 12.1,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 33000,
@@ -14773,13 +14773,13 @@
        "value": 260125,
        "cash": 99000,
        "cash_fv": 122090,
-       "div": 19896,
+       "div": 0,
        "value_ps": 15814,
        "cash_ps": 7422,
-       "div_ps": 1210,
+       "div_ps": 0,
        "ret": -5.4,
        "ret_fv": -3.6,
-       "ret_old": -14.2
+       "ret_old": -15.7
       },
       "base": {
        "E_T": 44896,
@@ -14799,13 +14799,13 @@
        "value": 468434,
        "cash": 116159,
        "cash_fv": 141070,
-       "div": 23482,
+       "div": 0,
        "value_ps": 28478,
        "cash_ps": 8576,
-       "div_ps": 1428,
+       "div_ps": 0,
        "ret": 3.9,
        "ret_fv": 3.9,
-       "ret_old": -3.2
+       "ret_old": -4.3
       },
       "bull": {
        "E_T": 55736,
@@ -14825,13 +14825,13 @@
        "value": 587613,
        "cash": 130880,
        "cash_fv": 157250,
-       "div": 26749,
+       "div": 0,
        "value_ps": 35724,
        "cash_ps": 9560,
-       "div_ps": 1626,
+       "div_ps": 0,
        "ret": 8.2,
        "ret_fv": 9.8,
-       "ret_old": 4.9
+       "ret_old": 4.0
       }
      },
      "weighted": 0.8,
@@ -15343,11 +15343,11 @@
     "por_q": 21.0,
     "op_q": 243455,
     "cns_per": 27.12,
-    "div_yield": 0.33,
-    "dps": 7500.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 19,
-    "ret_1y": 23.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -15.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 14.9,
     "peg": null,
@@ -15477,7 +15477,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 17.4,
      "c": 0.6,
-     "payout": 10.7,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 599539,
@@ -15497,13 +15497,13 @@
        "value": 4892475,
        "cash": 1873544,
        "cash_fv": 2273252,
-       "div": 333350,
+       "div": 0,
        "value_ps": 525410,
        "cash_ps": 244128,
-       "div_ps": 35799,
+       "div_ps": 0,
        "ret": -18.9,
        "ret_fv": -17.0,
-       "ret_old": -20.2
+       "ret_old": -21.0
       },
       "base": {
        "E_T": 820610,
@@ -15523,13 +15523,13 @@
        "value": 9183704,
        "cash": 2198466,
        "cash_fv": 2629861,
-       "div": 392326,
+       "div": 0,
        "value_ps": 986251,
        "cash_ps": 282424,
-       "div_ps": 42132,
+       "div_ps": 0,
        "ret": -10.4,
        "ret_fv": -10.4,
-       "ret_old": -9.1
+       "ret_old": -9.6
       },
       "bull": {
        "E_T": 1022788,
@@ -15549,13 +15549,13 @@
        "value": 12737410,
        "cash": 2477610,
        "cash_fv": 2934406,
-       "div": 446263,
+       "div": 0,
        "value_ps": 1367888,
        "cash_ps": 315130,
-       "div_ps": 47925,
+       "div_ps": 0,
        "ret": -5.2,
        "ret_fv": -5.2,
-       "ret_old": -1.6
+       "ret_old": -2.1
       }
      },
      "weighted": -13.0,
@@ -15949,8 +15949,8 @@
     "div_yield": 1.57,
     "dps": 9100.0,
     "debt_eq": 0,
-    "ret_1y": -28.8,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -38.0,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 17.6,
     "peg": null,
@@ -16635,8 +16635,8 @@
     "div_yield": 0.37,
     "dps": 600.0,
     "debt_eq": 60,
-    "ret_1y": 69.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 37.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 27.5,
     "rev_cagr5": 15.6,
     "peg": 1.82,
@@ -17209,11 +17209,11 @@
     "por_q": 23.4,
     "op_q": 44511,
     "cns_per": 21.33,
-    "div_yield": 0.88,
-    "dps": 1250.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": 4.8,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -7.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -17315,7 +17315,7 @@
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.7,
-     "payout": 20.7,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 156803,
@@ -17335,13 +17335,13 @@
        "value": 1484564,
        "cash": 566062,
        "cash_fv": 693826,
-       "div": 169231,
+       "div": 0,
        "value_ps": 48544,
        "cash_ps": 22687,
-       "div_ps": 5534,
+       "div_ps": 0,
        "ret": -12.2,
        "ret_fv": -11.4,
-       "ret_old": -15.3
+       "ret_old": -16.9
       },
       "base": {
        "E_T": 231283,
@@ -17361,13 +17361,13 @@
        "value": 2693266,
        "cash": 691276,
        "cash_fv": 831791,
-       "div": 207799,
+       "div": 0,
        "value_ps": 88067,
        "cash_ps": 27199,
-       "div_ps": 6795,
+       "div_ps": 0,
        "ret": -3.3,
        "ret_fv": -3.3,
-       "ret_old": -3.3
+       "ret_old": -4.5
       },
       "bull": {
        "E_T": 287123,
@@ -17387,13 +17387,13 @@
        "value": 3662359,
        "cash": 778885,
        "cash_fv": 927650,
-       "div": 236715,
+       "div": 0,
        "value_ps": 119755,
        "cash_ps": 30333,
-       "div_ps": 7740,
+       "div_ps": 0,
        "ret": 1.9,
        "ret_fv": 1.9,
-       "ret_old": 4.5
+       "ret_old": 3.5
       }
      },
      "weighted": -6.1,
@@ -17765,11 +17765,11 @@
     "por_q": 6.6,
     "op_q": 23335,
     "cns_per": null,
-    "div_yield": 2.85,
-    "dps": 1100.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": 9.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -21.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 75.5,
     "rev_cagr5": 38.4,
     "peg": 0.26,
@@ -17824,7 +17824,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "4.0",
+      "val": "3.8",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -17903,7 +17903,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 15.4,
      "c": 0.7,
-     "payout": 37.6,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 39838,
@@ -17923,13 +17923,13 @@
        "value": 502171,
        "cash": 138138,
        "cash_fv": 171389,
-       "div": 79665,
+       "div": 0,
        "value_ps": 31262,
        "cash_ps": 10669,
-       "div_ps": 4959,
+       "div_ps": 0,
        "ret": 1.7,
        "ret_fv": 3.9,
-       "ret_old": -0.8
+       "ret_old": -3.6
       },
       "base": {
        "E_T": 50648,
@@ -17949,13 +17949,13 @@
        "value": 712551,
        "cash": 155747,
        "cash_fv": 190945,
-       "div": 89816,
+       "div": 0,
        "value_ps": 44358,
        "cash_ps": 11887,
-       "div_ps": 5591,
+       "div_ps": 0,
        "ret": 7.9,
        "ret_fv": 7.9,
-       "ret_old": 7.9
+       "ret_old": 5.7
       },
       "bull": {
        "E_T": 58986,
@@ -17975,13 +17975,13 @@
        "value": 827685,
        "cash": 168702,
        "cash_fv": 205262,
-       "div": 97645,
+       "div": 0,
        "value_ps": 51526,
        "cash_ps": 12778,
-       "div_ps": 6079,
+       "div_ps": 0,
        "ret": 10.8,
        "ret_fv": 10.8,
-       "ret_old": 13.6
+       "ret_old": 11.6
       }
      },
      "weighted": 5.1,
@@ -18502,11 +18502,11 @@
     "por_q": 11.3,
     "op_q": 2658,
     "cns_per": null,
-    "div_yield": 4.88,
-    "dps": 300.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": 2.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -13.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 15.1,
     "rev_cagr5": 7.4,
     "peg": 0.4,
@@ -18561,7 +18561,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "3.3",
+      "val": "2.5",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -18648,7 +18648,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 12.5,
      "c": 0.6,
-     "payout": 29.2,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 11068,
@@ -18668,13 +18668,13 @@
        "value": 207413,
        "cash": 29840,
        "cash_fv": 37704,
-       "div": 16819,
+       "div": 0,
        "value_ps": 10830,
        "cash_ps": 1969,
-       "div_ps": 878,
+       "div_ps": 0,
        "ret": 15.2,
        "ret_fv": 16.1,
-       "ret_old": 8.6
+       "ret_old": 6.5
       },
       "base": {
        "E_T": 14038,
@@ -18694,13 +18694,13 @@
        "value": 248555,
        "cash": 33644,
        "cash_fv": 41966,
-       "div": 28728,
+       "div": 0,
        "value_ps": 12978,
        "cash_ps": 2191,
-       "div_ps": 1500,
+       "div_ps": 0,
        "ret": 19.2,
        "ret_fv": 19.2,
-       "ret_old": 16.5
+       "ret_old": 13.7
       },
       "bull": {
        "E_T": 16326,
@@ -18720,13 +18720,13 @@
        "value": 275116,
        "cash": 36441,
        "cash_fv": 45083,
-       "div": 28728,
+       "div": 0,
        "value_ps": 14365,
        "cash_ps": 2354,
-       "div_ps": 1500,
+       "div_ps": 0,
        "ret": 21.6,
        "ret_fv": 21.6,
-       "ret_old": 21.2
+       "ret_old": 18.9
       }
      },
      "weighted": 18.5,
@@ -19238,8 +19238,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": null,
-    "ret_1y": -24.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -33.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -4.9,
     "peg": null,
@@ -19960,7 +19960,7 @@
     "dps": null,
     "debt_eq": 81,
     "ret_1y": 12.8,
-    "ret_1y_from": "2025-12",
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 16.1,
     "rev_cagr5": -15.0,
     "peg": 25.83,
@@ -20695,8 +20695,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 7,
-    "ret_1y": 30.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -4.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 39.0,
     "rev_cagr5": 2.2,
     "peg": null,
@@ -21413,8 +21413,8 @@
     "div_yield": 3.33,
     "dps": 100.0,
     "debt_eq": 117,
-    "ret_1y": -20.4,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -45.2,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 7.0,
     "peg": null,
@@ -22200,8 +22200,8 @@
     "div_yield": 1.58,
     "dps": 100.0,
     "debt_eq": 0,
-    "ret_1y": -35.4,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -39.0,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -14.4,
     "rev_cagr5": 5.3,
     "peg": null,
@@ -22938,11 +22938,11 @@
     "por_q": 3.4,
     "op_q": 17957,
     "cns_per": null,
-    "div_yield": 0.63,
-    "dps": 60.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 11,
-    "ret_1y": 4.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -13.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 18.2,
     "rev_cagr5": 7.0,
     "peg": 0.36,
@@ -22997,7 +22997,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "2.9",
+      "val": "2.8",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -23080,7 +23080,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 9.7,
      "c": 0.6,
-     "payout": 4.3,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 32283,
@@ -23100,13 +23100,13 @@
        "value": 468814,
        "cash": 90854,
        "cash_fv": 114796,
-       "div": 7170,
+       "div": 0,
        "value_ps": 17892,
        "cash_ps": 4381,
-       "div_ps": 274,
+       "div_ps": 0,
        "ret": 19.0,
        "ret_fv": 21.4,
-       "ret_old": 8.0
+       "ret_old": 7.5
       },
       "base": {
        "E_T": 40945,
@@ -23126,13 +23126,13 @@
        "value": 569773,
        "cash": 102435,
        "cash_fv": 127772,
-       "div": 8093,
+       "div": 0,
        "value_ps": 21745,
        "cash_ps": 4876,
-       "div_ps": 309,
+       "div_ps": 0,
        "ret": 23.3,
        "ret_fv": 25.2,
-       "ret_old": 15.8
+       "ret_old": 15.5
       },
       "bull": {
        "E_T": 47617,
@@ -23152,13 +23152,13 @@
        "value": 634270,
        "cash": 110951,
        "cash_fv": 137263,
-       "div": 8804,
+       "div": 0,
        "value_ps": 24206,
        "cash_ps": 5239,
-       "div_ps": 336,
+       "div_ps": 0,
        "ret": 25.8,
        "ret_fv": 28.1,
-       "ret_old": 21.0
+       "ret_old": 20.7
       }
      },
      "weighted": 22.5,
@@ -23665,11 +23665,11 @@
     "por_q": 7.2,
     "op_q": 3299,
     "cns_per": null,
-    "div_yield": 3.57,
-    "dps": 220.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 4,
-    "ret_1y": -28.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -36.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 42.9,
     "rev_cagr5": 17.7,
     "peg": 0.17,
@@ -23724,7 +23724,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "6.4",
+      "val": "5.9",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -23811,7 +23811,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 23.9,
      "c": 0.6,
-     "payout": 25.7,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 10146,
@@ -23831,13 +23831,13 @@
        "value": 81162,
        "cash": 31249,
        "cash_fv": 39483,
-       "div": 13608,
+       "div": 0,
        "value_ps": 5322,
        "cash_ps": 2589,
-       "div_ps": 892,
+       "div_ps": 0,
        "ret": 4.8,
        "ret_fv": 6.6,
-       "ret_old": 12.0
+       "ret_old": 10.2
       },
       "base": {
        "E_T": 12868,
@@ -23857,13 +23857,13 @@
        "value": 125076,
        "cash": 35232,
        "cash_fv": 43947,
-       "div": 16775,
+       "div": 0,
        "value_ps": 8202,
        "cash_ps": 2882,
-       "div_ps": 1100,
+       "div_ps": 0,
        "ret": 12.1,
        "ret_fv": 12.1,
-       "ret_old": 24.7
+       "ret_old": 23.2
       },
       "bull": {
        "E_T": 14965,
@@ -23883,13 +23883,13 @@
        "value": 152831,
        "cash": 38161,
        "cash_fv": 47211,
-       "div": 16775,
+       "div": 0,
        "value_ps": 10022,
        "cash_ps": 3096,
-       "div_ps": 1100,
+       "div_ps": 0,
        "ret": 15.9,
        "ret_fv": 15.9,
-       "ret_old": 32.6
+       "ret_old": 31.4
       }
      },
      "weighted": 10.7,
@@ -24454,11 +24454,11 @@
     "por_q": 23.0,
     "op_q": 1726,
     "cns_per": null,
-    "div_yield": 1.17,
-    "dps": 100.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 1,
-    "ret_1y": 7.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -3.0,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -24560,7 +24560,7 @@
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.6,
-     "payout": 27.5,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 5534,
@@ -24580,13 +24580,13 @@
        "value": 50466,
        "cash": 16810,
        "cash_fv": 21240,
-       "div": 7916,
+       "div": 0,
        "value_ps": 2709,
        "cash_ps": 1140,
-       "div_ps": 425,
+       "div_ps": 0,
        "ret": -14.7,
        "ret_fv": -13.3,
-       "ret_old": -14.7
+       "ret_old": -16.7
       },
       "base": {
        "E_T": 7019,
@@ -24606,13 +24606,13 @@
        "value": 74532,
        "cash": 18953,
        "cash_fv": 23641,
-       "div": 9314,
+       "div": 0,
        "value_ps": 4001,
        "cash_ps": 1269,
-       "div_ps": 500,
+       "div_ps": 0,
        "ret": -9.2,
        "ret_fv": -9.2,
-       "ret_old": -6.1
+       "ret_old": -7.7
       },
       "bull": {
        "E_T": 8163,
@@ -24632,13 +24632,13 @@
        "value": 89494,
        "cash": 20529,
        "cash_fv": 25397,
-       "div": 9720,
+       "div": 0,
        "value_ps": 4804,
        "cash_ps": 1363,
-       "div_ps": 522,
+       "div_ps": 0,
        "ret": -6.3,
        "ret_fv": -6.3,
-       "ret_old": -0.3
+       "ret_old": -1.5
       }
      },
      "weighted": -10.3,
@@ -25126,8 +25126,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 0,
-    "ret_1y": -5.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -36.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 66.0,
     "rev_cagr5": 12.4,
     "peg": 0.36,
@@ -25746,8 +25746,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": null,
-    "ret_1y": 4.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -23.4,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -14.7,
     "peg": null,
@@ -26405,8 +26405,8 @@
     "div_yield": 1.06,
     "dps": 2500.0,
     "debt_eq": 220,
-    "ret_1y": 18.8,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 3.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 16.4,
     "rev_cagr5": 25.0,
     "peg": 0.73,
@@ -27038,8 +27038,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 68,
-    "ret_1y": -9.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -29.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 95.4,
     "rev_cagr5": 17.9,
     "peg": null,
@@ -27637,11 +27637,11 @@
     "por_q": 10.7,
     "op_q": 70021,
     "cns_per": 16.68,
-    "div_yield": 0.77,
-    "dps": 500.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": 15.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -6.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 82.3,
     "rev_cagr5": 23.6,
     "peg": 0.36,
@@ -27775,7 +27775,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 22.2,
      "c": 0.5,
-     "payout": 14.5,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 138355,
@@ -27795,13 +27795,13 @@
        "value": 1387572,
        "cash": 350043,
        "cash_fv": 429049,
-       "div": 104498,
+       "div": 0,
        "value_ps": 29104,
        "cash_ps": 8999,
-       "div_ps": 2192,
+       "div_ps": 0,
        "ret": -9.5,
        "ret_fv": -7.9,
-       "ret_old": -6.0
+       "ret_old": -7.0
       },
       "base": {
        "E_T": 196619,
@@ -27821,13 +27821,13 @@
        "value": 2370528,
        "cash": 419030,
        "cash_fv": 505099,
-       "div": 125613,
+       "div": 0,
        "value_ps": 49721,
        "cash_ps": 10594,
-       "div_ps": 2635,
+       "div_ps": 0,
        "ret": -0.7,
        "ret_fv": -0.7,
-       "ret_old": 6.4
+       "ret_old": 5.8
       },
       "bull": {
        "E_T": 236028,
@@ -27847,13 +27847,13 @@
        "value": 3003322,
        "cash": 462903,
        "cash_fv": 553164,
-       "div": 139894,
+       "div": 0,
        "value_ps": 62993,
        "cash_ps": 11602,
-       "div_ps": 2934,
+       "div_ps": 0,
        "ret": 3.6,
        "ret_fv": 3.6,
-       "ret_old": 14.1
+       "ret_old": 13.6
       }
      },
      "weighted": -3.6,
@@ -28265,8 +28265,8 @@
     "div_yield": 0.02,
     "dps": 56.0,
     "debt_eq": 87,
-    "ret_1y": 394.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 365.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 40.1,
     "rev_cagr5": 24.3,
     "peg": 2.22,
@@ -28890,8 +28890,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 39,
-    "ret_1y": 200.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 199.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 30.6,
     "rev_cagr5": 11.2,
     "peg": 2.21,
@@ -29548,8 +29548,8 @@
     "div_yield": 0.44,
     "dps": 250.0,
     "debt_eq": 87,
-    "ret_1y": 28.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 7.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 41.8,
     "rev_cagr5": 10.6,
     "peg": 0.69,
@@ -30211,11 +30211,11 @@
     "por_q": 43.2,
     "op_q": 6872,
     "cns_per": 53.94,
-    "div_yield": 0.66,
-    "dps": 160.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -22.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -27.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 47.5,
     "rev_cagr5": 36.1,
     "peg": 1.23,
@@ -30333,7 +30333,7 @@
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.6,
-     "payout": 40.1,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 20000,
@@ -30353,13 +30353,13 @@
        "value": 283743,
        "cash": 51637,
        "cash_fv": 63050,
-       "div": 40145,
+       "div": 0,
        "value_ps": 5575,
        "cash_ps": 1239,
-       "div_ps": 789,
+       "div_ps": 0,
        "ret": -21.8,
        "ret_fv": -19.0,
-       "ret_old": -21.3
+       "ret_old": -23.1
       },
       "base": {
        "E_T": 29282,
@@ -30379,13 +30379,13 @@
        "value": 446844,
        "cash": 63050,
        "cash_fv": 75602,
-       "div": 49460,
+       "div": 0,
        "value_ps": 8780,
        "cash_ps": 1486,
-       "div_ps": 972,
+       "div_ps": 0,
        "ret": -15.2,
        "ret_fv": -15.2,
-       "ret_old": -13.7
+       "ret_old": -15.2
       },
       "bull": {
        "E_T": 38776,
@@ -30405,13 +30405,13 @@
        "value": 562187,
        "cash": 73885,
        "cash_fv": 87428,
-       "div": 58988,
+       "div": 0,
        "value_ps": 11046,
        "cash_ps": 1718,
-       "div_ps": 1159,
+       "div_ps": 0,
        "ret": -11.4,
        "ret_fv": -11.4,
-       "ret_old": -7.6
+       "ret_old": -9.0
       }
      },
      "weighted": -15.9,
@@ -30925,8 +30925,8 @@
     "div_yield": 0.54,
     "dps": 50.0,
     "debt_eq": 49,
-    "ret_1y": -40.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -39.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -31427,8 +31427,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 0,
-    "ret_1y": 6.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -29.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 27.1,
     "peg": null,
@@ -32169,8 +32169,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 95,
-    "ret_1y": -31.8,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -37.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 19.8,
     "peg": null,
@@ -32766,8 +32766,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 29,
-    "ret_1y": -5.9,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -20.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -33344,8 +33344,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 57,
-    "ret_1y": -3.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -5.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -1.6,
     "peg": null,
@@ -34139,8 +34139,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 0,
-    "ret_1y": -26.9,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -30.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 0.2,
     "peg": null,
@@ -35181,11 +35181,11 @@
     "por_q": 5.5,
     "op_q": 80669,
     "cns_per": 11.26,
-    "div_yield": 2.1,
-    "dps": 1000.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 58,
-    "ret_1y": 3.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 5.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 2.4,
     "rev_cagr5": 24.8,
     "peg": null,
@@ -35305,7 +35305,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 26.0,
      "c": 0.6,
-     "payout": 27.7,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 132794,
@@ -35325,13 +35325,13 @@
        "value": 1132493,
        "cash": 383574,
        "cash_fv": 469659,
-       "div": 196132,
+       "div": 0,
        "value_ps": 27215,
        "cash_ps": 11286,
-       "div_ps": 4713,
+       "div_ps": 0,
        "ret": -2.2,
        "ret_fv": -2.2,
-       "ret_old": 4.4
+       "ret_old": 2.5
       },
       "base": {
        "E_T": 175479,
@@ -35351,13 +35351,13 @@
        "value": 1703815,
        "cash": 456528,
        "cash_fv": 551668,
-       "div": 225736,
+       "div": 0,
        "value_ps": 40944,
        "cash_ps": 13257,
-       "div_ps": 5425,
+       "div_ps": 0,
        "ret": 4.8,
        "ret_fv": 4.8,
-       "ret_old": 17.8
+       "ret_old": 16.5
       },
       "bull": {
        "E_T": 211737,
@@ -35377,13 +35377,13 @@
        "value": 2248768,
        "cash": 529341,
        "cash_fv": 639097,
-       "div": 250883,
+       "div": 0,
        "value_ps": 54040,
        "cash_ps": 15358,
-       "div_ps": 6029,
+       "div_ps": 0,
        "ret": 10.1,
        "ret_fv": 10.1,
-       "ret_old": 26.8
+       "ret_old": 25.7
       }
      },
      "weighted": 5.3,
@@ -35953,8 +35953,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 17,
-    "ret_1y": -32.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -31.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 14.5,
     "rev_cagr5": 4.0,
     "peg": 0.66,
@@ -36543,8 +36543,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 57,
-    "ret_1y": -25.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -9.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -12.9,
     "peg": null,
@@ -37228,8 +37228,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 24,
-    "ret_1y": -38.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -34.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -16.5,
     "peg": null,
@@ -37978,8 +37978,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 24,
-    "ret_1y": -51.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -47.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 35.1,
     "rev_cagr5": 17.7,
     "peg": 0.37,
@@ -38714,8 +38714,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 15,
-    "ret_1y": -21.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -33.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 0.3,
     "peg": null,
@@ -39491,8 +39491,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 24,
-    "ret_1y": -60.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -64.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -42.4,
     "rev_cagr5": -13.6,
     "peg": null,
@@ -40234,8 +40234,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 76,
-    "ret_1y": -28.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -22.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -40888,8 +40888,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 290,
-    "ret_1y": 57.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 60.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -41521,8 +41521,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 135,
-    "ret_1y": -11.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -14.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 7.7,
     "peg": null,
@@ -42286,11 +42286,11 @@
     "por_q": 12.5,
     "op_q": 67962,
     "cns_per": 50.69,
-    "div_yield": 0.43,
-    "dps": 1000.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": 59.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 59.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 11.0,
     "peg": null,
@@ -42416,7 +42416,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 7.5,
      "c": 0.5,
-     "payout": 33.8,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 300000,
@@ -42436,13 +42436,13 @@
        "value": 1639299,
        "cash": 550000,
        "cash_fv": 652377,
-       "div": 507026,
+       "div": 0,
        "value_ps": 88506,
        "cash_ps": 35222,
-       "div_ps": 27374,
+       "div_ps": 0,
        "ret": -7.6,
        "ret_fv": -7.6,
-       "ret_old": -13.4
+       "ret_old": -19.5
       },
       "base": {
        "E_T": 337653,
@@ -42462,13 +42462,13 @@
        "value": 1948182,
        "cash": 646370,
        "cash_fv": 765657,
-       "div": 538844,
+       "div": 0,
        "value_ps": 105182,
        "cash_ps": 41338,
-       "div_ps": 29092,
+       "div_ps": 0,
        "ret": -4.4,
        "ret_fv": -4.4,
-       "ret_old": -5.4
+       "ret_old": -9.7
       },
       "bull": {
        "E_T": 378743,
@@ -42488,13 +42488,13 @@
        "value": 2305418,
        "cash": 795564,
        "cash_fv": 964594,
-       "div": 573567,
+       "div": 0,
        "value_ps": 124469,
        "cash_ps": 52078,
-       "div_ps": 30967,
+       "div_ps": 0,
        "ret": -0.8,
        "ret_fv": -0.8,
-       "ret_old": 0.9
+       "ret_old": -2.6
       }
      },
      "weighted": -4.3,
@@ -43020,8 +43020,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 0,
-    "ret_1y": 53.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 57.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 46.3,
     "rev_cagr5": 4.5,
     "peg": 0.24,
@@ -43763,8 +43763,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 107,
-    "ret_1y": -32.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -39.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 3.3,
     "peg": null,
@@ -44270,8 +44270,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 230,
-    "ret_1y": -52.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -67.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -16.7,
     "peg": null,
@@ -44962,8 +44962,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 98,
-    "ret_1y": -27.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -28.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -7.0,
     "peg": null,
@@ -45702,8 +45702,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 69,
-    "ret_1y": -61.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -62.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 1.8,
     "peg": null,
@@ -46517,8 +46517,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 161,
-    "ret_1y": -1.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -16.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -0.3,
     "peg": null,
@@ -47203,8 +47203,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 82,
-    "ret_1y": -36.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -46.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -47837,11 +47837,11 @@
     "por_q": 1.5,
     "op_q": 12298,
     "cns_per": null,
-    "div_yield": 1.61,
-    "dps": 50.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 34,
-    "ret_1y": -16.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -16.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 6.3,
     "rev_cagr5": -5.1,
     "peg": 1.11,
@@ -47896,7 +47896,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "1.1",
+      "val": "0.9",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -47967,7 +47967,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 26.4,
      "c": 0.6,
-     "payout": 10.9,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 7379,
@@ -47987,13 +47987,13 @@
        "value": 32316,
        "cash": 22212,
        "cash_fv": 28351,
-       "div": 4197,
+       "div": 0,
        "value_ps": 1396,
        "cash_ps": 1224,
-       "div_ps": 181,
+       "div_ps": 0,
        "ret": -4.0,
        "ret_fv": 4.9,
-       "ret_old": 12.3
+       "ret_old": 11.6
       },
       "base": {
        "E_T": 9359,
@@ -48013,13 +48013,13 @@
        "value": 83061,
        "cash": 25044,
        "cash_fv": 31539,
-       "div": 5789,
+       "div": 0,
        "value_ps": 3587,
        "cash_ps": 1362,
-       "div_ps": 250,
+       "div_ps": 0,
        "ret": 9.0,
        "ret_fv": 9.0,
-       "ret_old": 25.4
+       "ret_old": 24.8
       },
       "bull": {
        "E_T": 11293,
@@ -48039,13 +48039,13 @@
        "value": 101190,
        "cash": 27672,
        "cash_fv": 34481,
-       "div": 5789,
+       "div": 0,
        "value_ps": 4370,
        "cash_ps": 1489,
-       "div_ps": 250,
+       "div_ps": 0,
        "ret": 12.8,
        "ret_fv": 12.8,
-       "ret_old": 34.3
+       "ret_old": 33.8
       }
      },
      "weighted": 5.9,
@@ -48572,11 +48572,11 @@
     "por_q": 17.1,
     "op_q": 3015,
     "cns_per": null,
-    "div_yield": 1.49,
-    "dps": 200.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 61,
-    "ret_1y": -15.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -25.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 23.8,
     "rev_cagr5": 5.0,
     "peg": 1.28,
@@ -48710,7 +48710,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 32.1,
      "c": 0.6,
-     "payout": 46.6,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 9000,
@@ -48730,13 +48730,13 @@
        "value": 59267,
        "cash": 27000,
        "cash_fv": 33297,
-       "div": 20969,
+       "div": 0,
        "value_ps": 3790,
        "cash_ps": 2129,
-       "div_ps": 1341,
+       "div_ps": 0,
        "ret": -14.8,
        "ret_fv": -14.2,
-       "ret_old": -2.8
+       "ret_old": -5.2
       },
       "base": {
        "E_T": 11362,
@@ -48756,13 +48756,13 @@
        "value": 87903,
        "cash": 30440,
        "cash_fv": 37107,
-       "div": 23721,
+       "div": 0,
        "value_ps": 5621,
        "cash_ps": 2373,
-       "div_ps": 1517,
+       "div_ps": 0,
        "ret": -9.5,
        "ret_fv": -9.5,
-       "ret_old": 8.4
+       "ret_old": 6.7
       },
       "bull": {
        "E_T": 14162,
@@ -48782,13 +48782,13 @@
        "value": 121689,
        "cash": 34305,
        "cash_fv": 41362,
-       "div": 26983,
+       "div": 0,
        "value_ps": 7781,
        "cash_ps": 2645,
-       "div_ps": 1725,
+       "div_ps": 0,
        "ret": -4.5,
        "ret_fv": -4.5,
-       "ret_old": 17.1
+       "ret_old": 15.6
       }
      },
      "weighted": -10.1,
@@ -49259,8 +49259,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 122,
-    "ret_1y": 44.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 9.2,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 12.0,
     "peg": null,
@@ -49974,8 +49974,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 0,
-    "ret_1y": -26.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -30.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -50644,11 +50644,11 @@
     "por_q": null,
     "op_q": -13,
     "cns_per": null,
-    "div_yield": 3.27,
-    "dps": 300.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 40,
-    "ret_1y": -5.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -8.4,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 12.6,
     "peg": null,
@@ -50782,7 +50782,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 15.3,
      "c": 0.6,
-     "payout": 100,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 5534,
@@ -50802,13 +50802,13 @@
        "value": 29326,
        "cash": 17294,
        "cash_fv": 22074,
-       "div": 28836,
+       "div": 0,
        "value_ps": 2830,
        "cash_ps": 2130,
-       "div_ps": 2783,
+       "div_ps": 0,
        "ret": -11.6,
        "ret_fv": -10.9,
-       "ret_old": -3.8
+       "ret_old": -12.2
       },
       "base": {
        "E_T": 7019,
@@ -50828,13 +50828,13 @@
        "value": 44517,
        "cash": 19499,
        "cash_fv": 24556,
-       "div": 32548,
+       "div": 0,
        "value_ps": 4296,
        "cash_ps": 2370,
-       "div_ps": 3141,
+       "div_ps": 0,
        "ret": -6.3,
        "ret_fv": -6.3,
-       "ret_old": 5.3
+       "ret_old": -0.9
       },
       "bull": {
        "E_T": 8469,
@@ -50854,13 +50854,13 @@
        "value": 58633,
        "cash": 21545,
        "cash_fv": 26846,
-       "div": 36174,
+       "div": 0,
        "value_ps": 5658,
        "cash_ps": 2591,
-       "div_ps": 3491,
+       "div_ps": 0,
        "ret": -2.2,
        "ret_fv": -2.2,
-       "ret_old": 11.9
+       "ret_old": 6.6
       }
      },
      "weighted": -7.1,
@@ -51410,11 +51410,11 @@
     "por_q": 1.4,
     "op_q": 587799,
     "cns_per": 2.28,
-    "div_yield": 3.14,
-    "dps": 1154.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -4.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -6.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 11.4,
     "peg": null,
@@ -51540,7 +51540,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 4.8,
      "c": 0.4,
-     "payout": 13.5,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 864536,
@@ -51560,13 +51560,13 @@
        "value": 0,
        "cash": 1764358,
        "cash_fv": 2158429,
-       "div": 594334,
+       "div": 0,
        "value_ps": 0,
        "cash_ps": 24731,
-       "div_ps": 6810,
+       "div_ps": 0,
        "ret": -8.0,
        "ret_fv": 14.1,
-       "ret_old": 4.3
+       "ret_old": 1.1
       },
       "base": {
        "E_T": 955227,
@@ -51586,13 +51586,13 @@
        "value": 4616931,
        "cash": 1854816,
        "cash_fv": 2258369,
-       "div": 624880,
+       "div": 0,
        "value_ps": 52901,
        "cash_ps": 25876,
-       "div_ps": 7160,
+       "div_ps": 0,
        "ret": 16.0,
        "ret_fv": 16.7,
-       "ret_old": 10.5
+       "ret_old": 7.8
       },
       "bull": {
        "E_T": 1012958,
@@ -51612,13 +51612,13 @@
        "value": 4895963,
        "cash": 1911289,
        "cash_fv": 2320642,
-       "div": 644325,
+       "div": 0,
        "value_ps": 56098,
        "cash_ps": 26590,
-       "div_ps": 7383,
+       "div_ps": 0,
        "ret": 17.1,
        "ret_fv": 18.3,
-       "ret_old": 15.5
+       "ret_old": 13.1
       }
      },
      "weighted": 9.0,
@@ -52133,8 +52133,8 @@
     "div_yield": 4.21,
     "dps": 9000.0,
     "debt_eq": 26,
-    "ret_1y": -7.8,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -10.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -2.4,
     "rev_cagr5": 11.7,
     "peg": null,
@@ -52894,8 +52894,8 @@
     "div_yield": 5.89,
     "dps": 4550.0,
     "debt_eq": 319,
-    "ret_1y": -7.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -13.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 11.7,
     "rev_cagr5": 21.5,
     "peg": 0.26,
@@ -53662,8 +53662,8 @@
     "div_yield": 1.97,
     "dps": 3000.0,
     "debt_eq": 28,
-    "ret_1y": 18.8,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 6.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 32.6,
     "rev_cagr5": 10.4,
     "peg": 0.11,
@@ -54354,11 +54354,11 @@
     "por_q": null,
     "op_q": -9259,
     "cns_per": null,
-    "div_yield": 4.76,
-    "dps": 2750.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -3.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -8.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -25.1,
     "rev_cagr5": 7.4,
     "peg": null,
@@ -54413,7 +54413,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "-2.2",
+      "val": "-2.7",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -54492,7 +54492,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 8.4,
      "c": 0.7,
-     "payout": 42.1,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 24015,
@@ -54512,13 +54512,13 @@
        "value": 882937,
        "cash": 38394,
        "cash_fv": 47443,
-       "div": 51591,
+       "div": 0,
        "value_ps": 221707,
        "cash_ps": 11913,
-       "div_ps": 12955,
+       "div_ps": 0,
        "ret": 31.1,
        "ret_fv": 39.5,
-       "ret_old": 29.1
+       "ret_old": 27.5
       },
       "base": {
        "E_T": 26015,
@@ -54538,13 +54538,13 @@
        "value": 908444,
        "cash": 39961,
        "cash_fv": 49183,
-       "div": 54759,
+       "div": 0,
        "value_ps": 228112,
        "cash_ps": 12350,
-       "div_ps": 13750,
+       "div_ps": 0,
        "ret": 31.8,
        "ret_fv": 39.8,
-       "ret_old": 31.0
+       "ret_old": 29.4
       },
       "bull": {
        "E_T": 27595,
@@ -54564,13 +54564,13 @@
        "value": 921686,
        "cash": 41177,
        "cash_fv": 50532,
-       "div": 55360,
+       "div": 0,
        "value_ps": 231437,
        "cash_ps": 12689,
-       "div_ps": 13901,
+       "div_ps": 0,
        "ret": 32.2,
        "ret_fv": 40.0,
-       "ret_old": 32.4
+       "ret_old": 30.9
       }
      },
      "weighted": 31.7,
@@ -55070,11 +55070,11 @@
     "por_q": 4.7,
     "op_q": 7067,
     "cns_per": null,
-    "div_yield": 3.97,
-    "dps": 875.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 1,
-    "ret_1y": 10.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 5.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 11.6,
     "rev_cagr5": 10.1,
     "peg": 0.28,
@@ -55129,7 +55129,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "4.7",
+      "val": "3.5",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -55216,7 +55216,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 5.0,
      "c": 0.7,
-     "payout": 12.9,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 26897,
@@ -55236,13 +55236,13 @@
        "value": 336300,
        "cash": 82238,
        "cash_fv": 101622,
-       "div": 17704,
+       "div": 0,
        "value_ps": 57090,
        "cash_ps": 17251,
-       "div_ps": 3005,
+       "div_ps": 0,
        "ret": 26.8,
        "ret_fv": 35.8,
-       "ret_old": 19.6
+       "ret_old": 18.3
       },
       "base": {
        "E_T": 29137,
@@ -55262,13 +55262,13 @@
        "value": 347533,
        "cash": 85595,
        "cash_fv": 105349,
-       "div": 25772,
+       "div": 0,
        "value_ps": 58997,
        "cash_ps": 17884,
-       "div_ps": 4375,
+       "div_ps": 0,
        "ret": 27.7,
        "ret_fv": 37.0,
-       "ret_old": 22.8
+       "ret_old": 21.1
       },
       "bull": {
        "E_T": 30907,
@@ -55288,13 +55288,13 @@
        "value": 356407,
        "cash": 88201,
        "cash_fv": 108239,
-       "div": 25772,
+       "div": 0,
        "value_ps": 60503,
        "cash_ps": 18374,
-       "div_ps": 4375,
+       "div_ps": 0,
        "ret": 28.3,
        "ret_fv": 37.9,
-       "ret_old": 25.3
+       "ret_old": 23.7
       }
      },
      "weighted": 27.5,
@@ -55788,11 +55788,11 @@
     "por_q": null,
     "op_q": -5565,
     "cns_per": null,
-    "div_yield": 3.68,
-    "dps": 250.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 17,
-    "ret_1y": -14.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -16.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 11.7,
     "rev_cagr5": 6.5,
     "peg": 0.67,
@@ -55846,8 +55846,8 @@
      },
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
-      "ok": true,
-      "val": "2.0",
+      "ok": false,
+      "val": "1.5",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -55930,7 +55930,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 12.0,
      "c": 0.7,
-     "payout": 28.8,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 15370,
@@ -55950,13 +55950,13 @@
        "value": 122206,
        "cash": 54891,
        "cash_fv": 67829,
-       "div": 22602,
+       "div": 0,
        "value_ps": 4494,
        "cash_ps": 2495,
-       "div_ps": 831,
+       "div_ps": 0,
        "ret": 0.3,
        "ret_fv": 0.3,
-       "ret_old": -7.0
+       "ret_old": -10.4
       },
       "base": {
        "E_T": 16650,
@@ -55976,13 +55976,13 @@
        "value": 137334,
        "cash": 57131,
        "cash_fv": 70317,
-       "div": 33989,
+       "div": 0,
        "value_ps": 5051,
        "cash_ps": 2586,
-       "div_ps": 1250,
+       "div_ps": 0,
        "ret": 2.1,
        "ret_fv": 2.1,
-       "ret_old": 1.4
+       "ret_old": -2.3
       },
       "bull": {
        "E_T": 17661,
@@ -56002,13 +56002,13 @@
        "value": 149704,
        "cash": 58871,
        "cash_fv": 72245,
-       "div": 33989,
+       "div": 0,
        "value_ps": 5506,
        "cash_ps": 2657,
-       "div_ps": 1250,
+       "div_ps": 0,
        "ret": 3.5,
        "ret_fv": 3.5,
-       "ret_old": 5.7
+       "ret_old": 2.6
       }
      },
      "weighted": 1.8,
@@ -56470,11 +56470,11 @@
     "por_q": 46.3,
     "op_q": 591,
     "cns_per": null,
-    "div_yield": 5.33,
-    "dps": 1375.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 2,
-    "ret_1y": 4.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 3.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 11.0,
     "rev_cagr5": 13.8,
     "peg": 0.45,
@@ -56529,7 +56529,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "3.3",
+      "val": "2.2",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -56616,7 +56616,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 8.2,
      "c": 0.7,
-     "payout": 25.4,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 12488,
@@ -56636,13 +56636,13 @@
        "value": 283287,
        "cash": 32188,
        "cash_fv": 39774,
-       "div": 16183,
+       "div": 0,
        "value_ps": 68717,
        "cash_ps": 9648,
-       "div_ps": 3926,
+       "div_ps": 0,
        "ret": 24.2,
        "ret_fv": 30.2,
-       "ret_old": 18.8
+       "ret_old": 17.3
       },
       "base": {
        "E_T": 13528,
@@ -56662,13 +56662,13 @@
        "value": 291815,
        "cash": 33501,
        "cash_fv": 41233,
-       "div": 28342,
+       "div": 0,
        "value_ps": 70786,
        "cash_ps": 10002,
-       "div_ps": 6875,
+       "div_ps": 0,
        "ret": 24.9,
        "ret_fv": 30.8,
-       "ret_old": 22.7
+       "ret_old": 20.3
       },
       "bull": {
        "E_T": 14350,
@@ -56688,13 +56688,13 @@
        "value": 298553,
        "cash": 34521,
        "cash_fv": 42364,
-       "div": 28342,
+       "div": 0,
        "value_ps": 72421,
        "cash_ps": 10276,
-       "div_ps": 6875,
+       "div_ps": 0,
        "ret": 25.5,
        "ret_fv": 31.4,
-       "ret_old": 24.8
+       "ret_old": 22.6
       }
      },
      "weighted": 24.8,
@@ -57196,11 +57196,11 @@
     "por_q": null,
     "op_q": -1350,
     "cns_per": null,
-    "div_yield": 2.41,
-    "dps": 40.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 48,
-    "ret_1y": -29.9,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -32.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -2.2,
     "rev_cagr5": 7.1,
     "peg": null,
@@ -57255,7 +57255,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "0.0",
+      "val": "-0.2",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -57342,7 +57342,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 15.6,
      "c": 0.7,
-     "payout": 31.7,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 3842,
@@ -57362,13 +57362,13 @@
        "value": 30552,
        "cash": 13723,
        "cash_fv": 16957,
-       "div": 6206,
+       "div": 0,
        "value_ps": 1019,
        "cash_ps": 566,
-       "div_ps": 207,
+       "div_ps": 0,
        "ret": -0.6,
        "ret_fv": -0.6,
-       "ret_old": -2.7
+       "ret_old": -5.7
       },
       "base": {
        "E_T": 4162,
@@ -57388,13 +57388,13 @@
        "value": 34334,
        "cash": 14283,
        "cash_fv": 17579,
-       "div": 6460,
+       "div": 0,
        "value_ps": 1146,
        "cash_ps": 587,
-       "div_ps": 216,
+       "div_ps": 0,
        "ret": 1.1,
        "ret_fv": 1.1,
-       "ret_old": 5.0
+       "ret_old": 2.8
       },
       "bull": {
        "E_T": 4415,
@@ -57414,13 +57414,13 @@
        "value": 37426,
        "cash": 14718,
        "cash_fv": 18061,
-       "div": 6660,
+       "div": 0,
        "value_ps": 1249,
        "cash_ps": 603,
-       "div_ps": 222,
+       "div_ps": 0,
        "ret": 2.5,
        "ret_fv": 2.5,
-       "ret_old": 9.5
+       "ret_old": 7.6
       }
      },
      "weighted": 0.9,
@@ -57861,8 +57861,8 @@
     "div_yield": 2.71,
     "dps": 120.0,
     "debt_eq": 118,
-    "ret_1y": -41.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -42.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 13.1,
     "peg": null,
@@ -58464,11 +58464,11 @@
     "por_q": null,
     "op_q": -6254,
     "cns_per": null,
-    "div_yield": 3.47,
-    "dps": 250.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 36,
-    "ret_1y": -15.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -15.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -16.6,
     "rev_cagr5": 6.6,
     "peg": null,
@@ -58523,7 +58523,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "-2.6",
+      "val": "-3.3",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -58602,7 +58602,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 7.2,
      "c": 0.7,
-     "payout": 17.5,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 19212,
@@ -58622,13 +58622,13 @@
        "value": 138198,
        "cash": 67293,
        "cash_fv": 83153,
-       "div": 17178,
+       "div": 0,
        "value_ps": 8615,
        "cash_ps": 5184,
-       "div_ps": 1071,
+       "div_ps": 0,
        "ret": 13.6,
        "ret_fv": 17.7,
-       "ret_old": -0.7
+       "ret_old": -3.9
       },
       "base": {
        "E_T": 20812,
@@ -58648,13 +58648,13 @@
        "value": 168686,
        "cash": 70039,
        "cash_fv": 86204,
-       "div": 20051,
+       "div": 0,
        "value_ps": 10516,
        "cash_ps": 5374,
-       "div_ps": 1250,
+       "div_ps": 0,
        "ret": 16.8,
        "ret_fv": 19.6,
-       "ret_old": 7.0
+       "ret_old": 4.2
       },
       "bull": {
        "E_T": 22076,
@@ -58674,13 +58674,13 @@
        "value": 177763,
        "cash": 72172,
        "cash_fv": 88568,
-       "div": 20051,
+       "div": 0,
        "value_ps": 11082,
        "cash_ps": 5521,
-       "div_ps": 1250,
+       "div_ps": 0,
        "ret": 17.9,
        "ret_fv": 21.0,
-       "ret_old": 10.6
+       "ret_old": 8.2
       }
      },
      "weighted": 16.1,
@@ -59154,11 +59154,11 @@
     "por_q": 3.3,
     "op_q": 9531,
     "cns_per": null,
-    "div_yield": 2.47,
-    "dps": 120.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 124,
-    "ret_1y": 3.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -2.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 9.6,
     "peg": null,
@@ -59284,7 +59284,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 5.9,
      "c": 0.7,
-     "payout": 4.9,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 33621,
@@ -59304,13 +59304,13 @@
        "value": 0,
        "cash": 120074,
        "cash_fv": 148376,
-       "div": 8423,
+       "div": 0,
        "value_ps": 0,
        "cash_ps": 5686,
-       "div_ps": 323,
+       "div_ps": 0,
        "ret": 3.4,
        "ret_fv": 27.1,
-       "ret_old": 2.6
+       "ret_old": 1.4
       },
       "base": {
        "E_T": 36421,
@@ -59330,13 +59330,13 @@
        "value": 213671,
        "cash": 124975,
        "cash_fv": 153818,
-       "div": 15658,
+       "div": 0,
        "value_ps": 8188,
        "cash_ps": 5894,
-       "div_ps": 600,
+       "div_ps": 0,
        "ret": 24.0,
        "ret_fv": 29.4,
-       "ret_old": 9.5
+       "ret_old": 7.7
       },
       "bull": {
        "E_T": 38633,
@@ -59356,13 +59356,13 @@
        "value": 226650,
        "cash": 128780,
        "cash_fv": 158037,
-       "div": 15658,
+       "div": 0,
        "value_ps": 8685,
        "cash_ps": 6056,
-       "div_ps": 600,
+       "div_ps": 0,
        "ret": 25.1,
        "ret_fv": 31.1,
-       "ret_old": 14.6
+       "ret_old": 13.1
       }
      },
      "weighted": 18.0,
@@ -59895,8 +59895,8 @@
     "div_yield": 7.97,
     "dps": 1080.0,
     "debt_eq": 41,
-    "ret_1y": 3.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -11.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 3.4,
     "peg": null,
@@ -60637,8 +60637,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 130,
-    "ret_1y": -8.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -17.4,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 18.6,
     "peg": null,
@@ -61405,8 +61405,8 @@
     "div_yield": 1.15,
     "dps": 1130.0,
     "debt_eq": 76,
-    "ret_1y": 14.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -10.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 15.3,
     "peg": null,
@@ -62177,8 +62177,8 @@
     "div_yield": 4.13,
     "dps": 3000.0,
     "debt_eq": 52,
-    "ret_1y": 28.8,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 5.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 10.3,
     "peg": null,
@@ -62932,8 +62932,8 @@
     "div_yield": 3.31,
     "dps": 5200.0,
     "debt_eq": 0,
-    "ret_1y": -17.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -33.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 30.4,
     "peg": null,
@@ -63650,8 +63650,8 @@
     "div_yield": 8.09,
     "dps": 36000.0,
     "debt_eq": 0,
-    "ret_1y": -0.6,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 3.0,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 18.1,
     "rev_cagr5": 11.5,
     "peg": 0.66,
@@ -64377,11 +64377,11 @@
     "por_q": 3.2,
     "op_q": 12937,
     "cns_per": null,
-    "div_yield": 3.21,
-    "dps": 3500.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 2,
     "ret_1y": -11.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 28.5,
     "rev_cagr5": 7.9,
     "peg": 0.07,
@@ -64436,7 +64436,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "16.7",
+      "val": "15.0",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -64523,7 +64523,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 5.1,
      "c": 0.8,
-     "payout": 6.0,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 45000,
@@ -64543,13 +64543,13 @@
        "value": 452736,
        "cash": 157902,
        "cash_fv": 192801,
-       "div": 13576,
+       "div": 0,
        "value_ps": 299214,
        "cash_ps": 127423,
-       "div_ps": 8973,
+       "div_ps": 0,
        "ret": 31.6,
        "ret_fv": 44.4,
-       "ret_old": 23.5
+       "ret_old": 22.8
       },
       "base": {
        "E_T": 48709,
@@ -64569,13 +64569,13 @@
        "value": 524648,
        "cash": 164345,
        "cash_fv": 199915,
-       "div": 26479,
+       "div": 0,
        "value_ps": 346741,
        "cash_ps": 132124,
-       "div_ps": 17500,
+       "div_ps": 0,
        "ret": 34.7,
        "ret_fv": 45.9,
-       "ret_old": 27.3
+       "ret_old": 26.0
       },
       "bull": {
        "E_T": 52644,
@@ -64595,13 +64595,13 @@
        "value": 544713,
        "cash": 171049,
        "cash_fv": 207302,
-       "div": 26479,
+       "div": 0,
        "value_ps": 360002,
        "cash_ps": 137007,
-       "div_ps": 17500,
+       "div_ps": 0,
        "ret": 35.7,
        "ret_fv": 47.5,
-       "ret_old": 30.5
+       "ret_old": 29.4
       }
      },
      "weighted": 34.0,
@@ -65004,11 +65004,11 @@
     "por_q": 4.4,
     "op_q": 6108,
     "cns_per": null,
-    "div_yield": 6.77,
-    "dps": 200.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -5.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -10.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": -31.8,
     "rev_cagr5": 10.4,
     "peg": null,
@@ -65063,7 +65063,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": false,
-      "val": "-1.7",
+      "val": "-2.2",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -65146,7 +65146,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 9.9,
      "c": 0.7,
-     "payout": 94.1,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 15000,
@@ -65166,13 +65166,13 @@
        "value": 120827,
        "cash": 52500,
        "cash_fv": 64745,
-       "div": 70561,
+       "div": 0,
        "value_ps": 3466,
        "cash_ps": 1857,
-       "div_ps": 2024,
+       "div_ps": 0,
        "ret": 11.6,
        "ret_fv": 12.1,
-       "ret_old": 8.5
+       "ret_old": -3.4
       },
       "base": {
        "E_T": 15609,
@@ -65192,13 +65192,13 @@
        "value": 132533,
        "cash": 53561,
        "cash_fv": 65922,
-       "div": 71993,
+       "div": 0,
        "value_ps": 3802,
        "cash_ps": 1891,
-       "div_ps": 2065,
+       "div_ps": 0,
        "ret": 13.1,
        "ret_fv": 13.1,
-       "ret_old": 13.8
+       "ret_old": 4.4
       },
       "bull": {
        "E_T": 16883,
@@ -65218,13 +65218,13 @@
        "value": 148656,
        "cash": 55746,
        "cash_fv": 68344,
-       "div": 74989,
+       "div": 0,
        "value_ps": 4265,
        "cash_ps": 1961,
-       "div_ps": 2151,
+       "div_ps": 0,
        "ret": 15.2,
        "ret_fv": 15.2,
-       "ret_old": 17.9
+       "ret_old": 9.5
       }
      },
      "weighted": 13.1,
@@ -65642,8 +65642,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 46,
-    "ret_1y": null,
-    "ret_1y_from": null,
+    "ret_1y": -80.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -66414,11 +66414,11 @@
     "por_q": 14.6,
     "op_q": 1264,
     "cns_per": null,
-    "div_yield": 5.71,
-    "dps": 250.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 22,
-    "ret_1y": -55.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -70.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 83.9,
     "rev_cagr5": 12.8,
     "peg": 0.11,
@@ -66473,7 +66473,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "10.1",
+      "val": "9.1",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -66548,7 +66548,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 14.9,
      "c": 0.55,
-     "payout": 31.0,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 3453,
@@ -66568,13 +66568,13 @@
        "value": 26868,
        "cash": 9678,
        "cash_fv": 12131,
-       "div": 5689,
+       "div": 0,
        "value_ps": 1613,
        "cash_ps": 728,
-       "div_ps": 342,
+       "div_ps": 0,
        "ret": -11.9,
        "ret_fv": -9.5,
-       "ret_old": -9.4
+       "ret_old": -11.8
       },
       "base": {
        "E_T": 4139,
@@ -66594,13 +66594,13 @@
        "value": 38253,
        "cash": 10589,
        "cash_fv": 13149,
-       "div": 20821,
+       "div": 0,
        "value_ps": 2296,
        "cash_ps": 789,
-       "div_ps": 1250,
+       "div_ps": 0,
        "ret": -6.9,
        "ret_fv": -6.9,
-       "ret_old": 1.9
+       "ret_old": -4.0
       },
       "bull": {
        "E_T": 4562,
@@ -66620,13 +66620,13 @@
        "value": 42001,
        "cash": 11132,
        "cash_fv": 13752,
-       "div": 20821,
+       "div": 0,
        "value_ps": 2522,
        "cash_ps": 826,
-       "div_ps": 1250,
+       "div_ps": 0,
        "ret": -5.4,
        "ret_fv": -5.4,
-       "ret_old": 5.8
+       "ret_old": 0.8
       }
      },
      "weighted": -8.1,
@@ -67179,11 +67179,11 @@
     "por_q": 2.9,
     "op_q": 7204,
     "cns_per": null,
-    "div_yield": 2.79,
-    "dps": 120.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 38,
-    "ret_1y": -42.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -34.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 23.3,
     "peg": null,
@@ -67313,7 +67313,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 4.8,
      "c": 0.55,
-     "payout": 3.7,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 27533,
@@ -67333,13 +67333,13 @@
        "value": 106674,
        "cash": 80545,
        "cash_fv": 100959,
-       "div": 5422,
+       "div": 0,
        "value_ps": 5927,
        "cash_ps": 5610,
-       "div_ps": 301,
+       "div_ps": 0,
        "ret": 20.3,
        "ret_fv": 31.3,
-       "ret_old": 7.0
+       "ret_old": 5.9
       },
       "base": {
        "E_T": 33008,
@@ -67359,13 +67359,13 @@
        "value": 157615,
        "cash": 88130,
        "cash_fv": 109431,
-       "div": 10799,
+       "div": 0,
        "value_ps": 8758,
        "cash_ps": 6080,
-       "div_ps": 600,
+       "div_ps": 0,
        "ret": 26.5,
        "ret_fv": 37.0,
-       "ret_old": 16.3
+       "ret_old": 14.9
       },
       "bull": {
        "E_T": 36383,
@@ -67385,13 +67385,13 @@
        "value": 173727,
        "cash": 92646,
        "cash_fv": 114458,
-       "div": 10799,
+       "div": 0,
        "value_ps": 9653,
        "cash_ps": 6360,
-       "div_ps": 600,
+       "div_ps": 0,
        "ret": 28.4,
        "ret_fv": 40.2,
-       "ret_old": 22.7
+       "ret_old": 21.5
       }
      },
      "weighted": 25.0,
@@ -67727,8 +67727,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 72,
-    "ret_1y": 186.9,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 159.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -10.8,
     "peg": null,
@@ -68317,8 +68317,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 0,
-    "ret_1y": -59.9,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -71.9,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 51.6,
     "peg": null,
@@ -68985,8 +68985,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 101,
-    "ret_1y": 5.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -2.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 135.4,
     "rev_cagr5": 24.9,
     "peg": 0.19,
@@ -69619,8 +69619,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 34,
-    "ret_1y": -40.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -42.4,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 23.7,
     "rev_cagr5": 3.0,
     "peg": 0.69,
@@ -70390,11 +70390,11 @@
     "por_q": null,
     "op_q": -86,
     "cns_per": null,
-    "div_yield": 1.82,
-    "dps": 130.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 2,
-    "ret_1y": 3.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": 2.0,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 50.6,
     "rev_cagr5": 4.7,
     "peg": null,
@@ -70514,7 +70514,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 27.2,
      "c": 0.55,
-     "payout": 58.3,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 797,
@@ -70534,13 +70534,13 @@
        "value": 48062,
        "cash": 879,
        "cash_fv": 1101,
-       "div": 2474,
+       "div": 0,
        "value_ps": 11903,
        "cash_ps": 273,
-       "div_ps": 613,
+       "div_ps": 0,
        "ret": 11.6,
        "ret_fv": 12.0,
-       "ret_old": 8.8
+       "ret_old": 7.5
       },
       "base": {
        "E_T": 955,
@@ -70560,13 +70560,13 @@
        "value": 49466,
        "cash": 961,
        "cash_fv": 1194,
-       "div": 2705,
+       "div": 0,
        "value_ps": 12251,
        "cash_ps": 296,
-       "div_ps": 670,
+       "div_ps": 0,
        "ret": 12.3,
        "ret_fv": 12.3,
-       "ret_old": 13.2
+       "ret_old": 12.0
       },
       "bull": {
        "E_T": 1053,
@@ -70586,13 +70586,13 @@
        "value": 49805,
        "cash": 1011,
        "cash_fv": 1249,
-       "div": 2847,
+       "div": 0,
        "value_ps": 12335,
        "cash_ps": 309,
-       "div_ps": 705,
+       "div_ps": 0,
        "ret": 12.5,
        "ret_fv": 12.5,
-       "ret_old": 16.1
+       "ret_old": 15.0
       }
      },
      "weighted": 12.1,
@@ -71044,8 +71044,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 55,
-    "ret_1y": -36.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -41.4,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 43.2,
     "peg": null,
@@ -71715,8 +71715,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 36,
-    "ret_1y": -36.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -34.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -2.1,
     "peg": null,
@@ -72474,11 +72474,11 @@
     "por_q": 9.1,
     "op_q": 3055,
     "cns_per": null,
-    "div_yield": 1.62,
-    "dps": 100.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 28,
     "ret_1y": -7.4,
-    "ret_1y_from": "2025-12",
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 6.8,
     "rev_cagr5": 2.0,
     "peg": 0.82,
@@ -72532,8 +72532,8 @@
      },
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
-      "ok": true,
-      "val": "1.5",
+      "ok": false,
+      "val": "1.2",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -72620,7 +72620,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 7.1,
      "c": 0.55,
-     "payout": 9.2,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 23372,
@@ -72640,13 +72640,13 @@
        "value": 203274,
        "cash": 65987,
        "cash_fv": 82711,
-       "div": 11430,
+       "div": 0,
        "value_ps": 11235,
        "cash_ps": 4571,
-       "div_ps": 632,
+       "div_ps": 0,
        "ret": 20.8,
        "ret_fv": 23.8,
-       "ret_old": 6.3
+       "ret_old": 4.7
       },
       "base": {
        "E_T": 28020,
@@ -72666,13 +72666,13 @@
        "value": 245808,
        "cash": 72200,
        "cash_fv": 89652,
-       "div": 12497,
+       "div": 0,
        "value_ps": 13585,
        "cash_ps": 4955,
-       "div_ps": 691,
+       "div_ps": 0,
        "ret": 24.7,
        "ret_fv": 27.8,
-       "ret_old": 15.3
+       "ret_old": 14.0
       },
       "bull": {
        "E_T": 30884,
@@ -72692,13 +72692,13 @@
        "value": 266226,
        "cash": 75900,
        "cash_fv": 93770,
-       "div": 13155,
+       "div": 0,
        "value_ps": 14714,
        "cash_ps": 5183,
-       "div_ps": 727,
+       "div_ps": 0,
        "ret": 26.5,
        "ret_fv": 30.2,
-       "ret_old": 19.9
+       "ret_old": 18.7
       }
      },
      "weighted": 23.9,
@@ -73212,11 +73212,11 @@
     "por_q": 4.6,
     "op_q": 5671,
     "cns_per": null,
-    "div_yield": 3.29,
-    "dps": 450.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 3,
-    "ret_1y": -45.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -55.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 16.0,
     "rev_cagr5": 5.3,
     "peg": 0.27,
@@ -73271,7 +73271,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "4.4",
+      "val": "3.6",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -73354,7 +73354,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 6.4,
      "c": 0.55,
-     "payout": 14.1,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 25585,
@@ -73374,13 +73374,13 @@
        "value": 294120,
        "cash": 67119,
        "cash_fv": 84131,
-       "div": 19142,
+       "div": 0,
        "value_ps": 38952,
        "cash_ps": 11142,
-       "div_ps": 2535,
+       "div_ps": 0,
        "ret": 29.2,
        "ret_fv": 36.4,
-       "ret_old": 20.8
+       "ret_old": 19.1
       },
       "base": {
        "E_T": 30673,
@@ -73400,13 +73400,13 @@
        "value": 345508,
        "cash": 73439,
        "cash_fv": 91191,
-       "div": 20929,
+       "div": 0,
        "value_ps": 45758,
        "cash_ps": 12077,
-       "div_ps": 2772,
+       "div_ps": 0,
        "ret": 32.9,
        "ret_fv": 39.3,
-       "ret_old": 26.4
+       "ret_old": 24.8
       },
       "bull": {
        "E_T": 33809,
@@ -73426,13 +73426,13 @@
        "value": 365575,
        "cash": 77203,
        "cash_fv": 95380,
-       "div": 22031,
+       "div": 0,
        "value_ps": 48416,
        "cash_ps": 12632,
-       "div_ps": 2918,
+       "div_ps": 0,
        "ret": 34.4,
        "ret_fv": 41.1,
-       "ret_old": 30.0
+       "ret_old": 28.5
       }
      },
      "weighted": 32.1,
@@ -73847,8 +73847,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 132,
-    "ret_1y": -42.2,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -58.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 40.8,
     "peg": null,
@@ -74389,8 +74389,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 50,
-    "ret_1y": -9.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -8.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -74862,11 +74862,11 @@
     "por_q": 3.7,
     "op_q": 2004,
     "cns_per": null,
-    "div_yield": 1.53,
-    "dps": 50.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 12,
-    "ret_1y": 2.7,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -10.3,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": 22.4,
     "rev_cagr5": 3.8,
     "peg": 0.3,
@@ -74921,7 +74921,7 @@
      {
       "name": "(성장률 + 배당수익률) ÷ PER 1.5 이상",
       "ok": true,
-      "val": "3.6",
+      "val": "3.3",
       "note": "2 이상이면 매우 좋음"
      },
      {
@@ -75000,7 +75000,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 9.6,
      "c": 0.55,
-     "payout": 10.3,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 2744,
@@ -75020,13 +75020,13 @@
        "value": 9266,
        "cash": 8029,
        "cash_fv": 10063,
-       "div": 1503,
+       "div": 0,
        "value_ps": 1008,
        "cash_ps": 1095,
-       "div_ps": 163,
+       "div_ps": 0,
        "ret": -8.4,
        "ret_fv": -3.0,
-       "ret_old": -11.1
+       "ret_old": -12.8
       },
       "base": {
        "E_T": 3290,
@@ -75046,13 +75046,13 @@
        "value": 20325,
        "cash": 8785,
        "cash_fv": 10908,
-       "div": 2299,
+       "div": 0,
        "value_ps": 2211,
        "cash_ps": 1186,
-       "div_ps": 250,
+       "div_ps": 0,
        "ret": 0.9,
        "ret_fv": 0.9,
-       "ret_old": -0.9
+       "ret_old": -2.5
       },
       "bull": {
        "E_T": 3627,
@@ -75072,13 +75072,13 @@
        "value": 23433,
        "cash": 9235,
        "cash_fv": 11409,
-       "div": 2299,
+       "div": 0,
        "value_ps": 2549,
        "cash_ps": 1241,
-       "div_ps": 250,
+       "div_ps": 0,
        "ret": 3.1,
        "ret_fv": 3.1,
-       "ret_old": 4.2
+       "ret_old": 2.9
       }
      },
      "weighted": -1.4,
@@ -75607,11 +75607,11 @@
     "por_q": 9.1,
     "op_q": 1463,
     "cns_per": null,
-    "div_yield": 1.77,
-    "dps": 100.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 56,
-    "ret_1y": -37.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -37.2,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -75725,7 +75725,7 @@
      "per_src": "과거 연말 PER",
      "cap_per": 23.8,
      "c": 0.55,
-     "payout": 93.5,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 6551,
@@ -75745,13 +75745,13 @@
        "value": 49665,
        "cash": 19165,
        "cash_fv": 24022,
-       "div": 32616,
+       "div": 0,
        "value_ps": 4868,
        "cash_ps": 2355,
-       "div_ps": 3197,
+       "div_ps": 0,
        "ret": 6.8,
        "ret_fv": 7.6,
-       "ret_old": 18.5
+       "ret_old": 11.5
       },
       "base": {
        "E_T": 7854,
@@ -75771,13 +75771,13 @@
        "value": 68611,
        "cash": 20970,
        "cash_fv": 26038,
-       "div": 35662,
+       "div": 0,
        "value_ps": 6725,
        "cash_ps": 2552,
-       "div_ps": 3495,
+       "div_ps": 0,
        "ret": 12.2,
        "ret_fv": 12.2,
-       "ret_old": 29.4
+       "ret_old": 24.2
       },
       "bull": {
        "E_T": 8657,
@@ -75797,13 +75797,13 @@
        "value": 79165,
        "cash": 22044,
        "cash_fv": 27234,
-       "div": 37539,
+       "div": 0,
        "value_ps": 7759,
        "cash_ps": 2669,
-       "div_ps": 3679,
+       "div_ps": 0,
        "ret": 14.9,
        "ret_fv": 14.9,
-       "ret_old": 35.8
+       "ret_old": 31.3
       }
      },
      "weighted": 11.1,
@@ -76296,8 +76296,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 44,
-    "ret_1y": -77.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -76.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -19.6,
     "peg": null,
@@ -76904,8 +76904,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 41,
-    "ret_1y": -24.0,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -31.7,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": 19.3,
     "peg": null,
@@ -77446,8 +77446,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 113,
-    "ret_1y": -65.9,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -67.5,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": -34.7,
     "peg": null,
@@ -78003,8 +78003,8 @@
     "div_yield": null,
     "dps": null,
     "debt_eq": 48,
-    "ret_1y": -42.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -35.6,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -78633,11 +78633,11 @@
     "por_q": 12.9,
     "op_q": 4981,
     "cns_per": null,
-    "div_yield": 0.79,
-    "dps": 70.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 0,
-    "ret_1y": -25.1,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -21.1,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -78735,7 +78735,7 @@
      "per_src": "동종 그룹 현재 PER 중앙값",
      "cap_per": null,
      "c": 0.55,
-     "payout": 35.8,
+     "payout": 0.0,
      "sc": {
       "bear": {
        "E_T": 3984,
@@ -78755,13 +78755,13 @@
        "value": 46380,
        "cash": 10792,
        "cash_fv": 13528,
-       "div": 7601,
+       "div": 0,
        "value_ps": 1565,
        "cash_ps": 457,
-       "div_ps": 257,
+       "div_ps": 0,
        "ret": -25.2,
        "ret_fv": -24.6,
-       "ret_old": -18.9
+       "ret_old": -20.3
       },
       "base": {
        "E_T": 4776,
@@ -78781,13 +78781,13 @@
        "value": 55361,
        "cash": 11809,
        "cash_fv": 14663,
-       "div": 10371,
+       "div": 0,
        "value_ps": 1868,
        "cash_ps": 495,
-       "div_ps": 350,
+       "div_ps": 0,
        "ret": -22.9,
        "ret_fv": -22.9,
-       "ret_old": -11.5
+       "ret_old": -12.8
       },
       "bull": {
        "E_T": 5264,
@@ -78807,13 +78807,13 @@
        "value": 59542,
        "cash": 12414,
        "cash_fv": 15337,
-       "div": 10371,
+       "div": 0,
        "value_ps": 2009,
        "cash_ps": 518,
-       "div_ps": 350,
+       "div_ps": 0,
        "ret": -21.8,
        "ret_fv": -21.8,
-       "ret_old": -7.4
+       "ret_old": -8.5
       }
      },
      "weighted": -23.4,
@@ -79104,11 +79104,11 @@
     "por_q": 8.2,
     "op_q": 2141,
     "cns_per": null,
-    "div_yield": 1.31,
-    "dps": 50.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 3,
-    "ret_1y": -18.3,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -16.8,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -79443,11 +79443,11 @@
     "por_q": 10.6,
     "op_q": 991,
     "cns_per": null,
-    "div_yield": 8.9,
-    "dps": 500.0,
+    "div_yield": null,
+    "dps": null,
     "debt_eq": 7,
-    "ret_1y": -43.5,
-    "ret_1y_from": "2025-12",
+    "ret_1y": -42.0,
+    "ret_1y_from": "2026-01",
     "ni_cagr5": null,
     "rev_cagr5": null,
     "peg": null,
@@ -79861,7 +79861,7 @@
    {
     "industry": "food",
     "n": 80,
-    "median_upside": 33.1,
+    "median_upside": 33.0,
     "share_above": 36,
     "label": "냉각(비관 쪽)",
     "shift": -1
@@ -79902,7 +79902,7 @@
     "industry": "bio",
     "n": 129,
     "median_upside": -13.6,
-    "share_above": 57,
+    "share_above": 56,
     "label": "다소 뜨거움",
     "shift": 0
    },
@@ -79949,7 +79949,7 @@
    {
     "industry": "retail",
     "n": 94,
-    "median_upside": 10.9,
+    "median_upside": 12.8,
     "share_above": 40,
     "label": "다소 차가움",
     "shift": 0
@@ -79957,7 +79957,7 @@
    {
     "industry": "electronics",
     "n": 116,
-    "median_upside": -24.4,
+    "median_upside": -24.8,
     "share_above": 57,
     "label": "과열(낙관 쪽)",
     "shift": 1
@@ -79981,7 +79981,7 @@
    {
     "industry": "machine",
     "n": 39,
-    "median_upside": -10.7,
+    "median_upside": -10.5,
     "share_above": 64,
     "label": "다소 뜨거움",
     "shift": 0
@@ -79997,7 +79997,7 @@
    {
     "industry": "paper",
     "n": 19,
-    "median_upside": -21.7,
+    "median_upside": -21.8,
     "share_above": 68,
     "label": "과열(낙관 쪽)",
     "shift": 1
