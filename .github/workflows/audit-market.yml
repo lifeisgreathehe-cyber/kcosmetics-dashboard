@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: audit-market
+  group: audit-market-${{ github.ref }}  # 브랜치마다 따로: 작업 브랜치 실행이 main 실행을 취소하지 않게(12/26)
   cancel-in-progress: true
 
 jobs:
