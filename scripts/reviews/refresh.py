@@ -213,6 +213,33 @@ def clean_q(Q):
     return {k: {f: v.get(f) for f in ("rev", "op", "ni")} for k, v in (Q or {}).items() if v.get("rev")}
 
 
+def prev_basis(rp, codes):
+    """업종별 build_reviews.py는 reviews.json을 새로 쓰면서 basis·asof를 지운다.
+    그래서 git에 마지막으로 커밋된 파일(없으면 최근 커밋 몇 개)에서 회사별 basis·asof를 되찾는다.
+    git을 못 쓰면 빈 dict (이 경우 예전처럼 동작)."""
+    import subprocess
+    rel = os.path.relpath(rp, ROOT).replace(os.sep, "/")
+    found = {}
+    try:
+        revs = subprocess.run(["git", "-C", ROOT, "log", "-n", "40", "--format=%H", "--", rel],
+                              capture_output=True, text=True, timeout=30).stdout.split() or ["HEAD"]
+    except Exception:
+        return found
+    for h in revs:
+        try:
+            out = subprocess.run(["git", "-C", ROOT, "show", f"{h}:{rel}"],
+                                 capture_output=True, text=True, timeout=30).stdout
+            cs = json.loads(out).get("companies", {}) if out else {}
+        except Exception:
+            continue
+        for c, x in cs.items():
+            if c in codes and c not in found and x.get("basis"):
+                found[c] = (x["basis"], x.get("asof"))
+        if len(found) >= len(codes):
+            break
+    return found
+
+
 def refresh(ind, fetch=False):
     dd = E.data_dir(ind)
     rp = os.path.join(dd, "reviews.json")
@@ -302,6 +329,12 @@ def refresh(ind, fetch=False):
 
     # 3) 원고 다시 쓰기
     n_auto = n_manual = n_keep = n_wait = 0
+    lost = {c for c, r in rv["companies"].items() if not r.get("basis")}
+    if lost:
+        for c, (b, a) in prev_basis(rp, lost).items():
+            rv["companies"][c]["basis"] = b
+            if a and not rv["companies"][c].get("asof"):
+                rv["companies"][c]["asof"] = a
     for code, r in rv["companies"].items():
         i = info[code]
         q = i["last"]
