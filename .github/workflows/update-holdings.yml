@@ -52,5 +52,5 @@ jobs:
           git add raw/holdings raw/dilution raw/realestate docs/data/holdings.json docs/data/realestate.json docs/*/data/realestate.json docs/*/data/holdings.json docs/data/dilution.json docs/*/data/dilution.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "data: 보유 지분·부동산·희석 주식 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-            for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep 5; done
           fi
