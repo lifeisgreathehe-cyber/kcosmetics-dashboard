@@ -7,6 +7,7 @@ GitHub Actions에서 실행한다(클라우드 작업 환경은 네이버 접속
             "tp": 목표주가 평균, "rec": 투자의견 평균, "price": 종가}], ...]}}
 사용: python scripts/report/fetch_consensus.py [--codes 005930,000660] [--limit N]
 """
+import concurrent.futures as cf
 import datetime as dt
 import json
 import pathlib
@@ -123,22 +124,39 @@ def main():
         codes = codes[: int(sys.argv[sys.argv.index("--limit") + 1])]
     H = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {"series": {}}
     today = (dt.datetime.utcnow() + dt.timedelta(hours=9)).date().isoformat()
+    # 1/1: 종목이 2,500개를 넘으면서 한 줄씩(1.8초/종목) 돌면 60분 제한에 걸려 끝에서 한 번 저장하는
+    # 결과가 통째로 사라졌다(12/26~12/31 매일 취소). → 4개씩 동시에 받고, 40분이 지나면 그때까지 받은
+    # 것만 저장한다. 오늘 이미 받은 종목은 건너뛰므로 다시 돌리면 남은 종목부터 이어서 받는다.
+    budget = float(sys.argv[sys.argv.index("--minutes") + 1]) if "--minutes" in sys.argv else 40.0
+    t0 = time.time()
+    todo = [c for c in codes if not any(r[0] == today for r in H["series"].get(c, []))]
     ok = 0
-    for n, code in enumerate(codes):
+    done = 0
+
+    def one(code):
+        if time.time() - t0 > budget * 60:
+            return code, None, True
         s = snap(code)
-        if not s:
-            continue
-        ser = H["series"].setdefault(code, [])
-        ser[:] = [r for r in ser if r[0] != today] + [[today, s]]
-        ok += 1
-        if n % 100 == 0:
-            print(n, code, json.dumps(s, ensure_ascii=False)[:160], flush=True)
         time.sleep(0.15)
+        return code, s, False
+
+    with cf.ThreadPoolExecutor(max_workers=4) as ex:
+        for code, s, late in ex.map(one, todo):
+            if late:
+                continue
+            done += 1
+            if not s:
+                continue
+            ser = H["series"].setdefault(code, [])
+            ser[:] = [r for r in ser if r[0] != today] + [[today, s]]
+            ok += 1
+            if done % 100 == 0:
+                print(done, code, json.dumps(s, ensure_ascii=False)[:160], flush=True)
     H["updated"] = today
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(H, ensure_ascii=False, separators=(",", ":")), "utf-8")
-    print(f"[consensus] {ok}/{len(codes)}개사 스냅숏 저장 ({today})")
-
+    left = len(todo) - done
+    print(f"[consensus] {ok}/{len(todo)}개사 스냅숏 저장 ({today})" + (f", 시간 제한으로 {left}개사는 다음 실행" if left else ""))
 
 if __name__ == "__main__":
     main()

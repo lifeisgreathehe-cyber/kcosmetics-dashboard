@@ -94,7 +94,14 @@ def universe():
     for p in sorted(glob.glob(str(ROOT / "config" / "*" / "companies.json"))):
         ind = Path(p).parent.name
         if (ROOT / "docs" / ind).is_dir():
-            out[ind] = jload(p, [])
+            cos = jload(p, [])
+            # 1/1: 해외 주식(config/global)은 {"companies": [...]} 꼴이고 DART 공시가 없는 해외 종목이라
+            # 그대로 넣으면 c["code"]에서 멈춰 12/2x부터 매일 실패했다 → 목록이 아니거나 6자리 국내 코드가 아니면 뺀다.
+            if isinstance(cos, dict):
+                cos = cos.get("companies") or []
+            cos = [c for c in cos if isinstance(c, dict) and re.fullmatch(r"[0-9][0-9A-Z]{5}", str(c.get("code", "")))]
+            if cos:
+                out[ind] = cos
     return out
 
 
