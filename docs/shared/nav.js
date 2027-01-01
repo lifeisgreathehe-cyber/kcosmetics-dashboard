@@ -5,6 +5,8 @@
   const s=document.currentScript, src=s?s.getAttribute('src'):'';
   const root=src.replace(/shared\/nav\.js.*$/,'');
   const here=location.pathname.replace(/index\.html$/,'');
+  // 비밀번호 잠금(1/1 채진, 모든 대시보드): 보통은 각 index.html <head>에서 먼저 읽는다. 빠뜨린 새 대시보드를 위한 안전망.
+  if(!window.DRLock){const lk=document.createElement('script');lk.src=root+'shared/lock/lock.js?v=20270101a';document.head.appendChild(lk);}
   // 방문자 집계(모든 대시보드 공통)
   // 표 머리줄 고정·잘린 열 전체 보이기(12/31, 모든 대시보드 공통)
   if(!window.__tableFit){const tf=document.createElement('script');tf.src=root+'shared/tablefit.js?v=20261231';document.head.appendChild(tf);}
