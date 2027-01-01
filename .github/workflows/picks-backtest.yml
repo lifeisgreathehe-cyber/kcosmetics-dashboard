@@ -43,5 +43,5 @@ jobs:
           git add docs/picks/data/backtest.json
           if git diff --cached --quiet; then echo "변경 없음"; else
             git commit -m "data: 종목 추천 백테스트 $(TZ=Asia/Seoul date '+%Y-%m-%d')"
-            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep 5; done
+            for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep 5; done
           fi

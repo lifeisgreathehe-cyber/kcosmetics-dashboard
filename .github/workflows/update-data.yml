@@ -83,5 +83,5 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "data: 자동 갱신 $IND $(date -u +%Y-%m-%d)"
-            for i in 1 2 3 4 5; do git pull --rebase --autostash -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep $((i * 7)); done
+            for i in 1 2 3 4 5; do git pull --rebase --autostash -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i * 7)); done
           fi

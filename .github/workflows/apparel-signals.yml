@@ -27,6 +27,10 @@ jobs:
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
       - name: 관세청 (나프타·면화 수입 단가, 2006~)
+        # 1/1: 관세청 API가 Actions에서 응답 없이 시간만 끌어 작업 전체가 60분 제한으로 취소됐다(12/2x~1/1 매일).
+        # 이 단계만 12분으로 끊고 다음 단계(FRED·기온·DART 재고)는 계속 돌린다.
+        timeout-minutes: 12
+        continue-on-error: true
         run: python scripts/update.py --industry apparel --only customs || true
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
