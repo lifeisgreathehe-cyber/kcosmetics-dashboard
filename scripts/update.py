@@ -313,6 +313,25 @@ def fx_convert(rec, ccy, start=None):
     return rec
 
 
+def fin_ccy_of(code, c=None):
+    """외화 공시 설정(fin_ccy, fin_ccy_from). 같은 회사가 여러 업종에 있으면 한 곳에만 적혀 있어도 찾는다.
+    1/2: 두산밥캣이 건설 설정에만 USD로 적혀 있고 기계(재사용)에는 없어서, 기계 쪽 빈칸 채우기가
+    2023년 이후 달러 실적을 원화(백만원)로 그대로 저장했다(연 영업이익 6억 같은 값)."""
+    if c and c.get("fin_ccy"):
+        return c.get("fin_ccy"), c.get("fin_ccy_from")
+    paths = [ROOT / "config" / "companies.json"] + sorted((ROOT / "config").glob("*/companies.json"))
+    for p in paths:
+        try:
+            d = json.loads(p.read_text("utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        d = d.get("companies", []) if isinstance(d, dict) else d
+        for x in d:
+            if isinstance(x, dict) and x.get("code") == code and x.get("fin_ccy"):
+                return x.get("fin_ccy"), x.get("fin_ccy_from")
+    return None, None
+
+
 def has_is(r):
     """손익 항목(매출·영업이익·순이익)이 하나라도 있는 보고서인가 — 재무상태표만 온 결과로 빈 해를 만들지 않기 위해."""
     return bool(r) and any(k in r and r[k][0] is not None for k in IS_KEYS)
@@ -391,7 +410,7 @@ def update_dart_gaps(key):
         if CALLS["n"] >= cap:
             log(f"호출 상한({cap}) 도달 — 나머지는 다음 실행에서")
             break
-        if rec.get("fin_ccy"):  # 외화 공시 회사는 환산 단계가 따로라 전체 수집(--latest)에 맡긴다
+        if rec.get("fin_ccy") or fin_ccy_of(rec["code"], cfg.get(rec["code"]))[0]:  # 외화 공시 회사는 환산 단계가 따로라 전체 수집(--latest)에 맡긴다
             continue
         seeded = rec.get("source") != "dart"
         tried = rec.get("gap_tried") or {}
@@ -488,6 +507,10 @@ def update_dart_gaps(key):
             left.append(f"{rec['name']}({', '.join(sorted(tried))})")
         else:
             rec.pop("gap_tried", None)
+    import qsanity  # 1/2: 빈칸 채우기로 들어온 값도 단위 오류·Q4 어긋남 점검(전체 수집과 같은 규칙)
+    for r in store["companies"]:
+        for msg in qsanity.sanitize(r):
+            log(f"  {r.get('name')}: {msg}")
     save("companies.json", store)
     log(f"빈칸 채움 {len(filled)}개사, DART 호출 {CALLS['n']}회")
     if left:
@@ -560,7 +583,7 @@ def update_dart(key):
         sh = dart_shares(key, corp)
         if sh:
             rec["shares"] = sh
-        fx_convert(rec, c.get("fin_ccy"), c.get("fin_ccy_from"))
+        fx_convert(rec, *fin_ccy_of(c["code"], c))
         if quick:  # 새로 받은 기간만 덮어쓰고 나머지는 기존 값 유지
             rec["annual"] = {**(o.get("annual") or {}), **rec["annual"]}
             rec["quarterly"] = dict(sorted({**(o.get("quarterly") or {}), **rec["quarterly"]}.items()))
